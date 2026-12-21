@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>French Class 1 — Guided Interactive Workbook</title>
+  <meta name="description" content="Class 1 interactive French workbook with native France French neural audio (normal &amp; 0.75× slow), spoken reflex drills, IPA &amp; liaison cues, and 7-day study launcher." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇫🇷</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="tricolor-bar"></div>
+
+  <div class="mobile-bar">
+    <button id="btnMobileMenu" class="btn btn-sm" type="button">☰ Lessons</button>
+    <strong style="font-family:var(--font-display); font-size:15px;">French · Class 1</strong>
+    <button id="btnMobileTheme" class="btn btn-sm" type="button">🌙</button>
+  </div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Course Navigation">
+      <div class="sb-brand">
+        <a class="sb-back-link" href="../../../index.html">← All Sessions</a>
+        <div class="sb-eyebrow">Session 01 · 17/12</div>
+        <h1 class="sb-title">French Class 1</h1>
+        <div class="sb-progress-wrap">
+          <div class="sb-progress-meta">
+            <span>Course Progress</span>
+            <span id="sbProgressText">0 / 7 chapters</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sbProgressBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-group-label">Start Here</div>
+      <nav class="sb-nav" id="sbNavPlan">
+        <button class="sb-link active" data-view="plan" type="button">
+          <span class="sb-num">★</span>
+          <span class="sb-label">Today's Plan (Day 1–7)</span>
+        </button>
+      </nav>
+
+      <div class="sb-group-label" style="margin-top:8px;">Class 1 Path (In Order)</div>
+      <nav class="sb-nav" id="sbNavLessons">
+        <button class="sb-link" data-view="ch1" type="button">
+          <span class="sb-num">1</span>
+          <span class="sb-label">Survival &amp; Greetings</span>
+        </button>
+        <button class="sb-link" data-view="ch2" type="button">
+          <span class="sb-num">2</span>
+          <span class="sb-label">Self-Intro &amp; Countries</span>
+        </button>
+        <button class="sb-link" data-view="ch3" type="button">
+          <span class="sb-num">3</span>
+          <span class="sb-label">Numbers (0–99)</span>
+        </button>
+        <button class="sb-link" data-view="ch4" type="button">
+          <span class="sb-num">4</span>
+          <span class="sb-label">Spoken Questions (Q&amp;A)</span>
+        </button>
+        <button class="sb-link" data-view="ch5" type="button">
+          <span class="sb-num">5</span>
+          <span class="sb-label">Grammar &amp; Part IV</span>
+        </button>
+        <button class="sb-link" data-view="ch6" type="button">
+          <span class="sb-num">6</span>
+          <span class="sb-label">Culture &amp; Conversations</span>
+        </button>
+        <button class="sb-link" data-view="ch7" type="button">
+          <span class="sb-num">7</span>
+          <span class="sb-label">Class 2 Dress Rehearsal</span>
+        </button>
+      </nav>
+
+      <div class="sb-group-label" style="margin-top:8px;">Reference</div>
+      <nav class="sb-nav">
+        <button class="sb-link" data-view="index" type="button">
+          <span class="sb-num">⌕</span>
+          <span class="sb-label">All 150 Phrases</span>
+        </button>
+      </nav>
+
+      <div class="sb-footer">
+        <button id="btnSpeedToggle" class="sb-util-btn" type="button" title="Toggle default click speed">🔊 1.0×</button>
+        <button id="btnThemeToggle" class="sb-util-btn" type="button">🌙 Dark</button>
+      </div>
+      <div class="sb-ext-links">
+        <a href="https://powerpig99.github.io/not-a-toe/" target="_blank" rel="noopener noreferrer">🌌 Not a ToE</a>
+        <span>·</span>
+        <a href="https://github.com/powerpig99/french-learning" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <div id="stageRoot" class="chapter"></div>
+    </main>
+  </div>
+
+  <div id="shadowBanner" class="shadow-banner" role="status" aria-live="polite">
+    <span class="pulse-dot"></span>
+    <span id="shadowText">Speak aloud now...</span>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

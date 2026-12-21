@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>French Learning Companion — Interactive Workbooks &amp; Audio Anki</title>
+  <meta name="description" content="A living, multi-session interactive French learning companion with native Metropolitan France neural audio (normal and 0.75× slow), spoken reflex drills, IPA &amp; liaison cues, and offline Anki decks." />
+  <meta property="og:title" content="French Learning Companion — Interactive Workbooks &amp; Audio Anki" />
+  <meta property="og:description" content="A living, multi-session interactive French learning companion with native France French neural audio, spoken reflex drills, liaison cues, and downloadable Anki decks." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://powerpig99.github.io/french-learning/" />
+  <link rel="canonical" href="https://powerpig99.github.io/french-learning/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇫🇷</text></svg>" />
+  <style>
+    :root {
+      --bg: #f8f7f3;
+      --surface: #ffffff;
+      --surface-soft: #f2f0ea;
+      --surface-tint: #eef3fc;
+      --border: #e5e1d8;
+      --border-strong: #d0cabd;
+      --ink: #1a2333;
+      --ink-muted: #576377;
+      --ink-faint: #8490a3;
+      --accent: #2349b8;
+      --accent-hover: #1a3891;
+      --accent-soft: rgba(35, 73, 184, 0.09);
+      --terracotta: #bf4630;
+      --sage: #177845;
+      --sage-soft: rgba(23, 120, 69, 0.1);
+      --shadow-sm: 0 1px 4px rgba(24, 34, 53, 0.05);
+      --shadow-md: 0 8px 24px rgba(24, 34, 53, 0.08);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111620;
+      --surface: #1b2333;
+      --surface-soft: #161d2b;
+      --surface-tint: #1e2a45;
+      --border: #2a364d;
+      --border-strong: #3b4b69;
+      --ink: #edf1f8;
+      --ink-muted: #a2b1c9;
+      --ink-faint: #74849f;
+      --accent: #739fff;
+      --accent-hover: #93b5ff;
+      --accent-soft: rgba(115, 159, 255, 0.15);
+      --terracotta: #f08874;
+      --sage: #4ade80;
+      --sage-soft: rgba(74, 222, 128, 0.14);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tricolor-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 100;
+      background: linear-gradient(90deg, #1b3a8a 0%, #1b3a8a 33.33%, #f8fafc 33.33%, #f8fafc 66.66%, #c83e37 66.66%, #c83e37 100%);
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 26px 24px 72px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.14s, color 0.14s;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-lead {
+      margin: 12px 0 0;
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 720px;
+    }
+
+    .ground-quote {
+      margin-top: 22px;
+      padding: 13px 16px;
+      border-left: 3px solid var(--accent);
+      background: var(--surface-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ground-quote a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .ground-quote a:hover { text-decoration: underline; }
+
+    .section-heading {
+      margin: 40px 0 14px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .session-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .session-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-soft { background: var(--surface-soft); color: var(--ink-muted); }
+    .badge-sage { background: var(--sage-soft); color: var(--sage); }
+
+    .session-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.28;
+    }
+
+    .session-desc {
+      margin: 9px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 16px 0 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .stats-row strong { color: var(--ink); }
+
+    .progress-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin-bottom: 18px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--sage);
+      transition: width 0.25s ease;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    .sub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .sub-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .sub-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .upcoming-card {
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .upcoming-card strong { color: var(--ink); }
+
+    .site-footer {
+      margin-top: 52px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-title {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .eco-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 8px 18px;
+      font-size: 13.5px;
+    }
+
+    .eco-list a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .eco-list a strong { color: var(--ink); font-weight: 600; }
+    .eco-list a:hover { color: var(--accent); }
+    .eco-list a:hover strong { color: var(--accent); text-decoration: underline; }
+
+    .footer-meta {
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: var(--ink-faint);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .footer-meta a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .footer-meta a:hover { color: var(--accent); text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 16px 56px; }
+      .hero-title { font-size: 28px; }
+      .session-card { padding: 20px 18px; }
+      .session-title { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tricolor-bar"></div>
+
+  <div class="wrap">
+    <nav class="topbar" aria-label="Site Navigation">
+      <a class="brand" href="index.html">
+        <span>🇫🇷</span>
+        <span>French Learning Companion</span>
+      </a>
+      <div class="topbar-links">
+        <a class="nav-pill" href="https://powerpig99.github.io/not-a-toe/" target="_blank" rel="noopener noreferrer">🌌 Not a ToE</a>
+        <a class="nav-pill" href="https://github.com/powerpig99/french-learning" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button id="btnTheme" class="nav-pill" type="button">🌙 Dark</button>
+      </div>
+    </nav>
+
+    <header>
+      <div class="hero-eyebrow">Living Language Workspace · Speaking &amp; Listening First</div>
+      <h1 class="hero-title">French Learning Companion</h1>
+      <p class="hero-lead">
+        A structured, session-by-session interactive French workbook built around live in-person tutoring notes — combining native Metropolitan France neural audio (Natural &amp; 0.75× Slow), spoken reflex drills, IPA &amp; liaison cues, and offline Anki decks.
+      </p>
+      <div class="ground-quote">
+        <span>“Tools remain secondary scaffolding; real fluency is forged in live, out-loud first-person friction (+1).”</span>
+        <a href="https://powerpig99.github.io/not-a-toe/" target="_blank" rel="noopener noreferrer">Not a ToE (Author Blog) →</a>
+      </div>
+    </header>
+
+    <section aria-label="Course Sessions">
+      <h2 class="section-heading">
+        <span>Tutoring Sessions</span>
+        <span class="badge badge-soft">1 Session Live</span>
+      </h2>
+
+      <article class="session-card">
+        <div class="session-meta">
+          <span class="badge badge-accent">Session 01 · 17/12</span>
+          <span class="badge badge-sage" id="c1StatusBadge">Ready to Start</span>
+        </div>
+        <h3 class="session-title">Class 1 — Survival Phrases, Introductions, Numbers (0–99), Core Grammar &amp; Culture</h3>
+        <p class="session-desc">
+          A calm, single-column linear workbook following the exact lesson flow from Class 1: <em>Today's Plan (Day 1–7)</em> launcher, 7 guided chapters (<em>Learn → Listen &amp; Shadow → Practice Now</em>), situational tutor simulator, number ear trainer, Part IV self-grading exercises, personal bio builder, and a quiet 150-phrase audio reference index.
+        </p>
+
+        <div class="stats-row">
+          <span><strong>7</strong> Guided Chapters</span>
+          <span><strong>150</strong> Real Sentences</span>
+          <span><strong>446</strong> Native FR Audio Clips (Denise &amp; Henri)</span>
+          <span><strong>7-Day</strong> Prep Plan</span>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-top">
+            <span>Your Local Browser Progress</span>
+            <span id="c1ProgressText">0 / 7 chapters · 0 / 150 phrases mastered</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="c1ProgressBar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="sessions/class-01/workbook/index.html">Open Class 1 Workbook →</a>
+          <a class="btn" href="sessions/class-01/anki/class-01-french-mastery.apkg" download>⬇ Download Anki Deck (.apkg)</a>
+        </div>
+
+        <div class="sub-links">
+          <a href="sessions/class-01/anki/class-01-french-mastery.tsv" download>Anki TSV Backup</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-01/01-study-guide.md" target="_blank" rel="noopener noreferrer">Study Guide (MD)</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-01/02-7-day-prep-plan.md" target="_blank" rel="noopener noreferrer">7-Day Prep Plan (MD)</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-01/00-original-notes-transcription.md" target="_blank" rel="noopener noreferrer">Original Notes Transcription</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-01/anki/README-anki.md" target="_blank" rel="noopener noreferrer">Anki Import &amp; FSRS Guide</a>
+        </div>
+      </article>
+
+      <div class="upcoming-card">
+        <strong>Session 02 &amp; Ongoing Classes:</strong> Each new tutoring session is added chronologically under <code>sessions/class-02/</code>, <code>sessions/class-03/</code>, and beyond — reusing the same reproducible neural-audio, workbook, and Anki pipeline.
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <h3 class="footer-title">Extended Memory &amp; Field Practice Ecosystem</h3>
+      <ul class="eco-list">
+        <li><a href="https://powerpig99.github.io/not-a-toe/" target="_blank" rel="noopener noreferrer">🌌 <strong>Not a ToE (Author Blog)</strong> — Living Book &amp; First-Person Philosophy</a></li>
+        <li><a href="https://powerpig99.github.io/adult-piano-guide/" target="_blank" rel="noopener noreferrer">🎹 <strong>The Adult Piano Companion</strong> — Deliberate Practice &amp; Tool Matrix</a></li>
+        <li><a href="https://powerpig99.github.io/hunting-in-finland/" target="_blank" rel="noopener noreferrer">🌲 <strong>Hunting in Finland</strong> — Trilingual Resident Field Guide</a></li>
+        <li><a href="https://powerpig99.github.io/fishing-in-finland/" target="_blank" rel="noopener noreferrer">🎣 <strong>Fishing in Finland</strong> — Trilingual Angling &amp; Lure Manual</a></li>
+        <li><a href="https://powerpig99.github.io/helsinki-mushroom-guide/" target="_blank" rel="noopener noreferrer">🍄 <strong>Helsinki Wild Mushroom Guide</strong> — 22 Local Species &amp; Transit Spots</a></li>
+        <li><a href="https://github.com/powerpig99/yle-finnish-learner" target="_blank" rel="noopener noreferrer">🇫🇮 <strong>YLE Finnish Learner</strong> — Immersive Chrome Extension</a></li>
+        <li><a href="https://github.com/powerpig99/yki-exam" target="_blank" rel="noopener noreferrer">🗣️ <strong>YKI Exam Prep</strong> — Neural TTS Finnish Speaking Pipeline</a></li>
+      </ul>
+      <div class="footer-meta">
+        <span>Published under open trace principles.</span>
+        <a href="https://powerpig99.github.io/not-a-toe/about/" target="_blank" rel="noopener noreferrer">About the Author</a>
+        <a href="https://github.com/powerpig99/french-learning" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "french_class01_guided_v2";
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (_) {}
+
+      const btnTheme = document.getElementById("btnTheme");
+      function applyTheme(theme) {
+        const mode = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", mode);
+        btnTheme.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+      }
+
+      let currentTheme = (saved && saved.theme) || "light";
+      applyTheme(currentTheme);
+
+      btnTheme.addEventListener("click", function () {
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+        applyTheme(currentTheme);
+        try {
+          const next = Object.assign({}, saved || {}, { theme: currentTheme });
+          saved = next;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        } catch (_) {}
+      });
+
+      if (saved) {
+        const ch = Array.isArray(saved.completedChapters) ? saved.completedChapters.length : 0;
+        const mastered = Array.isArray(saved.masteredCards) ? saved.masteredCards.length : 0;
+        const pct = Math.min(100, Math.round((ch / 7) * 100));
+        document.getElementById("c1ProgressText").textContent =
+          ch + " / 7 chapters · " + mastered + " / 150 phrases mastered";
+        document.getElementById("c1ProgressBar").style.width = pct + "%";
+        if (ch >= 7) {
+          document.getElementById("c1StatusBadge").textContent = "✓ Completed";
+        } else if (ch > 0 || mastered > 0) {
+          document.getElementById("c1StatusBadge").textContent = "In Progress (" + pct + "%)";
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

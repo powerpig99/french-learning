@@ -1,0 +1,15 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Local agent working memory & harnesses (not published)
+memory/
+.claude/
+.grok/
+work/
