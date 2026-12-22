@@ -318,7 +318,7 @@ Use simple Class 1 building blocks (*en Chine, on..., nous..., ne...pas*) to dis
 
 ## 7. Part IV — Tutor's Original Exercises (Answer Key)
 
-Try them first in the **Interactive Web Workbook** (Self-Grading Quiz tab), then check here!
+Try them first in the **Interactive Web Workbook** (**Chapter 5 — Core Grammar & Part IV**), then check here!
 
 ### Exercice 1 : *être* ou *avoir* ?
 1. Je **suis** banquier. *(profession → être)*

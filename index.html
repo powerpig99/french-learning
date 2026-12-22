@@ -441,8 +441,49 @@
     <section aria-label="Course Sessions">
       <h2 class="section-heading">
         <span>Tutoring Sessions</span>
-        <span class="badge badge-soft">1 Session Live</span>
+        <span class="badge badge-soft">2 Sessions Live</span>
       </h2>
+
+      <article class="session-card">
+        <div class="session-meta">
+          <span class="badge badge-accent">Session 02 · Cours 2</span>
+          <span class="badge badge-sage" id="c2StatusBadge">Ready to Start</span>
+        </div>
+        <h3 class="session-title">Class 2 — Family, Descriptions, Tastes, Articles, Plurals, Possessives &amp; <code>pas de</code></h3>
+        <p class="session-desc">
+          Follows all 22 slides of <em>Cours de français 2</em> in order: Class 1 recall warm-up (Ex. 1–7 + Lucas audio studio), family &amp; status (<code>femme</code> / <code>fils</code> warnings), Catherine model &amp; 2-person family builder, tastes &amp; intensity builder, singular-vs-plural audio ear trainer, Part III exercises + trap drill, 4 immersion role-plays, and a 16-question Class 3 mock test.
+        </p>
+
+        <div class="stats-row">
+          <span><strong>7</strong> Guided Chapters</span>
+          <span><strong>150</strong> Real Sentences</span>
+          <span><strong>372</strong> Native FR Audio Clips (Denise &amp; Henri)</span>
+          <span><strong>7-Day</strong> Prep Plan</span>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-top">
+            <span>Your Local Browser Progress</span>
+            <span id="c2ProgressText">0 / 7 chapters · 0 / 150 phrases mastered</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="c2ProgressBar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="sessions/class-02/workbook/index.html">Open Class 2 Workbook →</a>
+          <a class="btn" href="sessions/class-02/anki/class-02-french-mastery.apkg" download>⬇ Download Anki Deck (.apkg)</a>
+        </div>
+
+        <div class="sub-links">
+          <a href="sessions/class-02/anki/class-02-french-mastery.tsv" download>Anki TSV Backup</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-02/01-study-guide.md" target="_blank" rel="noopener noreferrer">Study Guide (MD)</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-02/02-7-day-prep-plan.md" target="_blank" rel="noopener noreferrer">7-Day Prep Plan (MD)</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-02/00-original-notes-transcription.md" target="_blank" rel="noopener noreferrer">Original Slides Transcription</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-02/anki/README-anki.md" target="_blank" rel="noopener noreferrer">Anki Import &amp; FSRS Guide</a>
+        </div>
+      </article>
 
       <article class="session-card">
         <div class="session-meta">
@@ -486,7 +527,7 @@
       </article>
 
       <div class="upcoming-card">
-        <strong>Session 02 &amp; Ongoing Classes:</strong> Each new tutoring session is added chronologically under <code>sessions/class-02/</code>, <code>sessions/class-03/</code>, and beyond — reusing the same reproducible neural-audio, workbook, and Anki pipeline.
+        <strong>Session 03 &amp; Ongoing Classes:</strong> Each new tutoring session is added chronologically under <code>sessions/class-03/</code>, <code>sessions/class-04/</code>, and beyond — reusing the same reproducible neural-audio, workbook, and Anki pipeline.
       </div>
     </section>
 
@@ -511,12 +552,21 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "french_class01_guided_v2";
-      let saved = null;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) saved = JSON.parse(raw);
-      } catch (_) {}
+      const C1_KEY = "french_class01_guided_v2";
+      const C2_KEY = "french_class02_guided_v1";
+      const THEME_KEY = "french_companion_theme";
+
+      function readJSON(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      const saved1 = readJSON(C1_KEY);
+      const saved2 = readJSON(C2_KEY);
 
       const btnTheme = document.getElementById("btnTheme");
       function applyTheme(theme) {
@@ -525,32 +575,42 @@
         btnTheme.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
       }
 
-      let currentTheme = (saved && saved.theme) || "light";
+      let currentTheme =
+        (function () {
+          try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+        })() ||
+        (saved2 && saved2.theme) ||
+        (saved1 && saved1.theme) ||
+        "light";
       applyTheme(currentTheme);
 
       btnTheme.addEventListener("click", function () {
         currentTheme = currentTheme === "dark" ? "light" : "dark";
         applyTheme(currentTheme);
         try {
-          const next = Object.assign({}, saved || {}, { theme: currentTheme });
-          saved = next;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+          localStorage.setItem(THEME_KEY, currentTheme);
+          if (saved1) localStorage.setItem(C1_KEY, JSON.stringify(Object.assign({}, saved1, { theme: currentTheme })));
+          if (saved2) localStorage.setItem(C2_KEY, JSON.stringify(Object.assign({}, saved2, { theme: currentTheme })));
         } catch (_) {}
       });
 
-      if (saved) {
+      function renderProgress(saved, prefix, totalChapters, totalCards) {
+        if (!saved) return;
         const ch = Array.isArray(saved.completedChapters) ? saved.completedChapters.length : 0;
         const mastered = Array.isArray(saved.masteredCards) ? saved.masteredCards.length : 0;
-        const pct = Math.min(100, Math.round((ch / 7) * 100));
-        document.getElementById("c1ProgressText").textContent =
-          ch + " / 7 chapters · " + mastered + " / 150 phrases mastered";
-        document.getElementById("c1ProgressBar").style.width = pct + "%";
-        if (ch >= 7) {
-          document.getElementById("c1StatusBadge").textContent = "✓ Completed";
+        const pct = Math.min(100, Math.round((ch / totalChapters) * 100));
+        document.getElementById(prefix + "ProgressText").textContent =
+          ch + " / " + totalChapters + " chapters · " + mastered + " / " + totalCards + " phrases mastered";
+        document.getElementById(prefix + "ProgressBar").style.width = pct + "%";
+        if (ch >= totalChapters) {
+          document.getElementById(prefix + "StatusBadge").textContent = "✓ Completed";
         } else if (ch > 0 || mastered > 0) {
-          document.getElementById("c1StatusBadge").textContent = "In Progress (" + pct + "%)";
+          document.getElementById(prefix + "StatusBadge").textContent = "In Progress (" + pct + "%)";
         }
       }
+
+      renderProgress(saved1, "c1", 7, 150);
+      renderProgress(saved2, "c2", 7, 150);
     })();
   </script>
 </body>

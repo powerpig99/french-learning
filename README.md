@@ -15,42 +15,43 @@ french-learning/
 │       └── deploy.yml                         # GitHub Pages static deployment workflow
 ├── scripts/
 │   ├── class_01_data.py                       # Class 1 structured phrase, drill & quiz source data
-│   └── build_class_01.py                      # Reproducible audio + Anki + workbook data builder
+│   ├── build_class_01.py                      # Class 1 audio + Anki + workbook data builder
+│   ├── class_02_data.py                       # Class 2 structured phrase, drill & quiz source data
+│   └── build_class_02.py                      # Class 2 audio + Anki + workbook data builder
 └── sessions/
-    └── class-01/                              # 17/12 — Class 1 (First Session)
-        ├── 00-original-notes-transcription.md # Exact transcription of all 6 handwritten pages
-        ├── 01-study-guide.md                  # Full study guide with IPA, liaison cues & micro-gaps filled
-        ├── 02-7-day-prep-plan.md              # 7-day prep roadmap (~2 hrs/day + Duolingo)
-        ├── workbook/
-        │   ├── index.html                     # Interactive Guided Web Workbook
-        │   ├── styles.css
-        │   ├── data.js
-        │   ├── app.js
-        │   └── audio/                         # Native France French neural MP3s (normal + slow)
-        └── anki/
-            ├── class-01-french-mastery.apkg   # Ready-to-import Anki deck (150 notes + 300 audio clips)
-            ├── class-01-french-mastery.tsv    # Tab-separated backup of all cards
-            └── README-anki.md                 # Import instructions & 7-day Anki settings
+    ├── class-01/                              # 17/12 — Class 1 (Survival, Intro, Numbers 0–99, Grammar & Culture)
+    │   ├── 00-original-notes-transcription.md # Exact transcription of all 6 handwritten pages
+    │   ├── 01-study-guide.md                  # Full study guide with IPA, liaison cues & micro-gaps filled
+    │   ├── 02-7-day-prep-plan.md              # 7-day prep roadmap (~2 hrs/day + Duolingo)
+    │   ├── workbook/                          # Interactive Guided Web Workbook + 446 neural MP3s
+    │   └── anki/                              # Ready-to-import .apkg (150 notes + 300 audio) & .tsv
+    └── class-02/                              # Cours 2 — Class 2 (Recall, Family, Descriptions, Tastes, Articles, Plurals, Possessives & pas de)
+        ├── 00-original-notes-transcription.md # Faithful transcription of all 22 slides
+        ├── 01-study-guide.md                  # Full study guide with IPA, ear traps & complete answer keys
+        ├── 02-7-day-prep-plan.md              # 7-day Class 2 → Class 3 prep plan
+        ├── workbook/                          # Interactive Guided Web Workbook + 372 neural MP3s
+        └── anki/                              # Ready-to-import .apkg (150 notes + 300 audio) & .tsv
 ```
 
-## Quick Start (Class 1)
+## Quick Start (Classes 1 & 2)
 
-1. **Open the Interactive Web Workbook:**
-   Visit **[powerpig99.github.io/french-learning](https://powerpig99.github.io/french-learning/)** online, or open `index.html` / `sessions/class-01/workbook/index.html` locally in your browser.
-   - Every phrase, dialogue, number, verb, and role-play line has clickable **Natural** and **Slow (0.75×)** native France French neural audio (`fr-FR-DeniseNeural` & `fr-FR-HenriNeural`).
-   - Includes a **Today's Plan (Day 1–7)** launcher, **7 linear guided chapters**, **Speaking & Listening Reflex Trainer**, **Situational Tutor Simulator**, **Number Listening Trainer (0–99)**, **Self-Grading Quizzes** (original Part IV + expanded drills), and a **Personal Bio & France–China Discussion Builder**.
+1. **Open the Interactive Web Workbooks:**
+   Visit **[powerpig99.github.io/french-learning](https://powerpig99.github.io/french-learning/)** online, or open `index.html` locally in your browser.
+   - **Class 1 (`sessions/class-01/workbook/`):** Survival phrases, greetings, self-introduction, numbers 0–99 ear trainer, spoken Q&A, `être`/`avoir`/`-er`/`ne…pas`, French etiquette, and 446 neural MP3s.
+   - **Class 2 (`sessions/class-02/workbook/`):** Class 1 recall exercises (Slides 2–8 + Lucas audio studio), family & relationship status (`femme` / `fils` traps), Catherine model & 2-person family builder, likes/dislikes & intensity builder, singular-vs-plural audio ear trainer, articles, possessives (`mon amie`), `pas de` vs. `pas le`, 4 immersion role-plays, and 372 neural MP3s.
    - Drill scores and mastery progress save automatically in browser `localStorage`.
 
-2. **Import the Anki Deck:**
-   - Download [`sessions/class-01/anki/class-01-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-01/anki/class-01-french-mastery.apkg) and double-click (or in Anki Desktop: `File → Import...`).
-   - See [`sessions/class-01/anki/README-anki.md`](sessions/class-01/anki/README-anki.md) for recommended 7-day daily card limits (30 new cards/day, FSRS at 0.90 retention) and tag structure.
+2. **Import the Anki Decks:**
+   - Class 1: [`sessions/class-01/anki/class-01-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-01/anki/class-01-french-mastery.apkg) (150 notes + 300 audio clips)
+   - Class 2: [`sessions/class-02/anki/class-02-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-02/anki/class-02-french-mastery.apkg) (150 notes + 300 audio clips; nests cleanly under `French Tutoring::Class 02`)
+   - See `README-anki.md` inside each session's `anki/` folder for recommended FSRS (0.90) and 30 new cards/day settings.
 
-3. **Follow the 7-Day Prep Plan:**
-   - Open [`sessions/class-01/02-7-day-prep-plan.md`](sessions/class-01/02-7-day-prep-plan.md) for the day-by-day speaking, listening, Anki, and Duolingo routine before Class 2.
+3. **Follow the 7-Day Prep Plans:**
+   - Open `02-7-day-prep-plan.md` (or the built-in `Today's Plan (Day 1–7)` launcher inside each workbook).
 
 ## Adding Future Sessions
 
-When finishing Class 2, add the new session under `sessions/class-02/` using the same layout (`00-original-notes-transcription.md`, `01-study-guide.md`, `02-7-day-prep-plan.md`, `workbook/`, `anki/`), add a card to root `index.html`, and push to `main` — GitHub Actions publishes automatically.
+When finishing Class 3, add the new session under `sessions/class-03/` using the same layout (`00-original-notes-transcription.md`, `01-study-guide.md`, `02-7-day-prep-plan.md`, `workbook/`, `anki/`), add a card to root `index.html`, and push to `main` — GitHub Actions publishes automatically.
 
 ---
 

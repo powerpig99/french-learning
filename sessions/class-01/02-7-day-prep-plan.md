@@ -9,8 +9,8 @@
 
 | Block | Time | Tool | How to Do It (Speaking-First!) |
 |---|---|---|---|
-| **1. Anki Spaced Repetition** | 30–40 min | Anki (`class-01-french-mastery.apkg`) | **Always speak the sentence OUT LOUD** mimicking the French voice's rhythm & liaison. Use Slow audio first if unclear, then shadow Natural speed once. Target **25–30 new cards/day** on Days 1–5 so all ~144 notes are unlocked before Day 6! |
-| **2. Interactive Web Workbook** | 40–50 min | `workbook/index.html` | Follow the day's assigned tabs below: active audio shadowing, Rapid-Fire Reflex Drills, Number Listening Trainer, and Self-Grading Quizzes. |
+| **1. Anki Spaced Repetition** | 30–40 min | Anki (`class-01-french-mastery.apkg`) | **Always speak the sentence OUT LOUD** mimicking the French voice's rhythm & liaison. Use Slow audio first if unclear, then shadow Natural speed once. Target **30 new cards/day** on Days 1–5 so all 150 notes are unlocked before Day 6! |
+| **2. Interactive Web Workbook** | 40–50 min | `workbook/index.html` | Follow the day's assigned chapter in the left sidebar (`Today's Plan (Day 1–7)` → Chapters 1–7): active audio shadowing, Situational Reflex Drills, Number Ear Trainer, and Self-Grading Exercises. |
 | **3. Out-Loud Speaking Sprint** | 15–20 min | Workbook Role-Play + Self-Talk | Practice replying aloud to tutor prompts *without pausing to translate in English*. Record yourself once on Days 3, 5, and 7 on your phone to hear your own French! |
 | **4. Duolingo Overflow** | 20–30+ min | Duolingo App | Great extra volume once daily Class 1 targets are green. Whenever Duolingo shows a French sentence, **read it aloud** using our silent-letter and liaison rules! |
 
@@ -23,7 +23,7 @@
 - **Anki:** Unsuspend/study tags `01_Survival_Phrases` + `02_Greetings_Farewells` (~30 cards).
 - **Workbook:**
   - Listen & shadow every **Survival Phrase** and **Greeting / Politeness** card (both Slow and Natural).
-  - Run **Reflex Drill → Situations** until you hit 100% under 3 seconds per prompt (8 AM, 7 PM, leaving work, friend's house).
+  - Run **Chapter 1 → Situational Reflex Drill** until you hit 100% under 3.5 seconds per prompt (8 AM, 7 PM, leaving work, friend's house).
 - **Milestone:** When someone says *"Il est 19h"* or speaks too fast, *"Bonsoir !"* and *"Plus lentement, s'il vous plaît"* come out automatically.
 
 ### Day 2 — Self-Introduction, Nationalities & Country Prepositions
@@ -31,7 +31,7 @@
 - **Anki:** Review Day 1 due cards + add `03_Self_Introduction` + half of `04_Nationalities_Professions_Gender` (~30 new cards).
 - **Workbook:**
   - Shadow **Emma's Read-Aloud Passage** 5 times (Slow ×2 → Natural ×3).
-  - Use the **Personal Bio Builder** tab to craft *your* exact 7-sentence French introduction, then recite it aloud 5 times without looking.
+  - Use the **Personal Bio Builder** inside **Chapter 2** to craft *your* exact 7-sentence French introduction, then recite it aloud 5 times without looking.
 - **Milestone:** Deliver your complete self-introduction smoothly in French in under 25 seconds.
 
 ### Day 3 — Numbers 0–60 Mastery & Ear Training for 70–99
@@ -49,7 +49,7 @@
 - **Study Guide:** Read Sections **5.1–5.3** (master `ils sont` [s] vs. `ils ont` [z], `j'ai 30 ans`, silent `-e/-es/-ent`, and `nous voyageons`).
 - **Anki:** Review due cards + add `07_Grammar_Etre_Avoir` + `08_Grammar_ER_Verbs` (~28 new cards).
 - **Workbook:**
-  - Complete **Exercises & Quizzes → Part IV Ex. 1 (`être/avoir`) & Ex. 2 (`-er` verbs)** + **Expanded Grammar Drills**.
+  - Complete **Chapter 5 → Part IV Ex. 1 (`être/avoir`) & Ex. 2 (`-er` verbs)**.
   - Run the **Interactive Conjugation Speed Drill** across *être, avoir, parler, travailler, étudier, aimer, habiter, voyager*.
 - **Milestone:** Zero hesitation choosing *être* vs. *avoir* (never *"je suis 30 ans"*!) and accurate spoken/written `-er` endings.
 
@@ -57,7 +57,7 @@
 - **Study Guide:** Read Sections **4, 5.4, 5.5**.
 - **Anki:** Review due cards + add final tags: `06_Questions_QA_Reflexes` + `09_Grammar_Negation` + `10_Culture_Etiquette` (~30 new cards — full deck unlocked!).
 - **Workbook:**
-  - Complete **Part IV Ex. 3 (Negation)** + **Expanded Negation & Gender Quiz**.
+  - Complete **Chapter 5 → Part IV Ex. 3 (Negation)** + **Expanded Mastery Drill**.
   - Drill **Q&A Reversal**: practice *asking* your tutor all 5 key questions (*Vous vous appelez comment ? Vous avez quel âge ? Vous habitez où ? Vous venez d'où ? Vous parlez anglais ?*) with rising French intonation!
 - **Milestone:** Negate any Class 1 verb instantly (catching `n'` before vowels/mute `h`) and flip masculine/feminine nationalities & professions naturally.
 
@@ -65,7 +65,7 @@
 - **Study Guide:** Read Section **6** (*tu/vous*, *la bise*, *bon appétit*, *santé* + France–China talking points).
 - **Anki:** Zero new cards — focus on **100% review completion** + bury/re-drill any cards marked *Again/Hard*.
 - **Workbook:**
-  - Run all **4 Interactive Role-Play Scenarios** (First Meeting at a Café, Office Greeting & *On se tutoie ?*, Dinner Toast & Etiquette, France vs. China Culture Chat).
+  - Run all **3 Real-Life Role-Plays in Chapter 6** (Parisian Café, New Colleague & *On se tutoie ?*, French Dinner & China Culture Chat) with transcripts hidden!
   - Re-run **Number Listening Trainer (0–99 Mixed)** for 10 minutes.
   - Record a 60-second voice memo on your phone introducing yourself + sharing 3 facts comparing greetings/meals in France and China.
 - **Milestone:** Sustain a 2–3 minute Class 1 conversation completely in French!
@@ -73,7 +73,7 @@
 ### Day 7 — Dress Rehearsal for Class 2
 - **Anki:** Complete all due reviews (should feel fast and crisp — ~20 min).
 - **Workbook:**
-  - Take the **Full Class 2 Readiness Mock Test** in the Quizzes tab (aim for 90%+).
+  - Run the **Class 2 Warm-Up Role-Play** and take the **16-Question Class 2 Readiness Mock Test** inside **Chapter 7** (aim for 90%+).
   - Do one complete pass of **Rapid-Fire Reflex Drills** (all categories shuffled).
   - Re-read **Emma's Passage** aloud once + your **Personal Bio** once.
 - **Mental Prep for Your Tutor:**
