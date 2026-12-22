@@ -1767,9 +1767,9 @@ ROLEPLAYS = [
                 "id": "rp1_t2",
                 "partner_fr": "Je vais très bien, merci ! Qu'est-ce que tu as appris la dernière fois ? Tu peux te présenter ?",
                 "partner_en": "I'm doing very well, thanks! What did you learn last time? Can you introduce yourself?",
-                "cue": "Deliver your 3–7 key self-intro sentences (name, nationality, origin, city, age, job, languages).",
-                "sample_fr": "Je m'appelle [Prénom]. Je viens de Chine, mais j'habite à [Ville]. J'ai [âge] ans. Je parle chinois, anglais et un peu français.",
-                "sample_ipa": "/ʒə ma.pɛl … ʒə vjɛ̃ də ʃin mɛ ʒa.bit a … ʒe … ɑ̃/",
+                "cue": "Deliver your 3–7 key self-intro sentences (name, nationality, origin, city, age, job, languages — swap in your own details!).",
+                "sample_fr": "Je m'appelle Alex. Je viens de Chine, mais j'habite à Helsinki. J'ai trente ans. Je parle chinois, anglais et un peu français.",
+                "sample_ipa": "/ʒə ma.pɛl a.lɛks ʒə vjɛ̃ də ʃin mɛ ʒa.bit a ɛl.sɛ̃.ki ʒe tʁɑ̃.t‿ɑ̃/",
                 "sample_ref": "c01_033"
             },
             {
@@ -1812,9 +1812,9 @@ ROLEPLAYS = [
                 "id": "rp2_t2",
                 "partner_fr": "Voilà votre café ! Excusez-moi, vous vous appelez comment ? Vous venez d'où ?",
                 "partner_en": "Here is your coffee! Excuse me, what's your name? Where are you from?",
-                "cue": "Say thank you, give your name, and say where you're from.",
-                "sample_fr": "Merci beaucoup ! Je m'appelle [Prénom] et je viens de Chine.",
-                "sample_ipa": "/mɛʁ.si bo.ku ʒə ma.pɛl … e ʒə vjɛ̃ də ʃin/",
+                "cue": "Say thank you, give your name, and say where you're from (swap in your own name!).",
+                "sample_fr": "Merci beaucoup ! Je m'appelle Alex et je viens de Chine.",
+                "sample_ipa": "/mɛʁ.si bo.ku ʒə ma.pɛl a.lɛks e ʒə vjɛ̃ də ʃin/",
                 "sample_ref": "c01_037"
             },
             {
@@ -1822,8 +1822,8 @@ ROLEPLAYS = [
                 "partner_fr": "Enchanté ! Moi je m'appelle Lucas, je suis serveur ici et j'étudie à l'université. Vous travaillez où ?",
                 "partner_en": "Nice to meet you! I'm Lucas, I'm a waiter here and I study at university. Where do you work?",
                 "cue": "Say 'Enchanté !' + pretend you didn't catch the last part (use a survival phrase!) OR answer where you work.",
-                "sample_fr": "Enchanté ! Pardon, plus lentement s'il vous plaît ? Je travaille à [Ville].",
-                "sample_ipa": "/ɑ̃.ʃɑ̃.te paʁ.dɔ̃ ply lɑ̃t.mɑ̃ sil vu plɛ/",
+                "sample_fr": "Enchanté ! Pardon, plus lentement s'il vous plaît ? Je travaille à Helsinki.",
+                "sample_ipa": "/ɑ̃.ʃɑ̃.te paʁ.dɔ̃ ply lɑ̃t.mɑ̃ sil vu plɛ ʒə tʁa.vaj a ɛl.sɛ̃.ki/",
                 "sample_ref": "c01_005"
             },
             {
@@ -1848,9 +1848,9 @@ ROLEPLAYS = [
                 "id": "rp3_t1",
                 "partner_fr": "Bonjour ! Enchantée, je m'appelle Claire. Je suis banquière ici.",
                 "partner_en": "Hello! Nice to meet you, I'm Claire. I'm a banker here.",
-                "cue": "Shake hands (mental note!), say 'Enchanté(e)', and share your name & profession.",
-                "sample_fr": "Bonjour Claire ! Enchanté ! Je m'appelle [Prénom], je suis [métier].",
-                "sample_ipa": "/bɔ̃.ʒuʁ klɛʁ ɑ̃.ʃɑ̃.te ʒə ma.pɛl …/",
+                "cue": "Shake hands (mental note!), say 'Enchanté(e)', and share your name & profession (swap in your own!).",
+                "sample_fr": "Bonjour Claire ! Enchanté ! Je m'appelle Alex, je suis ingénieur.",
+                "sample_ipa": "/bɔ̃.ʒuʁ klɛʁ ɑ̃.ʃɑ̃.te ʒə ma.pɛl a.lɛks ʒə sɥi ɛ̃.ʒe.njœʁ/",
                 "sample_ref": "c01_029"
             },
             {

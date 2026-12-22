@@ -705,6 +705,46 @@ html, body {
   transition: all 0.12s;
 }
 .word-tile:hover { border-color: var(--accent); color: var(--accent); }
+.word-tile.used { opacity: 0.42; text-decoration: line-through; }
+
+/* Pronunciation Trap Soundboard */
+.trap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.trap-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.trap-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 8px;
+}
+.trap-btn {
+  flex: 1 1 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.13s;
+}
+.trap-btn:hover, .trap-btn.playing { border-color: var(--accent); background: var(--surface-tint); color: var(--ink); }
+.trap-btn strong { font-size: 15px; }
+.trap-btn span { font-size: 12px; color: var(--ink-muted); font-family: var(--font-mono); }
 
 /* Multiple Choice Grid */
 .mc-options {

@@ -3,6 +3,8 @@
 Builds all Class 2 deliverables:
 1. Native Metropolitan France French neural MP3 audio (fr-FR-DeniseNeural & fr-FR-HenriNeural)
    at both Natural speed and Slow (0.75x / -25%) speed using edge-tts.
+   Enforces exact-text audio bindings across all cards, exercises, situational replies,
+   role-play models, pronunciation traps, and rapid-fire grammar reflex drills.
 2. Ready-to-import Anki package (.apkg) with embedded normal + slow audio + .tsv backup.
 3. Structured JavaScript dataset (sessions/class-02/workbook/data.js) for the Interactive Web Workbook.
 """
@@ -26,8 +28,10 @@ from class_02_data import (
     CATHERINE_PASSAGE,
     EAR_PAIRS,
     EXERCISES,
+    GRAMMAR_REFLEX_DRILLS,
     LUCAS_PASSAGE,
     MOCK_TEST,
+    PRON_TRAPS,
     RECALL_NUMBERS,
     ROLEPLAYS,
     SITUATIONAL_DRILLS,
@@ -50,63 +54,6 @@ MODEL_ID = 1847291042
 DECK_ID = 2048917316
 
 
-def validate_data():
-    card_ids = {c["id"] for c in CARDS}
-    assert len(card_ids) == len(CARDS) == 150, f"Duplicate or wrong card count: {len(card_ids)}"
-    cat_keys = {k for k, _, _ in CATEGORIES}
-    for c in CARDS:
-        assert c["cat_key"] in cat_keys, f"Unknown category {c['cat_key']} on {c['id']}"
-    for cid in LUCAS_PASSAGE["sentences"]:
-        assert cid in card_ids, f"Missing Lucas sentence ref {cid}"
-    for cid in CATHERINE_PASSAGE["sentences"]:
-        assert cid in card_ids, f"Missing Catherine sentence ref {cid}"
-    for sit in SITUATIONAL_DRILLS:
-        assert sit["ideal_audio_ref"] in card_ids, f"Missing situation ref {sit['ideal_audio_ref']}"
-    for rp in ROLEPLAYS:
-        for t in rp["turns"]:
-            assert t["sample_ref"] in card_ids, f"Missing roleplay sample_ref {t['sample_ref']}"
-    for ex_key, ex in EXERCISES.items():
-        for item in ex["items"]:
-            if "audio_ref" in item:
-                assert item["audio_ref"] in card_ids, f"Missing exercise audio_ref {item['audio_ref']} in {ex_key}"
-
-
-def build_tts_jobs():
-    """Return list of (filename, text, voice_code, rate)."""
-    jobs = []
-
-    # 1. All 150 Anki / workbook sentences (normal + slow)
-    for c in CARDS:
-        jobs.append((f"{c['id']}.mp3", c["french"], c["voice"], "+0%"))
-        jobs.append((f"{c['id']}_slow.mp3", c["french"], c["voice"], SLOW_RATE))
-
-    # 2. Lucas & Catherine full passages (normal + slow)
-    for passage in (LUCAS_PASSAGE, CATHERINE_PASSAGE):
-        jobs.append((f"{passage['id']}.mp3", passage["french"], passage["voice"], "+0%"))
-        jobs.append((f"{passage['id']}_slow.mp3", passage["french"], passage["voice"], SLOW_RATE))
-
-    # 3. Slide 5 Recall numbers (8 numbers, crisp natural audio)
-    for num in RECALL_NUMBERS:
-        jobs.append((f"{num['id']}.mp3", num["word"], num["voice"], "+0%"))
-
-    # 4. Singular vs. Plural audio ear trainer (16 minimal-pair clips)
-    for ep in EAR_PAIRS:
-        jobs.append((f"{ep['sing']['id']}.mp3", ep["sing"]["text"], ep["sing"]["voice"], "+0%"))
-        jobs.append((f"{ep['plur']['id']}.mp3", ep["plur"]["text"], ep["plur"]["voice"], "+0%"))
-
-    # 5. Situational reflex prompts
-    for sit in SITUATIONAL_DRILLS:
-        jobs.append((f"{sit['id']}.mp3", sit["prompt_fr"], sit["voice"], "+0%"))
-
-    # 6. Role-play partner turns (normal + slow)
-    for rp in ROLEPLAYS:
-        for t in rp["turns"]:
-            jobs.append((f"{t['id']}.mp3", t["partner_fr"], rp["voice"], "+0%"))
-            jobs.append((f"{t['id']}_slow.mp3", t["partner_fr"], rp["voice"], SLOW_RATE))
-
-    return jobs
-
-
 # Normalize ONLY the TTS input string so displayed text stays standard while
 # ensuring natural French liaisons and clean pauses on arrow contrast cards.
 TTS_LIAISON_PATCHES = [
@@ -121,6 +68,190 @@ def prepare_tts_text(text: str) -> str:
     for src, dst in TTS_LIAISON_PATCHES:
         out = out.replace(src, dst)
     return out
+
+
+def validate_data():
+    card_ids = {c["id"] for c in CARDS}
+    assert len(card_ids) == len(CARDS) == 150, f"Duplicate or wrong card count: {len(card_ids)}"
+    cat_keys = {k for k, _, _ in CATEGORIES}
+    for c in CARDS:
+        assert c["cat_key"] in cat_keys, f"Unknown category {c['cat_key']} on {c['id']}"
+    for cid in LUCAS_PASSAGE["sentences"]:
+        assert cid in card_ids, f"Missing Lucas sentence ref {cid}"
+    for cid in CATHERINE_PASSAGE["sentences"]:
+        assert cid in card_ids, f"Missing Catherine sentence ref {cid}"
+
+
+def build_audio_plan():
+    """
+    Build all TTS jobs AND exact-text resolved audio mappings so every displayed
+    exercise, situational model reply, role-play model reply, pronunciation trap,
+    and rapid-fire grammar drill matches its MP3 verbatim.
+    """
+    jobs = []
+    job_spec_by_file = {}
+    cards_by_id = {c["id"]: c for c in CARDS}
+    card_by_exact_text = {c["french"].strip(): c for c in CARDS}
+
+    def add_job(filename: str, text: str, voice_code: str, rate: str):
+        if filename in job_spec_by_file:
+            assert job_spec_by_file[filename] == (text, voice_code, rate), (
+                f"Conflicting TTS job for {filename}: {job_spec_by_file[filename]} vs {(text, voice_code, rate)}"
+            )
+            return
+        job_spec_by_file[filename] = (text, voice_code, rate)
+        jobs.append((filename, text, voice_code, rate))
+
+    def resolve_exact_clip(display_text: str, voice_code: str, fallback_stem: str, tts_override: str = None, need_slow: bool = True):
+        """Reuse an existing CARDS clip ONLY when french text matches verbatim and no tts_override is set."""
+        clean = display_text.strip()
+        if not tts_override:
+            exact = card_by_exact_text.get(clean)
+            if exact is not None:
+                return f"{exact['id']}.mp3", f"{exact['id']}_slow.mp3", exact["french"]
+        spoken = (tts_override or clean).strip()
+        norm_fn = f"{fallback_stem}.mp3"
+        slow_fn = f"{fallback_stem}_slow.mp3"
+        add_job(norm_fn, spoken, voice_code, "+0%")
+        if need_slow:
+            add_job(slow_fn, spoken, voice_code, SLOW_RATE)
+        return norm_fn, slow_fn, clean
+
+    # 1. All 150 Anki / workbook sentences (normal + slow)
+    for c in CARDS:
+        add_job(f"{c['id']}.mp3", c["french"], c["voice"], "+0%")
+        add_job(f"{c['id']}_slow.mp3", c["french"], c["voice"], SLOW_RATE)
+
+    # 2. Lucas & Catherine full passages (normal + slow)
+    for passage in (LUCAS_PASSAGE, CATHERINE_PASSAGE):
+        add_job(f"{passage['id']}.mp3", passage["french"], passage["voice"], "+0%")
+        add_job(f"{passage['id']}_slow.mp3", passage["french"], passage["voice"], SLOW_RATE)
+
+    # 3. Slide 5 Recall numbers (8 numbers, crisp natural audio)
+    for num in RECALL_NUMBERS:
+        add_job(f"{num['id']}.mp3", num["word"], num["voice"], "+0%")
+
+    # 4. Singular vs. Plural audio ear trainer (16 minimal-pair clips; honors tts_text homograph overrides!)
+    resolved_ear_pairs = []
+    for ep in EAR_PAIRS:
+        s_spoken = ep["sing"].get("tts_text", ep["sing"]["text"])
+        p_spoken = ep["plur"].get("tts_text", ep["plur"]["text"])
+        add_job(f"{ep['sing']['id']}.mp3", s_spoken, ep["sing"]["voice"], "+0%")
+        add_job(f"{ep['plur']['id']}.mp3", p_spoken, ep["plur"]["voice"], "+0%")
+        resolved_ear_pairs.append({
+            "pair_id": ep["pair_id"],
+            "label": ep["label"],
+            "cue": ep["cue"],
+            "sing": {k: v for k, v in ep["sing"].items() if k != "tts_text"} | {"audio": f"audio/{ep['sing']['id']}.mp3"},
+            "plur": {k: v for k, v in ep["plur"].items() if k != "tts_text"} | {"audio": f"audio/{ep['plur']['id']}.mp3"},
+        })
+
+    # 5. Chapter 2 Pronunciation Trap Soundboard (8 clips)
+    resolved_pron_traps = []
+    for pt in PRON_TRAPS:
+        add_job(f"{pt['a']['id']}.mp3", pt["a"].get("tts_text", pt["a"]["text"]), pt["a"]["voice"], "+0%")
+        add_job(f"{pt['b']['id']}.mp3", pt["b"].get("tts_text", pt["b"]["text"]), pt["b"]["voice"], "+0%")
+        resolved_pron_traps.append({
+            "id": pt["id"],
+            "title": pt["title"],
+            "note": pt["note"],
+            "a": {**pt["a"], "audio": f"audio/{pt['a']['id']}.mp3"},
+            "b": {**pt["b"], "audio": f"audio/{pt['b']['id']}.mp3"},
+        })
+
+    # 6. Situational reflex prompts + exact-text model replies
+    resolved_situations = []
+    for sit in SITUATIONAL_DRILLS:
+        prompt_fn = f"{sit['id']}.mp3"
+        add_job(prompt_fn, sit["prompt_fr"], sit["voice"], "+0%")
+        reply_voice = "M" if sit["voice"] == "F" else "F"
+        norm_fn, slow_fn, bound_text = resolve_exact_clip(
+            sit["ideal_fr"], reply_voice, f"sit_ideal_{sit['id']}", need_slow=True
+        )
+        assert bound_text.strip() == sit["ideal_fr"].strip()
+        resolved_situations.append({
+            **sit,
+            "promptAudio": f"audio/{prompt_fn}",
+            "idealAudio": f"audio/{norm_fn}",
+            "idealAudioSlow": f"audio/{slow_fn}",
+        })
+
+    # 7. Role-play partner turns + exact-text user model replies
+    resolved_roleplays = []
+    for rp in ROLEPLAYS:
+        user_voice = "M" if rp["voice"] == "F" else "F"
+        turns_out = []
+        for t in rp["turns"]:
+            p_norm = f"{t['id']}.mp3"
+            p_slow = f"{t['id']}_slow.mp3"
+            add_job(p_norm, t["partner_fr"], rp["voice"], "+0%")
+            add_job(p_slow, t["partner_fr"], rp["voice"], SLOW_RATE)
+            s_norm, s_slow, bound_text = resolve_exact_clip(
+                t["sample_fr"], user_voice, f"rp_sample_{t['id']}", need_slow=True
+            )
+            assert bound_text.strip() == t["sample_fr"].strip()
+            turns_out.append({
+                **t,
+                "partnerAudio": f"audio/{p_norm}",
+                "partnerAudioSlow": f"audio/{p_slow}",
+                "sampleAudio": f"audio/{s_norm}",
+                "sampleAudioSlow": f"audio/{s_slow}",
+            })
+        resolved_roleplays.append({**rp, "turns": turns_out})
+
+    # 8. Exercises — exact-text audio for EVERY single item!
+    resolved_exercises = {}
+    for ex_key, ex in EXERCISES.items():
+        items_out = []
+        for idx, item in enumerate(ex["items"], 1):
+            if "direct_audio" in item:
+                # Slide 5 numbers (rnum_07.mp3 etc.) — verify exact clip exists in jobs!
+                direct_fn = Path(item["direct_audio"]).name
+                assert direct_fn in job_spec_by_file, f"Missing direct_audio job {direct_fn}"
+                items_out.append({
+                    **item,
+                    "audio": item["direct_audio"],
+                })
+                continue
+            ref_card = cards_by_id.get(item.get("audio_ref", ""))
+            voice = ref_card["voice"] if ref_card else ("F" if idx % 2 == 0 else "M")
+            norm_fn, slow_fn, bound_text = resolve_exact_clip(
+                item["full"],
+                voice,
+                f"ex_{ex_key}_{idx:02d}",
+                tts_override=item.get("tts_text"),
+                need_slow=True,
+            )
+            assert bound_text.strip() == item["full"].strip()
+            clean_item = {k: v for k, v in item.items() if k != "tts_text"}
+            items_out.append({
+                **clean_item,
+                "audio": f"audio/{norm_fn}",
+                "audioSlow": f"audio/{slow_fn}",
+            })
+        resolved_exercises[ex_key] = {**ex, "items": items_out}
+
+    # 9. Chapter 6 Rapid-Fire Grammar Reflex Drills (exact-text audio!)
+    resolved_grammar_drills = []
+    for gd in GRAMMAR_REFLEX_DRILLS:
+        norm_fn, _, bound_text = resolve_exact_clip(
+            gd["full"], gd["voice"], f"grd_{gd['id']}", need_slow=False
+        )
+        assert bound_text.strip() == gd["full"].strip()
+        resolved_grammar_drills.append({
+            **gd,
+            "audio": f"audio/{norm_fn}",
+        })
+
+    return (
+        jobs,
+        resolved_ear_pairs,
+        resolved_pron_traps,
+        resolved_situations,
+        resolved_roleplays,
+        resolved_exercises,
+        resolved_grammar_drills,
+    )
 
 
 async def synthesize_one(sem: asyncio.Semaphore, filename: str, text: str, voice_code: str, rate: str, stats: dict):
@@ -160,9 +291,8 @@ async def synthesize_one(sem: asyncio.Semaphore, filename: str, text: str, voice
                 await asyncio.sleep(0.8 * attempt)
 
 
-async def generate_all_audio():
+async def generate_all_audio(jobs):
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-    jobs = build_tts_jobs()
     stats = {"total": len(jobs), "generated": 0, "skipped": 0, "failed": []}
     print(f"Generating {len(jobs)} France French neural MP3 files into {AUDIO_DIR}...", flush=True)
     t0 = time.time()
@@ -533,7 +663,15 @@ def build_anki_package():
     print(f"Built TSV backup:   {tsv_path} ({len(tsv_rows)} rows)")
 
 
-def build_workbook_data_js(total_audio_count: int):
+def build_workbook_data_js(
+    total_audio_count,
+    resolved_ear_pairs,
+    resolved_pron_traps,
+    resolved_situations,
+    resolved_roleplays,
+    resolved_exercises,
+    resolved_grammar_drills,
+):
     WORKBOOK_DIR.mkdir(parents=True, exist_ok=True)
     payload = {
         "meta": {
@@ -567,41 +705,12 @@ def build_workbook_data_js(total_audio_count: int):
         "recallNumbers": [
             {**n, "audio": f"audio/{n['id']}.mp3"} for n in RECALL_NUMBERS
         ],
-        "earPairs": [
-            {
-                "pair_id": ep["pair_id"],
-                "label": ep["label"],
-                "cue": ep["cue"],
-                "sing": {**ep["sing"], "audio": f"audio/{ep['sing']['id']}.mp3"},
-                "plur": {**ep["plur"], "audio": f"audio/{ep['plur']['id']}.mp3"},
-            }
-            for ep in EAR_PAIRS
-        ],
-        "situations": [
-            {
-                **s,
-                "promptAudio": f"audio/{s['id']}.mp3",
-                "idealAudio": f"audio/{s['ideal_audio_ref']}.mp3",
-                "idealAudioSlow": f"audio/{s['ideal_audio_ref']}_slow.mp3",
-            }
-            for s in SITUATIONAL_DRILLS
-        ],
-        "roleplays": [
-            {
-                **rp,
-                "turns": [
-                    {
-                        **t,
-                        "partnerAudio": f"audio/{t['id']}.mp3",
-                        "partnerAudioSlow": f"audio/{t['id']}_slow.mp3",
-                        "sampleAudio": f"audio/{t['sample_ref']}.mp3",
-                    }
-                    for t in rp["turns"]
-                ],
-            }
-            for rp in ROLEPLAYS
-        ],
-        "exercises": EXERCISES,
+        "earPairs": resolved_ear_pairs,
+        "pronTraps": resolved_pron_traps,
+        "situations": resolved_situations,
+        "roleplays": resolved_roleplays,
+        "exercises": resolved_exercises,
+        "grammarDrills": resolved_grammar_drills,
         "mockTest": MOCK_TEST,
     }
     data_js_path = WORKBOOK_DIR / "data.js"
@@ -614,9 +723,26 @@ def build_workbook_data_js(total_audio_count: int):
 
 def main():
     validate_data()
-    total_audio = asyncio.run(generate_all_audio())
+    (
+        jobs,
+        resolved_ear_pairs,
+        resolved_pron_traps,
+        resolved_situations,
+        resolved_roleplays,
+        resolved_exercises,
+        resolved_grammar_drills,
+    ) = build_audio_plan()
+    total_audio = asyncio.run(generate_all_audio(jobs))
     build_anki_package()
-    build_workbook_data_js(total_audio)
+    build_workbook_data_js(
+        total_audio,
+        resolved_ear_pairs,
+        resolved_pron_traps,
+        resolved_situations,
+        resolved_roleplays,
+        resolved_exercises,
+        resolved_grammar_drills,
+    )
     print("ALL CLASS 2 BUILD STEPS SUCCEEDED!")
 
 

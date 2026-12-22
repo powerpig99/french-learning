@@ -3,7 +3,7 @@ window.CLASS_02_DATA = {
     "session": "Class 2",
     "date": "22/12",
     "totalCards": 150,
-    "totalAudio": 372,
+    "totalAudio": 493,
     "voices": {
       "F": "Denise (fr-FR)",
       "M": "Henri (fr-FR)"
@@ -2597,6 +2597,92 @@ window.CLASS_02_DATA = {
       }
     }
   ],
+  "pronTraps": [
+    {
+      "id": "pt1",
+      "title": "la femme (/fam/) vs. le mari (/ma.ʁi/)",
+      "note": "Slide 10 Attention!! 'Femme' is pronounced FAHM (never 'fehm') and means both wife and woman.",
+      "a": {
+        "id": "pt_01a",
+        "text": "la femme",
+        "ipa": "/la fam/",
+        "cue": "lah FAHM",
+        "voice": "F",
+        "audio": "audio/pt_01a.mp3"
+      },
+      "b": {
+        "id": "pt_01b",
+        "text": "le mari",
+        "ipa": "/lə ma.ʁi/",
+        "cue": "luh mah-REE",
+        "voice": "F",
+        "audio": "audio/pt_01b.mp3"
+      }
+    },
+    {
+      "id": "pt2",
+      "title": "le fils (/fis/) vs. la fille (/fij/)",
+      "note": "Slide 10 Attention!! In 'fils' (son), 'l' is silent and 's' IS pronounced (FEES); 'fille' (daughter) ends in a soft 'y' glide (FEEY).",
+      "a": {
+        "id": "pt_02a",
+        "text": "le fils",
+        "ipa": "/lə fis/",
+        "cue": "luh FEES",
+        "voice": "M",
+        "audio": "audio/pt_02a.mp3"
+      },
+      "b": {
+        "id": "pt_02b",
+        "text": "la fille",
+        "ipa": "/la fij/",
+        "cue": "lah FEEY",
+        "voice": "M",
+        "audio": "audio/pt_02b.mp3"
+      }
+    },
+    {
+      "id": "pt3",
+      "title": "le cousin (/ku.zɛ̃/) vs. la cousine (/ku.zin/)",
+      "note": "Masculine ends in a nasal vowel (-ZAN); adding '-e' opens it into clear -ZEEN!",
+      "a": {
+        "id": "pt_03a",
+        "text": "le cousin",
+        "ipa": "/lə ku.zɛ̃/",
+        "cue": "luh koo-ZAN",
+        "voice": "F",
+        "audio": "audio/pt_03a.mp3"
+      },
+      "b": {
+        "id": "pt_03b",
+        "text": "la cousine",
+        "ipa": "/la ku.zin/",
+        "cue": "lah koo-ZEEN",
+        "voice": "F",
+        "audio": "audio/pt_03b.mp3"
+      }
+    },
+    {
+      "id": "pt4",
+      "title": "il est gentil (/ʒɑ̃.ti/) vs. elle est gentille (/ʒɑ̃.tij/)",
+      "note": "Slide 11 trap! Masculine 'gentil' has a silent '-l'; feminine 'gentille' turns '-ille' into 'eey' (just like 'fille' & 'famille').",
+      "a": {
+        "id": "pt_04a",
+        "text": "il est gentil",
+        "ipa": "/i.l‿ɛ ʒɑ̃.ti/",
+        "cue": "eel eh zhahn-TEE",
+        "voice": "M",
+        "audio": "audio/pt_04a.mp3"
+      },
+      "b": {
+        "id": "pt_04b",
+        "text": "elle est gentille",
+        "ipa": "/ɛ.l‿ɛ ʒɑ̃.tij/",
+        "cue": "el eh zhahn-TEEY",
+        "voice": "M",
+        "audio": "audio/pt_04b.mp3"
+      }
+    }
+  ],
   "situations": [
     {
       "id": "sit2_01",
@@ -2758,7 +2844,7 @@ window.CLASS_02_DATA = {
       "category": "Grammar",
       "prompt_fr": "Vous avez une voiture ?",
       "prompt_en": "Do you have a car? (Answer NO!)",
-      "ideal_fr": "Nous avons une voiture → Nous n'avons pas de voiture.",
+      "ideal_fr": "Non, nous n'avons pas de voiture.",
       "ideal_audio_ref": "c02_127",
       "alternatives": [
         "Non, je n'ai pas de voiture.",
@@ -2766,8 +2852,8 @@ window.CLASS_02_DATA = {
       ],
       "tip": "Negating 'une voiture' → 'pas DE voiture' (never 'pas une voiture')!",
       "promptAudio": "audio/sit2_10.mp3",
-      "idealAudio": "audio/c02_127.mp3",
-      "idealAudioSlow": "audio/c02_127_slow.mp3"
+      "idealAudio": "audio/sit_ideal_sit2_10.mp3",
+      "idealAudioSlow": "audio/sit_ideal_sit2_10_slow.mp3"
     },
     {
       "id": "sit2_11",
@@ -2775,16 +2861,16 @@ window.CLASS_02_DATA = {
       "category": "Grammar",
       "prompt_fr": "Tu as des amis ici ? Qui est cette femme ?",
       "prompt_en": "Do you have friends here? Introduce your female friend!",
-      "ideal_fr": "Voici mon amie française : on ne dit jamais « ma amie » !",
+      "ideal_fr": "Oui, voici mon amie Léa !",
       "ideal_audio_ref": "c02_118",
       "alternatives": [
         "Oui, voici mon amie !",
-        "C'est mon amie Léa."
+        "C'est mon amie française."
       ],
-      "tip": "Slide 17 Rule 2 reflex: feminine noun + vowel → ALWAYS 'mon amie' (/mɔ̃.n‿a.mi/)!",
+      "tip": "Slide 17 Rule 2 reflex: feminine noun + vowel → ALWAYS 'mon amie' (/mɔ̃.n‿a.mi/), NEVER 'ma amie'!",
       "promptAudio": "audio/sit2_11.mp3",
-      "idealAudio": "audio/c02_118.mp3",
-      "idealAudioSlow": "audio/c02_118_slow.mp3"
+      "idealAudio": "audio/sit_ideal_sit2_11.mp3",
+      "idealAudioSlow": "audio/sit_ideal_sit2_11_slow.mp3"
     },
     {
       "id": "sit2_12",
@@ -2792,7 +2878,7 @@ window.CLASS_02_DATA = {
       "category": "Grammar",
       "prompt_fr": "Tu aimes le chocolat ? (Answer NO!)",
       "prompt_en": "Do you like chocolate? (Answer NO — watch the article!)",
-      "ideal_fr": "J'aime le café → Je n'aime pas le café.",
+      "ideal_fr": "Non, je n'aime pas le chocolat.",
       "ideal_audio_ref": "c02_129",
       "alternatives": [
         "Non, je n'aime pas le chocolat.",
@@ -2800,8 +2886,8 @@ window.CLASS_02_DATA = {
       ],
       "tip": "Slide 18 Attention! Definite 'le' does NOT become 'de' → 'Je n'aime pas LE chocolat'!",
       "promptAudio": "audio/sit2_12.mp3",
-      "idealAudio": "audio/c02_129.mp3",
-      "idealAudioSlow": "audio/c02_129_slow.mp3"
+      "idealAudio": "audio/sit_ideal_sit2_12.mp3",
+      "idealAudioSlow": "audio/sit_ideal_sit2_12_slow.mp3"
     }
   ],
   "roleplays": [
@@ -2816,13 +2902,14 @@ window.CLASS_02_DATA = {
           "id": "rp2_1_t1",
           "partner_fr": "Bonjour ! Comment allez-vous aujourd'hui ? Vous avez des frères et sœurs ?",
           "partner_en": "Hello! How are you today? Do you have any brothers and sisters?",
-          "cue": "Greet back warmly and answer whether you have brothers/sisters (use 'un/une/des' or 'pas de')!",
-          "sample_fr": "Bonjour ! Je vais très bien, merci. Oui, j'ai un frère et une sœur. (ou : Non, je n'ai pas de frères et sœurs.)",
-          "sample_ipa": "/ʒe œ̃ fʁɛʁ e yn sœʁ/",
+          "cue": "Greet back warmly and answer whether you have brothers/sisters (use 'un/une/des' or 'Non, je n'ai pas de frères et sœurs')!",
+          "sample_fr": "Bonjour ! Je vais très bien, merci. Oui, j'ai un frère et une sœur.",
+          "sample_ipa": "/bɔ̃.ʒuʁ ʒə vɛ tʁɛ bjɛ̃ mɛʁ.si wi ʒe œ̃ fʁɛʁ e yn sœʁ/",
           "sample_ref": "c02_017",
           "partnerAudio": "audio/rp2_1_t1.mp3",
           "partnerAudioSlow": "audio/rp2_1_t1_slow.mp3",
-          "sampleAudio": "audio/c02_017.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_1_t1.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_1_t1_slow.mp3"
         },
         {
           "id": "rp2_1_t2",
@@ -2834,7 +2921,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_048",
           "partnerAudio": "audio/rp2_1_t2.mp3",
           "partnerAudioSlow": "audio/rp2_1_t2_slow.mp3",
-          "sampleAudio": "audio/c02_048.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_1_t2.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_1_t2_slow.mp3"
         },
         {
           "id": "rp2_1_t3",
@@ -2846,7 +2934,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_074",
           "partnerAudio": "audio/rp2_1_t3.mp3",
           "partnerAudioSlow": "audio/rp2_1_t3_slow.mp3",
-          "sampleAudio": "audio/c02_074.mp3"
+          "sampleAudio": "audio/c02_074.mp3",
+          "sampleAudioSlow": "audio/c02_074_slow.mp3"
         },
         {
           "id": "rp2_1_t4",
@@ -2858,7 +2947,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_145",
           "partnerAudio": "audio/rp2_1_t4.mp3",
           "partnerAudioSlow": "audio/rp2_1_t4_slow.mp3",
-          "sampleAudio": "audio/c02_145.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_1_t4.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_1_t4_slow.mp3"
         }
       ]
     },
@@ -2879,7 +2969,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_063",
           "partnerAudio": "audio/rp2_2_t1.mp3",
           "partnerAudioSlow": "audio/rp2_2_t1_slow.mp3",
-          "sampleAudio": "audio/c02_063.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_2_t1.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_2_t1_slow.mp3"
         },
         {
           "id": "rp2_2_t2",
@@ -2891,19 +2982,21 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_139",
           "partnerAudio": "audio/rp2_2_t2.mp3",
           "partnerAudioSlow": "audio/rp2_2_t2_slow.mp3",
-          "sampleAudio": "audio/c02_139.mp3"
+          "sampleAudio": "audio/c02_139.mp3",
+          "sampleAudioSlow": "audio/c02_139_slow.mp3"
         },
         {
           "id": "rp2_2_t3",
           "partner_fr": "Et tu es marié ou célibataire ? Tu as des enfants ?",
           "partner_en": "And are you married or single? Do you have children?",
-          "cue": "State your status with ÊTRE and children with AVOIR (or 'je n'ai pas d'enfants')!",
-          "sample_fr": "Je suis marié et nous avons deux enfants : un fils et une fille. (ou : Je suis célibataire, je n'ai pas d'enfants.)",
+          "cue": "State your status with ÊTRE and children with AVOIR (or 'Je suis célibataire, je n'ai pas d'enfants')!",
+          "sample_fr": "Je suis marié et nous avons deux enfants : un fils et une fille.",
           "sample_ipa": "/ʒə sɥi ma.ʁje e nu.z‿a.vɔ̃ dø.z‿ɑ̃.fɑ̃ œ̃ fis e yn fij/",
           "sample_ref": "c02_018",
           "partnerAudio": "audio/rp2_2_t3.mp3",
           "partnerAudioSlow": "audio/rp2_2_t3_slow.mp3",
-          "sampleAudio": "audio/c02_018.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_2_t3.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_2_t3_slow.mp3"
         },
         {
           "id": "rp2_2_t4",
@@ -2915,7 +3008,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_141",
           "partnerAudio": "audio/rp2_2_t4.mp3",
           "partnerAudioSlow": "audio/rp2_2_t4_slow.mp3",
-          "sampleAudio": "audio/c02_141.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_2_t4.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_2_t4_slow.mp3"
         }
       ]
     },
@@ -2936,7 +3030,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_064",
           "partnerAudio": "audio/rp2_3_t1.mp3",
           "partnerAudioSlow": "audio/rp2_3_t1_slow.mp3",
-          "sampleAudio": "audio/c02_064.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_3_t1.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_3_t1_slow.mp3"
         },
         {
           "id": "rp2_3_t2",
@@ -2948,7 +3043,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_072",
           "partnerAudio": "audio/rp2_3_t2.mp3",
           "partnerAudioSlow": "audio/rp2_3_t2_slow.mp3",
-          "sampleAudio": "audio/c02_072.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_3_t2.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_3_t2_slow.mp3"
         },
         {
           "id": "rp2_3_t3",
@@ -2960,7 +3056,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_143",
           "partnerAudio": "audio/rp2_3_t3.mp3",
           "partnerAudioSlow": "audio/rp2_3_t3_slow.mp3",
-          "sampleAudio": "audio/c02_143.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_3_t3.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_3_t3_slow.mp3"
         },
         {
           "id": "rp2_3_t4",
@@ -2972,7 +3069,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_067",
           "partnerAudio": "audio/rp2_3_t4.mp3",
           "partnerAudioSlow": "audio/rp2_3_t4_slow.mp3",
-          "sampleAudio": "audio/c02_067.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_3_t4.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_3_t4_slow.mp3"
         }
       ]
     },
@@ -2993,7 +3091,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_148",
           "partnerAudio": "audio/rp2_4_t1.mp3",
           "partnerAudioSlow": "audio/rp2_4_t1_slow.mp3",
-          "sampleAudio": "audio/c02_148.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_4_t1.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_4_t1_slow.mp3"
         },
         {
           "id": "rp2_4_t2",
@@ -3005,7 +3104,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_144",
           "partnerAudio": "audio/rp2_4_t2.mp3",
           "partnerAudioSlow": "audio/rp2_4_t2_slow.mp3",
-          "sampleAudio": "audio/c02_144.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_4_t2.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_4_t2_slow.mp3"
         },
         {
           "id": "rp2_4_t3",
@@ -3017,7 +3117,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_136",
           "partnerAudio": "audio/rp2_4_t3.mp3",
           "partnerAudioSlow": "audio/rp2_4_t3_slow.mp3",
-          "sampleAudio": "audio/c02_136.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_4_t3.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_4_t3_slow.mp3"
         },
         {
           "id": "rp2_4_t4",
@@ -3029,7 +3130,8 @@ window.CLASS_02_DATA = {
           "sample_ref": "c02_069",
           "partnerAudio": "audio/rp2_4_t4.mp3",
           "partnerAudioSlow": "audio/rp2_4_t4_slow.mp3",
-          "sampleAudio": "audio/c02_069.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_4_t4.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_4_t4_slow.mp3"
         }
       ]
     }
@@ -3046,7 +3148,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Marc a trente-cinq ans.",
           "explain": "Age → avoir (il a).",
-          "audio_ref": "c02_007"
+          "audio_ref": "c02_007",
+          "audio": "audio/c02_007.mp3",
+          "audioSlow": "audio/c02_007_slow.mp3"
         },
         {
           "prompt": "Vous ____ italien ?",
@@ -3055,7 +3159,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Vous êtes italien ?",
           "explain": "Nationality → être (vous êtes, liaison [z]).",
-          "audio_ref": "c02_008"
+          "audio_ref": "c02_008",
+          "audio": "audio/c02_008.mp3",
+          "audioSlow": "audio/c02_008_slow.mp3"
         },
         {
           "prompt": "J'____ un frère.",
@@ -3064,7 +3170,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "J'ai un frère.",
           "explain": "Family/possession → avoir (j'ai).",
-          "audio_ref": "c02_017"
+          "audio_ref": "c02_017",
+          "audio": "audio/ex_recall_ex1_03.mp3",
+          "audioSlow": "audio/ex_recall_ex1_03_slow.mp3"
         },
         {
           "prompt": "Elles ____ médecins.",
@@ -3073,7 +3181,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Elles sont médecins.",
           "explain": "Profession → être (elles sont).",
-          "audio_ref": "c02_009"
+          "audio_ref": "c02_009",
+          "audio": "audio/c02_009.mp3",
+          "audioSlow": "audio/c02_009_slow.mp3"
         },
         {
           "prompt": "Tu ____ de Berlin ?",
@@ -3082,7 +3192,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Tu es de Berlin ?",
           "explain": "Origin → être (tu es).",
-          "audio_ref": "c02_010"
+          "audio_ref": "c02_010",
+          "audio": "audio/c02_010.mp3",
+          "audioSlow": "audio/c02_010_slow.mp3"
         },
         {
           "prompt": "Nous ____ deux enfants.",
@@ -3091,7 +3203,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Nous avons deux enfants.",
           "explain": "Family/possession → avoir (nous avons).",
-          "audio_ref": "c02_018"
+          "audio_ref": "c02_018",
+          "audio": "audio/ex_recall_ex1_06.mp3",
+          "audioSlow": "audio/ex_recall_ex1_06_slow.mp3"
         },
         {
           "prompt": "Il ____ professeur.",
@@ -3100,7 +3214,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Il est professeur.",
           "explain": "Profession → être (il est).",
-          "audio_ref": "c02_004"
+          "audio_ref": "c02_004",
+          "audio": "audio/ex_recall_ex1_07.mp3",
+          "audioSlow": "audio/ex_recall_ex1_07_slow.mp3"
         },
         {
           "prompt": "Je ____ fatigué.",
@@ -3109,7 +3225,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Je suis fatigué.",
           "explain": "State/description → être (je suis).",
-          "audio_ref": "c02_011"
+          "audio_ref": "c02_011",
+          "audio": "audio/ex_recall_ex1_08.mp3",
+          "audioSlow": "audio/ex_recall_ex1_08_slow.mp3"
         }
       ]
     },
@@ -3124,7 +3242,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Nous habitons à Berlin.",
           "explain": "nous + -ons → habitons.",
-          "audio_ref": "c02_014"
+          "audio_ref": "c02_014",
+          "audio": "audio/ex_recall_ex2_01.mp3",
+          "audioSlow": "audio/ex_recall_ex2_01_slow.mp3"
         },
         {
           "prompt": "Vous ____ (parler) trois langues.",
@@ -3133,7 +3253,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Vous parlez trois langues.",
           "explain": "vous + -ez → parlez.",
-          "audio_ref": "c02_013"
+          "audio_ref": "c02_013",
+          "audio": "audio/ex_recall_ex2_02.mp3",
+          "audioSlow": "audio/ex_recall_ex2_02_slow.mp3"
         },
         {
           "prompt": "Je ____ (travailler) dans un hôpital.",
@@ -3142,7 +3264,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Je travaille dans un hôpital.",
           "explain": "je + -e → travaille.",
-          "audio_ref": "c02_012"
+          "audio_ref": "c02_012",
+          "audio": "audio/c02_012.mp3",
+          "audioSlow": "audio/c02_012_slow.mp3"
         },
         {
           "prompt": "Il ____ (aimer) le chocolat.",
@@ -3151,7 +3275,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Il aime le chocolat.",
           "explain": "il + -e → aime.",
-          "audio_ref": "c02_071"
+          "audio_ref": "c02_071",
+          "audio": "audio/ex_recall_ex2_04.mp3",
+          "audioSlow": "audio/ex_recall_ex2_04_slow.mp3"
         },
         {
           "prompt": "Elles ____ (étudier) l'italien.",
@@ -3160,7 +3286,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Elles étudient l'italien.",
           "explain": "elles + -ent → étudient (silent -ent!).",
-          "audio_ref": "c02_013"
+          "audio_ref": "c02_013",
+          "audio": "audio/ex_recall_ex2_05.mp3",
+          "audioSlow": "audio/ex_recall_ex2_05_slow.mp3"
         },
         {
           "prompt": "Tu ____ (parler) anglais ?",
@@ -3169,7 +3297,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Tu parles anglais ?",
           "explain": "tu + -es → parles (silent -s!).",
-          "audio_ref": "c02_005"
+          "audio_ref": "c02_005",
+          "audio": "audio/ex_recall_ex2_06.mp3",
+          "audioSlow": "audio/ex_recall_ex2_06_slow.mp3"
         }
       ]
     },
@@ -3185,7 +3315,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Je ne suis pas fatigué.",
           "explain": "Wrap 'suis' with ne ... pas.",
-          "audio_ref": "c02_011"
+          "audio_ref": "c02_011",
+          "audio": "audio/ex_recall_ex3_01.mp3",
+          "audioSlow": "audio/ex_recall_ex3_01_slow.mp3"
         },
         {
           "prompt": "Il parle espagnol. →",
@@ -3195,7 +3327,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Il ne parle pas espagnol.",
           "explain": "Wrap 'parle' with ne ... pas.",
-          "audio_ref": "c02_006"
+          "audio_ref": "c02_006",
+          "audio": "audio/ex_recall_ex3_02.mp3",
+          "audioSlow": "audio/ex_recall_ex3_02_slow.mp3"
         },
         {
           "prompt": "Nous habitons à Paris. →",
@@ -3205,7 +3339,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Nous n'habitons pas à Paris.",
           "explain": "Mute 'h' in habitons → n'habitons pas!",
-          "audio_ref": "c02_014"
+          "audio_ref": "c02_014",
+          "audio": "audio/ex_recall_ex3_03.mp3",
+          "audioSlow": "audio/ex_recall_ex3_03_slow.mp3"
         },
         {
           "prompt": "Elle a vingt ans. →",
@@ -3215,7 +3351,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Elle n'a pas vingt ans.",
           "explain": "Vowel 'a' → n'a pas!",
-          "audio_ref": "c02_126"
+          "audio_ref": "c02_126",
+          "audio": "audio/ex_recall_ex3_04.mp3",
+          "audioSlow": "audio/ex_recall_ex3_04_slow.mp3"
         },
         {
           "prompt": "Vous travaillez ici. →",
@@ -3225,7 +3363,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Vous ne travaillez pas ici.",
           "explain": "Wrap 'travaillez' with ne ... pas.",
-          "audio_ref": "c02_014"
+          "audio_ref": "c02_014",
+          "audio": "audio/ex_recall_ex3_05.mp3",
+          "audioSlow": "audio/ex_recall_ex3_05_slow.mp3"
         }
       ]
     },
@@ -3240,7 +3380,8 @@ window.CLASS_02_DATA = {
           ],
           "full": "sept (7)",
           "explain": "Silent 'p', audible 't' (/sɛt/).",
-          "direct_audio": "audio/rnum_07.mp3"
+          "direct_audio": "audio/rnum_07.mp3",
+          "audio": "audio/rnum_07.mp3"
         },
         {
           "prompt": "12 →",
@@ -3249,7 +3390,8 @@ window.CLASS_02_DATA = {
           ],
           "full": "douze (12)",
           "explain": "Core -ze teen (/duz/).",
-          "direct_audio": "audio/rnum_12.mp3"
+          "direct_audio": "audio/rnum_12.mp3",
+          "audio": "audio/rnum_12.mp3"
         },
         {
           "prompt": "15 →",
@@ -3258,7 +3400,8 @@ window.CLASS_02_DATA = {
           ],
           "full": "quinze (15)",
           "explain": "Hard 'k' + nasal (/kɛ̃z/).",
-          "direct_audio": "audio/rnum_15.mp3"
+          "direct_audio": "audio/rnum_15.mp3",
+          "audio": "audio/rnum_15.mp3"
         },
         {
           "prompt": "19 →",
@@ -3267,7 +3410,8 @@ window.CLASS_02_DATA = {
           ],
           "full": "dix-neuf (19)",
           "explain": "10 + 9 with [z] sound (/diz.nœf/).",
-          "direct_audio": "audio/rnum_19.mp3"
+          "direct_audio": "audio/rnum_19.mp3",
+          "audio": "audio/rnum_19.mp3"
         },
         {
           "prompt": "21 →",
@@ -3277,7 +3421,8 @@ window.CLASS_02_DATA = {
           ],
           "full": "vingt-et-un (21)",
           "explain": "Uses 'et' + audible 't' in vingt!",
-          "direct_audio": "audio/rnum_21.mp3"
+          "direct_audio": "audio/rnum_21.mp3",
+          "audio": "audio/rnum_21.mp3"
         },
         {
           "prompt": "30 →",
@@ -3286,7 +3431,8 @@ window.CLASS_02_DATA = {
           ],
           "full": "trente (30)",
           "explain": "Base ten (/tʁɑ̃t/).",
-          "direct_audio": "audio/rnum_30.mp3"
+          "direct_audio": "audio/rnum_30.mp3",
+          "audio": "audio/rnum_30.mp3"
         },
         {
           "prompt": "44 →",
@@ -3295,7 +3441,8 @@ window.CLASS_02_DATA = {
           ],
           "full": "quarante-quatre (44)",
           "explain": "40 + 4 with hyphen.",
-          "direct_audio": "audio/rnum_44.mp3"
+          "direct_audio": "audio/rnum_44.mp3",
+          "audio": "audio/rnum_44.mp3"
         },
         {
           "prompt": "58 →",
@@ -3304,7 +3451,8 @@ window.CLASS_02_DATA = {
           ],
           "full": "cinquante-huit (58)",
           "explain": "50 + 8 (also in Slide 11: 'Elle a cinquante-huit ans').",
-          "direct_audio": "audio/rnum_58.mp3"
+          "direct_audio": "audio/rnum_58.mp3",
+          "audio": "audio/rnum_58.mp3"
         }
       ]
     },
@@ -3320,7 +3468,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Je ne parle pas français.",
           "explain": "Subject + ne + verb + pas + object.",
-          "audio_ref": "c02_006"
+          "audio_ref": "c02_006",
+          "audio": "audio/ex_recall_ex5_01.mp3",
+          "audioSlow": "audio/ex_recall_ex5_01_slow.mp3"
         },
         {
           "prompt": "ans / a / Elle / vingt-cinq",
@@ -3330,7 +3480,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Elle a vingt-cinq ans.",
           "explain": "Subject + avoir + age + ans.",
-          "audio_ref": "c02_047"
+          "audio_ref": "c02_047",
+          "audio": "audio/c02_047.mp3",
+          "audioSlow": "audio/c02_047_slow.mp3"
         },
         {
           "prompt": "est / Il / professeur / pas / n'",
@@ -3340,7 +3492,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Il n'est pas professeur.",
           "explain": "Subject + n' + est + pas + profession.",
-          "audio_ref": "c02_015"
+          "audio_ref": "c02_015",
+          "audio": "audio/ex_recall_ex5_03.mp3",
+          "audioSlow": "audio/ex_recall_ex5_03_slow.mp3"
         },
         {
           "prompt": "étudiants / sont / Ils",
@@ -3350,7 +3504,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Ils sont étudiants.",
           "explain": "Subject + être + plural noun.",
-          "audio_ref": "c02_147"
+          "audio_ref": "c02_147",
+          "audio": "audio/ex_recall_ex5_04.mp3",
+          "audioSlow": "audio/ex_recall_ex5_04_slow.mp3"
         }
       ]
     },
@@ -3365,7 +3521,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Il a une fille.",
           "explain": "'Fille' is feminine singular → une.",
-          "audio_ref": "c02_080"
+          "audio_ref": "c02_080",
+          "audio": "audio/c02_080.mp3",
+          "audioSlow": "audio/c02_080_slow.mp3"
         },
         {
           "prompt": "J'ai ____ cousins.",
@@ -3374,7 +3532,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "J'ai des cousins.",
           "explain": "'Cousins' is plural → des (mandatory in French!).",
-          "audio_ref": "c02_081"
+          "audio_ref": "c02_081",
+          "audio": "audio/c02_081.mp3",
+          "audioSlow": "audio/c02_081_slow.mp3"
         },
         {
           "prompt": "Elle a ____ frère.",
@@ -3383,7 +3543,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Elle a un frère.",
           "explain": "'Frère' is masculine singular → un.",
-          "audio_ref": "c02_082"
+          "audio_ref": "c02_082",
+          "audio": "audio/c02_082.mp3",
+          "audioSlow": "audio/c02_082_slow.mp3"
         },
         {
           "prompt": "Nous avons ____ amis.",
@@ -3392,7 +3554,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Nous avons des amis.",
           "explain": "'Amis' is plural → des (liaison des‿amis [z]!).",
-          "audio_ref": "c02_083"
+          "audio_ref": "c02_083",
+          "audio": "audio/c02_083.mp3",
+          "audioSlow": "audio/c02_083_slow.mp3"
         },
         {
           "prompt": "Tu as ____ tante à Lyon ?",
@@ -3401,7 +3565,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Tu as une tante à Lyon ?",
           "explain": "'Tante' is feminine singular → une.",
-          "audio_ref": "c02_084"
+          "audio_ref": "c02_084",
+          "audio": "audio/c02_084.mp3",
+          "audioSlow": "audio/c02_084_slow.mp3"
         }
       ]
     },
@@ -3416,7 +3582,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Je parle de mon père.",
           "explain": "je + masculine singular ('père') → mon.",
-          "audio_ref": "c02_109"
+          "audio_ref": "c02_109",
+          "audio": "audio/c02_109.mp3",
+          "audioSlow": "audio/c02_109_slow.mp3"
         },
         {
           "prompt": "Tu aimes (ton / ta / tes) ____ sœur ?",
@@ -3425,7 +3593,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Tu aimes ta sœur ?",
           "explain": "tu + feminine singular ('sœur') → ta.",
-          "audio_ref": "c02_110"
+          "audio_ref": "c02_110",
+          "audio": "audio/c02_110.mp3",
+          "audioSlow": "audio/c02_110_slow.mp3"
         },
         {
           "prompt": "Il habite avec (son / sa / ses) ____ parents.",
@@ -3434,7 +3604,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Il habite avec ses parents.",
           "explain": "il + plural ('parents') → ses.",
-          "audio_ref": "c02_111"
+          "audio_ref": "c02_111",
+          "audio": "audio/c02_111.mp3",
+          "audioSlow": "audio/c02_111_slow.mp3"
         },
         {
           "prompt": "Nous aimons (notre / nos) ____ famille.",
@@ -3443,7 +3615,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Nous aimons notre famille.",
           "explain": "nous + singular ('la famille') → notre.",
-          "audio_ref": "c02_112"
+          "audio_ref": "c02_112",
+          "audio": "audio/c02_112.mp3",
+          "audioSlow": "audio/c02_112_slow.mp3"
         },
         {
           "prompt": "Vous parlez de (votre / vos) ____ enfants ?",
@@ -3452,7 +3626,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Vous parlez de vos enfants ?",
           "explain": "vous + plural ('enfants') → vos (liaison vos‿enfants!).",
-          "audio_ref": "c02_113"
+          "audio_ref": "c02_113",
+          "audio": "audio/c02_113.mp3",
+          "audioSlow": "audio/c02_113_slow.mp3"
         },
         {
           "prompt": "Elles adorent (leur / leurs) ____ grand-mère.",
@@ -3461,7 +3637,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Elles adorent leur grand-mère.",
           "explain": "elles + 1 grandmother (singular!) → leur (no -s!).",
-          "audio_ref": "c02_114"
+          "audio_ref": "c02_114",
+          "audio": "audio/c02_114.mp3",
+          "audioSlow": "audio/c02_114_slow.mp3"
         }
       ]
     },
@@ -3477,7 +3655,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Je n'ai pas de frère.",
           "explain": "un → pas de (and J' returns to Je before n'ai!).",
-          "audio_ref": "c02_125"
+          "audio_ref": "c02_125",
+          "audio": "audio/ex_part3_ex3_01.mp3",
+          "audioSlow": "audio/ex_part3_ex3_01_slow.mp3"
         },
         {
           "prompt": "Elle a des frères. →",
@@ -3489,7 +3669,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Elle n'a pas de frères.",
           "explain": "des → pas de (both 'pas de frères' and 'pas de frère' are accepted!).",
-          "audio_ref": "c02_128"
+          "audio_ref": "c02_128",
+          "audio": "audio/ex_part3_ex3_02.mp3",
+          "audioSlow": "audio/ex_part3_ex3_02_slow.mp3"
         },
         {
           "prompt": "Nous avons une voiture. →",
@@ -3499,7 +3681,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Nous n'avons pas de voiture.",
           "explain": "une → pas de.",
-          "audio_ref": "c02_127"
+          "audio_ref": "c02_127",
+          "audio": "audio/ex_part3_ex3_03.mp3",
+          "audioSlow": "audio/ex_part3_ex3_03_slow.mp3"
         }
       ]
     },
@@ -3514,7 +3698,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "C'est mon amie française.",
           "explain": "Feminine noun starting with vowel → ALWAYS mon/ton/son (never 'ma amie')!",
-          "audio_ref": "c02_118"
+          "audio_ref": "c02_118",
+          "audio": "audio/ex_expanded_c2_01.mp3",
+          "audioSlow": "audio/ex_expanded_c2_01_slow.mp3"
         },
         {
           "prompt": "Vowel-feminine rule: ____ école est grande. (Ton / Ta)",
@@ -3523,7 +3709,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Ton école est grande.",
           "explain": "'École' is feminine, starts with 'é' → ton école!",
-          "audio_ref": "c02_119"
+          "audio_ref": "c02_119",
+          "audio": "audio/ex_expanded_c2_02.mp3",
+          "audioSlow": "audio/ex_expanded_c2_02_slow.mp3"
         },
         {
           "prompt": "Owned-noun rule (Claire's brother): Claire parle de ____ frère. (son / sa)",
@@ -3532,7 +3720,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Claire parle de son frère.",
           "explain": "Match the OWNED noun ('frère' = masc. → son), not Claire!",
-          "audio_ref": "c02_115"
+          "audio_ref": "c02_115",
+          "audio": "audio/ex_expanded_c2_03.mp3",
+          "audioSlow": "audio/ex_expanded_c2_03_slow.mp3"
         },
         {
           "prompt": "Negation + vowel: Elle a des enfants → Elle n'a ____ enfants.",
@@ -3542,7 +3732,9 @@ window.CLASS_02_DATA = {
           ],
           "full": "Elle n'a pas d'enfants.",
           "explain": "des → d' before vowel ('enfants')!",
-          "audio_ref": "c02_126"
+          "audio_ref": "c02_126",
+          "audio": "audio/ex_expanded_c2_04.mp3",
+          "audioSlow": "audio/ex_expanded_c2_04_slow.mp3"
         },
         {
           "prompt": "Definite article trap! J'aime le café → Je n'aime ____ café. (pas de / pas le)",
@@ -3551,56 +3743,361 @@ window.CLASS_02_DATA = {
           ],
           "full": "Je n'aime pas le café.",
           "explain": "Definite 'le/la/les' NEVER change to 'de' in negation!",
-          "audio_ref": "c02_129"
+          "audio_ref": "c02_129",
+          "audio": "audio/ex_expanded_c2_05.mp3",
+          "audioSlow": "audio/ex_expanded_c2_05_slow.mp3"
         },
         {
           "prompt": "Plural -al → -aux: un animal → des ____",
           "answer": [
             "animaux"
           ],
-          "full": "Il y a des animaux dans le jardin.",
+          "full": "Un animal → des animaux.",
           "explain": "-al → -aux (audible change: /a.ni.mal/ → /a.ni.mo/).",
-          "audio_ref": "c02_100"
+          "audio_ref": "c02_100",
+          "audio": "audio/ex_expanded_c2_06.mp3",
+          "audioSlow": "audio/ex_expanded_c2_06_slow.mp3"
         },
         {
           "prompt": "Plural -eau → -eaux: un bateau → des ____",
           "answer": [
             "bateaux"
           ],
-          "full": "Je vois un bateau et des bateaux.",
+          "full": "Un bateau → des bateaux.",
           "explain": "-eau → -eaux (silent -x!).",
-          "audio_ref": "c02_098"
+          "audio_ref": "c02_098",
+          "audio": "audio/ex_expanded_c2_07.mp3",
+          "audioSlow": "audio/ex_expanded_c2_07_slow.mp3"
         },
         {
           "prompt": "Noun ending in -s: un fils → deux ____",
           "answer": [
             "fils"
           ],
-          "full": "Elle a deux fils.",
+          "full": "Un fils → deux fils.",
           "explain": "Nouns already ending in -s don't change! Pronounced /fis/.",
-          "audio_ref": "c02_097"
+          "audio_ref": "c02_097",
+          "audio": "audio/ex_expanded_c2_08.mp3",
+          "audioSlow": "audio/ex_expanded_c2_08_slow.mp3"
         },
         {
           "prompt": "Feminine adjective: Mon frère est gentil → Ma mère est ____.",
           "answer": [
             "gentille"
           ],
-          "full": "Ma mère est petite et gentille.",
+          "full": "Ma mère est gentille.",
           "explain": "gentil (/ʒɑ̃.ti/) → gentille (/ʒɑ̃.tij/, 'zhahn-TEEY')!",
-          "audio_ref": "c02_050"
+          "audio_ref": "c02_050",
+          "audio": "audio/ex_expanded_c2_09.mp3",
+          "audioSlow": "audio/ex_expanded_c2_09_slow.mp3"
         },
         {
           "prompt": "Feminine adjective: Il est sérieux → Elle est ____.",
           "answer": [
             "sérieuse"
           ],
-          "full": "Elle est grande, sérieuse et très gentille.",
+          "full": "Elle est sérieuse.",
           "explain": "-eux → -euse (audible [z]!).",
-          "audio_ref": "c02_048"
+          "audio_ref": "c02_048",
+          "audio": "audio/ex_expanded_c2_10.mp3",
+          "audioSlow": "audio/ex_expanded_c2_10_slow.mp3"
         }
       ]
     }
   },
+  "grammarDrills": [
+    {
+      "id": "grd_01",
+      "group": "Articles",
+      "prompt": "J'ai ____ frères. (I have brothers)",
+      "answer": [
+        "des"
+      ],
+      "full": "J'ai des frères.",
+      "voice": "M",
+      "explain": "Never omit 'des' before plural nouns in French!",
+      "audio": "audio/grd_grd_01.mp3"
+    },
+    {
+      "id": "grd_02",
+      "group": "Articles",
+      "prompt": "J'aime ____ café. (general taste)",
+      "answer": [
+        "le"
+      ],
+      "full": "J'aime le café.",
+      "voice": "F",
+      "explain": "General likes after aimer/adorer/détester ALWAYS take le / la / l' / les!",
+      "audio": "audio/c02_062.mp3"
+    },
+    {
+      "id": "grd_03",
+      "group": "Articles",
+      "prompt": "J'adore ____ musique. (general taste)",
+      "answer": [
+        "la"
+      ],
+      "full": "J'adore la musique.",
+      "voice": "F",
+      "explain": "Feminine singular general taste → la musique.",
+      "audio": "audio/grd_grd_03.mp3"
+    },
+    {
+      "id": "grd_04",
+      "group": "Articles",
+      "prompt": "____ hôtel est grand. (the hotel)",
+      "answer": [
+        "l'",
+        "l’"
+      ],
+      "full": "L'hôtel est grand.",
+      "voice": "M",
+      "explain": "Mute 'h' → elide le/la to l'!",
+      "audio": "audio/grd_grd_04.mp3"
+    },
+    {
+      "id": "grd_05",
+      "group": "Articles",
+      "prompt": "____ oncle de Paul habite ici. (the uncle)",
+      "answer": [
+        "l'",
+        "l’"
+      ],
+      "full": "L'oncle de Paul habite ici.",
+      "voice": "F",
+      "explain": "Vowel start → l'oncle.",
+      "audio": "audio/grd_grd_05.mp3"
+    },
+    {
+      "id": "grd_06",
+      "group": "Articles",
+      "prompt": "Il a ____ fille et ____ fils. (a daughter — type 1st blank only)",
+      "answer": [
+        "une"
+      ],
+      "full": "Il a une fille.",
+      "voice": "M",
+      "explain": "'Fille' is feminine singular → une.",
+      "audio": "audio/c02_080.mp3"
+    },
+    {
+      "id": "grd_07",
+      "group": "Possessives",
+      "prompt": "Voici ____ amie française. (my female friend)",
+      "answer": [
+        "mon"
+      ],
+      "full": "Voici mon amie française.",
+      "voice": "F",
+      "explain": "Slide 17 Rule 2: fem. + vowel → ALWAYS mon/ton/son (never 'ma amie')!",
+      "audio": "audio/grd_grd_07.mp3"
+    },
+    {
+      "id": "grd_08",
+      "group": "Possessives",
+      "prompt": "____ école est à Paris. (your school, tu)",
+      "answer": [
+        "ton"
+      ],
+      "full": "Ton école est à Paris.",
+      "voice": "M",
+      "explain": "Slide 17 Rule 2: 'une école' starts with vowel → ton école!",
+      "audio": "audio/grd_grd_08.mp3"
+    },
+    {
+      "id": "grd_09",
+      "group": "Possessives",
+      "prompt": "Je connais ____ adresse. (her address)",
+      "answer": [
+        "son"
+      ],
+      "full": "Je connais son adresse.",
+      "voice": "F",
+      "explain": "Slide 17 Rule 2: 'une adresse' starts with vowel → son adresse!",
+      "audio": "audio/grd_grd_09.mp3"
+    },
+    {
+      "id": "grd_10",
+      "group": "Possessives",
+      "prompt": "Claire parle de ____ frère. (her brother)",
+      "answer": [
+        "son"
+      ],
+      "full": "Claire parle de son frère.",
+      "voice": "F",
+      "explain": "Slide 17 Rule 1: match OWNED noun ('frère' = masc. → son), NOT Claire!",
+      "audio": "audio/grd_grd_10.mp3"
+    },
+    {
+      "id": "grd_11",
+      "group": "Possessives",
+      "prompt": "Marc parle de ____ sœur. (his sister)",
+      "answer": [
+        "sa"
+      ],
+      "full": "Marc parle de sa sœur.",
+      "voice": "M",
+      "explain": "Slide 17 Rule 1: match OWNED noun ('sœur' = fem. → sa), NOT Marc!",
+      "audio": "audio/grd_grd_11.mp3"
+    },
+    {
+      "id": "grd_12",
+      "group": "Possessives",
+      "prompt": "Elles adorent ____ grand-mère. (their 1 grandmother)",
+      "answer": [
+        "leur"
+      ],
+      "full": "Elles adorent leur grand-mère.",
+      "voice": "F",
+      "explain": "1 grandmother (singular) → leur (no -s!).",
+      "audio": "audio/c02_114.mp3"
+    },
+    {
+      "id": "grd_13",
+      "group": "Possessives",
+      "prompt": "Ils aiment ____ enfants. (their children)",
+      "answer": [
+        "leurs"
+      ],
+      "full": "Ils aiment leurs enfants.",
+      "voice": "M",
+      "explain": "Plural 'enfants' → leurs (+s, liaison leurs‿enfants [z]!).",
+      "audio": "audio/grd_grd_13.mp3"
+    },
+    {
+      "id": "grd_14",
+      "group": "Possessives",
+      "prompt": "Nous aimons ____ famille. (our family)",
+      "answer": [
+        "notre"
+      ],
+      "full": "Nous aimons notre famille.",
+      "voice": "F",
+      "explain": "'La famille' is singular → notre (NOT nos!).",
+      "audio": "audio/c02_112.mp3"
+    },
+    {
+      "id": "grd_15",
+      "group": "Possessives",
+      "prompt": "Vous parlez de ____ enfants ? (your children, vous)",
+      "answer": [
+        "vos"
+      ],
+      "full": "Vous parlez de vos enfants ?",
+      "voice": "M",
+      "explain": "Vous + plural 'enfants' → vos (liaison vos‿enfants!).",
+      "audio": "audio/c02_113.mp3"
+    },
+    {
+      "id": "grd_16",
+      "group": "Negation",
+      "prompt": "J'ai un frère → Je n'ai ____ frère.",
+      "answer": [
+        "pas de"
+      ],
+      "full": "Je n'ai pas de frère.",
+      "voice": "M",
+      "explain": "After negation, un/une/des → pas de!",
+      "audio": "audio/grd_grd_16.mp3"
+    },
+    {
+      "id": "grd_17",
+      "group": "Negation",
+      "prompt": "Elle a des enfants → Elle n'a ____ enfants.",
+      "answer": [
+        "pas d'",
+        "pas d’"
+      ],
+      "full": "Elle n'a pas d'enfants.",
+      "voice": "F",
+      "explain": "Before a vowel ('enfants'), pas de → pas d'!",
+      "audio": "audio/grd_grd_17.mp3"
+    },
+    {
+      "id": "grd_18",
+      "group": "Negation",
+      "prompt": "Nous avons une voiture → Nous n'avons ____ voiture.",
+      "answer": [
+        "pas de"
+      ],
+      "full": "Nous n'avons pas de voiture.",
+      "voice": "M",
+      "explain": "Feminine 'une' becomes 'pas de' in negation.",
+      "audio": "audio/grd_grd_18.mp3"
+    },
+    {
+      "id": "grd_19",
+      "group": "Negation",
+      "prompt": "J'aime le café → Je n'aime ____ café.",
+      "answer": [
+        "pas le"
+      ],
+      "full": "Je n'aime pas le café.",
+      "voice": "M",
+      "explain": "Slide 18 Attention!! Definite 'le/la/les' NEVER change to 'de'!",
+      "audio": "audio/grd_grd_19.mp3"
+    },
+    {
+      "id": "grd_20",
+      "group": "Negation",
+      "prompt": "Elle aime les films → Elle n'aime ____ films.",
+      "answer": [
+        "pas les"
+      ],
+      "full": "Elle n'aime pas les films.",
+      "voice": "F",
+      "explain": "Definite plural 'les' stays 'pas les' in negation!",
+      "audio": "audio/grd_grd_20.mp3"
+    },
+    {
+      "id": "grd_21",
+      "group": "Negation",
+      "prompt": "C'est un problème → Ce n'est ____ problème. (être exception!)",
+      "answer": [
+        "pas un"
+      ],
+      "full": "Ce n'est pas un problème.",
+      "voice": "F",
+      "explain": "Micro-gap: after ÊTRE, un/une/des stay unchanged ('pas un problème')!",
+      "audio": "audio/grd_grd_21.mp3"
+    },
+    {
+      "id": "grd_22",
+      "group": "Adjectives & Plurals",
+      "prompt": "Mon frère est gentil → Ma sœur est ____.",
+      "answer": [
+        "gentille"
+      ],
+      "full": "Ma sœur est gentille.",
+      "voice": "F",
+      "explain": "gentil (/ʒɑ̃.ti/) → gentille (/ʒɑ̃.tij/, 'zhahn-TEEY')!",
+      "audio": "audio/grd_grd_22.mp3"
+    },
+    {
+      "id": "grd_23",
+      "group": "Adjectives & Plurals",
+      "prompt": "Il est sérieux → Elle est ____.",
+      "answer": [
+        "sérieuse"
+      ],
+      "full": "Elle est sérieuse.",
+      "voice": "F",
+      "explain": "-eux → -euse (audible [z]!).",
+      "audio": "audio/grd_grd_23.mp3"
+    },
+    {
+      "id": "grd_24",
+      "group": "Adjectives & Plurals",
+      "prompt": "Un animal → des ____",
+      "answer": [
+        "animaux"
+      ],
+      "full": "Des animaux.",
+      "voice": "M",
+      "explain": "Slide 15: -al → -aux (audible /al/ → /o/)!",
+      "audio": "audio/grd_grd_24.mp3"
+    }
+  ],
   "mockTest": [
     {
       "q": "Listen to this audio clip. Which phrase did you hear?",

@@ -1637,7 +1637,7 @@ EAR_PAIRS = [
     {
         "pair_id": "ep5", "label": "un fils / des fils", "cue": "'fils' is /fis/ in BOTH! Only 'un' (/œ̃/) vs 'des' (/de/) tells you!",
         "sing": {"id": "ear_05_s", "text": "un fils", "ipa": "/œ̃ fis/", "voice": "M"},
-        "plur": {"id": "ear_05_p", "text": "des fils", "ipa": "/de fis/", "voice": "M"},
+        "plur": {"id": "ear_05_p", "text": "des fils", "tts_text": "des fisse", "ipa": "/de fis/", "voice": "M"},
     },
     {
         "pair_id": "ep6", "label": "un bateau / des bateaux", "cue": "'-eaux' sounds identical to '-eau' (/ba.to/) — listen for 'un' vs 'des'!",
@@ -1746,7 +1746,7 @@ SITUATIONAL_DRILLS = [
         "id": "sit2_10", "voice": "M", "category": "Grammar",
         "prompt_fr": "Vous avez une voiture ?",
         "prompt_en": "Do you have a car? (Answer NO!)",
-        "ideal_fr": "Nous avons une voiture → Nous n'avons pas de voiture.",
+        "ideal_fr": "Non, nous n'avons pas de voiture.",
         "ideal_audio_ref": "c02_127",
         "alternatives": ["Non, je n'ai pas de voiture.", "Non, nous n'avons pas de voiture."],
         "tip": "Negating 'une voiture' → 'pas DE voiture' (never 'pas une voiture')!"
@@ -1755,16 +1755,16 @@ SITUATIONAL_DRILLS = [
         "id": "sit2_11", "voice": "F", "category": "Grammar",
         "prompt_fr": "Tu as des amis ici ? Qui est cette femme ?",
         "prompt_en": "Do you have friends here? Introduce your female friend!",
-        "ideal_fr": "Voici mon amie française : on ne dit jamais « ma amie » !",
+        "ideal_fr": "Oui, voici mon amie Léa !",
         "ideal_audio_ref": "c02_118",
-        "alternatives": ["Oui, voici mon amie !", "C'est mon amie Léa."],
-        "tip": "Slide 17 Rule 2 reflex: feminine noun + vowel → ALWAYS 'mon amie' (/mɔ̃.n‿a.mi/)!"
+        "alternatives": ["Oui, voici mon amie !", "C'est mon amie française."],
+        "tip": "Slide 17 Rule 2 reflex: feminine noun + vowel → ALWAYS 'mon amie' (/mɔ̃.n‿a.mi/), NEVER 'ma amie'!"
     },
     {
         "id": "sit2_12", "voice": "M", "category": "Grammar",
         "prompt_fr": "Tu aimes le chocolat ? (Answer NO!)",
         "prompt_en": "Do you like chocolate? (Answer NO — watch the article!)",
-        "ideal_fr": "J'aime le café → Je n'aime pas le café.",
+        "ideal_fr": "Non, je n'aime pas le chocolat.",
         "ideal_audio_ref": "c02_129",
         "alternatives": ["Non, je n'aime pas le chocolat.", "Non, je n'aime pas du tout le chocolat."],
         "tip": "Slide 18 Attention! Definite 'le' does NOT become 'de' → 'Je n'aime pas LE chocolat'!"
@@ -1787,9 +1787,9 @@ ROLEPLAYS = [
                 "id": "rp2_1_t1",
                 "partner_fr": "Bonjour ! Comment allez-vous aujourd'hui ? Vous avez des frères et sœurs ?",
                 "partner_en": "Hello! How are you today? Do you have any brothers and sisters?",
-                "cue": "Greet back warmly and answer whether you have brothers/sisters (use 'un/une/des' or 'pas de')!",
-                "sample_fr": "Bonjour ! Je vais très bien, merci. Oui, j'ai un frère et une sœur. (ou : Non, je n'ai pas de frères et sœurs.)",
-                "sample_ipa": "/ʒe œ̃ fʁɛʁ e yn sœʁ/",
+                "cue": "Greet back warmly and answer whether you have brothers/sisters (use 'un/une/des' or 'Non, je n'ai pas de frères et sœurs')!",
+                "sample_fr": "Bonjour ! Je vais très bien, merci. Oui, j'ai un frère et une sœur.",
+                "sample_ipa": "/bɔ̃.ʒuʁ ʒə vɛ tʁɛ bjɛ̃ mɛʁ.si wi ʒe œ̃ fʁɛʁ e yn sœʁ/",
                 "sample_ref": "c02_017"
             },
             {
@@ -1850,8 +1850,8 @@ ROLEPLAYS = [
                 "id": "rp2_2_t3",
                 "partner_fr": "Et tu es marié ou célibataire ? Tu as des enfants ?",
                 "partner_en": "And are you married or single? Do you have children?",
-                "cue": "State your status with ÊTRE and children with AVOIR (or 'je n'ai pas d'enfants')!",
-                "sample_fr": "Je suis marié et nous avons deux enfants : un fils et une fille. (ou : Je suis célibataire, je n'ai pas d'enfants.)",
+                "cue": "State your status with ÊTRE and children with AVOIR (or 'Je suis célibataire, je n'ai pas d'enfants')!",
+                "sample_fr": "Je suis marié et nous avons deux enfants : un fils et une fille.",
                 "sample_ipa": "/ʒə sɥi ma.ʁje e nu.z‿a.vɔ̃ dø.z‿ɑ̃.fɑ̃ œ̃ fis e yn fij/",
                 "sample_ref": "c02_018"
             },
@@ -2065,14 +2065,88 @@ EXERCISES = {
             {"prompt": "Owned-noun rule (Claire's brother): Claire parle de ____ frère. (son / sa)", "answer": ["son"], "full": "Claire parle de son frère.", "explain": "Match the OWNED noun ('frère' = masc. → son), not Claire!", "audio_ref": "c02_115"},
             {"prompt": "Negation + vowel: Elle a des enfants → Elle n'a ____ enfants.", "answer": ["pas d'", "pas d’"], "full": "Elle n'a pas d'enfants.", "explain": "des → d' before vowel ('enfants')!", "audio_ref": "c02_126"},
             {"prompt": "Definite article trap! J'aime le café → Je n'aime ____ café. (pas de / pas le)", "answer": ["pas le"], "full": "Je n'aime pas le café.", "explain": "Definite 'le/la/les' NEVER change to 'de' in negation!", "audio_ref": "c02_129"},
-            {"prompt": "Plural -al → -aux: un animal → des ____", "answer": ["animaux"], "full": "Il y a des animaux dans le jardin.", "explain": "-al → -aux (audible change: /a.ni.mal/ → /a.ni.mo/).", "audio_ref": "c02_100"},
-            {"prompt": "Plural -eau → -eaux: un bateau → des ____", "answer": ["bateaux"], "full": "Je vois un bateau et des bateaux.", "explain": "-eau → -eaux (silent -x!).", "audio_ref": "c02_098"},
-            {"prompt": "Noun ending in -s: un fils → deux ____", "answer": ["fils"], "full": "Elle a deux fils.", "explain": "Nouns already ending in -s don't change! Pronounced /fis/.", "audio_ref": "c02_097"},
-            {"prompt": "Feminine adjective: Mon frère est gentil → Ma mère est ____.", "answer": ["gentille"], "full": "Ma mère est petite et gentille.", "explain": "gentil (/ʒɑ̃.ti/) → gentille (/ʒɑ̃.tij/, 'zhahn-TEEY')!", "audio_ref": "c02_050"},
-            {"prompt": "Feminine adjective: Il est sérieux → Elle est ____.", "answer": ["sérieuse"], "full": "Elle est grande, sérieuse et très gentille.", "explain": "-eux → -euse (audible [z]!).", "audio_ref": "c02_048"},
+            {"prompt": "Plural -al → -aux: un animal → des ____", "answer": ["animaux"], "full": "Un animal → des animaux.", "explain": "-al → -aux (audible change: /a.ni.mal/ → /a.ni.mo/).", "audio_ref": "c02_100"},
+            {"prompt": "Plural -eau → -eaux: un bateau → des ____", "answer": ["bateaux"], "full": "Un bateau → des bateaux.", "explain": "-eau → -eaux (silent -x!).", "audio_ref": "c02_098"},
+            {"prompt": "Noun ending in -s: un fils → deux ____", "answer": ["fils"], "full": "Un fils → deux fils.", "tts_text": "Un fisse ... deux fisse.", "explain": "Nouns already ending in -s don't change! Pronounced /fis/.", "audio_ref": "c02_097"},
+            {"prompt": "Feminine adjective: Mon frère est gentil → Ma mère est ____.", "answer": ["gentille"], "full": "Ma mère est gentille.", "explain": "gentil (/ʒɑ̃.ti/) → gentille (/ʒɑ̃.tij/, 'zhahn-TEEY')!", "audio_ref": "c02_050"},
+            {"prompt": "Feminine adjective: Il est sérieux → Elle est ____.", "answer": ["sérieuse"], "full": "Elle est sérieuse.", "explain": "-eux → -euse (audible [z]!).", "audio_ref": "c02_048"},
         ]
     },
 }
+
+# =========================================================================
+# Chapter 2 Pronunciation Trap Soundboard (4 Signature Sound-Contrast Pairs)
+# =========================================================================
+
+PRON_TRAPS = [
+    {
+        "id": "pt1",
+        "title": "la femme (/fam/) vs. le mari (/ma.ʁi/)",
+        "note": "Slide 10 Attention!! 'Femme' is pronounced FAHM (never 'fehm') and means both wife and woman.",
+        "a": {"id": "pt_01a", "text": "la femme", "ipa": "/la fam/", "cue": "lah FAHM", "voice": "F"},
+        "b": {"id": "pt_01b", "text": "le mari", "ipa": "/lə ma.ʁi/", "cue": "luh mah-REE", "voice": "F"},
+    },
+    {
+        "id": "pt2",
+        "title": "le fils (/fis/) vs. la fille (/fij/)",
+        "note": "Slide 10 Attention!! In 'fils' (son), 'l' is silent and 's' IS pronounced (FEES); 'fille' (daughter) ends in a soft 'y' glide (FEEY).",
+        "a": {"id": "pt_02a", "text": "le fils", "ipa": "/lə fis/", "cue": "luh FEES", "voice": "M"},
+        "b": {"id": "pt_02b", "text": "la fille", "ipa": "/la fij/", "cue": "lah FEEY", "voice": "M"},
+    },
+    {
+        "id": "pt3",
+        "title": "le cousin (/ku.zɛ̃/) vs. la cousine (/ku.zin/)",
+        "note": "Masculine ends in a nasal vowel (-ZAN); adding '-e' opens it into clear -ZEEN!",
+        "a": {"id": "pt_03a", "text": "le cousin", "ipa": "/lə ku.zɛ̃/", "cue": "luh koo-ZAN", "voice": "F"},
+        "b": {"id": "pt_03b", "text": "la cousine", "ipa": "/la ku.zin/", "cue": "lah koo-ZEEN", "voice": "F"},
+    },
+    {
+        "id": "pt4",
+        "title": "il est gentil (/ʒɑ̃.ti/) vs. elle est gentille (/ʒɑ̃.tij/)",
+        "note": "Slide 11 trap! Masculine 'gentil' has a silent '-l'; feminine 'gentille' turns '-ille' into 'eey' (just like 'fille' & 'famille').",
+        "a": {"id": "pt_04a", "text": "il est gentil", "ipa": "/i.l‿ɛ ʒɑ̃.ti/", "cue": "eel eh zhahn-TEE", "voice": "M"},
+        "b": {"id": "pt_04b", "text": "elle est gentille", "ipa": "/ɛ.l‿ɛ ʒɑ̃.tij/", "cue": "el eh zhahn-TEEY", "voice": "M"},
+    },
+]
+
+# =========================================================================
+# Chapter 6 Rapid-Fire Grammar Reflex Drill (24 Targeted Spoken Reflex Items)
+# Mirrors Class 1's Conjugation Speed Drill for Class 2's core grammar bottlenecks!
+# =========================================================================
+
+GRAMMAR_REFLEX_DRILLS = [
+    # Articles (un/une/des vs le/la/l'/les)
+    {"id": "grd_01", "group": "Articles", "prompt": "J'ai ____ frères. (I have brothers)", "answer": ["des"], "full": "J'ai des frères.", "voice": "M", "explain": "Never omit 'des' before plural nouns in French!"},
+    {"id": "grd_02", "group": "Articles", "prompt": "J'aime ____ café. (general taste)", "answer": ["le"], "full": "J'aime le café.", "voice": "F", "explain": "General likes after aimer/adorer/détester ALWAYS take le / la / l' / les!"},
+    {"id": "grd_03", "group": "Articles", "prompt": "J'adore ____ musique. (general taste)", "answer": ["la"], "full": "J'adore la musique.", "voice": "F", "explain": "Feminine singular general taste → la musique."},
+    {"id": "grd_04", "group": "Articles", "prompt": "____ hôtel est grand. (the hotel)", "answer": ["l'", "l’"], "full": "L'hôtel est grand.", "voice": "M", "explain": "Mute 'h' → elide le/la to l'!"},
+    {"id": "grd_05", "group": "Articles", "prompt": "____ oncle de Paul habite ici. (the uncle)", "answer": ["l'", "l’"], "full": "L'oncle de Paul habite ici.", "voice": "F", "explain": "Vowel start → l'oncle."},
+    {"id": "grd_06", "group": "Articles", "prompt": "Il a ____ fille et ____ fils. (a daughter — type 1st blank only)", "answer": ["une"], "full": "Il a une fille.", "voice": "M", "explain": "'Fille' is feminine singular → une."},
+
+    # Possessives (mon/ma/mes, Rule 1 owned noun, Rule 2 vowel-feminine!)
+    {"id": "grd_07", "group": "Possessives", "prompt": "Voici ____ amie française. (my female friend)", "answer": ["mon"], "full": "Voici mon amie française.", "voice": "F", "explain": "Slide 17 Rule 2: fem. + vowel → ALWAYS mon/ton/son (never 'ma amie')!"},
+    {"id": "grd_08", "group": "Possessives", "prompt": "____ école est à Paris. (your school, tu)", "answer": ["ton"], "full": "Ton école est à Paris.", "voice": "M", "explain": "Slide 17 Rule 2: 'une école' starts with vowel → ton école!"},
+    {"id": "grd_09", "group": "Possessives", "prompt": "Je connais ____ adresse. (her address)", "answer": ["son"], "full": "Je connais son adresse.", "voice": "F", "explain": "Slide 17 Rule 2: 'une adresse' starts with vowel → son adresse!"},
+    {"id": "grd_10", "group": "Possessives", "prompt": "Claire parle de ____ frère. (her brother)", "answer": ["son"], "full": "Claire parle de son frère.", "voice": "F", "explain": "Slide 17 Rule 1: match OWNED noun ('frère' = masc. → son), NOT Claire!"},
+    {"id": "grd_11", "group": "Possessives", "prompt": "Marc parle de ____ sœur. (his sister)", "answer": ["sa"], "full": "Marc parle de sa sœur.", "voice": "M", "explain": "Slide 17 Rule 1: match OWNED noun ('sœur' = fem. → sa), NOT Marc!"},
+    {"id": "grd_12", "group": "Possessives", "prompt": "Elles adorent ____ grand-mère. (their 1 grandmother)", "answer": ["leur"], "full": "Elles adorent leur grand-mère.", "voice": "F", "explain": "1 grandmother (singular) → leur (no -s!)."},
+    {"id": "grd_13", "group": "Possessives", "prompt": "Ils aiment ____ enfants. (their children)", "answer": ["leurs"], "full": "Ils aiment leurs enfants.", "voice": "M", "explain": "Plural 'enfants' → leurs (+s, liaison leurs‿enfants [z]!)."},
+    {"id": "grd_14", "group": "Possessives", "prompt": "Nous aimons ____ famille. (our family)", "answer": ["notre"], "full": "Nous aimons notre famille.", "voice": "F", "explain": "'La famille' is singular → notre (NOT nos!)."},
+    {"id": "grd_15", "group": "Possessives", "prompt": "Vous parlez de ____ enfants ? (your children, vous)", "answer": ["vos"], "full": "Vous parlez de vos enfants ?", "voice": "M", "explain": "Vous + plural 'enfants' → vos (liaison vos‿enfants!)."},
+
+    # Negation: pas de / d' vs pas le / la / les vs être
+    {"id": "grd_16", "group": "Negation", "prompt": "J'ai un frère → Je n'ai ____ frère.", "answer": ["pas de"], "full": "Je n'ai pas de frère.", "voice": "M", "explain": "After negation, un/une/des → pas de!"},
+    {"id": "grd_17", "group": "Negation", "prompt": "Elle a des enfants → Elle n'a ____ enfants.", "answer": ["pas d'", "pas d’"], "full": "Elle n'a pas d'enfants.", "voice": "F", "explain": "Before a vowel ('enfants'), pas de → pas d'!"},
+    {"id": "grd_18", "group": "Negation", "prompt": "Nous avons une voiture → Nous n'avons ____ voiture.", "answer": ["pas de"], "full": "Nous n'avons pas de voiture.", "voice": "M", "explain": "Feminine 'une' becomes 'pas de' in negation."},
+    {"id": "grd_19", "group": "Negation", "prompt": "J'aime le café → Je n'aime ____ café.", "answer": ["pas le"], "full": "Je n'aime pas le café.", "voice": "M", "explain": "Slide 18 Attention!! Definite 'le/la/les' NEVER change to 'de'!"},
+    {"id": "grd_20", "group": "Negation", "prompt": "Elle aime les films → Elle n'aime ____ films.", "answer": ["pas les"], "full": "Elle n'aime pas les films.", "voice": "F", "explain": "Definite plural 'les' stays 'pas les' in negation!"},
+    {"id": "grd_21", "group": "Negation", "prompt": "C'est un problème → Ce n'est ____ problème. (être exception!)", "answer": ["pas un"], "full": "Ce n'est pas un problème.", "voice": "F", "explain": "Micro-gap: after ÊTRE, un/une/des stay unchanged ('pas un problème')!"},
+
+    # Adjectives & Plurals
+    {"id": "grd_22", "group": "Adjectives & Plurals", "prompt": "Mon frère est gentil → Ma sœur est ____.", "answer": ["gentille"], "full": "Ma sœur est gentille.", "voice": "F", "explain": "gentil (/ʒɑ̃.ti/) → gentille (/ʒɑ̃.tij/, 'zhahn-TEEY')!"},
+    {"id": "grd_23", "group": "Adjectives & Plurals", "prompt": "Il est sérieux → Elle est ____.", "answer": ["sérieuse"], "full": "Elle est sérieuse.", "voice": "F", "explain": "-eux → -euse (audible [z]!)."},
+    {"id": "grd_24", "group": "Adjectives & Plurals", "prompt": "Un animal → des ____", "answer": ["animaux"], "full": "Des animaux.", "voice": "M", "explain": "Slide 15: -al → -aux (audible /al/ → /o/)!"},
+]
 
 # =========================================================================
 # 16-Question Class 3 Readiness Mock Test (with Audio Ear Checks!)

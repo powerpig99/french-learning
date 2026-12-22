@@ -96,7 +96,13 @@
       .toLowerCase()
       .replaceAll("’", "'")
       .replaceAll("œ", "oe")
-      .replace(/\s+/g, " ");
+      .replace(/[.!?]+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function stripAccents(str) {
+    return normFr(str).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
   function frenchAgeWord(n) {
@@ -484,7 +490,9 @@
                   }
                 </div>
                 <input class="text-input quiz-input" id="ex_${exKey}_${idx}" name="ex_${exKey}_${idx}" type="text" placeholder="Type French answer..." autocomplete="off" />
-                <button class="btn btn-sm btn-soft quiz-audio" data-ref="${esc(item.audio_ref || "")}" data-direct="${esc(item.direct_audio || "")}" type="button" title="Hear native audio">▶</button>
+                ${useTiles ? `<button class="btn btn-sm btn-soft quiz-row-clear" type="button" title="Clear this row">⌫</button>` : ""}
+                <button class="btn btn-sm btn-soft quiz-audio" data-src="${esc(item.audio || item.direct_audio || "")}" type="button" title="Hear exact sentence (Natural)">▶</button>
+                ${item.audioSlow ? `<button class="btn btn-sm btn-soft quiz-audio" data-src="${esc(item.audioSlow)}" type="button" title="Hear exact sentence (0.75× Slow)">🐢</button>` : ""}
                 <div class="quiz-feedback"></div>
               </div>
             `;
@@ -504,27 +512,32 @@
     if (useTiles) {
       container.querySelectorAll(".quiz-row").forEach((row) => {
         const inp = row.querySelector("input");
-        row.querySelectorAll(".word-tile").forEach((tile) => {
+        const tiles = row.querySelectorAll(".word-tile");
+        tiles.forEach((tile) => {
           tile.addEventListener("click", () => {
+            if (tile.classList.contains("used")) return;
             const tok = tile.dataset.tok;
             const cur = inp.value;
             if (!cur) inp.value = tok;
             else if (cur.endsWith("'") || cur.endsWith("’")) inp.value = cur + tok;
             else inp.value = cur + " " + tok;
+            tile.classList.add("used");
             inp.focus();
           });
+        });
+        row.querySelector(".quiz-row-clear")?.addEventListener("click", () => {
+          inp.value = "";
+          tiles.forEach((t) => t.classList.remove("used"));
+          row.classList.remove("is-correct", "is-wrong");
+          row.querySelector(".quiz-feedback").innerHTML = "";
+          inp.focus();
         });
       });
     }
 
     container.querySelectorAll(".quiz-audio").forEach((b) => {
       b.addEventListener("click", () => {
-        if (b.dataset.direct) {
-          playAudio(b.dataset.direct, b);
-          return;
-        }
-        const ref = cardsById[b.dataset.ref];
-        if (ref) playAudio(ref.audioNormal, b);
+        if (b.dataset.src) playAudio(b.dataset.src, b);
       });
     });
 
@@ -532,13 +545,17 @@
       let okCount = 0;
       container.querySelectorAll(".quiz-row").forEach((row, idx) => {
         const item = ex.items[idx];
-        const val = normFr(row.querySelector("input").value);
+        const raw = row.querySelector("input").value;
+        const val = normFr(raw);
         const ok = item.answer.map(normFr).includes(val);
+        const accentNear = !ok && val.length > 0 && item.answer.map(stripAccents).includes(stripAccents(raw));
         if (ok) okCount += 1;
         row.classList.toggle("is-correct", ok);
         row.classList.toggle("is-wrong", !ok);
         row.querySelector(".quiz-feedback").innerHTML = ok
           ? `<strong style="color:var(--sage);">✓ Correct!</strong> « ${esc(item.full)} » — ${esc(item.explain)}`
+          : accentNear
+          ? `<strong style="color:var(--amber);">⚠ Almost — check the French accent!</strong> Exact spelling: <code>${esc(item.answer[0])}</code> → « ${esc(item.full)} » — ${esc(item.explain)}`
           : `<strong style="color:var(--terracotta);">✗ Expected:</strong> <code>${esc(item.answer[0])}</code> → « ${esc(item.full)} » — ${esc(item.explain)}`;
       });
       scoreBadge.textContent = `Score: ${okCount} / ${ex.items.length}`;
@@ -549,6 +566,7 @@
       container.querySelectorAll(".quiz-row").forEach((row, idx) => {
         const item = ex.items[idx];
         row.querySelector("input").value = item.answer[0];
+        row.querySelectorAll(".word-tile").forEach((t) => t.classList.remove("used"));
         row.classList.remove("is-wrong");
         row.classList.add("is-correct");
         row.querySelector(".quiz-feedback").innerHTML = `« ${esc(item.full)} » — ${esc(item.explain)}`;
@@ -558,6 +576,7 @@
     container.querySelector(".ex-reset").addEventListener("click", () => {
       container.querySelectorAll(".quiz-row").forEach((row) => {
         row.querySelector("input").value = "";
+        row.querySelectorAll(".word-tile").forEach((t) => t.classList.remove("used"));
         row.classList.remove("is-correct", "is-wrong");
         row.querySelector(".quiz-feedback").innerHTML = "";
       });
@@ -687,7 +706,10 @@
                         ? `<div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:9px;">
                              <div style="font-size:15.5px; font-weight:700;">« ${esc(t.sample_fr)} »</div>
                              <div class="p-ipa" style="margin-top:2px;">${esc(t.sample_ipa)}</div>
-                             <button class="btn btn-sm btn-soft rp-audio" data-src="${t.sampleAudio}" style="margin-top:6px;" type="button">▶ Reference Model</button>
+                             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+                               <button class="btn btn-sm btn-soft rp-audio" data-src="${t.sampleAudio}" type="button">▶ Reference Model</button>
+                               ${t.sampleAudioSlow ? `<button class="btn btn-sm btn-soft rp-audio" data-src="${t.sampleAudioSlow}" type="button">🐢 Slow</button>` : ""}
+                             </div>
                            </div>`
                         : ""
                     }
@@ -1162,6 +1184,17 @@
 
       <div class="step-section">
         <div class="step-header">
+          <div>
+            <div class="step-kicker">Step 1.5 · Ear Spotlight</div>
+            <h3 class="step-title">🔊 Pronunciation Trap Soundboard (Tap to Compare!)</h3>
+            <p class="step-sub">Compare Class 2's 4 biggest spoken sound traps back-to-back until your ear locks onto every consonant and vowel shift.</p>
+          </div>
+        </div>
+        <div id="ch2Traps" class="trap-grid"></div>
+      </div>
+
+      <div class="step-section">
+        <div class="step-header">
           <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">Family Vocabulary &amp; Questions (30 Sentences)</h3></div>
         </div>
         <div id="ch2Family"></div>
@@ -1182,6 +1215,7 @@
       ${chapterFooterHtml("ch2", "Class02::02_Family_Members_Status + 03_Family_Questions_QA (30 cards)", "ch3", "3. Describing People")}
     `;
 
+    mountPronTraps(document.getElementById("ch2Traps"));
     mountPhraseList(document.getElementById("ch2Family"), cardsByCat("02_Family_Members_Status"), {
       title: "Les membres de la famille & la situation (18)",
     });
@@ -1193,6 +1227,33 @@
       DATA.situations.filter((s) => s.category === "Family")
     );
     bindChapterFooter(root);
+  }
+
+  function mountPronTraps(container) {
+    if (!Array.isArray(DATA.pronTraps)) return;
+    container.innerHTML = DATA.pronTraps
+      .map(
+        (pt) => `
+      <div class="trap-card">
+        <strong style="font-size:14.5px;">${esc(pt.title)}</strong>
+        <div class="trap-pair">
+          <button type="button" class="trap-btn" data-src="${pt.a.audio}">
+            <strong>▶ ${esc(pt.a.text)}</strong>
+            <span>${esc(pt.a.ipa)} · ${esc(pt.a.cue)}</span>
+          </button>
+          <button type="button" class="trap-btn" data-src="${pt.b.audio}">
+            <strong>▶ ${esc(pt.b.text)}</strong>
+            <span>${esc(pt.b.ipa)} · ${esc(pt.b.cue)}</span>
+          </button>
+        </div>
+        <div style="font-size:13px; color:var(--ink-muted);">${esc(pt.note)}</div>
+      </div>
+    `
+      )
+      .join("");
+    container.querySelectorAll(".trap-btn").forEach((b) =>
+      b.addEventListener("click", () => playAudio(b.dataset.src, b))
+    );
   }
 
   // =========================================================================
@@ -1326,6 +1387,7 @@
       <div class="script-output" id="fbOut"></div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center;">
         <button class="btn btn-sm btn-primary" id="btnCopyFam" type="button">📋 Copy 2-Person Script</button>
+        <button class="btn btn-sm btn-soft" id="btnHearCath" type="button">▶ Hear Catherine's Rhythm Model</button>
         <span id="fbMsg" style="font-size:13px; color:var(--sage); font-weight:600;"></span>
       </div>
     `;
@@ -1386,6 +1448,9 @@
         msg.textContent = "✓ Copied!";
         setTimeout(() => (msg.textContent = ""), 2000);
       });
+    });
+    box.querySelector("#btnHearCath").addEventListener("click", (e) => {
+      playAudio(DATA.catherine.audioNormal, e.currentTarget);
     });
 
     refresh();
@@ -1776,6 +1841,7 @@
         </details>
         <div id="ch6Ex3"></div>
         <div id="ch6ExExpanded"></div>
+        <div id="ch6ReflexDrill"></div>
         <div id="ch6Situations"></div>
       </div>
 
@@ -1792,11 +1858,111 @@
     });
     mountExercise(document.getElementById("ch6Ex3"), "part3_ex3");
     mountExercise(document.getElementById("ch6ExExpanded"), "expanded_c2");
+    mountGrammarReflexDrill(document.getElementById("ch6ReflexDrill"));
     mountSituationDrill(
       document.getElementById("ch6Situations"),
       DATA.situations.filter((s) => s.category === "Grammar")
     );
     bindChapterFooter(root);
+  }
+
+  function mountGrammarReflexDrill(container) {
+    if (!Array.isArray(DATA.grammarDrills) || !DATA.grammarDrills.length) return;
+    const groups = ["All", ...new Set(DATA.grammarDrills.map((d) => d.group))];
+    let activeGroup = "All";
+    let curr = null;
+    let streak = 0;
+    let solved = false;
+    let fb = "";
+
+    function pool() {
+      return activeGroup === "All" ? DATA.grammarDrills : DATA.grammarDrills.filter((d) => d.group === activeGroup);
+    }
+
+    function nextItem() {
+      const p = pool();
+      let pick = p[Math.floor(Math.random() * p.length)];
+      if (curr && p.length > 1 && pick.id === curr.id) {
+        pick = p[(p.indexOf(pick) + 1) % p.length];
+      }
+      curr = pick;
+      solved = false;
+      fb = "";
+      draw();
+      container.querySelector(".grd-inp")?.focus();
+    }
+
+    function draw() {
+      if (!curr) return nextItem();
+      container.innerHTML = `
+        <div class="panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div>
+              <strong style="font-size:15.5px;">⚡ Rapid-Fire Class 2 Grammar Reflex Drill</strong>
+              <div style="font-size:12.5px; color:var(--ink-muted);">Articles · Possessives (mon amie / son frère) · pas de vs. pas le · Plurals &amp; Adjectives</div>
+            </div>
+            <span class="badge badge-sage">🔥 Streak: ${streak}</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px;">
+            ${groups.map((g) => `<button type="button" class="day-pill grd-grp ${activeGroup === g ? "active" : ""}" data-g="${esc(g)}">${esc(g)}</button>`).join("")}
+          </div>
+          ${accentBarHtml()}
+          <div style="font-size:19px; font-weight:750; margin-bottom:10px;">
+            <span class="badge badge-blue" style="margin-right:6px; vertical-align:middle;">${esc(curr.group)}</span>
+            ${esc(curr.prompt)}
+          </div>
+          <form class="grd-form" style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input class="text-input grd-inp" id="grdInput" name="grdInput" type="text" placeholder="Type missing French word(s)..." autocomplete="off" style="width:240px; font-weight:600;" />
+            <button class="btn btn-sm btn-primary" type="submit">${solved ? "Next →" : "Check"}</button>
+            <button class="btn btn-sm btn-soft grd-skip" type="button">Reveal</button>
+            ${solved ? `<button class="btn btn-sm btn-soft grd-audio" type="button">▶ Hear « ${esc(curr.full)} »</button>` : ""}
+          </form>
+          ${fb}
+        </div>
+      `;
+
+      bindAccentBars(container);
+      container.querySelectorAll(".grd-grp").forEach((b) =>
+        b.addEventListener("click", () => {
+          activeGroup = b.dataset.g;
+          nextItem();
+        })
+      );
+      const inp = container.querySelector(".grd-inp");
+      container.querySelector(".grd-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (solved) return nextItem();
+        const raw = inp.value;
+        const u = normFr(raw);
+        const ok = curr.answer.map(normFr).includes(u);
+        const near = !ok && u.length > 0 && curr.answer.map(stripAccents).includes(stripAccents(raw));
+        if (ok) {
+          streak += 1;
+          solved = true;
+          fb = `<div class="callout sage" style="margin-top:10px;"><strong>✓ Exact!</strong> « ${esc(curr.full)} » — ${esc(curr.explain)} Press Enter for next!</div>`;
+          playAudio(curr.audio, null);
+        } else if (near) {
+          fb = `<div class="callout" style="margin-top:10px;"><strong>⚠ Almost — check the French accent!</strong> Exact spelling: <strong>${esc(curr.answer[0])}</strong>.</div>`;
+        } else {
+          streak = 0;
+          solved = true;
+          fb = `<div class="callout warn" style="margin-top:10px;"><strong>✗ Expected:</strong> <code>${esc(curr.answer[0])}</code> → « ${esc(curr.full)} » — ${esc(curr.explain)} Press Enter for next!</div>`;
+          playAudio(curr.audio, null);
+        }
+        draw();
+        container.querySelector(".grd-inp")?.focus();
+      });
+      container.querySelector(".grd-skip").addEventListener("click", () => {
+        streak = 0;
+        solved = true;
+        fb = `<div class="callout info" style="margin-top:10px;">Answer: <strong>${esc(curr.answer[0])}</strong> → « ${esc(curr.full)} » — ${esc(curr.explain)}</div>`;
+        playAudio(curr.audio, null);
+        draw();
+      });
+      container.querySelector(".grd-audio")?.addEventListener("click", (e) => playAudio(curr.audio, e.currentTarget));
+    }
+
+    draw();
   }
 
   // =========================================================================

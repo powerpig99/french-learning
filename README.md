@@ -23,13 +23,13 @@ french-learning/
     │   ├── 00-original-notes-transcription.md # Exact transcription of all 6 handwritten pages
     │   ├── 01-study-guide.md                  # Full study guide with IPA, liaison cues & micro-gaps filled
     │   ├── 02-7-day-prep-plan.md              # 7-day prep roadmap (~2 hrs/day + Duolingo)
-    │   ├── workbook/                          # Interactive Guided Web Workbook + 446 neural MP3s
+    │   ├── workbook/                          # Interactive Guided Web Workbook + 500 neural MP3s
     │   └── anki/                              # Ready-to-import .apkg (150 notes + 300 audio) & .tsv
     └── class-02/                              # Cours 2 — Class 2 (Recall, Family, Descriptions, Tastes, Articles, Plurals, Possessives & pas de)
         ├── 00-original-notes-transcription.md # Faithful transcription of all 22 slides
         ├── 01-study-guide.md                  # Full study guide with IPA, ear traps & complete answer keys
         ├── 02-7-day-prep-plan.md              # 7-day Class 2 → Class 3 prep plan
-        ├── workbook/                          # Interactive Guided Web Workbook + 372 neural MP3s
+        ├── workbook/                          # Interactive Guided Web Workbook + 493 neural MP3s
         └── anki/                              # Ready-to-import .apkg (150 notes + 300 audio) & .tsv
 ```
 
@@ -37,8 +37,8 @@ french-learning/
 
 1. **Open the Interactive Web Workbooks:**
    Visit **[powerpig99.github.io/french-learning](https://powerpig99.github.io/french-learning/)** online, or open `index.html` locally in your browser.
-   - **Class 1 (`sessions/class-01/workbook/`):** Survival phrases, greetings, self-introduction, numbers 0–99 ear trainer, spoken Q&A, `être`/`avoir`/`-er`/`ne…pas`, French etiquette, and 446 neural MP3s.
-   - **Class 2 (`sessions/class-02/workbook/`):** Class 1 recall exercises (Slides 2–8 + Lucas audio studio), family & relationship status (`femme` / `fils` traps), Catherine model & 2-person family builder, likes/dislikes & intensity builder, singular-vs-plural audio ear trainer, articles, possessives (`mon amie`), `pas de` vs. `pas le`, 4 immersion role-plays, and 372 neural MP3s.
+   - **Class 1 (`sessions/class-01/workbook/`):** Survival phrases, greetings, self-introduction, numbers 0–99 ear trainer, spoken Q&A, `être`/`avoir`/`-er`/`ne…pas`, French etiquette, and 500 exact-text neural MP3s.
+   - **Class 2 (`sessions/class-02/workbook/`):** Class 1 recall exercises (Slides 2–8 + Lucas audio studio), family & relationship status (`femme` / `fils` trap soundboard), Catherine model & 2-person family builder, likes/dislikes & intensity builder, singular-vs-plural audio ear trainer, articles, possessives (`mon amie`), `pas de` vs. `pas le`, rapid-fire grammar reflex drill, 4 immersion role-plays, and 493 exact-text neural MP3s.
    - Drill scores and mastery progress save automatically in browser `localStorage`.
 
 2. **Import the Anki Decks:**

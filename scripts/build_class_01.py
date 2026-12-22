@@ -3,15 +3,14 @@
 Builds all Class 1 deliverables:
 1. Native Metropolitan France French neural MP3 audio (fr-FR-DeniseNeural & fr-FR-HenriNeural)
    at both Natural speed and Slow (0.75x / -25%) speed using edge-tts.
+   Enforces exact-text audio bindings across all cards, exercises, situational replies, and role-plays.
 2. Ready-to-import Anki package (.apkg) with embedded normal + slow audio + .tsv backup.
-3. Structured JavaScript dataset (workbook/data.js) for the Interactive Web Workbook.
+3. Structured JavaScript dataset (sessions/class-01/workbook/data.js) for the Interactive Web Workbook.
 """
 
 import asyncio
 import csv
-import html
 import json
-import os
 import sys
 import time
 from pathlib import Path
@@ -51,35 +50,6 @@ MODEL_ID = 1847291041
 DECK_ID = 2048917315
 
 
-def build_tts_jobs():
-    """Return list of (filename, text, voice_code, rate)."""
-    jobs = []
-    # 1. All 150 Anki / workbook sentences (normal + slow)
-    for c in CARDS:
-        jobs.append((f"{c['id']}.mp3", c["french"], c["voice"], "+0%"))
-        jobs.append((f"{c['id']}_slow.mp3", c["french"], c["voice"], SLOW_RATE))
-
-    # 2. Emma's full read-aloud passage (normal + slow)
-    jobs.append((f"{EMMA_PASSAGE['id']}.mp3", EMMA_PASSAGE["french"], EMMA_PASSAGE["voice"], "+0%"))
-    jobs.append((f"{EMMA_PASSAGE['id']}_slow.mp3", EMMA_PASSAGE["french"], EMMA_PASSAGE["voice"], SLOW_RATE))
-
-    # 3. All 100 numbers 0-99 (normal speed — crisp isolated pronunciation)
-    for num in NUMBERS_0_99:
-        jobs.append((f"{num['id']}.mp3", num["word"], num["voice"], "+0%"))
-
-    # 4. Situational reflex prompts (tutor speaks the situation in French)
-    for sit in SITUATIONAL_DRILLS:
-        jobs.append((f"{sit['id']}.mp3", sit["prompt_fr"], sit["voice"], "+0%"))
-
-    # 5. Role-play partner turns (normal + slow)
-    for rp in ROLEPLAYS:
-        for t in rp["turns"]:
-            jobs.append((f"{t['id']}.mp3", t["partner_fr"], rp["voice"], "+0%"))
-            jobs.append((f"{t['id']}_slow.mp3", t["partner_fr"], rp["voice"], SLOW_RATE))
-
-    return jobs
-
-
 # Microsoft Edge French G2P applies the general "no liaison after interrogative 'comment'"
 # rule to the fixed expression "Comment allez-vous ?", dropping the classic [t] liaison
 # (/kɔ.mɑ̃.t‿a.le.vu/). We normalize ONLY the TTS input string so displayed text stays standard.
@@ -94,6 +64,114 @@ def prepare_tts_text(text: str) -> str:
     for src, dst in TTS_LIAISON_PATCHES:
         out = out.replace(src, dst)
     return out
+
+
+def build_audio_plan():
+    """
+    Build all TTS jobs AND exact-text resolved audio mappings so every displayed
+    exercise, situational model reply, and role-play model reply matches its MP3 verbatim.
+    """
+    jobs = []
+    job_text_by_file = {}
+    cards_by_id = {c["id"]: c for c in CARDS}
+    card_by_exact_text = {c["french"].strip(): c for c in CARDS}
+
+    def add_job(filename: str, text: str, voice_code: str, rate: str):
+        if filename in job_text_by_file:
+            assert job_text_by_file[filename] == (text, voice_code, rate), (
+                f"Conflicting TTS job for {filename}: {job_text_by_file[filename]} vs {(text, voice_code, rate)}"
+            )
+            return
+        job_text_by_file[filename] = (text, voice_code, rate)
+        jobs.append((filename, text, voice_code, rate))
+
+    def resolve_exact_clip(text: str, voice_code: str, fallback_stem: str, need_slow: bool = True):
+        """Reuse an existing CARDS clip ONLY when french text matches verbatim; else synthesize dedicated MP3."""
+        clean = text.strip()
+        exact = card_by_exact_text.get(clean)
+        if exact is not None:
+            norm_fn = f"{exact['id']}.mp3"
+            slow_fn = f"{exact['id']}_slow.mp3"
+            return norm_fn, slow_fn, exact["french"]
+        norm_fn = f"{fallback_stem}.mp3"
+        slow_fn = f"{fallback_stem}_slow.mp3"
+        add_job(norm_fn, clean, voice_code, "+0%")
+        if need_slow:
+            add_job(slow_fn, clean, voice_code, SLOW_RATE)
+        return norm_fn, slow_fn, clean
+
+    # 1. All 150 Anki / workbook sentences (normal + slow)
+    for c in CARDS:
+        add_job(f"{c['id']}.mp3", c["french"], c["voice"], "+0%")
+        add_job(f"{c['id']}_slow.mp3", c["french"], c["voice"], SLOW_RATE)
+
+    # 2. Emma's full read-aloud passage (normal + slow)
+    add_job(f"{EMMA_PASSAGE['id']}.mp3", EMMA_PASSAGE["french"], EMMA_PASSAGE["voice"], "+0%")
+    add_job(f"{EMMA_PASSAGE['id']}_slow.mp3", EMMA_PASSAGE["french"], EMMA_PASSAGE["voice"], SLOW_RATE)
+
+    # 3. All 100 numbers 0-99
+    for num in NUMBERS_0_99:
+        add_job(f"{num['id']}.mp3", num["word"], num["voice"], "+0%")
+
+    # 4. Situational reflex prompts + exact-text model replies
+    resolved_situations = []
+    for sit in SITUATIONAL_DRILLS:
+        prompt_fn = f"{sit['id']}.mp3"
+        add_job(prompt_fn, sit["prompt_fr"], sit["voice"], "+0%")
+        reply_voice = "M" if sit["voice"] == "F" else "F"
+        norm_fn, slow_fn, bound_text = resolve_exact_clip(
+            sit["ideal_fr"], reply_voice, f"sit_ideal_{sit['id']}", need_slow=True
+        )
+        assert bound_text.strip() == sit["ideal_fr"].strip()
+        resolved_situations.append({
+            **sit,
+            "promptAudio": f"audio/{prompt_fn}",
+            "idealAudio": f"audio/{norm_fn}",
+            "idealAudioSlow": f"audio/{slow_fn}",
+        })
+
+    # 5. Role-play partner turns + exact-text user model replies
+    resolved_roleplays = []
+    for rp in ROLEPLAYS:
+        user_voice = "M" if rp["voice"] == "F" else "F"
+        turns_out = []
+        for t in rp["turns"]:
+            p_norm = f"{t['id']}.mp3"
+            p_slow = f"{t['id']}_slow.mp3"
+            add_job(p_norm, t["partner_fr"], rp["voice"], "+0%")
+            add_job(p_slow, t["partner_fr"], rp["voice"], SLOW_RATE)
+            s_norm, s_slow, bound_text = resolve_exact_clip(
+                t["sample_fr"], user_voice, f"rp_sample_{t['id']}", need_slow=True
+            )
+            assert bound_text.strip() == t["sample_fr"].strip()
+            turns_out.append({
+                **t,
+                "partnerAudio": f"audio/{p_norm}",
+                "partnerAudioSlow": f"audio/{p_slow}",
+                "sampleAudio": f"audio/{s_norm}",
+                "sampleAudioSlow": f"audio/{s_slow}",
+            })
+        resolved_roleplays.append({**rp, "turns": turns_out})
+
+    # 6. Exercises — exact-text audio for EVERY item['full']!
+    resolved_exercises = {}
+    for ex_key, ex in EXERCISES.items():
+        items_out = []
+        for idx, item in enumerate(ex["items"], 1):
+            ref_card = cards_by_id.get(item.get("audio_ref", ""))
+            voice = ref_card["voice"] if ref_card else ("F" if idx % 2 == 0 else "M")
+            norm_fn, slow_fn, bound_text = resolve_exact_clip(
+                item["full"], voice, f"ex_{ex_key}_{idx:02d}", need_slow=True
+            )
+            assert bound_text.strip() == item["full"].strip()
+            items_out.append({
+                **item,
+                "audio": f"audio/{norm_fn}",
+                "audioSlow": f"audio/{slow_fn}",
+            })
+        resolved_exercises[ex_key] = {**ex, "items": items_out}
+
+    return jobs, resolved_situations, resolved_roleplays, resolved_exercises
 
 
 async def synthesize_one(sem: asyncio.Semaphore, filename: str, text: str, voice_code: str, rate: str, stats: dict):
@@ -133,9 +211,8 @@ async def synthesize_one(sem: asyncio.Semaphore, filename: str, text: str, voice
                 await asyncio.sleep(0.8 * attempt)
 
 
-async def generate_all_audio():
+async def generate_all_audio(jobs):
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-    jobs = build_tts_jobs()
     stats = {"total": len(jobs), "generated": 0, "skipped": 0, "failed": []}
     print(f"Generating {len(jobs)} France French neural MP3 files into {AUDIO_DIR}...", flush=True)
     t0 = time.time()
@@ -513,13 +590,14 @@ def build_anki_package():
     print(f"Built TSV backup:   {tsv_path} ({len(tsv_rows)} rows)")
 
 
-def build_workbook_data_js():
+def build_workbook_data_js(total_audio_count, resolved_situations, resolved_roleplays, resolved_exercises):
     WORKBOOK_DIR.mkdir(parents=True, exist_ok=True)
     payload = {
         "meta": {
             "session": "Class 1",
             "date": "17/12",
             "totalCards": len(CARDS),
+            "totalAudio": total_audio_count,
             "voices": {"F": "Denise (fr-FR)", "M": "Henri (fr-FR)"},
         },
         "categories": [
@@ -545,31 +623,9 @@ def build_workbook_data_js():
             }
             for n in NUMBERS_0_99
         ],
-        "situations": [
-            {
-                **s,
-                "promptAudio": f"audio/{s['id']}.mp3",
-                "idealAudio": f"audio/{s['ideal_audio_ref']}.mp3",
-                "idealAudioSlow": f"audio/{s['ideal_audio_ref']}_slow.mp3",
-            }
-            for s in SITUATIONAL_DRILLS
-        ],
-        "roleplays": [
-            {
-                **rp,
-                "turns": [
-                    {
-                        **t,
-                        "partnerAudio": f"audio/{t['id']}.mp3",
-                        "partnerAudioSlow": f"audio/{t['id']}_slow.mp3",
-                        "sampleAudio": f"audio/{t['sample_ref']}.mp3",
-                    }
-                    for t in rp["turns"]
-                ],
-            }
-            for rp in ROLEPLAYS
-        ],
-        "exercises": EXERCISES,
+        "situations": resolved_situations,
+        "roleplays": resolved_roleplays,
+        "exercises": resolved_exercises,
         "verbDrills": VERB_DRILLS,
         "mockTest": MOCK_TEST,
     }
@@ -582,9 +638,10 @@ def build_workbook_data_js():
 
 
 def main():
-    asyncio.run(generate_all_audio())
+    jobs, resolved_situations, resolved_roleplays, resolved_exercises = build_audio_plan()
+    asyncio.run(generate_all_audio(jobs))
     build_anki_package()
-    build_workbook_data_js()
+    build_workbook_data_js(len(jobs), resolved_situations, resolved_roleplays, resolved_exercises)
     print("ALL CLASS 1 BUILD STEPS SUCCEEDED!")
 
 

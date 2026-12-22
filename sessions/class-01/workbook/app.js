@@ -13,6 +13,7 @@
   }
 
   const STORAGE_KEY = "french_class01_guided_v2";
+  const THEME_KEY = "french_companion_theme";
   const DEFAULT_STATE = {
     theme: "light",
     defaultSpeed: "normal",
@@ -39,11 +40,12 @@
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return structuredClone(DEFAULT_STATE);
-      const parsed = JSON.parse(raw);
+      const sharedTheme = localStorage.getItem(THEME_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
       return {
         ...structuredClone(DEFAULT_STATE),
         ...parsed,
+        theme: sharedTheme || parsed.theme || DEFAULT_STATE.theme,
         bio: { ...DEFAULT_STATE.bio, ...(parsed.bio || {}) },
       };
     } catch {
@@ -55,6 +57,7 @@
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(THEME_KEY, state.theme);
     } catch {
       // Ignore private-browsing quota issues
     }
@@ -77,7 +80,14 @@
       .trim()
       .toLowerCase()
       .replaceAll("’", "'")
-      .replace(/\s+/g, " ");
+      .replaceAll("œ", "oe")
+      .replace(/[.!?]+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function stripAccents(str) {
+    return normFr(str).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
   // =========================================================================
@@ -188,7 +198,7 @@
     return `
       <div class="accent-bar">
         <span>Insert French accent:</span>
-        ${["é", "è", "ê", "ç", "à", "'"].map((ch) => `<button class="accent-key" data-accent="${ch}" type="button">${ch}</button>`).join("")}
+        ${["é", "è", "ê", "ç", "à", "œ", "'"].map((ch) => `<button class="accent-key" data-accent="${ch}" type="button">${ch}</button>`).join("")}
       </div>
     `;
   }
@@ -431,7 +441,8 @@
           <div class="quiz-row" data-idx="${idx}">
             <div class="quiz-prompt">${idx + 1}. ${esc(item.prompt)}</div>
             <input class="text-input quiz-input" id="ex_${exKey}_${idx}" name="ex_${exKey}_${idx}" type="text" placeholder="Type French answer..." autocomplete="off" />
-            <button class="btn btn-sm btn-soft quiz-audio" data-ref="${item.audio_ref}" type="button" title="Hear complete sentence">▶</button>
+            <button class="btn btn-sm btn-soft quiz-audio" data-src="${esc(item.audio)}" type="button" title="Hear exact sentence (Natural)">▶</button>
+            ${item.audioSlow ? `<button class="btn btn-sm btn-soft quiz-audio" data-src="${esc(item.audioSlow)}" type="button" title="Hear exact sentence (0.75× Slow)">🐢</button>` : ""}
             <div class="quiz-feedback"></div>
           </div>
         `
@@ -450,8 +461,7 @@
 
     container.querySelectorAll(".quiz-audio").forEach((b) => {
       b.addEventListener("click", () => {
-        const ref = cardsById[b.dataset.ref];
-        if (ref) playAudio(ref.audioNormal, b);
+        if (b.dataset.src) playAudio(b.dataset.src, b);
       });
     });
 
@@ -459,13 +469,17 @@
       let okCount = 0;
       container.querySelectorAll(".quiz-row").forEach((row, idx) => {
         const item = ex.items[idx];
-        const val = normFr(row.querySelector("input").value);
+        const raw = row.querySelector("input").value;
+        const val = normFr(raw);
         const ok = item.answer.map(normFr).includes(val);
+        const accentNear = !ok && val.length > 0 && item.answer.map(stripAccents).includes(stripAccents(raw));
         if (ok) okCount += 1;
         row.classList.toggle("is-correct", ok);
         row.classList.toggle("is-wrong", !ok);
         row.querySelector(".quiz-feedback").innerHTML = ok
           ? `<strong style="color:var(--sage);">✓ Correct!</strong> « ${esc(item.full)} » — ${esc(item.explain)}`
+          : accentNear
+          ? `<strong style="color:var(--amber);">⚠ Almost — check the French accent!</strong> Exact spelling: <code>${esc(item.answer[0])}</code> → « ${esc(item.full)} » — ${esc(item.explain)}`
           : `<strong style="color:var(--terracotta);">✗ Expected:</strong> <code>${esc(item.answer[0])}</code> → « ${esc(item.full)} » — ${esc(item.explain)}`;
       });
       scoreBadge.textContent = `Score: ${okCount} / ${ex.items.length}`;
@@ -569,7 +583,10 @@
                         ? `<div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:9px;">
                              <div style="font-size:15.5px; font-weight:700;">« ${esc(t.sample_fr)} »</div>
                              <div class="p-ipa" style="margin-top:2px;">${esc(t.sample_ipa)}</div>
-                             <button class="btn btn-sm btn-soft rp-audio" data-src="${t.sampleAudio}" style="margin-top:6px;" type="button">▶ Reference Model</button>
+                             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+                               <button class="btn btn-sm btn-soft rp-audio" data-src="${t.sampleAudio}" type="button">▶ Reference Model</button>
+                               ${t.sampleAudioSlow ? `<button class="btn btn-sm btn-soft rp-audio" data-src="${t.sampleAudioSlow}" type="button">🐢 Slow</button>` : ""}
+                             </div>
                            </div>`
                         : ""
                     }

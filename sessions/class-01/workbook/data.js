@@ -3,6 +3,7 @@ window.CLASS_01_DATA = {
     "session": "Class 1",
     "date": "17/12",
     "totalCards": 150,
+    "totalAudio": 500,
     "voices": {
       "F": "Denise (fr-FR)",
       "M": "Henri (fr-FR)"
@@ -3396,8 +3397,8 @@ window.CLASS_01_DATA = {
       ],
       "tip": "Look each person in the eyes when clinking glasses ('en regardant dans les yeux')!",
       "promptAudio": "audio/sit_10.mp3",
-      "idealAudio": "audio/c01_147.mp3",
-      "idealAudioSlow": "audio/c01_147_slow.mp3"
+      "idealAudio": "audio/sit_ideal_sit_10.mp3",
+      "idealAudioSlow": "audio/sit_ideal_sit_10_slow.mp3"
     },
     {
       "id": "sit_11",
@@ -3450,19 +3451,21 @@ window.CLASS_01_DATA = {
           "sample_ref": "c01_014",
           "partnerAudio": "audio/rp1_t1.mp3",
           "partnerAudioSlow": "audio/rp1_t1_slow.mp3",
-          "sampleAudio": "audio/c01_014.mp3"
+          "sampleAudio": "audio/rp_sample_rp1_t1.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp1_t1_slow.mp3"
         },
         {
           "id": "rp1_t2",
           "partner_fr": "Je vais très bien, merci ! Qu'est-ce que tu as appris la dernière fois ? Tu peux te présenter ?",
           "partner_en": "I'm doing very well, thanks! What did you learn last time? Can you introduce yourself?",
-          "cue": "Deliver your 3–7 key self-intro sentences (name, nationality, origin, city, age, job, languages).",
-          "sample_fr": "Je m'appelle [Prénom]. Je viens de Chine, mais j'habite à [Ville]. J'ai [âge] ans. Je parle chinois, anglais et un peu français.",
-          "sample_ipa": "/ʒə ma.pɛl … ʒə vjɛ̃ də ʃin mɛ ʒa.bit a … ʒe … ɑ̃/",
+          "cue": "Deliver your 3–7 key self-intro sentences (name, nationality, origin, city, age, job, languages — swap in your own details!).",
+          "sample_fr": "Je m'appelle Alex. Je viens de Chine, mais j'habite à Helsinki. J'ai trente ans. Je parle chinois, anglais et un peu français.",
+          "sample_ipa": "/ʒə ma.pɛl a.lɛks ʒə vjɛ̃ də ʃin mɛ ʒa.bit a ɛl.sɛ̃.ki ʒe tʁɑ̃.t‿ɑ̃/",
           "sample_ref": "c01_033",
           "partnerAudio": "audio/rp1_t2.mp3",
           "partnerAudioSlow": "audio/rp1_t2_slow.mp3",
-          "sampleAudio": "audio/c01_033.mp3"
+          "sampleAudio": "audio/rp_sample_rp1_t2.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp1_t2_slow.mp3"
         },
         {
           "id": "rp1_t3",
@@ -3474,7 +3477,8 @@ window.CLASS_01_DATA = {
           "sample_ref": "c01_097",
           "partnerAudio": "audio/rp1_t3.mp3",
           "partnerAudioSlow": "audio/rp1_t3_slow.mp3",
-          "sampleAudio": "audio/c01_097.mp3"
+          "sampleAudio": "audio/rp_sample_rp1_t3.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp1_t3_slow.mp3"
         },
         {
           "id": "rp1_t4",
@@ -3486,7 +3490,8 @@ window.CLASS_01_DATA = {
           "sample_ref": "c01_128",
           "partnerAudio": "audio/rp1_t4.mp3",
           "partnerAudioSlow": "audio/rp1_t4_slow.mp3",
-          "sampleAudio": "audio/c01_128.mp3"
+          "sampleAudio": "audio/rp_sample_rp1_t4.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp1_t4_slow.mp3"
         }
       ]
     },
@@ -3507,31 +3512,34 @@ window.CLASS_01_DATA = {
           "sample_ref": "c01_025",
           "partnerAudio": "audio/rp2_t1.mp3",
           "partnerAudioSlow": "audio/rp2_t1_slow.mp3",
-          "sampleAudio": "audio/c01_025.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_t1.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_t1_slow.mp3"
         },
         {
           "id": "rp2_t2",
           "partner_fr": "Voilà votre café ! Excusez-moi, vous vous appelez comment ? Vous venez d'où ?",
           "partner_en": "Here is your coffee! Excuse me, what's your name? Where are you from?",
-          "cue": "Say thank you, give your name, and say where you're from.",
-          "sample_fr": "Merci beaucoup ! Je m'appelle [Prénom] et je viens de Chine.",
-          "sample_ipa": "/mɛʁ.si bo.ku ʒə ma.pɛl … e ʒə vjɛ̃ də ʃin/",
+          "cue": "Say thank you, give your name, and say where you're from (swap in your own name!).",
+          "sample_fr": "Merci beaucoup ! Je m'appelle Alex et je viens de Chine.",
+          "sample_ipa": "/mɛʁ.si bo.ku ʒə ma.pɛl a.lɛks e ʒə vjɛ̃ də ʃin/",
           "sample_ref": "c01_037",
           "partnerAudio": "audio/rp2_t2.mp3",
           "partnerAudioSlow": "audio/rp2_t2_slow.mp3",
-          "sampleAudio": "audio/c01_037.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_t2.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_t2_slow.mp3"
         },
         {
           "id": "rp2_t3",
           "partner_fr": "Enchanté ! Moi je m'appelle Lucas, je suis serveur ici et j'étudie à l'université. Vous travaillez où ?",
           "partner_en": "Nice to meet you! I'm Lucas, I'm a waiter here and I study at university. Where do you work?",
           "cue": "Say 'Enchanté !' + pretend you didn't catch the last part (use a survival phrase!) OR answer where you work.",
-          "sample_fr": "Enchanté ! Pardon, plus lentement s'il vous plaît ? Je travaille à [Ville].",
-          "sample_ipa": "/ɑ̃.ʃɑ̃.te paʁ.dɔ̃ ply lɑ̃t.mɑ̃ sil vu plɛ/",
+          "sample_fr": "Enchanté ! Pardon, plus lentement s'il vous plaît ? Je travaille à Helsinki.",
+          "sample_ipa": "/ɑ̃.ʃɑ̃.te paʁ.dɔ̃ ply lɑ̃t.mɑ̃ sil vu plɛ ʒə tʁa.vaj a ɛl.sɛ̃.ki/",
           "sample_ref": "c01_005",
           "partnerAudio": "audio/rp2_t3.mp3",
           "partnerAudioSlow": "audio/rp2_t3_slow.mp3",
-          "sampleAudio": "audio/c01_005.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_t3.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_t3_slow.mp3"
         },
         {
           "id": "rp2_t4",
@@ -3543,7 +3551,8 @@ window.CLASS_01_DATA = {
           "sample_ref": "c01_020",
           "partnerAudio": "audio/rp2_t4.mp3",
           "partnerAudioSlow": "audio/rp2_t4_slow.mp3",
-          "sampleAudio": "audio/c01_020.mp3"
+          "sampleAudio": "audio/rp_sample_rp2_t4.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp2_t4_slow.mp3"
         }
       ]
     },
@@ -3558,13 +3567,14 @@ window.CLASS_01_DATA = {
           "id": "rp3_t1",
           "partner_fr": "Bonjour ! Enchantée, je m'appelle Claire. Je suis banquière ici.",
           "partner_en": "Hello! Nice to meet you, I'm Claire. I'm a banker here.",
-          "cue": "Shake hands (mental note!), say 'Enchanté(e)', and share your name & profession.",
-          "sample_fr": "Bonjour Claire ! Enchanté ! Je m'appelle [Prénom], je suis [métier].",
-          "sample_ipa": "/bɔ̃.ʒuʁ klɛʁ ɑ̃.ʃɑ̃.te ʒə ma.pɛl …/",
+          "cue": "Shake hands (mental note!), say 'Enchanté(e)', and share your name & profession (swap in your own!).",
+          "sample_fr": "Bonjour Claire ! Enchanté ! Je m'appelle Alex, je suis ingénieur.",
+          "sample_ipa": "/bɔ̃.ʒuʁ klɛʁ ɑ̃.ʃɑ̃.te ʒə ma.pɛl a.lɛks ʒə sɥi ɛ̃.ʒe.njœʁ/",
           "sample_ref": "c01_029",
           "partnerAudio": "audio/rp3_t1.mp3",
           "partnerAudioSlow": "audio/rp3_t1_slow.mp3",
-          "sampleAudio": "audio/c01_029.mp3"
+          "sampleAudio": "audio/rp_sample_rp3_t1.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp3_t1_slow.mp3"
         },
         {
           "id": "rp3_t2",
@@ -3576,7 +3586,8 @@ window.CLASS_01_DATA = {
           "sample_ref": "c01_141",
           "partnerAudio": "audio/rp3_t2.mp3",
           "partnerAudioSlow": "audio/rp3_t2_slow.mp3",
-          "sampleAudio": "audio/c01_141.mp3"
+          "sampleAudio": "audio/rp_sample_rp3_t2.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp3_t2_slow.mp3"
         },
         {
           "id": "rp3_t3",
@@ -3588,7 +3599,8 @@ window.CLASS_01_DATA = {
           "sample_ref": "c01_131",
           "partnerAudio": "audio/rp3_t3.mp3",
           "partnerAudioSlow": "audio/rp3_t3_slow.mp3",
-          "sampleAudio": "audio/c01_131.mp3"
+          "sampleAudio": "audio/rp_sample_rp3_t3.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp3_t3_slow.mp3"
         },
         {
           "id": "rp3_t4",
@@ -3600,7 +3612,8 @@ window.CLASS_01_DATA = {
           "sample_ref": "c01_023",
           "partnerAudio": "audio/rp3_t4.mp3",
           "partnerAudioSlow": "audio/rp3_t4_slow.mp3",
-          "sampleAudio": "audio/c01_023.mp3"
+          "sampleAudio": "audio/rp_sample_rp3_t4.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp3_t4_slow.mp3"
         }
       ]
     },
@@ -3621,7 +3634,8 @@ window.CLASS_01_DATA = {
           "sample_ref": "c01_017",
           "partnerAudio": "audio/rp4_t1.mp3",
           "partnerAudioSlow": "audio/rp4_t1_slow.mp3",
-          "sampleAudio": "audio/c01_017.mp3"
+          "sampleAudio": "audio/rp_sample_rp4_t1.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp4_t1_slow.mp3"
         },
         {
           "id": "rp4_t2",
@@ -3633,7 +3647,8 @@ window.CLASS_01_DATA = {
           "sample_ref": "c01_147",
           "partnerAudio": "audio/rp4_t2.mp3",
           "partnerAudioSlow": "audio/rp4_t2_slow.mp3",
-          "sampleAudio": "audio/c01_147.mp3"
+          "sampleAudio": "audio/rp_sample_rp4_t2.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp4_t2_slow.mp3"
         },
         {
           "id": "rp4_t3",
@@ -3645,7 +3660,8 @@ window.CLASS_01_DATA = {
           "sample_ref": "c01_149",
           "partnerAudio": "audio/rp4_t3.mp3",
           "partnerAudioSlow": "audio/rp4_t3_slow.mp3",
-          "sampleAudio": "audio/c01_149.mp3"
+          "sampleAudio": "audio/rp_sample_rp4_t3.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp4_t3_slow.mp3"
         },
         {
           "id": "rp4_t4",
@@ -3657,7 +3673,8 @@ window.CLASS_01_DATA = {
           "sample_ref": "c01_150",
           "partnerAudio": "audio/rp4_t4.mp3",
           "partnerAudioSlow": "audio/rp4_t4_slow.mp3",
-          "sampleAudio": "audio/c01_150.mp3"
+          "sampleAudio": "audio/rp_sample_rp4_t4.mp3",
+          "sampleAudioSlow": "audio/rp_sample_rp4_t4_slow.mp3"
         }
       ]
     }
@@ -3674,7 +3691,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Je suis banquier.",
           "explain": "Profession → être (je suis).",
-          "audio_ref": "c01_064"
+          "audio_ref": "c01_064",
+          "audio": "audio/c01_064.mp3",
+          "audioSlow": "audio/c01_064_slow.mp3"
         },
         {
           "prompt": "Elle ____ vingt ans.",
@@ -3683,7 +3702,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Elle a vingt ans.",
           "explain": "Age → avoir (elle a).",
-          "audio_ref": "c01_112"
+          "audio_ref": "c01_112",
+          "audio": "audio/c01_112.mp3",
+          "audioSlow": "audio/c01_112_slow.mp3"
         },
         {
           "prompt": "Nous ____ français.",
@@ -3692,7 +3713,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Nous sommes français.",
           "explain": "Nationality → être (nous sommes).",
-          "audio_ref": "c01_107"
+          "audio_ref": "c01_107",
+          "audio": "audio/c01_107.mp3",
+          "audioSlow": "audio/c01_107_slow.mp3"
         },
         {
           "prompt": "Nous ____ quarante ans.",
@@ -3701,7 +3724,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Nous avons quarante ans.",
           "explain": "Age → avoir (nous avons).",
-          "audio_ref": "c01_080"
+          "audio_ref": "c01_080",
+          "audio": "audio/c01_080.mp3",
+          "audioSlow": "audio/c01_080_slow.mp3"
         },
         {
           "prompt": "Tu ____ italienne.",
@@ -3710,7 +3735,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Tu es italienne.",
           "explain": "Nationality → être (tu es).",
-          "audio_ref": "c01_057"
+          "audio_ref": "c01_057",
+          "audio": "audio/ex_part4_ex1_05.mp3",
+          "audioSlow": "audio/ex_part4_ex1_05_slow.mp3"
         },
         {
           "prompt": "Ils ____ étudiants.",
@@ -3719,7 +3746,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Ils sont étudiants.",
           "explain": "Status/profession → être (ils sont).",
-          "audio_ref": "c01_116"
+          "audio_ref": "c01_116",
+          "audio": "audio/ex_part4_ex1_06.mp3",
+          "audioSlow": "audio/ex_part4_ex1_06_slow.mp3"
         }
       ]
     },
@@ -3734,7 +3763,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Je parle anglais.",
           "explain": "je + -e → parle.",
-          "audio_ref": "c01_117"
+          "audio_ref": "c01_117",
+          "audio": "audio/ex_part4_ex2_01.mp3",
+          "audioSlow": "audio/ex_part4_ex2_01_slow.mp3"
         },
         {
           "prompt": "Elle ____ (travailler) à Londres.",
@@ -3743,7 +3774,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Elle travaille à Londres.",
           "explain": "elle + -e → travaille.",
-          "audio_ref": "c01_123"
+          "audio_ref": "c01_123",
+          "audio": "audio/c01_123.mp3",
+          "audioSlow": "audio/c01_123_slow.mp3"
         },
         {
           "prompt": "Nous ____ (aimer) le café.",
@@ -3752,7 +3785,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Nous aimons le café.",
           "explain": "nous + -ons → aimons.",
-          "audio_ref": "c01_127"
+          "audio_ref": "c01_127",
+          "audio": "audio/c01_127.mp3",
+          "audioSlow": "audio/c01_127_slow.mp3"
         },
         {
           "prompt": "Vous ____ (étudier) le français.",
@@ -3761,7 +3796,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Vous étudiez le français.",
           "explain": "vous + -ez → étudiez.",
-          "audio_ref": "c01_125"
+          "audio_ref": "c01_125",
+          "audio": "audio/c01_125.mp3",
+          "audioSlow": "audio/c01_125_slow.mp3"
         },
         {
           "prompt": "Ils ____ (parler) espagnol.",
@@ -3770,7 +3807,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Ils parlent espagnol.",
           "explain": "ils + -ent → parlent (silent -ent!).",
-          "audio_ref": "c01_122"
+          "audio_ref": "c01_122",
+          "audio": "audio/c01_122.mp3",
+          "audioSlow": "audio/c01_122_slow.mp3"
         }
       ]
     },
@@ -3786,7 +3825,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Je ne parle pas allemand.",
           "explain": "Wrap 'parle' with ne ... pas.",
-          "audio_ref": "c01_131"
+          "audio_ref": "c01_131",
+          "audio": "audio/c01_131.mp3",
+          "audioSlow": "audio/c01_131_slow.mp3"
         },
         {
           "prompt": "Elle habite à Marseille. →",
@@ -3796,7 +3837,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Elle n'habite pas à Marseille.",
           "explain": "Mute h in 'habite' → elide 'ne' to 'n''!",
-          "audio_ref": "c01_133"
+          "audio_ref": "c01_133",
+          "audio": "audio/c01_133.mp3",
+          "audioSlow": "audio/c01_133_slow.mp3"
         },
         {
           "prompt": "Nous sommes français. →",
@@ -3806,7 +3849,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Nous ne sommes pas français.",
           "explain": "Wrap 'sommes' with ne ... pas.",
-          "audio_ref": "c01_134"
+          "audio_ref": "c01_134",
+          "audio": "audio/c01_134.mp3",
+          "audioSlow": "audio/c01_134_slow.mp3"
         }
       ]
     },
@@ -3821,7 +3866,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Elle est tunisienne.",
           "explain": "-ien → -ienne (doubles n, audible ending).",
-          "audio_ref": "c01_053"
+          "audio_ref": "c01_053",
+          "audio": "audio/ex_expanded_gaps_01.mp3",
+          "audioSlow": "audio/ex_expanded_gaps_01_slow.mp3"
         },
         {
           "prompt": "Il est banquier → Elle est ____.",
@@ -3830,7 +3877,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Elle est banquière.",
           "explain": "-ier → -ière (accent grave on è).",
-          "audio_ref": "c01_065"
+          "audio_ref": "c01_065",
+          "audio": "audio/ex_expanded_gaps_02.mp3",
+          "audioSlow": "audio/ex_expanded_gaps_02_slow.mp3"
         },
         {
           "prompt": "Il est serveur → Elle est ____.",
@@ -3839,7 +3888,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Elle est serveuse.",
           "explain": "-eur → -euse.",
-          "audio_ref": "c01_067"
+          "audio_ref": "c01_067",
+          "audio": "audio/ex_expanded_gaps_03.mp3",
+          "audioSlow": "audio/ex_expanded_gaps_03_slow.mp3"
         },
         {
           "prompt": "Il est médecin → Elle est ____.",
@@ -3848,7 +3899,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Elle est médecin.",
           "explain": "Invariable! Stays 'médecin'.",
-          "audio_ref": "c01_068"
+          "audio_ref": "c01_068",
+          "audio": "audio/ex_expanded_gaps_04.mp3",
+          "audioSlow": "audio/ex_expanded_gaps_04_slow.mp3"
         },
         {
           "prompt": "Je viens ____ Liban. (de / du / d' / des)",
@@ -3857,7 +3910,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Je viens du Liban.",
           "explain": "Masculine country (le Liban) → du.",
-          "audio_ref": "c01_041"
+          "audio_ref": "c01_041",
+          "audio": "audio/c01_041.mp3",
+          "audioSlow": "audio/c01_041_slow.mp3"
         },
         {
           "prompt": "Je viens ____ Italie. (de / du / d' / des)",
@@ -3867,7 +3922,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Je viens d'Italie.",
           "explain": "Country starting with vowel → d'.",
-          "audio_ref": "c01_042"
+          "audio_ref": "c01_042",
+          "audio": "audio/ex_expanded_gaps_06.mp3",
+          "audioSlow": "audio/ex_expanded_gaps_06_slow.mp3"
         },
         {
           "prompt": "Je viens ____ États-Unis. (de / du / d' / des)",
@@ -3876,7 +3933,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Je viens des États-Unis.",
           "explain": "Plural country (les États-Unis) → des.",
-          "audio_ref": "c01_045"
+          "audio_ref": "c01_045",
+          "audio": "audio/c01_045.mp3",
+          "audioSlow": "audio/c01_045_slow.mp3"
         },
         {
           "prompt": "Nous ____ (voyager) souvent en Europe.",
@@ -3885,7 +3944,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Nous voyageons souvent en Europe.",
           "explain": "-ger verbs keep 'e' before '-ons' to preserve soft 'g'!",
-          "audio_ref": "c01_129"
+          "audio_ref": "c01_129",
+          "audio": "audio/c01_129.mp3",
+          "audioSlow": "audio/c01_129_slow.mp3"
         },
         {
           "prompt": "J'ai 30 ans → Negate: ____ trente ans.",
@@ -3895,7 +3956,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Je n'ai pas trente ans.",
           "explain": "J' returns to 'Je' before 'n'ai pas'!",
-          "audio_ref": "c01_135"
+          "audio_ref": "c01_135",
+          "audio": "audio/ex_expanded_gaps_09.mp3",
+          "audioSlow": "audio/ex_expanded_gaps_09_slow.mp3"
         },
         {
           "prompt": "Ils ____ (avoir) vingt ans.",
@@ -3904,7 +3967,9 @@ window.CLASS_01_DATA = {
           ],
           "full": "Ils ont vingt ans.",
           "explain": "Age → avoir: ils ont ([z] liaison, NOT ils sont!).",
-          "audio_ref": "c01_116"
+          "audio_ref": "c01_116",
+          "audio": "audio/ex_expanded_gaps_10.mp3",
+          "audioSlow": "audio/ex_expanded_gaps_10_slow.mp3"
         }
       ]
     }
