@@ -13,3 +13,17 @@ memory/
 .claude/
 .grok/
 work/
+
+# Secrets & build staging
+.env
+**/.env
+_site/
+
+# Media Track local environments, databases & copyrighted episode data
+media-track/.venv/
+media-track/episodes/
+media-track/data/*.sqlite
+media-track/data/*.sqlite-*
+media-track/data/*.tsv
+media-track/data/cache/
+media-track/.pytest_cache/

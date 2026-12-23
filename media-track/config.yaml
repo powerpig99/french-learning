@@ -1,0 +1,90 @@
+asr:
+  backend: "mlx_local"            # "mlx_local" | "colab_cli"
+  model: "large-v3-turbo"         # "large-v3" | "large-v3-turbo"
+  language: "fr"
+  chunk_minutes: 10
+  start_offset_sec: 0.0           # Skip intro themes if desired
+  align_wav2vec2: false           # false = use mlx-whisper word timestamps; true = refine via Wav2Vec2 CPU
+  diarize: false                  # false (default v1) | true | "auto" (runs only if HF_TOKEN + pyannote available)
+
+  mlx_local:
+    hf_repo: "mlx-community/whisper-large-v3-turbo"
+    align_device: "cpu"
+    diarize_device: "mps"         # Automatically falls back to "cpu" on MPS op gaps
+
+  colab_cli:
+    session_name: "fr-asr-batch"
+    gpu: "L4"                     # "T4" (budget) | "L4" (fast season batch)
+    compute_type: "float16"
+    exec_timeout_sec: 1800        # Overrides colab exec's 30.0s default
+    cache_models_on_drive: true
+    drive_cache_dir: "/content/drive/MyDrive/.cache/hf"
+    drive_env_path: "/content/drive/MyDrive/.secrets/french_media.env"
+
+llm:
+  backend: "agent_handoff"        # "agent_handoff" (subscription, zero API) | "mlx_local" | "colab_cli"
+  batch_size_diff: 30             # Mismatched lines per adjudication batch
+  batch_size_mwe: 40              # Candidate lines per MWE/chunk extraction batch
+
+  mlx_local:
+    model: "mlx-community/Mistral-Small-24B-Instruct-2501-4bit"
+    max_tokens: 4096
+    temperature: 0.1
+
+  colab_cli:
+    session_name: "fr-llm-batch"
+    gpu: "L4"
+    exec_timeout_sec: 1800
+    model: "Qwen/Qwen2.5-14B-Instruct"
+
+nlp:
+  spacy_model: "fr_dep_news_trf"
+  mode: "bridge_a1_a2"            # "bridge_a1_a2" | "strict_i_plus_1"
+  srt_clean_match_threshold: 0.92
+  srt_drift_sync_threshold_ms: 250
+  min_words: 3
+  max_words: 18
+  min_duration_sec: 1.2
+  max_duration_sec: 7.5
+  scope_ep_count_full_episode: true
+
+  bridge_a1_a2:
+    max_unknown_lemmas: 2
+    min_freqlemfilms2_for_i2: 5.0
+    min_freqlemfilms2_for_i1: 1.0
+    cards_per_chunk_cap: null     # null = unlimited, content-driven across the whole episode
+
+  strict_i_plus_1:
+    max_unknown_lemmas: 1
+    min_freqlemfilms2: 1.0
+    cards_per_chunk_cap: null     # null = unlimited, content-driven across the whole episode
+
+media:
+  clip_pad_before_sec: 0.15       # Clamped against neighboring speech segment boundaries
+  clip_pad_after_sec: 0.20        # Clamped against neighboring speech segment boundaries
+  min_neighbor_guard_sec: 0.03
+  fade_ms: 25
+  audio_bitrate: "128k"
+  screenshot_width_px: 640
+  webp_quality: 75
+  condensed_merge_gap_ms: 400
+  condensed_pad_ms: 150
+  slow_tts:
+    enabled: true                 # Reuses repo's proven edge-tts setup
+    mode: "spoken_reduction"      # "spoken_reduction" | "all" | "off"
+    voice_f: "fr-FR-DeniseNeural"
+    voice_m: "fr-FR-HenriNeural"
+    default_voice: "F"
+    slow_rate: "-25%"
+
+anki:
+  ankiconnect_url: "http://127.0.0.1:8765"
+  deck_name: "French::MediaImmersion"
+  tutoring_deck_query: 'deck:"French Tutoring::*"'
+  note_type: "FrenchMedia_iPlus1"
+  mature_interval_days: 21
+  auto_launch_anki: true          # Auto-launch Anki Desktop in background on macOS when closed
+  auto_launch_wait_sec: 15        # Seconds to wait for AnkiConnect after background launch
+  auto_sync_ankiweb: true         # Trigger AnkiWeb sync after adding new cards (if signed in)
+  genanki_model_id: 1847292001    # Disjoint from Class 1 (1847291041) & Class 2 (1847291042)
+  genanki_deck_id: 2048918001     # Disjoint from Class 1 (2048917315) & Class 2 (2048917316)

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ episode_id }} — Local Episode Workbook Hub</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>" />
+  <link rel="stylesheet" href="reader.css" />
+</head>
+<body>
+  <div class="tricolor-bar"></div>
+  <div class="wrap">
+    <nav class="topbar">
+      <span class="brand">🎬 {{ episode_id }} — Local Episode Workbook</span>
+      <button id="btnTheme" class="pill-btn" type="button">🌙 Dark</button>
+    </nav>
+
+    <header>
+      <div class="chapter-eyebrow" style="color:var(--terracotta);">Local Private Media Track · Real Native Clips &amp; Stills</div>
+      <h1 class="chapter-title" style="font-size:34px;">{{ episode_id }}</h1>
+      <p class="chapter-lead">
+        Select a 10-minute chunk below to open its full guided Episode Workbook: curated vocabulary deep-dive, spoken grammar patterns, cultural footnotes, listening recall trainer, and interactive native-audio transcript.
+      </p>
+    </header>
+
+    {% if condensed_audio %}
+    <section class="panel condensed-bar">
+      <div>
+        <strong>Full Episode Condensed Dialogue Track</strong>
+        <div style="font-size: 12.5px; color: var(--ink-muted);">Silence &amp; music trimmed for passive listening review</div>
+      </div>
+      <audio controls preload="none" src="{{ condensed_audio }}"></audio>
+    </section>
+    {% endif %}
+
+    <section>
+      <h2 class="section-heading">
+        <span>Episode Chunks</span>
+        <span class="badge badge-soft">{{ chunks|length }} ready</span>
+      </h2>
+      <div class="line-list">
+        {% for ch in chunks %}
+        <article class="line-card is-card">
+          <div class="line-header">
+            <span class="line-meta">
+              <span class="badge badge-accent">Chunk {{ "%02d"|format(ch.chunk_idx) }}</span>
+              <span class="badge badge-sage">{{ ch.card_count }} Anki Targets</span>
+            </span>
+          </div>
+          <div class="line-verbatim" style="font-size: 21px;">{{ ch.scene_title }}</div>
+          <p style="margin: 6px 0 14px; font-size: 14.5px; color: var(--ink-muted);">{{ ch.scene_summary }}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a class="btn btn-primary" href="{{ ch.html_file }}">Open Guided Episode Workbook →</a>
+            <a class="btn" href="{{ ch.md_file }}">📄 Markdown Guide</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+  <script src="reader.js"></script>
+</body>
+</html>

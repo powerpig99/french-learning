@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ episode_id }}{% if not is_whole_episode %} · Chunk {{ "%02d"|format(chunk_idx) }}{% endif %} — {{ scene_title }}</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>" />
+  <link rel="stylesheet" href="reader.css" />
+</head>
+<body data-storage-key="fr_media_reader_{{ episode_id }}_{% if is_whole_episode %}ep{% else %}c{{ '%02d'|format(chunk_idx) }}{% endif %}">
+  <div class="tricolor-bar"></div>
+
+  <div class="mobile-bar">
+    <button id="btnMobileMenu" class="btn" type="button">☰ Chapters</button>
+    <strong style="font-family:var(--font-display); font-size:15px;">{{ episode_id }}{% if not is_whole_episode %} · C{{ "%02d"|format(chunk_idx) }}{% endif %}</strong>
+    <button id="btnMobileTheme" class="btn" type="button">🌙</button>
+  </div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Episode Workbook Navigation">
+      <div class="sb-brand">
+        {% if not is_whole_episode %}
+        <a class="sb-back-link" href="index.html">← Episode Hub</a>
+        {% endif %}
+        <div class="sb-eyebrow">{% if is_whole_episode %}Full Episode{% else %}Chunk {{ "%02d"|format(chunk_idx) }}{% endif %}{% if chunk_span %} · {{ chunk_span }}{% endif %}</div>
+        <h1 class="sb-title">{{ scene_title }}</h1>
+        <div class="sb-progress-wrap">
+          <div class="sb-progress-meta">
+            <span>Local Progress</span>
+            <span id="sbProgressText">0 / {{ approved_count }} targets</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sbProgressBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-group-label">Start Here</div>
+      <nav class="sb-nav">
+        <button class="sb-link active" data-view="brief" type="button">
+          <span class="sb-num">★</span>
+          <span class="sb-label">{% if is_whole_episode %}Episode Brief &amp; Act Map{% else %}Scene Brief &amp; Study Flow{% endif %}</span>
+        </button>
+      </nav>
+
+      <div class="sb-group-label" style="margin-top:8px;">{% if is_whole_episode %}Episode Path (In Order){% else %}Chunk {{ "%02d"|format(chunk_idx) }} Path (In Order){% endif %}</div>
+      <nav class="sb-nav">
+        <button class="sb-link" data-view="vocab" type="button">
+          <span class="sb-num">1</span>
+          <span class="sb-label">New Words &amp; Expressions ({{ approved_count }})</span>
+        </button>
+        <button class="sb-link" data-view="grammar" type="button">
+          <span class="sb-num">2</span>
+          <span class="sb-label">Spoken Grammar &amp; Patterns ({{ grammar_notes|length }})</span>
+        </button>
+        <button class="sb-link" data-view="notes" type="button">
+          <span class="sb-num">3</span>
+          <span class="sb-label">Slang &amp; Cultural Notes ({{ footnotes|length }})</span>
+        </button>
+        <button class="sb-link" data-view="recall" type="button">
+          <span class="sb-num">4</span>
+          <span class="sb-label">Listening &amp; Meaning Recall</span>
+        </button>
+      </nav>
+
+      <div class="sb-group-label" style="margin-top:8px;">Full Episode Reference</div>
+      <nav class="sb-nav">
+        <button class="sb-link" data-view="transcript" type="button">
+          <span class="sb-num">⌕</span>
+          <span class="sb-label">Interactive Transcript ({{ lines|length }})</span>
+        </button>
+      </nav>
+
+      <div class="sb-footer">
+        <a class="sb-util-btn" href="{{ md_file }}" target="_blank">📄 MD Guide</a>
+        <button id="btnTheme" class="sb-util-btn" type="button">🌙 Dark</button>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <div class="chapter">
+
+        <!-- ==================== VIEW: BRIEF ==================== -->
+        <section class="view-panel active" data-view="brief">
+          <div class="chapter-eyebrow">Local Episode Workbook · {{ episode_id }} · {{ learner_mode }}</div>
+          <h2 class="chapter-title">{{ scene_title }}</h2>
+          <p class="chapter-lead">{{ scene_summary }}</p>
+
+          <div class="stats-row">
+            <span><strong>{{ approved_count }}</strong> Curated Anki Targets</span>
+            <span><strong>{{ grammar_notes|length }}</strong> Spoken Grammar Patterns</span>
+            <span><strong>{{ reduction_count }}</strong> Spoken Reductions Flagged</span>
+            <span><strong>{{ lines|length }}</strong> Native Audio Lines</span>
+            {% if acts|length > 1 %}
+            <span><strong>{{ acts|length }}</strong> Acts</span>
+            {% endif %}
+          </div>
+
+          {% if condensed_audio %}
+          <div class="panel condensed-bar">
+            <div>
+              <strong>Episode Condensed Dialogue Track</strong>
+              <div style="font-size:12.5px; color:var(--ink-muted);">Silence &amp; music trimmed — replay during walks or commute</div>
+            </div>
+            <audio controls preload="none" src="{{ condensed_audio }}"></audio>
+          </div>
+          {% endif %}
+
+          <div class="panel">
+            <h3 style="margin:0 0 6px; font-family:var(--font-display); font-size:19px;">Recommended 4-Step Immersion Routine</h3>
+            <div class="study-steps">
+              <div class="study-step">
+                <div class="study-step-num">Step 1 · Preview</div>
+                <h4>Preview Key Targets</h4>
+                <p>Walk through the {{ approved_count }} curated expressions (all at once or act-by-act) with native + 0.75× slow audio and full English translations.</p>
+              </div>
+              <div class="study-step">
+                <div class="study-step-num">Step 2 · Decode</div>
+                <h4>Grammar &amp; Slang</h4>
+                <p>Scan the recurring spoken patterns (<em>ne</em>-drop, contractions, register shifts) and one-line cultural footnotes.</p>
+              </div>
+              <div class="study-step">
+                <div class="study-step-num">Step 3 · Immerse</div>
+                <h4>Watch in French</h4>
+                <p>Watch {% if is_whole_episode %}the full episode{% else %}Chunk {{ "%02d"|format(chunk_idx) }}{% endif %} in French with French subtitles — enjoy the high comprehension!</p>
+              </div>
+              <div class="study-step">
+                <div class="study-step-num">Step 4 · Lock In</div>
+                <h4>Recall &amp; Anki FSRS</h4>
+                <p>Run the Listening Recall drill here (with full English reveals), then let Anki's daily FSRS schedule cement retention.</p>
+              </div>
+            </div>
+          </div>
+
+          {% if is_whole_episode and acts|length > 1 %}
+          <div class="panel">
+            <h3 style="margin:0 0 4px; font-family:var(--font-display); font-size:19px;">Act-by-Act Episode Map</h3>
+            <p style="margin:0 0 14px; font-size:13.5px; color:var(--ink-muted);">
+              Study the entire episode straight through or jump straight into any act's vocabulary and transcript.
+            </p>
+            <div class="act-grid">
+              {% for act in acts %}
+              <div class="act-card">
+                <div class="line-header" style="margin-bottom:4px;">
+                  <span class="line-meta">
+                    <span class="badge badge-accent">Act {{ "%02d"|format(act.chunk_idx) }}</span>
+                    <span>{{ act.span }}</span>
+                  </span>
+                  <span class="badge badge-sage">{{ act.card_count }} targets · {{ act.line_count }} lines</span>
+                </div>
+                <div class="act-card-title">{{ act.title }}</div>
+                {% if act.summary %}
+                <p class="act-card-summary">{{ act.summary }}</p>
+                {% endif %}
+                <div class="act-card-actions">
+                  <button class="btn" type="button" data-jump-view="vocab" data-jump-act="{{ act.chunk_idx }}" style="padding:5px 10px; font-size:12px;">Vocab ({{ act.card_count }}) →</button>
+                  <button class="btn" type="button" data-jump-view="recall" data-jump-act="{{ act.chunk_idx }}" style="padding:5px 10px; font-size:12px;">Recall →</button>
+                  <button class="btn" type="button" data-jump-view="transcript" data-jump-act="{{ act.chunk_idx }}" style="padding:5px 10px; font-size:12px;">Transcript →</button>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="chapter-footer">
+            {% if not is_whole_episode %}
+            <a class="btn" href="index.html">← Episode Hub</a>
+            {% else %}
+            <span></span>
+            {% endif %}
+            <button class="btn btn-primary" type="button" data-jump-view="vocab" data-mark-done="brief">
+              Start Chapter 1: New Words &amp; Expressions →
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: VOCAB ==================== -->
+        <section class="view-panel" data-view="vocab">
+          <div class="chapter-eyebrow">Chapter 1 · Curated Targets ({{ approved_count }})</div>
+          <h2 class="chapter-title">New Words &amp; Expressions</h2>
+          <p class="chapter-lead">
+            Content-driven vocabulary, idioms, and spoken chunks extracted from {% if is_whole_episode %}the full episode{% else %}Chunk {{ "%02d"|format(chunk_idx) }}{% endif %}. Play the real actor audio first, shadow aloud, then check the full English translation, Standard French, and phonetic cue.
+          </p>
+
+          {% if acts|length > 1 %}
+          <div class="act-filter-bar" data-act-scope="vocab">
+            <button class="pill-btn active" type="button" data-act-filter="all">All Acts ({{ approved_count }})</button>
+            {% for act in acts %}
+            <button class="pill-btn" type="button" data-act-filter="{{ act.chunk_idx }}">Act {{ act.chunk_idx }} ({{ act.card_count }})</button>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="controls-bar">
+            <input id="vocabSearch" class="search-input" type="search" placeholder="Search French words, idioms, or English translations…" />
+          </div>
+
+          <div class="vocab-list">
+            {% for item in cards %}
+            <article class="vocab-card" data-card-id="{{ item.card.card_id }}" data-act="{{ item.card.chunk_idx }}">
+              <div class="line-header">
+                <span class="line-meta">
+                  <span class="badge badge-accent">#{{ "%02d"|format(item.num) }}</span>
+                  {% if acts|length > 1 %}
+                  <span class="badge badge-soft">Act {{ item.card.chunk_idx }}</span>
+                  {% endif %}
+                  <span>{{ item.timestamp }}</span>
+                  {% if item.card.is_mwe %}
+                  <span class="badge badge-sage">MWE / Chunk</span>
+                  {% else %}
+                  <span class="badge badge-soft">{{ item.card.target_pos }}</span>
+                  {% endif %}
+                  {% if item.card.has_spoken_reduction %}
+                  <span class="badge badge-terracotta">Spoken Reduction</span>
+                  {% endif %}
+                </span>
+                <span class="line-actions">
+                  {% if item.native_audio %}
+                  <button class="play-btn" type="button" data-audio="{{ item.native_audio }}">▶ Native</button>
+                  {% endif %}
+                  {% if item.slow_audio %}
+                  <button class="play-btn" type="button" data-audio="{{ item.slow_audio }}">🐢 0.75× Slow</button>
+                  {% endif %}
+                  <button class="btn btn-study-toggle" type="button" style="padding:4px 10px; font-size:12px;">Mark Studied</button>
+                </span>
+              </div>
+
+              <div class="vocab-grid">
+                <div>
+                  <div class="target-title">{{ item.card.target_display or item.card.target_lemma }}</div>
+                  <div class="target-gloss">{{ item.card.gloss }}</div>
+                  <div class="line-verbatim" style="margin-top:8px;">
+                    {{ (item.card.sentence_verbatim_html or item.card.sentence_verbatim) | safe }}
+                  </div>
+                  {% if item.card.sentence_standard and item.card.sentence_standard != item.card.sentence_verbatim %}
+                  <div class="line-standard">
+                    <strong>Standard FR:</strong> {{ item.card.sentence_standard }}
+                  </div>
+                  {% endif %}
+                  {% if item.card.sentence_translation %}
+                  <div class="sentence-translation">
+                    <strong>English:</strong> {{ item.card.sentence_translation }}
+                  </div>
+                  {% endif %}
+                  {% if item.card.phonetic_note %}
+                  <div class="phonetic-cue">🗣 {{ item.card.phonetic_note }}</div>
+                  {% endif %}
+                </div>
+                {% if item.screenshot %}
+                <img class="card-thumb" src="{{ item.screenshot }}" alt="Scene frame at {{ item.timestamp }}" loading="lazy" />
+                {% endif %}
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+
+          <div class="chapter-footer">
+            <button class="btn" type="button" data-jump-view="brief">← Episode Brief</button>
+            <button class="btn btn-primary" type="button" data-jump-view="grammar" data-mark-done="vocab">
+              Next: Chapter 2 — Spoken Grammar &amp; Patterns →
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: GRAMMAR ==================== -->
+        <section class="view-panel" data-view="grammar">
+          <div class="chapter-eyebrow">Chapter 2 · How Native French Actually Sounds</div>
+          <h2 class="chapter-title">Spoken Grammar &amp; Patterns</h2>
+          <p class="chapter-lead">
+            The recurring spoken contractions, omissions, and register shifts driving real dialogue across {% if is_whole_episode %}this episode{% else %}this chunk{% endif %}.
+          </p>
+
+          <div style="margin-top:18px;">
+            {% for note in grammar_notes %}
+            <article class="note-card">
+              <h3>{{ loop.index }}. {{ note.title }}</h3>
+              <p>{{ note.explanation }}</p>
+              {% if note.example_verbatim %}
+              <div class="compare-box">
+                <div><strong>Spoken:</strong> {{ note.example_verbatim }}</div>
+                {% if note.example_standard and note.example_standard != note.example_verbatim %}
+                <div><strong>Standard FR:</strong> {{ note.example_standard }}</div>
+                {% endif %}
+              </div>
+              {% endif %}
+            </article>
+            {% endfor %}
+          </div>
+
+          <div class="chapter-footer">
+            <button class="btn" type="button" data-jump-view="vocab">← New Words</button>
+            <button class="btn btn-primary" type="button" data-jump-view="notes" data-mark-done="grammar">
+              Next: Chapter 3 — Slang &amp; Cultural Notes →
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: NOTES / FOOTNOTES ==================== -->
+        <section class="view-panel" data-view="notes">
+          <div class="chapter-eyebrow">Chapter 3 · Context &amp; Street Register</div>
+          <h2 class="chapter-title">Slang, Idioms &amp; Cultural Notes</h2>
+          <p class="chapter-lead">
+            Colorful one-off expressions and French cultural references from {% if is_whole_episode %}the episode{% else %}Chunk {{ "%02d"|format(chunk_idx) }}{% endif %} — kept here for effortless comprehension without cluttering your Anki deck.
+          </p>
+
+          <div style="margin-top:18px;">
+            {% if footnotes %}
+              {% for fn in footnotes %}
+              <article class="footnote-card">
+                <div class="line-header">
+                  <span class="line-meta">
+                    <strong style="font-family:var(--font-sans); font-size:15px; color:var(--ink);">{{ fn.expression }}</strong>
+                    {% if acts|length > 1 and fn.chunk_idx %}
+                    <span class="badge badge-soft">Act {{ fn.chunk_idx }}</span>
+                    {% endif %}
+                    {% if fn.timestamp %}<span>{{ fn.timestamp }}</span>{% endif %}
+                  </span>
+                  {% if fn.native_audio %}
+                  <button class="play-btn" type="button" data-audio="{{ fn.native_audio }}">▶ Hear in Scene</button>
+                  {% endif %}
+                </div>
+                <div class="target-gloss">{{ fn.meaning }}</div>
+                {% if fn.line_verbatim %}
+                <div class="line-standard" style="margin-top:8px;">
+                  <strong>Scene line:</strong> {{ fn.line_verbatim }}
+                  {% if fn.line_standard %} → <em>{{ fn.line_standard }}</em>{% endif %}
+                </div>
+                {% endif %}
+              </article>
+              {% endfor %}
+            {% else %}
+              <div class="panel">No guide-only footnotes for this scope.</div>
+            {% endif %}
+          </div>
+
+          <div class="chapter-footer">
+            <button class="btn" type="button" data-jump-view="grammar">← Spoken Grammar</button>
+            <button class="btn btn-primary" type="button" data-jump-view="recall" data-mark-done="notes">
+              Next: Chapter 4 — Listening &amp; Meaning Recall →
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: RECALL ==================== -->
+        <section class="view-panel" data-view="recall">
+          <div class="chapter-eyebrow">Chapter 4 · Active Ear Check</div>
+          <h2 class="chapter-title">Listening &amp; Meaning Recall</h2>
+          <p class="chapter-lead">
+            Test your ear on all {{ approved_count }} curated lines using the real native clips — then reveal the verbatim French, full English translation, and target gloss.
+          </p>
+
+          {% if acts|length > 1 %}
+          <div class="act-filter-bar" data-act-scope="recall">
+            <button class="pill-btn active" type="button" data-act-filter="all">All Acts ({{ approved_count }})</button>
+            {% for act in acts %}
+            <button class="pill-btn" type="button" data-act-filter="{{ act.chunk_idx }}">Act {{ act.chunk_idx }} ({{ act.card_count }})</button>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div id="recallTrainerRoot" class="recall-box"></div>
+          <script id="recallCardsData" type="application/json">{{ cards_json | safe }}</script>
+
+          <div class="chapter-footer">
+            <button class="btn" type="button" data-jump-view="notes">← Cultural Notes</button>
+            <button class="btn btn-primary" type="button" data-jump-view="transcript" data-mark-done="recall">
+              Open Full Interactive Transcript ({{ lines|length }} lines) →
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: TRANSCRIPT ==================== -->
+        <section class="view-panel" data-view="transcript">
+          <div class="chapter-eyebrow">Reference · Click-to-Play Scene Reader</div>
+          <h2 class="chapter-title">Interactive Full Transcript</h2>
+          <p class="chapter-lead">
+            Every spoken line in {% if is_whole_episode %}the episode{% else %}Chunk {{ "%02d"|format(chunk_idx) }}{% endif %} with boundary-clamped actor audio, Standard French comparison, and full English translations on curated lines.
+          </p>
+
+          {% if acts|length > 1 %}
+          <div class="act-filter-bar" data-act-scope="transcript">
+            <button class="pill-btn active" type="button" data-act-filter="all">All Acts ({{ lines|length }})</button>
+            {% for act in acts %}
+            <button class="pill-btn" type="button" data-act-filter="{{ act.chunk_idx }}">Act {{ act.chunk_idx }} ({{ act.line_count }})</button>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="controls-bar">
+            <input id="transcriptSearch" class="search-input" type="search" placeholder="Filter lines, words, or translations…" />
+            <button id="btnToggleStd" class="pill-btn active" type="button">Hide Standard FR</button>
+            <button id="btnCardsOnly" class="pill-btn" type="button">Anki Cards Only ({{ approved_count }})</button>
+          </div>
+          <div class="kbd-bar">
+            <span><kbd>J</kbd>/<kbd>K</kbd> next/prev</span>
+            <span><kbd>Space</kbd> play/pause</span>
+            <span><kbd>R</kbd> replay</span>
+            <span><kbd>S</kbd> toggle standard FR</span>
+          </div>
+
+          <div class="line-list">
+            {% for row in lines %}
+            <article class="line-card{% if row.card %} is-card{% endif %}" id="{{ row.line.line_id }}" data-line-row="1" data-act="{{ row.line.chunk_idx }}">
+              <div class="line-header">
+                <span class="line-meta">
+                  {% if acts|length > 1 %}
+                  <span class="badge badge-soft">Act {{ row.line.chunk_idx }}</span>
+                  {% endif %}
+                  <span>{{ row.timestamp }}</span>
+                  {% if row.line.speaker %}
+                  <span class="badge badge-soft">{{ row.line.speaker }}</span>
+                  {% endif %}
+                  {% if row.line.diff_type == "spoken_reduction" %}
+                  <span class="badge badge-terracotta">spoken reduction</span>
+                  {% elif row.line.diff_type == "idiom_swap" %}
+                  <span class="badge badge-terracotta">colloquial idiom</span>
+                  {% endif %}
+                  {% if row.card %}
+                  <span class="badge badge-accent">Anki Card</span>
+                  {% endif %}
+                </span>
+                <span class="line-actions">
+                  {% if row.native_audio %}
+                  <button class="play-btn native-play" type="button" data-audio="{{ row.native_audio }}">▶ Native</button>
+                  {% endif %}
+                  {% if row.slow_audio %}
+                  <button class="play-btn" type="button" data-audio="{{ row.slow_audio }}">🐢 0.75× Slow</button>
+                  {% endif %}
+                </span>
+              </div>
+
+              <div class="line-verbatim">
+                {% if row.card and row.card.sentence_verbatim_html %}
+                  {{ row.card.sentence_verbatim_html | safe }}
+                {% else %}
+                  {{ row.line.adjudicated_verbatim }}
+                {% endif %}
+              </div>
+
+              {% if row.line.standard_written and row.line.standard_written != row.line.adjudicated_verbatim %}
+              <div class="line-standard transcript-only-std">
+                <strong>Standard FR:</strong> {{ row.line.standard_written }}
+                {% if row.line.reduction_notes %}
+                  · <em>{{ row.line.reduction_notes | join(" · ") }}</em>
+                {% endif %}
+              </div>
+              {% endif %}
+
+              {% if row.card %}
+              <div class="card-callout">
+                <div>
+                  {% if row.card.sentence_translation %}
+                  <div class="sentence-translation" style="margin-top:0; margin-bottom:8px;">
+                    <strong>English:</strong> {{ row.card.sentence_translation }}
+                  </div>
+                  {% endif %}
+                  <div class="target-title">{{ row.card.target_display or row.card.target_lemma }}</div>
+                  <div class="target-gloss">{{ row.card.gloss }}</div>
+                  {% if row.card.phonetic_note %}
+                  <div class="phonetic-cue">🗣 {{ row.card.phonetic_note }}</div>
+                  {% endif %}
+                </div>
+                {% if row.screenshot %}
+                <img class="card-thumb" src="{{ row.screenshot }}" alt="Scene frame at {{ row.timestamp }}" loading="lazy" />
+                {% endif %}
+              </div>
+              {% endif %}
+            </article>
+            {% endfor %}
+          </div>
+
+          <div class="chapter-footer">
+            <button class="btn" type="button" data-jump-view="recall">← Listening Recall</button>
+            {% if not is_whole_episode %}
+            <a class="btn btn-primary" href="index.html">Back to Episode Hub →</a>
+            {% else %}
+            <button class="btn btn-primary" type="button" data-jump-view="brief">Back to Episode Brief →</button>
+            {% endif %}
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+  <script src="reader.js"></script>
+</body>
+</html>
