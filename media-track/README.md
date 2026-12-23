@@ -44,7 +44,8 @@ uv run fr-pipe serve -e lupin_s01e02 --open
 
 *(Atomic subcommands — `ingest`, `asr-batch`, `prepare-diff`/`apply-diff`, `prepare-filter`/`apply-filter`, `prepare-guide`/`apply-guide`, `curate`, `build-media`, `export`, `sync-known`, `status` — remain available for targeted re-runs or `--chunk N`.)*
 
-## Learner Modes (`config.yaml` → `nlp.mode`)
+## Learner Modes & Feature-Film Scaling (`config.yaml`)
 
-- **`bridge_a1_a2` (default):** Tailored for A1/A2 learners transitioning from Class 1–2 tutoring + Duolingo. Seeds known lemmas from `sessions/class-*/anki/*.tsv` + mature Anki cards, accepts $i+1$ and high-frequency $i+2$ lines plus spoken survival chunks, and selects all content-driven unique targets across the episode without an arbitrary hard cap (`cards_per_chunk_cap: null`).
+- **`bridge_a1_a2` (default):** Tailored for A1/A2 learners transitioning from Class 1–2 tutoring + Duolingo. Seeds known lemmas from `sessions/class-*/anki/*.tsv` + mature Anki cards, accepts $i+1$ and high-frequency $i+2$ lines plus spoken survival chunks, and selects all content-driven unique targets across the episode or feature film without an arbitrary hard cap (`cards_per_chunk_cap: null`, paced by Anki's daily new-card limit; public `media-notes/` stays a curated highlight set).
 - **`strict_i_plus_1`:** Switch once your known ledger reaches ~800+ lemmas for strict single-unknown filtering and 85–90% comprehension discipline.
+- **Movie Scaling Topology (90–150m films):** `asr.max_acts: 6` scales long feature films into 5–6 balanced acts (~15–25m each) instead of 12–15 tiny acts, while conditional mitosis (`llm.diff_shard_threshold: 150`, `llm.mwe_shard_threshold: 250`, `llm.guide_card_shard_threshold: 80`) automatically shards oversized Stage 2/3 tasks and axis-splits Stage 4 (>80 cards) into 1 macro overview + balanced 60–80 card enrichment shards.

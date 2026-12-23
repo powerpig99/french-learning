@@ -104,10 +104,31 @@ class DiffTaskItem(BaseModel):
     similarity: float
 
 
+class TaskShardRef(BaseModel):
+    shard_idx: int
+    label: str
+    item_count: int
+    prompt_file: str
+    request_path: str
+    response_path: str
+
+
+class ShardedTaskManifest(BaseModel):
+    schema_version: str = "1.0"
+    stage: Literal["stage2_diff", "stage3_mwe"]
+    episode_id: str
+    total_items: int
+    shard_threshold: int
+    expected_merged_response_path: str
+    shards: list[TaskShardRef] = Field(default_factory=list)
+
+
 class DiffTaskBatch(BaseModel):
     schema_version: str = "1.0"
     stage: Literal["stage2_diff"] = "stage2_diff"
     episode_id: str
+    shard_idx: int | None = None
+    total_shards: int | None = None
     prompt_file: str
     expected_response_path: str
     items: list[DiffTaskItem]
@@ -146,6 +167,8 @@ class MweTaskBatch(BaseModel):
     stage: Literal["stage3_mwe"] = "stage3_mwe"
     episode_id: str
     mode: Literal["bridge_a1_a2", "strict_i_plus_1"]
+    shard_idx: int | None = None
+    total_shards: int | None = None
     prompt_file: str
     expected_response_path: str
     items: list[MweTaskItem]
@@ -287,6 +310,76 @@ class GuideTaskResponse(BaseModel):
     card_enrichments: list[CardEnrichment] = Field(default_factory=list)
     grammar_notes: list[GrammarNote] = Field(default_factory=list)
     footnotes: list[GuideFootnote] = Field(default_factory=list)
+
+
+class GuideActSpan(BaseModel):
+    chunk_idx: int
+    span: str = ""
+    line_count: int = 0
+    card_count: int = 0
+
+
+class GuideOverviewPayload(BaseModel):
+    schema_version: str = "1.0"
+    stage: Literal["stage4_guide_overview"] = "stage4_guide_overview"
+    episode_id: str
+    chunk_idx: int = 0
+    learner_mode: Literal["bridge_a1_a2", "strict_i_plus_1"]
+    prompt_file: str
+    expected_response_path: str
+    act_spans: list[GuideActSpan] = Field(default_factory=list)
+    lines: list[GuideTaskLine] = Field(default_factory=list)
+    guide_only: list[GuideFootnoteInput] = Field(default_factory=list)
+
+
+class GuideOverviewResponse(BaseModel):
+    schema_version: str = "1.0"
+    episode_id: str
+    chunk_idx: int = 0
+    scene_title: str
+    scene_summary: str
+    act_summaries: list[ActSummary] = Field(default_factory=list)
+    grammar_notes: list[GrammarNote] = Field(default_factory=list)
+    footnotes: list[GuideFootnote] = Field(default_factory=list)
+
+
+class GuideCardShardItem(GuideTaskCard):
+    speaker: str | None = None
+    prev_context: str = ""
+    next_context: str = ""
+
+
+class GuideCardShardPayload(BaseModel):
+    schema_version: str = "1.0"
+    stage: Literal["stage4_guide_cards"] = "stage4_guide_cards"
+    episode_id: str
+    chunk_idx: int = 0
+    shard_idx: int
+    total_shards: int
+    learner_mode: Literal["bridge_a1_a2", "strict_i_plus_1"]
+    prompt_file: str
+    expected_response_path: str
+    candidates: list[GuideCardShardItem] = Field(default_factory=list)
+
+
+class GuideCardShardResponse(BaseModel):
+    schema_version: str = "1.0"
+    episode_id: str
+    chunk_idx: int = 0
+    shard_idx: int | None = None
+    card_enrichments: list[CardEnrichment] = Field(default_factory=list)
+
+
+class Stage4GuideManifest(BaseModel):
+    schema_version: str = "1.0"
+    stage: Literal["stage4_guide"] = "stage4_guide"
+    episode_id: str
+    chunk_idx: int = 0
+    total_cards: int
+    shard_threshold: int
+    expected_merged_response_path: str
+    overview: TaskShardRef
+    card_shards: list[TaskShardRef] = Field(default_factory=list)
 
 
 class ApprovedCard(CardCandidate):

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 from typing import TypeVar
@@ -14,6 +15,40 @@ from fr_media.config import PipelineConfig
 
 console = Console()
 T = TypeVar("T", bound=BaseModel)
+TItem = TypeVar("TItem")
+
+
+def split_balanced(items: list[TItem], max_per_shard: int) -> list[list[TItem]]:
+    """
+    Partition `items` into the minimum number of balanced contiguous shards,
+    each containing at most `max_per_shard` items (differing in size by at most 1).
+    """
+    if not items:
+        return []
+    if max_per_shard <= 0 or len(items) <= max_per_shard:
+        return [list(items)]
+    num_shards = math.ceil(len(items) / max_per_shard)
+    base, rem = divmod(len(items), num_shards)
+    shards: list[list[TItem]] = []
+    pos = 0
+    for idx in range(num_shards):
+        size = base + (1 if idx < rem else 0)
+        shards.append(items[pos : pos + size])
+        pos += size
+    return shards
+
+
+def cleanup_stale_task_files(
+    tasks_dir: Path, patterns: list[str], *, keep: set[Path] | None = None
+) -> None:
+    """Remove stale request/manifest files matching `patterns` without touching responses."""
+    if not tasks_dir.exists():
+        return
+    keep_resolved = {p.resolve() for p in (keep or set())}
+    for pat in patterns:
+        for path in tasks_dir.glob(pat):
+            if path.is_file() and path.resolve() not in keep_resolved:
+                path.unlink()
 
 
 class AgentHandoffPending(RuntimeError):

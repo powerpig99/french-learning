@@ -5,7 +5,7 @@ from __future__ import annotations
 import shutil
 import sys
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 import typer
 from rich.console import Console
@@ -13,6 +13,7 @@ from rich.table import Table
 
 from fr_media.config import load_config
 from fr_media.db import LedgerDB
+from fr_media.models import ShardedTaskManifest, Stage4GuideManifest, TaskShardRef
 from fr_media.pos_map import FrenchLemmatizer, LexiqueIndex, extract_tutoring_sentences
 from fr_media.stage1_asr import (
     extract_audio_and_embedded_srt,
@@ -259,6 +260,13 @@ def cmd_prepare_diff(
         console.print(
             f"[green]Stage 2 complete ({len(doc.lines)} lines; zero pending LLM tasks).[/green]"
         )
+    elif req_path.name.endswith("_manifest.json"):
+        refs = _manifest_task_refs(req_path)
+        console.print(
+            f"[cyan]Stage 2 sharded manifest staged ({len(refs)} shards):[/cyan] {req_path}\n"
+            f"Prompt: {cfg.prompts_dir / 'diff_adjudicator.md'}\n"
+            f"Next: complete each shard response JSON and run `uv run fr-pipe apply-diff --episode {episode}`."
+        )
     else:
         console.print(
             f"[cyan]Stage 2 task staged:[/cyan] {req_path}\n"
@@ -293,6 +301,13 @@ def cmd_prepare_filter(
     if req_path is None:
         console.print(
             f"[green]Stage 3a complete (ready for `apply-filter --episode {episode}`).[/green]"
+        )
+    elif req_path.name.endswith("_manifest.json"):
+        refs = _manifest_task_refs(req_path)
+        console.print(
+            f"[cyan]Stage 3 MWE sharded manifest staged ({len(refs)} shards):[/cyan] {req_path}\n"
+            f"Prompt: {cfg.prompts_dir / 'mwe_extractor.md'}\n"
+            f"Next: complete each shard response JSON and run `uv run fr-pipe apply-filter --episode {episode}`."
         )
     else:
         console.print(
@@ -331,6 +346,13 @@ def cmd_prepare_guide(
     label = f"chunk {scope_idx:02d}" if scope_idx > 0 else "full episode"
     if req_path is None:
         console.print(f"[green]Stage 4 guide generated for {episode} ({label}).[/green]")
+    elif req_path.name.endswith("_manifest.json"):
+        refs = _manifest_task_refs(req_path)
+        console.print(
+            f"[cyan]Stage 4 axis-split manifest staged (1 overview + {len(refs) - 1} card shard(s)):[/cyan] {req_path}\n"
+            f"Prompts: {cfg.prompts_dir / 'guide_macro_overview.md'} & {cfg.prompts_dir / 'guide_card_enricher.md'}\n"
+            f"Next: complete overview + card shard responses and run `uv run fr-pipe apply-guide --episode {episode}{scope_flag}`."
+        )
     else:
         console.print(
             f"[cyan]Stage 4 guide task staged:[/cyan] {req_path}\n"
@@ -439,6 +461,54 @@ def _is_fresh(target: Path, dependency: Path | None = None) -> bool:
     return True
 
 
+def _manifest_task_refs(manifest_path: Path) -> list[TaskShardRef]:
+    raw = manifest_path.read_text(encoding="utf-8")
+    if manifest_path.name.startswith("stage4_guide_"):
+        m4 = Stage4GuideManifest.model_validate_json(raw)
+        return [m4.overview, *m4.card_shards]
+    m = ShardedTaskManifest.model_validate_json(raw)
+    return list(m.shards)
+
+
+def _inspect_sharded_gate(
+    manifest_path: Path, upstream_dep: Path
+) -> tuple[bool, list[TaskShardRef], list[TaskShardRef]]:
+    """Return (manifest_is_fresh, completed_refs, pending_refs)."""
+    if not _is_fresh(manifest_path, upstream_dep):
+        return False, [], []
+    refs = _manifest_task_refs(manifest_path)
+    completed: list[TaskShardRef] = []
+    pending: list[TaskShardRef] = []
+    for ref in refs:
+        if _is_fresh(Path(ref.response_path), Path(ref.request_path)):
+            completed.append(ref)
+        else:
+            pending.append(ref)
+    return True, completed, pending
+
+
+def _print_sharded_gate(
+    title: str,
+    manifest_path: Path,
+    completed: list[TaskShardRef],
+    pending: list[TaskShardRef],
+    episode: str,
+    scope_flag: str,
+) -> None:
+    total = len(completed) + len(pending)
+    lines = [
+        f"[cyan]GATE — {title} (sharded: {len(completed)}/{total} complete, {len(pending)} pending):[/cyan]",
+        f"  Manifest : {manifest_path}",
+    ]
+    for ref in pending:
+        lines.append(f"  • {ref.label} ({ref.item_count} items):")
+        lines.append(f"      Request : {ref.request_path}")
+        lines.append(f"      Prompt  : {ref.prompt_file}")
+        lines.append(f"      Output  : {ref.response_path}")
+    lines.append(f"  Resume   : uv run fr-pipe run -e {episode}{scope_flag}")
+    console.print("\n".join(lines))
+
+
 def run_episode_pipeline(
     episode: str,
     cfg,
@@ -455,10 +525,11 @@ def run_episode_pipeline(
     condensed: bool = True,
     do_export: bool = True,
     apkg: bool = False,
-) -> dict[str, str]:
+) -> dict[str, Any]:
     """
     Resumable state-machine runner: deterministically executes all ready stages for an
     episode or movie and pauses ONLY at pending LLM reasoning or human curation gates.
+    Supports both monolithic tasks and conditional mitosis manifests transparently.
     """
     ep_dir = cfg.episode_dir(episode)
     work_dir = ep_dir / "work"
@@ -497,12 +568,28 @@ def run_episode_pipeline(
         )
         console.print(f"[green]Stage 1 complete:[/green] {len(doc.segments)} segments ({len(doc.chunks)} act(s)).")
 
-    # Stage 2: Subtitle Diff Adjudication
+    # Stage 2: Subtitle Diff Adjudication (monolithic or conditional-mitosis sharded)
     aligned_path = work_dir / "aligned_lines.json"
     if not _is_fresh(aligned_path, wx_path):
+        diff_manifest = tasks_dir / "stage2_diff_manifest.json"
         diff_req = tasks_dir / "stage2_diff_request.json"
         diff_resp = tasks_dir / "stage2_diff_response.json"
-        if _is_fresh(diff_resp, diff_req):
+        m_fresh, done_refs, pending_refs = _inspect_sharded_gate(diff_manifest, wx_path)
+        if m_fresh:
+            if not pending_refs:
+                aligned_doc = apply_diff(episode, cfg)
+                console.print(f"[green]Stage 2 finalized:[/green] {len(aligned_doc.lines)} aligned lines.")
+            else:
+                _print_sharded_gate(
+                    "Stage 2 Diff Adjudication", diff_manifest, done_refs, pending_refs, episode, scope_flag
+                )
+                return {
+                    "status": "paused",
+                    "gate": "stage2_diff",
+                    "request": str(diff_manifest),
+                    "pending": [r.response_path for r in pending_refs],
+                }
+        elif diff_req.exists() and _is_fresh(diff_req, wx_path) and _is_fresh(diff_resp, diff_req):
             aligned_doc = apply_diff(episode, cfg)
             console.print(f"[green]Stage 2 finalized:[/green] {len(aligned_doc.lines)} aligned lines.")
         else:
@@ -510,6 +597,17 @@ def run_episode_pipeline(
                 episode, cfg, srt_path=srt, llm_backend_override=llm_backend
             )
             if req_path is not None:
+                if req_path.name.endswith("_manifest.json"):
+                    _, done_refs, pending_refs = _inspect_sharded_gate(req_path, wx_path)
+                    _print_sharded_gate(
+                        "Stage 2 Diff Adjudication", req_path, done_refs, pending_refs, episode, scope_flag
+                    )
+                    return {
+                        "status": "paused",
+                        "gate": "stage2_diff",
+                        "request": str(req_path),
+                        "pending": [r.response_path for r in pending_refs],
+                    }
                 console.print(
                     f"[cyan]GATE — Stage 2 Diff Adjudication:[/cyan]\n"
                     f"  Request : {req_path}\n"
@@ -523,9 +621,27 @@ def run_episode_pipeline(
     # Stage 3: Best-effort maturity sync + Lemmatization + MWE Extraction + Dual-Mode Filtering
     cands_path = work_dir / "candidates.json"
     if not _is_fresh(cands_path, aligned_path):
+        mwe_manifest = tasks_dir / "stage3_mwe_manifest.json"
         mwe_req = tasks_dir / "stage3_mwe_request.json"
         mwe_resp = tasks_dir / "stage3_mwe_response.json"
-        if _is_fresh(mwe_resp, mwe_req):
+        m_fresh, done_refs, pending_refs = _inspect_sharded_gate(mwe_manifest, aligned_path)
+        if m_fresh:
+            if not pending_refs:
+                cands_doc = apply_filter(episode, cfg, chunk_idx=chunk, mode_override=mode)
+                console.print(
+                    f"[green]Stage 3 complete ({cands_doc.mode}):[/green] {len(cands_doc.candidates)} candidate(s)."
+                )
+            else:
+                _print_sharded_gate(
+                    "Stage 3 MWE Extraction", mwe_manifest, done_refs, pending_refs, episode, scope_flag
+                )
+                return {
+                    "status": "paused",
+                    "gate": "stage3_mwe",
+                    "request": str(mwe_manifest),
+                    "pending": [r.response_path for r in pending_refs],
+                }
+        elif mwe_req.exists() and _is_fresh(mwe_req, aligned_path) and _is_fresh(mwe_resp, mwe_req):
             cands_doc = apply_filter(episode, cfg, chunk_idx=chunk, mode_override=mode)
             console.print(
                 f"[green]Stage 3 complete ({cands_doc.mode}):[/green] {len(cands_doc.candidates)} candidate(s)."
@@ -544,6 +660,17 @@ def run_episode_pipeline(
                 episode, cfg, mode_override=mode, llm_backend_override=llm_backend
             )
             if req_path is not None:
+                if req_path.name.endswith("_manifest.json"):
+                    _, done_refs, pending_refs = _inspect_sharded_gate(req_path, aligned_path)
+                    _print_sharded_gate(
+                        "Stage 3 MWE Extraction", req_path, done_refs, pending_refs, episode, scope_flag
+                    )
+                    return {
+                        "status": "paused",
+                        "gate": "stage3_mwe",
+                        "request": str(req_path),
+                        "pending": [r.response_path for r in pending_refs],
+                    }
                 console.print(
                     f"[cyan]GATE — Stage 3 MWE Extraction:[/cyan]\n"
                     f"  Request : {req_path}\n"
@@ -557,19 +684,56 @@ def run_episode_pipeline(
                 f"[green]Stage 3 complete ({cands_doc.mode}):[/green] {len(cands_doc.candidates)} candidate(s)."
             )
 
-    # Stage 4: Guide + Full English Translations + Curation Gate
+    # Stage 4: Guide + Full English Translations + Curation Gate (monolithic or axis-split sharded)
+    guide_manifest = tasks_dir / f"stage4_guide_{suf}_manifest.json"
     guide_req = tasks_dir / f"stage4_guide_{suf}_request.json"
     guide_resp = tasks_dir / f"stage4_guide_{suf}_response.json"
     queue_path = curation_dir / f"review_queue_{suf}.yaml"
     approved_path = curation_dir / f"approved_cards_{suf}.json"
 
     if not _is_fresh(queue_path, cands_path):
-        if _is_fresh(guide_resp, guide_req):
+        m_fresh, done_refs, pending_refs = _inspect_sharded_gate(guide_manifest, cands_path)
+        if m_fresh:
+            if not pending_refs:
+                md_path, queue_path = apply_guide(episode, scope_idx, cfg)
+                console.print(f"[green]Stage 4 guide ready:[/green] {md_path}")
+            else:
+                _print_sharded_gate(
+                    "Stage 4 Guide (Axis-Split Overview + Card Shards)",
+                    guide_manifest,
+                    done_refs,
+                    pending_refs,
+                    episode,
+                    scope_flag,
+                )
+                return {
+                    "status": "paused",
+                    "gate": "stage4_guide",
+                    "request": str(guide_manifest),
+                    "pending": [r.response_path for r in pending_refs],
+                }
+        elif guide_req.exists() and _is_fresh(guide_req, cands_path) and _is_fresh(guide_resp, guide_req):
             md_path, queue_path = apply_guide(episode, scope_idx, cfg)
             console.print(f"[green]Stage 4 guide ready:[/green] {md_path}")
         else:
             req_path = prepare_guide(episode, scope_idx, cfg, llm_backend_override=llm_backend)
             if req_path is not None:
+                if req_path.name.endswith("_manifest.json"):
+                    _, done_refs, pending_refs = _inspect_sharded_gate(req_path, cands_path)
+                    _print_sharded_gate(
+                        "Stage 4 Guide (Axis-Split Overview + Card Shards)",
+                        req_path,
+                        done_refs,
+                        pending_refs,
+                        episode,
+                        scope_flag,
+                    )
+                    return {
+                        "status": "paused",
+                        "gate": "stage4_guide",
+                        "request": str(req_path),
+                        "pending": [r.response_path for r in pending_refs],
+                    }
                 console.print(
                     f"[cyan]GATE — Stage 4 Guide & Full English Translations:[/cyan]\n"
                     f"  Request : {req_path}\n"

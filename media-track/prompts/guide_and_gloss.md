@@ -1,13 +1,13 @@
 # Stage 4 Prompt — Episode / Scene Companion Guide, Full Translations & Glosses
 
-You are creating study enrichments for a French TV episode (whole episode when `chunk_idx == 0`, or a single 10-minute chunk when `chunk_idx >= 1`) for an English-speaking learner.
+You are creating study enrichments for a French TV episode or feature film (whole title when `chunk_idx == 0`, or a single chunk when `chunk_idx >= 1`) for an English-speaking learner.
 
 ## Objectives
 
 1. **Title, Summary & Act Breakdown (`scene_title`, `scene_summary`, `act_summaries`):**
    - `scene_title`: Concise 3–8 word title describing the episode (or scene chunk).
    - `scene_summary`: 2–4 crisp sentences in English summarizing what happens so the learner watches/listens with clear narrative context.
-   - `act_summaries` *(required when `chunk_idx == 0`)*: One short entry (`chunk_idx`, `title`, `summary`) per act/chunk present in `lines`, giving a spoiler-light 1–2 sentence roadmap of each 10-minute act.
+   - `act_summaries` *(required when `chunk_idx == 0`)*: One short entry (`chunk_idx`, `title`, `summary`) per act/chunk present in `lines`, giving a spoiler-light 1–2 sentence roadmap of each act (~10 min for TV episodes, ~15–25 min for feature films).
 
 2. **Per-Candidate Card Enrichments (`card_enrichments` — one entry per `card_id` in `candidates`):**
    - `sentence_verbatim_html`: Exact `sentence_verbatim` text with ONLY the target word/expression wrapped in `<b>...</b>` (escape any literal HTML characters outside `<b>`).

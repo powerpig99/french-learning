@@ -3,6 +3,7 @@ asr:
   model: "large-v3-turbo"         # "large-v3" | "large-v3-turbo"
   language: "fr"
   chunk_minutes: 10
+  max_acts: 6                     # Adaptive cap: TV episodes stay ~10m acts; 90-150m films scale to 5-6 acts
   start_offset_sec: 0.0           # Skip intro themes if desired
   diarize: false                  # false (default v1) | true | "auto" (runs only if HF_TOKEN + pyannote available)
 
@@ -23,6 +24,9 @@ llm:
   backend: "agent_handoff"        # "agent_handoff" (subscription, zero API) | "mlx_local" | "colab_cli"
   batch_size_diff: 30             # Mismatched lines per adjudication batch
   batch_size_mwe: 40              # Candidate lines per MWE/chunk extraction batch
+  diff_shard_threshold: 150       # Conditional mitosis: shard Stage 2 diff when mismatched lines > 150
+  mwe_shard_threshold: 250        # Conditional mitosis: shard Stage 3 MWE when candidate lines > 250
+  guide_card_shard_threshold: 80  # Conditional mitosis: axis-split Stage 4 (>80 cards -> overview + 60-80 card shards)
 
   mlx_local:
     model: "mlx-community/Mistral-Small-24B-Instruct-2501-4bit"
@@ -49,12 +53,12 @@ nlp:
     max_unknown_lemmas: 2
     min_freqlemfilms2_for_i2: 5.0
     min_freqlemfilms2_for_i1: 1.0
-    cards_per_chunk_cap: null     # null = unlimited, content-driven across the whole episode
+    cards_per_chunk_cap: null     # null = unlimited across episodes & movies (paced by Anki daily new-card limit)
 
   strict_i_plus_1:
     max_unknown_lemmas: 1
     min_freqlemfilms2: 1.0
-    cards_per_chunk_cap: null     # null = unlimited, content-driven across the whole episode
+    cards_per_chunk_cap: null     # null = unlimited across episodes & movies (paced by Anki daily new-card limit)
 
 media:
   clip_pad_before_sec: 0.15       # Clamped against neighboring speech segment boundaries

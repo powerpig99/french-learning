@@ -12,18 +12,33 @@ from rich.table import Table
 
 from fr_media.config import PipelineConfig
 from fr_media.db import LedgerDB
-from fr_media.llm import dispatch_or_prepare_task, load_validated_response
+from fr_media.llm import (
+    cleanup_stale_task_files,
+    dispatch_or_prepare_task,
+    load_validated_response,
+    split_balanced,
+)
 from fr_media.models import (
     AlignedEpisodeDocument,
+    AlignedLine,
     ApprovedCard,
     ApprovedCardsDocument,
     CandidatesDocument,
     CardCandidate,
+    CardEnrichment,
+    GuideActSpan,
+    GuideCardShardItem,
+    GuideCardShardPayload,
+    GuideCardShardResponse,
     GuideFootnoteInput,
+    GuideOverviewPayload,
+    GuideOverviewResponse,
     GuideTaskCard,
     GuideTaskLine,
     GuideTaskPayload,
     GuideTaskResponse,
+    Stage4GuideManifest,
+    TaskShardRef,
 )
 
 console = Console()
@@ -92,6 +107,49 @@ def _resolve_scope_candidates(
     return merged, preserved_by_id
 
 
+def _build_line_context(
+    line_id: str,
+    lines: list[AlignedLine],
+    line_pos: dict[str, int],
+    radius: int = 2,
+) -> tuple[str, str]:
+    """Return formatted (prev_context, next_context) dialogue lines around line_id."""
+    idx = line_pos.get(line_id)
+    if idx is None:
+        return "", ""
+
+    def _fmt(slice_lines: list[AlignedLine]) -> str:
+        parts = [
+            (f"[{ln.speaker}] {ln.adjudicated_verbatim}" if ln.speaker else ln.adjudicated_verbatim)
+            for ln in slice_lines
+        ]
+        return " / ".join(parts)
+
+    prev_ctx = _fmt(lines[max(0, idx - radius) : idx])
+    next_ctx = _fmt(lines[idx + 1 : min(len(lines), idx + 1 + radius)])
+    return prev_ctx, next_ctx
+
+
+def _build_act_spans(
+    scope_lines: list[AlignedLine], scope_cands: list[CardCandidate]
+) -> list[GuideActSpan]:
+    act_ids = sorted({ln.chunk_idx for ln in scope_lines})
+    spans: list[GuideActSpan] = []
+    for aid in act_ids:
+        a_lines = [ln for ln in scope_lines if ln.chunk_idx == aid]
+        a_cands = [c for c in scope_cands if c.chunk_idx == aid]
+        span_str = f"{format_timestamp(a_lines[0].start)} – {format_timestamp(a_lines[-1].end)}" if a_lines else ""
+        spans.append(
+            GuideActSpan(
+                chunk_idx=aid,
+                span=span_str,
+                line_count=len(a_lines),
+                card_count=len(a_cands),
+            )
+        )
+    return spans
+
+
 def prepare_guide(
     episode_id: str,
     chunk_idx: int,
@@ -99,7 +157,11 @@ def prepare_guide(
     *,
     llm_backend_override: str | None = None,
 ) -> Path | None:
-    """Build Stage 4 Companion Guide + Full Translation + Gloss task payload (chunk_idx=0 for whole episode)."""
+    """
+    Build Stage 4 Companion Guide + Full Translation + Gloss task payload (chunk_idx=0 for whole title).
+    When candidate count exceeds `cfg.llm.guide_card_shard_threshold` (default 80), axis-splits into
+    1 macro overview task + balanced 60–80 card enrichment shards tracked via stage4_guide_<suf>_manifest.json.
+    """
     ep_dir = cfg.episode_dir(episode_id)
     work_dir = ep_dir / "work"
     aligned = AlignedEpisodeDocument.model_validate_json(
@@ -122,28 +184,170 @@ def prepare_guide(
     tasks_dir = work_dir / "tasks"
     request_path = tasks_dir / f"stage4_guide_{suf}_request.json"
     response_path = tasks_dir / f"stage4_guide_{suf}_response.json"
+    manifest_path = tasks_dir / f"stage4_guide_{suf}_manifest.json"
     prompt_path = cfg.prompts_dir / "guide_and_gloss.md"
 
+    guide_lines = [
+        GuideTaskLine(
+            line_id=ln.line_id,
+            chunk_idx=ln.chunk_idx,
+            start=ln.start,
+            end=ln.end,
+            speaker=ln.speaker,
+            adjudicated_verbatim=ln.adjudicated_verbatim,
+            standard_written=ln.standard_written,
+            diff_type=ln.diff_type,
+            reduction_notes=ln.reduction_notes,
+        )
+        for ln in scope_lines
+    ]
+    guide_footnotes = [
+        GuideFootnoteInput(
+            line_id=g.line_id,
+            chunk_idx=g.chunk_idx,
+            sentence_verbatim=g.sentence_verbatim,
+            target_lemma=g.target_lemma,
+            target_pos=g.target_pos,
+        )
+        for g in scope_go
+    ]
+
+    threshold = cfg.llm.guide_card_shard_threshold
+    if threshold is not None and threshold > 0 and len(scope_cands) > threshold:
+        ov_prompt = cfg.prompts_dir / "guide_macro_overview.md"
+        ov_req = tasks_dir / f"stage4_guide_{suf}_overview_request.json"
+        ov_resp = tasks_dir / f"stage4_guide_{suf}_overview_response.json"
+
+        ov_payload = GuideOverviewPayload(
+            episode_id=episode_id,
+            chunk_idx=chunk_idx,
+            learner_mode=cands_doc.mode,
+            prompt_file=str(ov_prompt),
+            expected_response_path=str(ov_resp),
+            act_spans=_build_act_spans(scope_lines, scope_cands),
+            lines=guide_lines,
+            guide_only=guide_footnotes,
+        )
+        ov_auto = dispatch_or_prepare_task(
+            request_payload=ov_payload,
+            request_path=ov_req,
+            response_path=ov_resp,
+            prompt_path=ov_prompt,
+            response_model=GuideOverviewResponse,
+            cfg=cfg,
+            backend_override=llm_backend_override,
+        )
+        all_auto = ov_auto is not None
+        overview_ref = TaskShardRef(
+            shard_idx=0,
+            label="overview",
+            item_count=len(guide_lines),
+            prompt_file=str(ov_prompt),
+            request_path=str(ov_req),
+            response_path=str(ov_resp),
+        )
+
+        card_prompt = cfg.prompts_dir / "guide_card_enricher.md"
+        line_pos = {ln.line_id: i for i, ln in enumerate(aligned.lines)}
+        card_shards_data = split_balanced(scope_cands, threshold)
+        card_refs: list[TaskShardRef] = []
+        keep_files: set[Path] = {manifest_path, ov_req}
+
+        for s_idx, shard_cands in enumerate(card_shards_data, start=1):
+            s_req = tasks_dir / f"stage4_guide_{suf}_cards_shard{s_idx:02d}_request.json"
+            s_resp = tasks_dir / f"stage4_guide_{suf}_cards_shard{s_idx:02d}_response.json"
+            keep_files.add(s_req)
+            shard_items = []
+            for c in shard_cands:
+                prev_ctx, next_ctx = _build_line_context(c.line_id, aligned.lines, line_pos)
+                shard_items.append(
+                    GuideCardShardItem(
+                        card_id=c.card_id,
+                        line_id=c.line_id,
+                        chunk_idx=c.chunk_idx,
+                        sentence_verbatim=c.sentence_verbatim,
+                        sentence_standard=c.sentence_standard,
+                        target_lemma=c.target_lemma,
+                        target_pos=c.target_pos,
+                        secondary_unknowns=c.secondary_unknowns,
+                        is_mwe=c.is_mwe,
+                        has_spoken_reduction=c.has_spoken_reduction,
+                        reduction_notes=c.reduction_notes,
+                        speaker=c.speaker,
+                        prev_context=prev_ctx,
+                        next_context=next_ctx,
+                    )
+                )
+            shard_payload = GuideCardShardPayload(
+                episode_id=episode_id,
+                chunk_idx=chunk_idx,
+                shard_idx=s_idx,
+                total_shards=len(card_shards_data),
+                learner_mode=cands_doc.mode,
+                prompt_file=str(card_prompt),
+                expected_response_path=str(s_resp),
+                candidates=shard_items,
+            )
+            shard_auto = dispatch_or_prepare_task(
+                request_payload=shard_payload,
+                request_path=s_req,
+                response_path=s_resp,
+                prompt_path=card_prompt,
+                response_model=GuideCardShardResponse,
+                cfg=cfg,
+                backend_override=llm_backend_override,
+            )
+            if shard_auto is None:
+                all_auto = False
+            card_refs.append(
+                TaskShardRef(
+                    shard_idx=s_idx,
+                    label=f"cards_shard{s_idx:02d}",
+                    item_count=len(shard_cands),
+                    prompt_file=str(card_prompt),
+                    request_path=str(s_req),
+                    response_path=str(s_resp),
+                )
+            )
+
+        manifest = Stage4GuideManifest(
+            episode_id=episode_id,
+            chunk_idx=chunk_idx,
+            total_cards=len(scope_cands),
+            shard_threshold=threshold,
+            expected_merged_response_path=str(response_path),
+            overview=overview_ref,
+            card_shards=card_refs,
+        )
+        manifest_path.write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
+        cleanup_stale_task_files(
+            tasks_dir,
+            [
+                f"stage4_guide_{suf}_request.json",
+                f"stage4_guide_{suf}_cards_shard*_request.json",
+            ],
+            keep=keep_files,
+        )
+        if all_auto:
+            apply_guide(episode_id, chunk_idx, cfg)
+            return None
+        return manifest_path
+
+    cleanup_stale_task_files(
+        tasks_dir,
+        [
+            f"stage4_guide_{suf}_manifest.json",
+            f"stage4_guide_{suf}_overview_request.json",
+            f"stage4_guide_{suf}_cards_shard*_request.json",
+        ],
+    )
     payload = GuideTaskPayload(
         episode_id=episode_id,
         chunk_idx=chunk_idx,
         learner_mode=cands_doc.mode,
         prompt_file=str(prompt_path),
         expected_response_path=str(response_path),
-        lines=[
-            GuideTaskLine(
-                line_id=ln.line_id,
-                chunk_idx=ln.chunk_idx,
-                start=ln.start,
-                end=ln.end,
-                speaker=ln.speaker,
-                adjudicated_verbatim=ln.adjudicated_verbatim,
-                standard_written=ln.standard_written,
-                diff_type=ln.diff_type,
-                reduction_notes=ln.reduction_notes,
-            )
-            for ln in scope_lines
-        ],
+        lines=guide_lines,
         candidates=[
             GuideTaskCard(
                 card_id=c.card_id,
@@ -160,16 +364,7 @@ def prepare_guide(
             )
             for c in scope_cands
         ],
-        guide_only=[
-            GuideFootnoteInput(
-                line_id=g.line_id,
-                chunk_idx=g.chunk_idx,
-                sentence_verbatim=g.sentence_verbatim,
-                target_lemma=g.target_lemma,
-                target_pos=g.target_pos,
-            )
-            for g in scope_go
-        ],
+        guide_only=guide_footnotes,
     )
 
     auto_resp = dispatch_or_prepare_task(
@@ -278,11 +473,43 @@ def apply_guide(episode_id: str, chunk_idx: int, cfg: PipelineConfig) -> tuple[P
     cands_doc = CandidatesDocument.model_validate_json(
         (work_dir / "candidates.json").read_text(encoding="utf-8")
     )
-    response_path = work_dir / "tasks" / f"stage4_guide_{suf}_response.json"
-    guide = load_validated_response(response_path, GuideTaskResponse)
-
     scope_lines = list(aligned.lines) if chunk_idx == 0 else [ln for ln in aligned.lines if ln.chunk_idx == chunk_idx]
     scope_cands, preserved_by_id = _resolve_scope_candidates(ep_dir, cands_doc, chunk_idx)
+
+    tasks_dir = work_dir / "tasks"
+    manifest_path = tasks_dir / f"stage4_guide_{suf}_manifest.json"
+    response_path = tasks_dir / f"stage4_guide_{suf}_response.json"
+    if manifest_path.exists():
+        manifest = Stage4GuideManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
+        overview = load_validated_response(Path(manifest.overview.response_path), GuideOverviewResponse)
+        merged_by_id: dict[str, CardEnrichment] = {}
+        for shard in manifest.card_shards:
+            s_req = GuideCardShardPayload.model_validate_json(Path(shard.request_path).read_text(encoding="utf-8"))
+            s_resp = load_validated_response(Path(shard.response_path), GuideCardShardResponse)
+            shard_by_id = {e.card_id: e for e in s_resp.card_enrichments}
+            expected_ids = [c.card_id for c in s_req.candidates]
+            missing_shard = [cid for cid in expected_ids if cid not in shard_by_id]
+            if missing_shard:
+                raise ValueError(
+                    f"{Path(shard.response_path).name} is missing enrichments for {len(missing_shard)} card_id(s): "
+                    f"{missing_shard[:5]}"
+                )
+            for cid in expected_ids:
+                merged_by_id[cid] = shard_by_id[cid]
+        ordered_enrichments = [merged_by_id[c.card_id] for c in scope_cands if c.card_id in merged_by_id]
+        guide = GuideTaskResponse(
+            episode_id=episode_id,
+            chunk_idx=chunk_idx,
+            scene_title=overview.scene_title,
+            scene_summary=overview.scene_summary,
+            act_summaries=overview.act_summaries,
+            card_enrichments=ordered_enrichments,
+            grammar_notes=overview.grammar_notes,
+            footnotes=overview.footnotes,
+        )
+        response_path.write_text(guide.model_dump_json(indent=2), encoding="utf-8")
+    else:
+        guide = load_validated_response(response_path, GuideTaskResponse)
 
     enrich_by_id = {e.card_id: e for e in guide.card_enrichments}
     missing = [c.card_id for c in scope_cands if c.card_id not in enrich_by_id]

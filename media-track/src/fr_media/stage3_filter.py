@@ -13,7 +13,12 @@ from rich.console import Console
 
 from fr_media.config import PipelineConfig
 from fr_media.db import LedgerDB
-from fr_media.llm import dispatch_or_prepare_task, load_validated_response
+from fr_media.llm import (
+    cleanup_stale_task_files,
+    dispatch_or_prepare_task,
+    load_validated_response,
+    split_balanced,
+)
 from fr_media.models import (
     AlignedEpisodeDocument,
     AlignedLine,
@@ -24,6 +29,8 @@ from fr_media.models import (
     MweTaskBatch,
     MweTaskItem,
     MweTaskResponse,
+    ShardedTaskManifest,
+    TaskShardRef,
 )
 from fr_media.pos_map import FrenchLemmatizer, LexiqueIndex, TokenLemma
 
@@ -427,15 +434,82 @@ def prepare_filter(
     tasks_dir = work_dir / "tasks"
     request_path = tasks_dir / "stage3_mwe_request.json"
     response_path = tasks_dir / "stage3_mwe_response.json"
+    manifest_path = tasks_dir / "stage3_mwe_manifest.json"
     prompt_path = cfg.prompts_dir / "mwe_extractor.md"
 
     if not mwe_items:
         # Write empty valid response so apply_filter runs smoothly
+        cleanup_stale_task_files(
+            tasks_dir,
+            ["stage3_mwe_manifest.json", "stage3_mwe_request.json", "stage3_mwe_shard*_request.json"],
+        )
         empty_resp = MweTaskResponse(episode_id=episode_id, items=[])
         tasks_dir.mkdir(parents=True, exist_ok=True)
         response_path.write_text(empty_resp.model_dump_json(indent=2), encoding="utf-8")
         return analysis_path, None
 
+    threshold = cfg.llm.mwe_shard_threshold
+    if threshold is not None and threshold > 0 and len(mwe_items) > threshold:
+        shards_data = split_balanced(mwe_items, threshold)
+        shard_refs: list[TaskShardRef] = []
+        keep_files: set[Path] = {manifest_path}
+        all_auto = True
+        for s_idx, shard_items in enumerate(shards_data, start=1):
+            s_req = tasks_dir / f"stage3_mwe_shard{s_idx:02d}_request.json"
+            s_resp = tasks_dir / f"stage3_mwe_shard{s_idx:02d}_response.json"
+            keep_files.add(s_req)
+            batch = MweTaskBatch(
+                episode_id=episode_id,
+                mode=mode,
+                shard_idx=s_idx,
+                total_shards=len(shards_data),
+                prompt_file=str(prompt_path),
+                expected_response_path=str(s_resp),
+                items=shard_items,
+            )
+            auto_resp = dispatch_or_prepare_task(
+                request_payload=batch,
+                request_path=s_req,
+                response_path=s_resp,
+                prompt_path=prompt_path,
+                response_model=MweTaskResponse,
+                cfg=cfg,
+                backend_override=llm_backend_override,
+            )
+            if auto_resp is None:
+                all_auto = False
+            shard_refs.append(
+                TaskShardRef(
+                    shard_idx=s_idx,
+                    label=f"shard{s_idx:02d}",
+                    item_count=len(shard_items),
+                    prompt_file=str(prompt_path),
+                    request_path=str(s_req),
+                    response_path=str(s_resp),
+                )
+            )
+        manifest = ShardedTaskManifest(
+            stage="stage3_mwe",
+            episode_id=episode_id,
+            total_items=len(mwe_items),
+            shard_threshold=threshold,
+            expected_merged_response_path=str(response_path),
+            shards=shard_refs,
+        )
+        manifest_path.write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
+        cleanup_stale_task_files(
+            tasks_dir,
+            ["stage3_mwe_request.json", "stage3_mwe_shard*_request.json"],
+            keep=keep_files,
+        )
+        if all_auto:
+            return analysis_path, None
+        return analysis_path, manifest_path
+
+    cleanup_stale_task_files(
+        tasks_dir,
+        ["stage3_mwe_manifest.json", "stage3_mwe_shard*_request.json"],
+    )
     batch = MweTaskBatch(
         episode_id=episode_id,
         mode=mode,
@@ -496,9 +570,31 @@ def apply_filter(
         lid: [TokenLemma(**t) for t in toks] for lid, toks in analysis_raw.items()
     }
 
-    response_path = work_dir / "tasks" / "stage3_mwe_response.json"
+    tasks_dir = work_dir / "tasks"
+    manifest_path = tasks_dir / "stage3_mwe_manifest.json"
+    response_path = tasks_dir / "stage3_mwe_response.json"
     mwe_items: list[ExtractedMwe] = []
-    if response_path.exists():
+    if manifest_path.exists():
+        manifest = ShardedTaskManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
+        seen_line_ids: set[str] = set()
+        for shard in manifest.shards:
+            s_req = MweTaskBatch.model_validate_json(Path(shard.request_path).read_text(encoding="utf-8"))
+            s_resp = load_validated_response(Path(shard.response_path), MweTaskResponse)
+            allowed_ids = {item.line_id for item in s_req.items}
+            invalid = sorted({item.line_id for item in s_resp.items} - allowed_ids)
+            if invalid:
+                raise ValueError(
+                    f"{Path(shard.response_path).name} contains unknown line_id(s): {invalid[:5]}"
+                )
+            for item in s_resp.items:
+                if item.line_id not in seen_line_ids:
+                    seen_line_ids.add(item.line_id)
+                    mwe_items.append(item)
+        response_path.write_text(
+            MweTaskResponse(episode_id=episode_id, items=mwe_items).model_dump_json(indent=2),
+            encoding="utf-8",
+        )
+    elif response_path.exists():
         mwe_resp = load_validated_response(response_path, MweTaskResponse)
         mwe_items = mwe_resp.items
 

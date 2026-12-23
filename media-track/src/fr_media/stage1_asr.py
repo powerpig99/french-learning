@@ -148,20 +148,49 @@ def _find_french_text_subtitle_stream(probe_meta: dict[str, Any]) -> int | None:
     return candidates[0][1]
 
 
+def _find_widest_silence_cut(
+    ordered: list[TranscriptSegment],
+    target_time: float,
+    search_window_sec: float,
+    min_cut_time: float = 0.0,
+) -> float:
+    best_gap = -1.0
+    best_dist = float("inf")
+    best_cut = target_time
+    lo = max(min_cut_time, target_time - search_window_sec)
+    hi = target_time + search_window_sec
+    for left, right in zip(ordered, ordered[1:]):
+        mid = (left.end + right.start) / 2.0
+        if lo <= mid <= hi:
+            gap = max(0.0, right.start - left.end)
+            dist = abs(mid - target_time)
+            if gap > best_gap + 1e-6 or (abs(gap - best_gap) <= 1e-6 and dist < best_dist):
+                best_gap = gap
+                best_dist = dist
+                best_cut = mid
+    return round(best_cut, 3)
+
+
 def assign_chunks(
     segments: list[TranscriptSegment],
     duration_sec: float,
     chunk_minutes: int = 10,
     search_window_sec: float = 30.0,
+    max_acts: int | None = None,
 ) -> tuple[list[TranscriptSegment], list[ChunkBoundary]]:
-    """Assign 1-indexed chunk_idx to each segment, cutting on the widest silence gap near each boundary."""
+    """
+    Assign 1-indexed chunk_idx to each segment, cutting on the widest silence gap near each boundary.
+    When `max_acts` is set (>= 1) and the title exceeds `chunk_minutes * max_acts`, act length adapts
+    automatically so 90–150m feature films yield <= max_acts balanced acts instead of 12–15 tiny acts.
+    """
     if not segments:
         return [], []
     ordered = sorted(segments, key=lambda s: (s.start, s.end))
-    target_step = max(60.0, float(chunk_minutes) * 60.0)
+    base_step = max(60.0, float(chunk_minutes) * 60.0)
     effective_end = max(duration_sec, ordered[-1].end)
+    cap_acts = max_acts if (max_acts is not None and max_acts > 0) else None
 
-    if effective_end <= target_step + search_window_sec:
+    if cap_acts == 1 or effective_end <= base_step + search_window_sec:
         for seg in ordered:
             seg.chunk_idx = 1
         return ordered, [
@@ -174,21 +203,27 @@ def assign_chunks(
         ]
 
     cut_points: list[float] = []
-    next_target = target_step
-    while next_target < effective_end - search_window_sec:
-        best_gap = -1.0
-        best_cut = next_target
-        lo = next_target - search_window_sec
-        hi = next_target + search_window_sec
-        for left, right in zip(ordered, ordered[1:]):
-            mid = (left.end + right.start) / 2.0
-            if lo <= mid <= hi:
-                gap = max(0.0, right.start - left.end)
-                if gap > best_gap:
-                    best_gap = gap
-                    best_cut = mid
-        cut_points.append(round(best_cut, 3))
-        next_target = best_cut + target_step
+    if cap_acts is not None and effective_end > base_step * cap_acts - search_window_sec:
+        adaptive_step = effective_end / float(cap_acts)
+        prev_cut = 0.0
+        for act_i in range(1, cap_acts):
+            target = adaptive_step * act_i
+            cut = _find_widest_silence_cut(
+                ordered, target, search_window_sec, min_cut_time=prev_cut + 1.0
+            )
+            cut_points.append(cut)
+            prev_cut = cut
+    else:
+        next_target = base_step
+        while next_target < effective_end - search_window_sec:
+            if cap_acts is not None and len(cut_points) >= cap_acts - 1:
+                break
+            prev_cut = cut_points[-1] if cut_points else 0.0
+            best_cut = _find_widest_silence_cut(
+                ordered, next_target, search_window_sec, min_cut_time=prev_cut + 1.0
+            )
+            cut_points.append(best_cut)
+            next_target = best_cut + base_step
 
     boundaries_times = [0.0, *cut_points, round(effective_end, 3)]
     chunk_counts: dict[int, int] = {i: 0 for i in range(1, len(boundaries_times))}
@@ -201,15 +236,23 @@ def assign_chunks(
         seg.chunk_idx = cidx
         chunk_counts[cidx] = chunk_counts.get(cidx, 0) + 1
 
-    chunks = [
-        ChunkBoundary(
-            chunk_idx=i,
-            start=boundaries_times[i - 1],
-            end=boundaries_times[i],
-            segment_count=chunk_counts.get(i, 0),
-        )
+    raw_chunks = [
+        (i, boundaries_times[i - 1], boundaries_times[i], chunk_counts.get(i, 0))
         for i in range(1, len(boundaries_times))
         if chunk_counts.get(i, 0) > 0
+    ]
+    remap = {old_idx: new_idx for new_idx, (old_idx, _, _, _) in enumerate(raw_chunks, start=1)}
+    for seg in ordered:
+        seg.chunk_idx = remap[seg.chunk_idx]
+
+    chunks = [
+        ChunkBoundary(
+            chunk_idx=remap[old_idx],
+            start=start_t,
+            end=end_t,
+            segment_count=cnt,
+        )
+        for old_idx, start_t, end_t, cnt in raw_chunks
     ]
     return ordered, chunks
 
@@ -355,7 +398,9 @@ def run_mlx_local(
         )
 
     diarized = _maybe_diarize_local(audio_path, segments, cfg, start_offset_sec)
-    ordered, chunks = assign_chunks(segments, duration_sec, chunk_minutes=cfg.asr.chunk_minutes)
+    ordered, chunks = assign_chunks(
+        segments, duration_sec, chunk_minutes=cfg.asr.chunk_minutes, max_acts=cfg.asr.max_acts
+    )
     doc = WhisperXDocument(
         episode_id=episode_id,
         backend="mlx_local",
@@ -475,7 +520,10 @@ def run_colab_batch(
             _run_cmd(["colab", "download", "-s", session, remote_json, str(local_json)])
             raw_doc = WhisperXDocument.model_validate_json(local_json.read_text(encoding="utf-8"))
             ordered, chunks = assign_chunks(
-                raw_doc.segments, raw_doc.duration_sec, chunk_minutes=cfg.asr.chunk_minutes
+                raw_doc.segments,
+                raw_doc.duration_sec,
+                chunk_minutes=cfg.asr.chunk_minutes,
+                max_acts=cfg.asr.max_acts,
             )
             raw_doc.segments = ordered
             raw_doc.chunks = chunks

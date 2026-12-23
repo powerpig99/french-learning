@@ -17,13 +17,21 @@ from rich.console import Console
 
 from fr_media.config import PipelineConfig
 from fr_media.db import LedgerDB
-from fr_media.llm import dispatch_or_prepare_task, load_validated_response
+from fr_media.llm import (
+    cleanup_stale_task_files,
+    dispatch_or_prepare_task,
+    load_validated_response,
+    split_balanced,
+)
 from fr_media.models import (
     AlignedEpisodeDocument,
     AlignedLine,
+    DiffAdjudicationItem,
     DiffTaskBatch,
     DiffTaskItem,
     DiffTaskResponse,
+    ShardedTaskManifest,
+    TaskShardRef,
     TranscriptSegment,
     WhisperXDocument,
 )
@@ -520,19 +528,86 @@ def prepare_diff(
         draft_doc.model_dump_json(indent=2), encoding="utf-8"
     )
 
+    tasks_dir = work_dir / "tasks"
     if not task_items:
         # 100% clean matches or ASR-only: finalize directly without needing an LLM pass
+        cleanup_stale_task_files(
+            tasks_dir,
+            ["stage2_diff_manifest.json", "stage2_diff_request.json", "stage2_diff_shard*_request.json"],
+        )
         (work_dir / "aligned_lines.json").write_text(
             draft_doc.model_dump_json(indent=2), encoding="utf-8"
         )
         LedgerDB(cfg.db_path).update_episode_status(episode_id, "diffed")
         return draft_doc, None
 
-    tasks_dir = work_dir / "tasks"
     request_path = tasks_dir / "stage2_diff_request.json"
     response_path = tasks_dir / "stage2_diff_response.json"
+    manifest_path = tasks_dir / "stage2_diff_manifest.json"
     prompt_path = cfg.prompts_dir / "diff_adjudicator.md"
 
+    threshold = cfg.llm.diff_shard_threshold
+    if threshold is not None and threshold > 0 and len(task_items) > threshold:
+        shards_data = split_balanced(task_items, threshold)
+        shard_refs: list[TaskShardRef] = []
+        keep_files: set[Path] = {manifest_path}
+        all_auto = True
+        for s_idx, shard_items in enumerate(shards_data, start=1):
+            s_req = tasks_dir / f"stage2_diff_shard{s_idx:02d}_request.json"
+            s_resp = tasks_dir / f"stage2_diff_shard{s_idx:02d}_response.json"
+            keep_files.add(s_req)
+            batch = DiffTaskBatch(
+                episode_id=episode_id,
+                shard_idx=s_idx,
+                total_shards=len(shards_data),
+                prompt_file=str(prompt_path),
+                expected_response_path=str(s_resp),
+                items=shard_items,
+            )
+            auto_resp = dispatch_or_prepare_task(
+                request_payload=batch,
+                request_path=s_req,
+                response_path=s_resp,
+                prompt_path=prompt_path,
+                response_model=DiffTaskResponse,
+                cfg=cfg,
+                backend_override=llm_backend_override,
+            )
+            if auto_resp is None:
+                all_auto = False
+            shard_refs.append(
+                TaskShardRef(
+                    shard_idx=s_idx,
+                    label=f"shard{s_idx:02d}",
+                    item_count=len(shard_items),
+                    prompt_file=str(prompt_path),
+                    request_path=str(s_req),
+                    response_path=str(s_resp),
+                )
+            )
+        manifest = ShardedTaskManifest(
+            stage="stage2_diff",
+            episode_id=episode_id,
+            total_items=len(task_items),
+            shard_threshold=threshold,
+            expected_merged_response_path=str(response_path),
+            shards=shard_refs,
+        )
+        manifest_path.write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
+        cleanup_stale_task_files(
+            tasks_dir,
+            ["stage2_diff_request.json", "stage2_diff_shard*_request.json"],
+            keep=keep_files,
+        )
+        if all_auto:
+            final_doc = apply_diff(episode_id, cfg)
+            return final_doc, None
+        return draft_doc, manifest_path
+
+    cleanup_stale_task_files(
+        tasks_dir,
+        ["stage2_diff_manifest.json", "stage2_diff_shard*_request.json"],
+    )
     batch = DiffTaskBatch(
         episode_id=episode_id,
         prompt_file=str(prompt_path),
@@ -555,17 +630,41 @@ def prepare_diff(
 
 
 def apply_diff(episode_id: str, cfg: PipelineConfig) -> AlignedEpisodeDocument:
-    """Validate stage2_diff_response.json and merge adjudications into work/aligned_lines.json."""
+    """Validate stage2_diff response (monolithic or sharded) and write work/aligned_lines.json."""
     work_dir = cfg.episode_dir(episode_id) / "work"
     draft_path = work_dir / "aligned_lines_draft.json"
     if not draft_path.exists():
         raise FileNotFoundError(f"Run `fr-pipe prepare-diff --episode {episode_id}` first.")
 
     draft = AlignedEpisodeDocument.model_validate_json(draft_path.read_text(encoding="utf-8"))
-    request_path = work_dir / "tasks" / "stage2_diff_request.json"
-    response_path = work_dir / "tasks" / "stage2_diff_response.json"
+    tasks_dir = work_dir / "tasks"
+    manifest_path = tasks_dir / "stage2_diff_manifest.json"
+    request_path = tasks_dir / "stage2_diff_request.json"
+    response_path = tasks_dir / "stage2_diff_response.json"
 
-    if request_path.exists():
+    by_id: dict[str, DiffAdjudicationItem] = {}
+    if manifest_path.exists():
+        manifest = ShardedTaskManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
+        merged_items: list[DiffAdjudicationItem] = []
+        for shard in manifest.shards:
+            s_req = DiffTaskBatch.model_validate_json(Path(shard.request_path).read_text(encoding="utf-8"))
+            s_resp = load_validated_response(Path(shard.response_path), DiffTaskResponse)
+            shard_by_id = {item.line_id: item for item in s_resp.items}
+            expected_ids = {item.line_id for item in s_req.items}
+            missing = sorted(expected_ids - set(shard_by_id.keys()))
+            if missing:
+                raise ValueError(
+                    f"{Path(shard.response_path).name} is missing {len(missing)} line_id(s): {missing[:5]}"
+                )
+            for req_item in s_req.items:
+                adj = shard_by_id[req_item.line_id]
+                by_id[adj.line_id] = adj
+                merged_items.append(adj)
+        response_path.write_text(
+            DiffTaskResponse(episode_id=episode_id, items=merged_items).model_dump_json(indent=2),
+            encoding="utf-8",
+        )
+    elif request_path.exists():
         req = DiffTaskBatch.model_validate_json(request_path.read_text(encoding="utf-8"))
         resp = load_validated_response(response_path, DiffTaskResponse)
         by_id = {item.line_id: item for item in resp.items}
@@ -574,6 +673,7 @@ def apply_diff(episode_id: str, cfg: PipelineConfig) -> AlignedEpisodeDocument:
         if missing:
             raise ValueError(f"stage2_diff_response.json is missing {len(missing)} line_id(s): {missing[:5]}")
 
+    if by_id:
         for line in draft.lines:
             adj = by_id.get(line.line_id)
             if adj is not None:

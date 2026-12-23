@@ -33,6 +33,7 @@ class AsrConfig(BaseModel):
     model: str = "large-v3-turbo"
     language: str = "fr"
     chunk_minutes: int = 10
+    max_acts: int | None = 6
     start_offset_sec: float = 0.0
     diarize: Union[bool, Literal["auto"]] = False
     mlx_local: MlxLocalAsrConfig = Field(default_factory=MlxLocalAsrConfig)
@@ -56,6 +57,9 @@ class LlmConfig(BaseModel):
     backend: Literal["agent_handoff", "mlx_local", "colab_cli"] = "agent_handoff"
     batch_size_diff: int = 30
     batch_size_mwe: int = 40
+    diff_shard_threshold: int | None = 150
+    mwe_shard_threshold: int | None = 250
+    guide_card_shard_threshold: int | None = 80
     mlx_local: MlxLocalLlmConfig = Field(default_factory=MlxLocalLlmConfig)
     colab_cli: ColabCliLlmConfig = Field(default_factory=ColabCliLlmConfig)
 
