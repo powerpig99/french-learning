@@ -1,7 +1,7 @@
 """Unit tests for Stage 5 boundary-clamped audio padding and condensed interval merging."""
 
 from fr_media.models import AlignedLine
-from fr_media.stage5_media import compute_clamped_clip_bounds, merge_speech_intervals
+from fr_media.stage5_media import compute_clamped_clip_bounds, merge_speech_intervals, prepare_tts_text
 
 
 def _al(lid: str, start: float, end: float) -> AlignedLine:
@@ -55,3 +55,12 @@ def test_merge_speech_intervals() -> None:
     assert len(merged) == 2
     assert merged[0] == (0.85, 4.15)
     assert merged[1] == (9.85, 12.15)
+
+
+def test_prepare_tts_text_contractions_and_reflexive_guard() -> None:
+    assert prepare_tts_text("T'as pas de quoi t'payer un café ?") == "Ta pas de quoi t'payer un café ?"
+    assert prepare_tts_text("Bah, t'es en avance ?") == "Bah, té en avance ?"
+    assert prepare_tts_text("Bon, t’auras compris le principe.") == "Bon, toras compris le principe."
+    # Negative lookbehind MUST preserve standard reflexive 'tu t'es'
+    assert prepare_tts_text("Tu t'es surpassé, Benjamin.") == "Tu t'es surpassé, Benjamin."
+    assert prepare_tts_text("Comment allez-vous ?") == "Comment tallez-vous ?"

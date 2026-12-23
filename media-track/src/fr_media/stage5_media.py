@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
+import re
 import shutil
 import subprocess
 import tempfile
@@ -23,11 +24,22 @@ from fr_media.stage4_guide import scope_suffix
 
 console = Console()
 
-# Reused verified French liaison & homograph TTS overrides from french-learning Class 1/2 builders
+# Reused verified French liaison, homograph & spoken-contraction TTS overrides
 TTS_LIAISON_PATCHES: list[tuple[str, str]] = [
     ("Comment allez-vous", "Comment tallez-vous"),
     ("comment allez-vous", "comment tallez-vous"),
     (" → ", " ... "),
+]
+
+# Spoken tu-elision regex patches so fr-FR-*Neural never spells out 'T';
+# negative lookbehind preserves standard reflexive 'tu t'es' (e.g. "Tu t'es surpassé").
+TTS_CONTRACTION_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bT['’]as\b"), "Ta"),
+    (re.compile(r"\bt['’]as\b"), "ta"),
+    (re.compile(r"(?<!\b[Tt]u\s)\bT['’]es\b"), "Té"),
+    (re.compile(r"(?<!\b[Tt]u\s)\bt['’]es\b"), "té"),
+    (re.compile(r"\bT['’]auras\b"), "Toras"),
+    (re.compile(r"\bt['’]auras\b"), "toras"),
 ]
 
 
@@ -35,6 +47,8 @@ def prepare_tts_text(text: str) -> str:
     out = (text or "").strip()
     for src, dst in TTS_LIAISON_PATCHES:
         out = out.replace(src, dst)
+    for pat, dst in TTS_CONTRACTION_PATTERNS:
+        out = pat.sub(dst, out)
     return out
 
 
@@ -227,12 +241,21 @@ async def _synthesize_edge_tts_jobs(jobs: list[tuple[str, str, str, Path]]) -> N
     sem = asyncio.Semaphore(4)
 
     async def _one(text: str, voice: str, rate: str, out_path: Path) -> None:
-        if out_path.exists():
+        if out_path.exists() and out_path.stat().st_size > 500:
             return
+        spoken = prepare_tts_text(text)
         async with sem:
             out_path.parent.mkdir(parents=True, exist_ok=True)
-            comm = edge_tts.Communicate(text=prepare_tts_text(text), voice=voice, rate=rate)
-            await comm.save(str(out_path))
+            for attempt in range(3):
+                try:
+                    comm = edge_tts.Communicate(text=spoken, voice=voice, rate=rate)
+                    await comm.save(str(out_path))
+                    if out_path.exists() and out_path.stat().st_size > 500:
+                        return
+                except Exception:
+                    if attempt == 2:
+                        raise
+                    await asyncio.sleep(1.0 + attempt)
 
     await asyncio.gather(*(_one(t, v, r, p) for t, v, r, p in jobs))
 

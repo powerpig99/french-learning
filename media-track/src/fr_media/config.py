@@ -14,8 +14,7 @@ REPO_ROOT = MEDIA_TRACK_ROOT.parent
 
 
 class MlxLocalAsrConfig(BaseModel):
-    hf_repo: str = "mlx-community/whisper-large-v3-mlx"
-    align_device: str = "cpu"
+    hf_repo: str = "mlx-community/whisper-large-v3-turbo"
     diarize_device: str = "mps"
 
 
@@ -31,11 +30,10 @@ class ColabCliAsrConfig(BaseModel):
 
 class AsrConfig(BaseModel):
     backend: Literal["mlx_local", "colab_cli"] = "mlx_local"
-    model: str = "large-v3"
+    model: str = "large-v3-turbo"
     language: str = "fr"
     chunk_minutes: int = 10
     start_offset_sec: float = 0.0
-    align_wav2vec2: bool = False
     diarize: Union[bool, Literal["auto"]] = False
     mlx_local: MlxLocalAsrConfig = Field(default_factory=MlxLocalAsrConfig)
     colab_cli: ColabCliAsrConfig = Field(default_factory=ColabCliAsrConfig)
@@ -84,7 +82,6 @@ class NlpConfig(BaseModel):
     max_words: int = 18
     min_duration_sec: float = 1.2
     max_duration_sec: float = 7.5
-    scope_ep_count_full_episode: bool = True
     bridge_a1_a2: BridgeModeConfig = Field(default_factory=BridgeModeConfig)
     strict_i_plus_1: StrictModeConfig = Field(default_factory=StrictModeConfig)
 
@@ -94,7 +91,6 @@ class SlowTtsConfig(BaseModel):
     mode: Literal["spoken_reduction", "all", "off"] = "spoken_reduction"
     voice_f: str = "fr-FR-DeniseNeural"
     voice_m: str = "fr-FR-HenriNeural"
-    default_voice: Literal["F", "M"] = "F"
     slow_rate: str = "-25%"
 
 

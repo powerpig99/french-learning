@@ -4,12 +4,10 @@ asr:
   language: "fr"
   chunk_minutes: 10
   start_offset_sec: 0.0           # Skip intro themes if desired
-  align_wav2vec2: false           # false = use mlx-whisper word timestamps; true = refine via Wav2Vec2 CPU
   diarize: false                  # false (default v1) | true | "auto" (runs only if HF_TOKEN + pyannote available)
 
   mlx_local:
     hf_repo: "mlx-community/whisper-large-v3-turbo"
-    align_device: "cpu"
     diarize_device: "mps"         # Automatically falls back to "cpu" on MPS op gaps
 
   colab_cli:
@@ -46,7 +44,6 @@ nlp:
   max_words: 18
   min_duration_sec: 1.2
   max_duration_sec: 7.5
-  scope_ep_count_full_episode: true
 
   bridge_a1_a2:
     max_unknown_lemmas: 2
@@ -74,7 +71,6 @@ media:
     mode: "spoken_reduction"      # "spoken_reduction" | "all" | "off"
     voice_f: "fr-FR-DeniseNeural"
     voice_m: "fr-FR-HenriNeural"
-    default_voice: "F"
     slow_rate: "-25%"
 
 anki:

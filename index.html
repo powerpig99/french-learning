@@ -534,47 +534,13 @@
     <section aria-label="Media Immersion Notes">
       <h2 class="section-heading">
         <span>Media Immersion Notes</span>
-        <span class="badge badge-soft">1 Guide Live</span>
+        <span class="badge badge-soft" id="mediaNotesCountBadge">Loading…</span>
       </h2>
 
-      <article class="session-card">
-        <div class="session-meta">
-          <span class="badge badge-accent">Lupin · S01E01 (Full Episode · Acts 1–5)</span>
-          <span class="badge badge-sage" id="m1StatusBadge">Ready to Start</span>
-        </div>
-        <h3 class="session-title">Full-Episode Parisian French, Spoken Reductions &amp; Register Shifts</h3>
-        <p class="session-desc">
-          Original, copyright-safe full-episode study notes spanning all five acts of <em>Lupin</em> S01E01: 60 everyday expressions (<code>mettre aux enchères</code>, <code>avoir de quoi se payer</code>, <code>du coup</code>, <code>prévenir</code>, <code>poser une question</code>, <code>avoir un coup d'avance</code>, <code>avoir la classe</code>…), 7 spoken-French grammar pillars (<em>ne</em>-drop, <code>t'as</code>/<code>t'es</code>/<code>y a</code> contractions, left-dislocation, in-situ questions, street-vs-formal registers), 16 slang &amp; cultural notes, 10 spoken-reduction ear checks, and 8 speaking reflexes — with Act 1–5 filters and full English translations on every card and drill reveal.
-        </p>
-
-        <div class="stats-row">
-          <span><strong>4</strong> Guided Chapters (Acts 1–5)</span>
-          <span><strong>60</strong> Core Expressions</span>
-          <span><strong>16</strong> Slang &amp; Cultural Notes</span>
-          <span id="m1AudioStat"><strong>228</strong> Native FR Audio Clips (Denise &amp; Henri)</span>
-        </div>
-
-        <div class="progress-box">
-          <div class="progress-top">
-            <span>Your Local Browser Progress</span>
-            <span id="m1ProgressText">0 / 4 chapters · 0 / 60 expressions mastered</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="m1ProgressBar" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="media-notes/lupin-s01e01/index.html">Open Lupin S01E01 Immersion Notes →</a>
-        </div>
-
-        <div class="sub-links">
-          <span style="color: var(--ink-faint);">Copyright-safe public study notes with original practice sentences &amp; neural audio · Private local full-episode Workbooks &amp; Anki decks stay local in <code>media-track/</code>.</span>
-        </div>
-      </article>
+      <div id="mediaNotesList"></div>
 
       <div class="upcoming-card">
-        <strong>Upcoming Episodes:</strong> Future full-episode immersion guides (<code>Lupin S01E02–E05</code> and beyond) appear chronologically under <code>media-notes/</code> — one unified workbook per episode with Act 1–5 navigation inside.
+        <strong>Upcoming Episodes &amp; Films:</strong> Each new full-episode or feature-film immersion guide (<code>Lupin S01E02–E05</code> and beyond) appears automatically above when built via <code>scripts/build_media_notes.py &lt;slug&gt;</code> — one unified workbook per title with Act navigation inside.
       </div>
     </section>
 
@@ -597,12 +563,19 @@
     </footer>
   </div>
 
+  <script src="media-notes/catalog.js"></script>
   <script>
     (function () {
       const C1_KEY = "french_class01_guided_v2";
       const C2_KEY = "french_class02_guided_v1";
-      const M1_KEY = "french_media_lupin_s01e01_v1";
       const THEME_KEY = "french_companion_theme";
+      const CATALOG = Array.isArray(window.MEDIA_NOTES_CATALOG) ? window.MEDIA_NOTES_CATALOG : [];
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
 
       function readJSON(key) {
         try {
@@ -615,7 +588,57 @@
 
       const saved1 = readJSON(C1_KEY);
       const saved2 = readJSON(C2_KEY);
-      const savedM1 = readJSON(M1_KEY);
+
+      // Render Media Immersion Notes dynamically from media-notes/catalog.js
+      const mediaBadge = document.getElementById("mediaNotesCountBadge");
+      const mediaList = document.getElementById("mediaNotesList");
+      if (mediaBadge) {
+        mediaBadge.textContent = CATALOG.length + (CATALOG.length === 1 ? " Guide Live" : " Guides Live");
+      }
+      if (mediaList) {
+        mediaList.innerHTML = CATALOG.map(function (item) {
+          const saved = readJSON(item.storage_key);
+          const ch = saved && Array.isArray(saved.completedChapters) ? saved.completedChapters.length : 0;
+          const mastered = saved && Array.isArray(saved.masteredCards) ? saved.masteredCards.length : 0;
+          const totalCh = item.total_chapters || 4;
+          const pct = Math.min(100, Math.round((ch / totalCh) * 100));
+          let statusLabel = "Ready to Start";
+          if (ch >= totalCh) statusLabel = "✓ Completed";
+          else if (ch > 0 || mastered > 0) statusLabel = "In Progress (" + pct + "%)";
+          const actsText = item.acts_count ? " (Acts 1–" + item.acts_count + ")" : "";
+          return (
+            '<article class="session-card">' +
+              '<div class="session-meta">' +
+                '<span class="badge badge-accent">' + esc(item.badge) + '</span>' +
+                '<span class="badge badge-sage">' + esc(statusLabel) + '</span>' +
+              '</div>' +
+              '<h3 class="session-title">' + esc(item.card_title) + '</h3>' +
+              '<p class="session-desc">' + esc(item.card_summary) + '</p>' +
+              '<div class="stats-row">' +
+                '<span><strong>' + totalCh + '</strong> Guided Chapters' + esc(actsText) + '</span>' +
+                '<span><strong>' + item.vocab_count + '</strong> Core Expressions</span>' +
+                '<span><strong>' + item.cultural_count + '</strong> Slang &amp; Cultural Notes</span>' +
+                '<span><strong>' + item.audio_clip_count + '</strong> Native FR Audio Clips (Denise &amp; Henri)</span>' +
+              '</div>' +
+              '<div class="progress-box">' +
+                '<div class="progress-top">' +
+                  '<span>Your Local Browser Progress</span>' +
+                  '<span>' + ch + ' / ' + totalCh + ' chapters · ' + mastered + ' / ' + item.vocab_count + ' expressions mastered</span>' +
+                '</div>' +
+                '<div class="progress-track">' +
+                  '<div class="progress-fill" style="width: ' + pct + '%;"></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="cta-row">' +
+                '<a class="btn btn-primary" href="' + esc(item.href) + '">Open ' + esc(item.short_title) + ' Immersion Notes →</a>' +
+              '</div>' +
+              '<div class="sub-links">' +
+                '<span style="color: var(--ink-faint);">Copyright-safe public study notes with original practice sentences &amp; neural audio · Private local Workbooks &amp; Anki decks stay local in <code>media-track/</code>.</span>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
 
       const btnTheme = document.getElementById("btnTheme");
       function applyTheme(theme) {
@@ -628,7 +651,6 @@
         (function () {
           try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
         })() ||
-        (savedM1 && savedM1.theme) ||
         (saved2 && saved2.theme) ||
         (saved1 && saved1.theme) ||
         "light";
@@ -641,7 +663,10 @@
           localStorage.setItem(THEME_KEY, currentTheme);
           if (saved1) localStorage.setItem(C1_KEY, JSON.stringify(Object.assign({}, saved1, { theme: currentTheme })));
           if (saved2) localStorage.setItem(C2_KEY, JSON.stringify(Object.assign({}, saved2, { theme: currentTheme })));
-          if (savedM1) localStorage.setItem(M1_KEY, JSON.stringify(Object.assign({}, savedM1, { theme: currentTheme })));
+          CATALOG.forEach(function (item) {
+            const s = readJSON(item.storage_key);
+            if (s) localStorage.setItem(item.storage_key, JSON.stringify(Object.assign({}, s, { theme: currentTheme })));
+          });
         } catch (_) {}
       });
 
@@ -662,7 +687,6 @@
 
       renderProgress(saved1, "c1", 7, 150, "phrases");
       renderProgress(saved2, "c2", 7, 150, "phrases");
-      renderProgress(savedM1, "m1", 4, 60, "expressions");
     })();
   </script>
 </body>

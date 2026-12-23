@@ -79,14 +79,22 @@ def _word_count(text: str) -> int:
     return sum(1 for w in words if len(w) >= 2 or w.lower() in {"a", "à", "y"})
 
 
+VALID_UTTERANCE_START_RE = re.compile(r'^[«"“\'(\[]?[A-ZÀ-ÖØ-Þ0-9]')
+VALID_UTTERANCE_END_RE = re.compile(r'[.!?][»"”\')\] ]*$')
+
+
 def _is_clean_single_speaker(line: AlignedLine) -> bool:
     txt = (line.adjudicated_verbatim or "").strip()
     if not txt:
         return False
     if MULTI_SPEAKER_DASH_RE.search(txt):
         return False
-    # Exclude truncated mid-sentence fragments ending in an ellipsis or dangling comma
+    # Exclude truncated mid-sentence fragments (ellipsis, dangling comma, lowercase continuation, or missing terminal punctuation)
     if txt.endswith(("…", "...", ",")):
+        return False
+    if not VALID_UTTERANCE_START_RE.match(txt):
+        return False
+    if not VALID_UTTERANCE_END_RE.search(txt):
         return False
     return True
 
@@ -357,7 +365,8 @@ def prepare_filter(
     llm_backend_override: str | None = None,
 ) -> tuple[Path, Path | None]:
     """Run full-episode spaCy lemmatization and stage the Stage 3 MWE extraction task."""
-    work_dir = cfg.episode_dir(episode_id) / "work"
+    ep_dir = cfg.episode_dir(episode_id)
+    work_dir = ep_dir / "work"
     aligned_path = work_dir / "aligned_lines.json"
     if not aligned_path.exists():
         raise FileNotFoundError(f"Stage 2 output missing: {aligned_path}. Run `prepare-diff` / `apply-diff` first.")
@@ -369,6 +378,7 @@ def prepare_filter(
     # Treat both 'known' and currently 'learning' (e.g. Class 1/2) lemmas as scaffolded so we avoid duplicates
     known_keys = db.get_known_set(include_learning=True)
     known_strings = db.get_known_lemma_strings(include_learning=True)
+    existing_lines, _existing_cids = _load_existing_approved_refs(ep_dir)
 
     console.print(f"[cyan]Lemmatizing {len(aligned.lines)} lines with {cfg.nlp.spacy_model}...[/cyan]")
     lemmatizer = FrenchLemmatizer(cfg.nlp.spacy_model)
@@ -382,7 +392,7 @@ def prepare_filter(
             {"surface": t.surface, "lemma": t.lemma, "pos": t.pos, "is_stop": t.is_stop}
             for t in toks
         ]
-        if not toks:
+        if not toks or ln.line_id in existing_lines or not _is_clean_single_speaker(ln):
             continue
         unique_toks = {(t.lemma, t.pos) for t in toks}
         unknown_cnt = sum(1 for lem, pos in unique_toks if (lem, pos) not in known_keys and lem not in known_strings)

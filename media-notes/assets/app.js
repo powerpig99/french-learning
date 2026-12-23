@@ -28,6 +28,22 @@
     });
   }
 
+  // ---------- Hydrate Shell Metadata Dynamically ----------
+  const shortTitle = DATA.meta.short_title || DATA.meta.slug || "Media Immersion";
+  document.title = shortTitle + " — French Media Immersion Study Notes";
+  const elEyebrow = document.getElementById("sbEyebrow");
+  const elTitle = document.getElementById("sbTitle");
+  const elMobTitle = document.getElementById("mobileTitle");
+  const elNavVocab = document.getElementById("navVocabLabel");
+  const elNavGrammar = document.getElementById("navGrammarLabel");
+  const elNavCulture = document.getElementById("navCultureLabel");
+  if (elEyebrow) elEyebrow.textContent = DATA.meta.eyebrow || "Media Immersion";
+  if (elTitle) elTitle.textContent = shortTitle;
+  if (elMobTitle) elMobTitle.textContent = shortTitle;
+  if (elNavVocab) elNavVocab.textContent = "New Words & Expressions (" + DATA.vocab.length + ")";
+  if (elNavGrammar) elNavGrammar.textContent = "Spoken Grammar & Reductions (" + DATA.grammar.length + ")";
+  if (elNavCulture) elNavCulture.textContent = "Slang, Idioms & Culture (" + DATA.cultural.length + ")";
+
   // ---------- Theme Sync ----------
   const btnTheme = document.getElementById("btnThemeToggle");
   const btnMobileTheme = document.getElementById("btnMobileTheme");
@@ -204,8 +220,8 @@
       }).join("");
       actMapHtml =
         '<div class="panel">' +
-          '<h3 style="margin:0 0 4px;font-family:var(--font-display);font-size:19px;">Act-by-Act Episode Map (Acts 1–' + acts.length + ')</h3>' +
-          '<p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-muted);">Work through the whole episode smoothly, or filter Chapters 1 &amp; 3 by act as you watch.</p>' +
+          '<h3 style="margin:0 0 4px;font-family:var(--font-display);font-size:19px;">Act-by-Act Map (Acts 1–' + acts.length + ')</h3>' +
+          '<p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-muted);">Work through the entire guide smoothly, or filter Chapters 1 &amp; 3 by act as you watch.</p>' +
           '<div class="act-grid">' + rows + '</div>' +
         '</div>';
     }
@@ -221,19 +237,19 @@
         '<span><strong>' + m.audio_clip_count + '</strong> France FR Neural Clips</span>' +
       '</div>' +
       '<div class="panel">' +
-        '<h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:19px;">Full-Episode Overview (Spoiler-Light)</h3>' +
+        '<h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:19px;">Overview (Spoiler-Light)</h3>' +
         '<p style="margin:0;font-size:14.5px;color:var(--ink-muted);">' + esc(m.context_summary) + '</p>' +
         '<div class="callout info" style="margin-top:14px;">' +
-          '<strong>How this pairs with your local immersion track:</strong> Study and shadow Chapters 1–4 anywhere on phone or desktop using these original sentences, full English translations, and neural audio — then watch the full 47-minute episode in French and let your local <code>French::MediaImmersion</code> Anki deck schedule FSRS reviews.' +
+          '<strong>How this pairs with your local immersion track:</strong> Study and shadow Chapters 1–4 anywhere on phone or desktop using these original sentences, full English translations, and neural audio — then watch in French and let your local <code>French::MediaImmersion</code> Anki deck schedule FSRS reviews.' +
         '</div>' +
       '</div>' +
       '<div class="panel">' +
-        '<h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:19px;">4-Step Full-Episode Loop</h3>' +
+        '<h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:19px;">4-Step Immersion Loop</h3>' +
         '<div class="study-steps">' +
-          '<div class="study-step"><div class="study-step-num">Step 1 · Preview</div><h4>New Words (' + DATA.vocab.length + ')</h4><p>Shadow the expressions at Natural &amp; 0.75× speed (straight through or Act 1–5) so your ear locks onto them.</p></div>' +
-          '<div class="study-step"><div class="study-step-num">Step 2 · Decode</div><h4>Spoken Grammar</h4><p>Master <em>ne</em>-drop, <em>t\'as/t\'es</em>, left-dislocation, in-situ questions, and street-vs-formal register shifts.</p></div>' +
-          '<div class="study-step"><div class="study-step-num">Step 3 · Immerse</div><h4>Watch Episode 1</h4><p>Watch the full episode in French with French subtitles — enjoy effortless comprehension from start to finish.</p></div>' +
-          '<div class="study-step"><div class="study-step-num">Step 4 · Lock In</div><h4>Ear Trainer &amp; Anki</h4><p>Run the 10 Ear Checks &amp; 8 Speaking Reflexes here, then review your synced Anki cards with full English translations.</p></div>' +
+          '<div class="study-step"><div class="study-step-num">Step 1 · Preview</div><h4>New Words (' + DATA.vocab.length + ')</h4><p>Shadow the expressions at Natural &amp; 0.75× speed (straight through or act-by-act) so your ear locks onto them.</p></div>' +
+          '<div class="study-step"><div class="study-step-num">Step 2 · Decode</div><h4>Spoken Grammar</h4><p>Review the ' + DATA.grammar.length + ' recurring spoken patterns and register shifts before watching.</p></div>' +
+          '<div class="study-step"><div class="study-step-num">Step 3 · Immerse</div><h4>Watch ' + esc(shortTitle) + '</h4><p>Watch in French with French subtitles — enjoy effortless comprehension from start to finish.</p></div>' +
+          '<div class="study-step"><div class="study-step-num">Step 4 · Lock In</div><h4>Ear Trainer &amp; Anki</h4><p>Run the ' + DATA.ear_drills.length + ' Ear Checks &amp; ' + DATA.situational_drills.length + ' Speaking Reflexes here, then review your synced Anki cards.</p></div>' +
         '</div>' +
       '</div>' +
       actMapHtml +
@@ -297,7 +313,7 @@
       '</div>' +
       '<div class="item-list">' + (cardsHtml || '<div class="panel">No matching expressions.</div>') + '</div>' +
       '<div class="chapter-footer">' +
-        '<button class="btn" type="button" data-go="brief">← Episode Brief</button>' +
+        '<button class="btn" type="button" data-go="brief">← Brief &amp; Act Map</button>' +
         '<button class="btn btn-primary" type="button" data-go="grammar" data-done="vocab">Complete &amp; Continue: Spoken Grammar →</button>' +
       '</div>'
     );
@@ -333,7 +349,7 @@
     return (
       '<div class="chapter-eyebrow">Chapter 2 · How Native French Actually Sounds</div>' +
       '<h2 class="chapter-title">Spoken French Grammar &amp; Reductions</h2>' +
-      '<p class="chapter-lead">Seven core spoken mechanisms driving the entire episode — explaining why real Parisian TV sounds so different from classroom French even when you know the words.</p>' +
+      '<p class="chapter-lead">Core spoken mechanisms driving real French dialogue in ' + esc(shortTitle) + ' — explaining why native speech sounds so different from classroom French.</p>' +
       '<div class="item-list">' + blocks + '</div>' +
       '<div class="chapter-footer">' +
         '<button class="btn" type="button" data-go="vocab">← New Words</button>' +
@@ -374,7 +390,7 @@
     return (
       '<div class="chapter-eyebrow">Chapter 3 · Idioms, Street Speech &amp; Culture (' + filtered.length + ' / ' + DATA.cultural.length + ')</div>' +
       '<h2 class="chapter-title">Slang, Idioms &amp; Cultural Notes</h2>' +
-      '<p class="chapter-lead">Decode French cultural touchstones and vivid street idioms across all five acts so they feel effortless when you hear them.</p>' +
+      '<p class="chapter-lead">Decode French cultural touchstones and vivid street idioms from ' + esc(shortTitle) + ' so they feel effortless when you hear them.</p>' +
       renderActPills("culture", cultureAct, DATA.cultural) +
       '<div class="item-list">' + cards + '</div>' +
       '<div class="chapter-footer">' +
@@ -448,7 +464,7 @@
       '<div class="item-list">' + sitHtml + '</div>' +
       '<div class="chapter-footer">' +
         '<button class="btn" type="button" data-go="culture">← Slang &amp; Culture</button>' +
-        '<button class="btn btn-primary" type="button" data-go="index" data-done="drills">Finish Episode Notes &amp; Open Full Index →</button>' +
+        '<button class="btn btn-primary" type="button" data-go="index" data-done="drills">Finish Notes &amp; Open Full Index →</button>' +
       '</div>'
     );
   }
@@ -496,7 +512,7 @@
     return (
       '<div class="chapter-eyebrow">Quick Audio Reference (' + filtered.length + ' / ' + DATA.reference_index.length + ')</div>' +
       '<h2 class="chapter-title">All Expressions &amp; Practice Sentences</h2>' +
-      '<p class="chapter-lead">Search or filter every expression, grammar example, and cultural note from Lupin S01E01 with instant Natural &amp; 0.75× Slow playback.</p>' +
+      '<p class="chapter-lead">Search or filter every expression, grammar example, and cultural note from ' + esc(shortTitle) + ' with instant Natural &amp; 0.75× Slow playback.</p>' +
       actPills +
       '<div class="controls-bar">' +
         '<input id="idxSearch" class="search-input" type="search" value="' + esc(indexQuery) + '" placeholder="Search French or English…" />' +

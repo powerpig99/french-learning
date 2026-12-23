@@ -2,9 +2,13 @@
 window.MEDIA_NOTES_DATA = {
   "meta": {
     "slug": "lupin-s01e01",
+    "order": 1,
     "storage_key": "french_media_lupin_s01e01_v1",
+    "badge": "Lupin · S01E01 (Full Episode · Acts 1–5)",
     "eyebrow": "Media Immersion · Full Episode (Acts 1–5 · 47 min)",
     "short_title": "Lupin · S01E01",
+    "card_title": "Full-Episode Parisian French, Spoken Reductions & Register Shifts",
+    "card_summary": "Original, copyright-safe full-episode study notes spanning all five acts of Lupin S01E01: 60 everyday expressions (mettre aux enchères, avoir de quoi se payer, du coup, prévenir, poser une question, avoir un coup d'avance, avoir la classe…), 7 spoken-French grammar pillars (ne-drop, t'as/t'es/y a contractions, left-dislocation, in-situ questions, street-vs-formal registers), 16 slang & cultural notes, 10 spoken-reduction ear checks, and 8 speaking reflexes — with Act 1–5 filters and full English translations on every card and drill reveal.",
     "title": "Lupin S01E01 — Full-Episode Parisian French, Spoken Reductions & Register Shifts",
     "lead": "Original, copyright-safe full-episode study notes spanning all five acts of Lupin (S01E01): 60 high-frequency expressions and idioms, 7 pillars of real spoken French grammar, 16 street-slang & cultural notes, 10 spoken-reduction ear checks, and 8 speaking reflex drills — every single sentence paired with full English translation and Metropolitan France neural audio.",
     "context_summary": "Across its 47-minute pilot, Lupin weaves two timelines together: in the present, a night-shift Louvre janitor stages an audacious auction heist of Marie-Antoinette's necklace while staying one step ahead of both street loan sharks and the Paris police; in 1995 flashbacks, we discover why his father's copy of Arsène Lupin became his lifelong compass. Linguistically, the full episode is a goldmine for bridging A1→A2: formal auction and police French sits side by side with fast Parisian contractions, family banter, and vivid street idioms.",

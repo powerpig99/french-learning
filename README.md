@@ -21,6 +21,8 @@ french-learning/
 │   ├── media_lupin_s01e01_data.py             # Public copyright-safe full-episode Media Immersion notes source
 │   └── build_media_notes.py                   # Media Immersion neural audio + workbook data builder
 ├── media-notes/
+│   ├── assets/                                # Shared Media Immersion Notes stylesheet & app shell
+│   ├── catalog.js                             # Auto-generated guide catalog rendered dynamically by index.html
 │   └── lupin-s01e01/                          # Public full-episode Media Immersion Notes workbook + neural MP3s
 ├── media-track/                               # Local-first TV/Movie Immersion pipeline (episodes/ gitignored & excluded from Pages)
 └── sessions/
@@ -41,7 +43,7 @@ french-learning/
 ## Quick Start (Classes 1 & 2)
 
 1. **Open the Interactive Web Workbooks:**
-   Visit **[powerpig99.github.io/french-learning](https://powerpig99.github.io/french-learning/)** online, or open `index.html` locally in your browser.
+   Visit **[powerpig99.github.io/french-learning](https://powerpig99.github.io/french-learning/)** online, or preview locally over HTTP with `uv run --directory media-track fr-pipe serve --open` (`http://127.0.0.1:8766/index.html` — avoids macOS Safari `file://` sandbox restrictions and also exposes private local Episode Workbooks).
    - **Class 1 (`sessions/class-01/workbook/`):** Survival phrases, greetings, self-introduction, numbers 0–99 ear trainer, spoken Q&A, `être`/`avoir`/`-er`/`ne…pas`, French etiquette, and 500 exact-text neural MP3s.
    - **Class 2 (`sessions/class-02/workbook/`):** Class 1 recall exercises (Slides 2–8 + Lucas audio studio), family & relationship status (`femme` / `fils` trap soundboard), Catherine model & 2-person family builder, likes/dislikes & intensity builder, singular-vs-plural audio ear trainer, articles, possessives (`mon amie`), `pas de` vs. `pas le`, rapid-fire grammar reflex drill, 4 immersion role-plays, and 493 exact-text neural MP3s.
    - **Media Immersion Notes (`media-notes/lupin-s01e01/`):** Copyright-safe public full-episode study notes accompanying the local TV/movie immersion track — 60 curated everyday expressions across Acts 1–5, 7 spoken-French grammar & reduction pillars, 16 cultural/slang breakdowns, 10 ear checks, 8 speaking reflexes, full English translations on every card & reveal, and 228 exact-text France French neural MP3s.

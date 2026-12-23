@@ -1,9 +1,9 @@
 # French Media Immersion Companion Track (`media-track`)
 
-A local-first, resumable Python + Agent-in-the-Loop pipeline that turns authentic French TV episodes and films (`.mkv`/`.mp4` + `.srt` or embedded subtitles) into four high-leverage study artifacts for the **entire episode** by default (or per 10-minute chunk with `--chunk N`):
+A local-first, resumable Python + Agent-in-the-Loop pipeline that turns authentic French TV episodes and feature films (`.mkv`/`.mp4` + `.srt` or embedded subtitles) into four high-leverage study artifacts for the **entire episode or movie** by default (or per chunk with `--chunk N`):
 
-1. **Episode Companion Guide (Markdown)** — `episodes/<ep>/output/companion_guide_episode.md` (with Act-by-Act map, full English translations, concise target glosses, and spoken grammar notes)
-2. **Local Interactive HTML Episode Workbook** — `episodes/<ep>/output/episode_workbook.html` & `index.html` (calm single-column sidebar layout matching [french-learning](../index.html), Act 1..N filter pills, click-to-play native dialogue audio, Verbatim/Standard toggle, full English translations, Recall trainer, and embedded `condensed.mp3` player)
+1. **Episode Companion Guide (Markdown)** — `episodes/<ep>/output/companion_guide_episode.md` (Act-by-Act map, full English translations, concise target glosses, and spoken grammar notes)
+2. **Local Interactive HTML Episode Workbook** — `episodes/<ep>/output/episode_workbook.html` & `index.html` (calm single-column sidebar matching [french-learning](../index.html), Act filter pills, click-to-play native dialogue audio, Verbatim/Standard toggle, full English translations, Recall trainer, and embedded `condensed.mp3`)
 3. **Atomic Listening-First Anki Deck (`French::MediaImmersion`)** — native audio + midpoint `.webp` still + conditional `edge-tts` SlowAudio + full `SentenceTranslation` on every card back, synced automatically via AnkiConnect + AnkiWeb (with `.apkg` offline fallback)
 4. **Condensed Dialogue Audio** — `episodes/<ep>/output/condensed.mp3` for passive review
 
@@ -25,42 +25,24 @@ uv tool install -U google-colab-cli   # Optional: full-season GPU ASR batches
 uv run fr-pipe init --from-tutoring
 ```
 
-## Quick Workflow (Zero API Keys — Subscription Agent-in-the-Loop)
+## Quick Workflow (One Resumable Command — Zero API Keys)
 
-Drop your video (and optional `.srt`) into `media-track/episodes/<episode_id>/raw/` and ask your agent right here in chat to run [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md), or run step-by-step:
+Drop or symlink your video into `media-track/episodes/<episode_id>/raw/` and run the single resumable orchestrator ([AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)):
 
 ```bash
 cd media-track
 
-# 1. Sync mature cards (21+ days) from BOTH French::MediaImmersion & French Tutoring::*
-uv run fr-pipe sync-known
+# Repeat after completing each prompted JSON gate (Stage 2 diff -> Stage 3 MWE -> Stage 4 guide):
+uv run fr-pipe run -e lupin_s01e02
 
-# 2. Local M4 Pro ASR (or `asr-batch --backend colab_cli --gpu L4` for a full season)
-uv run fr-pipe ingest --episode lupin_s01e01 --video episodes/lupin_s01e01/raw/ep01.mkv
+# After reviewing curation/review_queue_episode.yaml:
+uv run fr-pipe run -e lupin_s01e02 --from-yaml
 
-# 3. Stage 2: Subtitle sync, pairing & spoken-vs-written adjudication
-uv run fr-pipe prepare-diff --episode lupin_s01e01
-# (Agent completes work/tasks/stage2_diff_response.json; or pass --llm-backend mlx_local)
-uv run fr-pipe apply-diff --episode lupin_s01e01
-
-# 4. Stage 3: spaCy trf lemmatization, Lexique 3.83 lookup, MWE extraction & uncapped episode scoring
-uv run fr-pipe prepare-filter --episode lupin_s01e01 --mode bridge_a1_a2
-# (Agent completes work/tasks/stage3_mwe_response.json)
-uv run fr-pipe apply-filter --episode lupin_s01e01
-
-# 5. Stage 4: Unified Episode Guide, full English translations, 1-line glosses & curation gate
-uv run fr-pipe prepare-guide --episode lupin_s01e01
-# (Agent completes work/tasks/stage4_guide_episode_response.json)
-uv run fr-pipe apply-guide --episode lupin_s01e01
-uv run fr-pipe curate --episode lupin_s01e01
-
-# 6. Stage 5 & 6: Slice clips/frames, synthesize SlowAudio, build Episode Workbook, sync Anki + AnkiWeb
-uv run fr-pipe build-media --episode lupin_s01e01 --condensed
-uv run fr-pipe export --episode lupin_s01e01                  # Auto-launches Anki, upgrades model, pushes & syncs AnkiWeb (+ .apkg fallback)
-uv run fr-pipe serve --episode lupin_s01e01                   # Local Interactive HTML Episode Workbook
+# Preview Hub, Public Notes & Local Episode Workbook on one local HTTP origin:
+uv run fr-pipe serve -e lupin_s01e02 --open
 ```
 
-*(Pass `--chunk <N>` on Stages 3–6 only if you want a single 10-minute chunk instead of the whole episode.)*
+*(Atomic subcommands — `ingest`, `asr-batch`, `prepare-diff`/`apply-diff`, `prepare-filter`/`apply-filter`, `prepare-guide`/`apply-guide`, `curate`, `build-media`, `export`, `sync-known`, `status` — remain available for targeted re-runs or `--chunk N`.)*
 
 ## Learner Modes (`config.yaml` → `nlp.mode`)
 

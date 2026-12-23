@@ -616,11 +616,6 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
-align = [
-    { name = "torch" },
-    { name = "torchaudio" },
-    { name = "transformers" },
-]
 dev = [
     { name = "pytest" },
 ]
@@ -656,14 +651,11 @@ requires-dist = [
     { name = "rich", specifier = ">=13.7.0" },
     { name = "spacy", specifier = ">=3.7.5,<3.9.0" },
     { name = "torch", specifier = ">=2.2.0,<2.10.0" },
-    { name = "torch", marker = "extra == 'align'", specifier = ">=2.2.0" },
     { name = "torch", marker = "extra == 'diarize'", specifier = ">=2.2.0" },
-    { name = "torchaudio", marker = "extra == 'align'", specifier = ">=2.2.0" },
     { name = "torchaudio", marker = "extra == 'diarize'", specifier = ">=2.2.0" },
-    { name = "transformers", marker = "extra == 'align'", specifier = ">=4.40.0" },
     { name = "typer", specifier = ">=0.12.0" },
 ]
-provides-extras = ["mlx", "align", "diarize", "local-llm", "dev"]
+provides-extras = ["mlx", "diarize", "local-llm", "dev"]
 
 [[package]]
 name = "frozendict"

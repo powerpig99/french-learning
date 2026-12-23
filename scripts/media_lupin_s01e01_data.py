@@ -10,9 +10,20 @@ neural voices (fr-FR-DeniseNeural & fr-FR-HenriNeural, Natural + 0.75x Slow).
 
 META = {
     "slug": "lupin-s01e01",
+    "order": 1,
     "storage_key": "french_media_lupin_s01e01_v1",
+    "badge": "Lupin · S01E01 (Full Episode · Acts 1–5)",
     "eyebrow": "Media Immersion · Full Episode (Acts 1–5 · 47 min)",
     "short_title": "Lupin · S01E01",
+    "card_title": "Full-Episode Parisian French, Spoken Reductions & Register Shifts",
+    "card_summary": (
+        "Original, copyright-safe full-episode study notes spanning all five acts of Lupin S01E01: "
+        "60 everyday expressions (mettre aux enchères, avoir de quoi se payer, du coup, prévenir, "
+        "poser une question, avoir un coup d'avance, avoir la classe…), 7 spoken-French grammar pillars "
+        "(ne-drop, t'as/t'es/y a contractions, left-dislocation, in-situ questions, street-vs-formal registers), "
+        "16 slang & cultural notes, 10 spoken-reduction ear checks, and 8 speaking reflexes — with Act 1–5 "
+        "filters and full English translations on every card and drill reveal."
+    ),
     "title": "Lupin S01E01 — Full-Episode Parisian French, Spoken Reductions & Register Shifts",
     "lead": (
         "Original, copyright-safe full-episode study notes spanning all five acts of Lupin (S01E01): "
@@ -96,7 +107,6 @@ VOCAB_ITEMS = [
         "ipa_cue": "tu n'as pas → t'as pas (/ta pa/) · te payer → t'payer (/tpe.je/)",
         "voice": "F",
         "has_reduction": True,
-        "tts_spoken": "Ta pas de quoi t'payer un bon manteau ?",
     },
     {
         "id": "v03",
@@ -611,7 +621,6 @@ VOCAB_ITEMS = [
         "ipa_cue": "tu n'as pas → t'as pas (/ta pa/) · peur (/pœʁ/)",
         "voice": "F",
         "has_reduction": True,
-        "tts_spoken": "Ta pas peur qu'on rate le dernier train ?",
     },
     {
         "id": "v37",
@@ -657,7 +666,6 @@ VOCAB_ITEMS = [
         "ipa_cue": "vas-y (/va.zi/) · on‿y va (/ɔ̃.n‿i va/) · tu n'as pas → t'as pas (/ta pa/)",
         "voice": "M",
         "has_reduction": True,
-        "tts_spoken": "Vas-y, on y va ! Ta pas trouvé de veste plus chaude ?",
     },
 
     # ---------------- ACT 4 (13 items) ----------------
@@ -902,7 +910,6 @@ VOCAB_ITEMS = [
         "ipa_cue": "tu es → t'es (/tɛ/) · liaison: en‿avance (/ɑ̃.n‿a.vɑ̃s/)",
         "voice": "F",
         "has_reduction": True,
-        "tts_spoken": "Bah, té en avance aujourd'hui ! Qu'est-ce qui se passe ?",
     },
     {
         "id": "v56",
@@ -1034,7 +1041,6 @@ GRAMMAR_PATTERNS = [
                 "english": "Do you have a minute? We need to talk.",
                 "note": "tu as → t'as · il faut → faut",
                 "voice": "F",
-                "tts_spoken": "Ta une minute ? Faut qu'on parle.",
             },
             {
                 "id": "g02_e2",
@@ -1043,7 +1049,6 @@ GRAMMAR_PATTERNS = [
                 "english": "Well, you're already ready? There was hardly anyone on the road.",
                 "note": "tu es → t'es · il n'y avait → y avait",
                 "voice": "M",
-                "tts_spoken": "Bah, té déjà prêt ? Y avait presque personne sur la route.",
             },
             {
                 "id": "g02_e3",
@@ -1114,7 +1119,6 @@ GRAMMAR_PATTERNS = [
                 "english": "What's going on in your head right now?",
                 "note": "in-situ quoi + emphatic trailing là",
                 "voice": "M",
-                "tts_spoken": "Ta quoi dans la tête, là ?",
             },
             {
                 "id": "g04_e3",
@@ -1123,7 +1127,6 @@ GRAMMAR_PATTERNS = [
                 "english": "Alright, you get the idea, huh.",
                 "note": "future perfect t'auras compris + confirmation tag hein",
                 "voice": "M",
-                "tts_spoken": "Bon, toras compris le principe, hein.",
             },
         ],
     },
@@ -1312,7 +1315,6 @@ CULTURAL_NOTES = [
         "english": "You look rough today, you should get some rest.",
         "ipa_cue": "tu as → t'as (/ta/) · sale tête (/sal tɛt/)",
         "voice": "F",
-        "tts_french": "Ta une sale tête aujourd'hui, tu devrais te reposer.",
     },
     {
         "id": "c07",
@@ -1450,7 +1452,6 @@ EAR_DRILLS = [
     {
         "id": "ear01",
         "spoken": "T'as pas de quoi t'payer un café ?",
-        "tts_spoken": "Ta pas de quoi t'payer un café ?",
         "standard": "Tu n'as pas de quoi te payer un café ?",
         "english": "Don't you have enough money to buy yourself a coffee?",
         "voice": "F",
@@ -1526,7 +1527,6 @@ EAR_DRILLS = [
     {
         "id": "ear06",
         "spoken": "T'as pas peur qu'on rate le dernier train ?",
-        "tts_spoken": "Ta pas peur qu'on rate le dernier train ?",
         "standard": "Tu n'as pas peur que nous rations le dernier train ?",
         "english": "Aren't you afraid we'll miss the last train?",
         "voice": "F",
@@ -1587,7 +1587,6 @@ EAR_DRILLS = [
     {
         "id": "ear10",
         "spoken": "Bah, t'es en avance ! Alors, j'ai pas la classe ?",
-        "tts_spoken": "Bah, té en avance ! Alors, j'ai pas la classe ?",
         "standard": "Eh bien, tu es en avance ! Alors, n'ai-je pas la classe ?",
         "english": "Well, you're early! So, don't I look sharp?",
         "voice": "M",

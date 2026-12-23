@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 import pytest
 
+from fr_media.cli import run_episode_pipeline
 from fr_media.config import PipelineConfig
 from fr_media.db import LedgerDB
 from fr_media.models import (
@@ -255,3 +256,111 @@ def test_full_pipeline_synthetic_video_to_reader_and_apkg(tmp_path: Path, monkey
         names = set(zf.namelist())
         assert "media" in names
         assert "collection.anki2" in names or "collection.anki21" in names
+
+
+def test_resumable_run_episode_pipeline_pauses_only_at_gates(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Verify `run_episode_pipeline` advances deterministically across whole-episode gates and completes."""
+    cfg = PipelineConfig()
+    cfg.media.slow_tts.enabled = False
+    monkeypatch.setattr(PipelineConfig, "data_dir", property(lambda self: tmp_path / "data"))
+    monkeypatch.setattr(PipelineConfig, "episodes_dir", property(lambda self: tmp_path / "episodes"))
+
+    ep_id = "pilot_run_e01"
+    ep_dir = cfg.episode_dir(ep_id)
+    raw_dir = ep_dir / "raw"
+    work_dir = ep_dir / "work"
+    raw_dir.mkdir(parents=True)
+    work_dir.mkdir(parents=True)
+
+    video_path = raw_dir / "pilot.mp4"
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-f", "lavfi", "-i", "testsrc=duration=8:size=320x240:rate=12",
+            "-f", "lavfi", "-i", "sine=frequency=440:duration=8",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac",
+            str(video_path),
+        ],
+        check=True,
+    )
+    srt_path = raw_dir / "pilot.fr.srt"
+    srt_path.write_text("1\n00:00:01,000 --> 00:00:04,000\nJe n'ai pas la clé du bureau.\n", encoding="utf-8")
+
+    db = LedgerDB(cfg.db_path)
+    db.bulk_upsert_lemmas(
+        [("je", "PRON"), ("avoir", "VERB"), ("avoir", "AUX"), ("ne", "ADV"), ("pas", "ADV"), ("le", "DET"), ("de", "ADP")],
+        status="known",
+        source="tutoring_class",
+    )
+    db.upsert_episode(ep_id, str(video_path), str(srt_path), "mlx_local", False, 1, "ingested")
+
+    wx = WhisperXDocument(
+        episode_id=ep_id,
+        backend="mlx_local",
+        model="mlx-community/whisper-large-v3-turbo",
+        duration_sec=8.0,
+        segments=[TranscriptSegment(seg_id="s1", chunk_idx=1, start=1.0, end=4.0, text="J'ai pas la clé du bureau.")],
+    )
+    wx.segments, wx.chunks = assign_chunks(wx.segments, 8.0)
+    (work_dir / "whisperx.json").write_text(wx.model_dump_json(indent=2), encoding="utf-8")
+
+    # Pass 1: pauses at Stage 2 diff gate
+    r1 = run_episode_pipeline(ep_id, cfg, srt=srt_path, do_export=False)
+    assert r1["status"] == "paused" and r1["gate"] == "stage2_diff"
+    diff_req = json.loads((work_dir / "tasks" / "stage2_diff_request.json").read_text(encoding="utf-8"))
+    (work_dir / "tasks" / "stage2_diff_response.json").write_text(
+        DiffTaskResponse(
+            episode_id=ep_id,
+            items=[
+                DiffAdjudicationItem(
+                    line_id=diff_req["items"][0]["line_id"],
+                    diff_type="spoken_reduction",
+                    adjudicated_verbatim="J'ai pas la clé du bureau.",
+                    standard_written="Je n'ai pas la clé du bureau.",
+                    reduction_notes=["ne-drop"],
+                )
+            ],
+        ).model_dump_json(indent=2),
+        encoding="utf-8",
+    )
+
+    # Pass 2: applies diff, skips Anki if offline, stages Stage 3 MWE gate
+    r2 = run_episode_pipeline(ep_id, cfg, srt=srt_path, do_export=False)
+    assert r2["status"] == "paused" and r2["gate"] == "stage3_mwe"
+    (work_dir / "tasks" / "stage3_mwe_response.json").write_text(
+        MweTaskResponse(episode_id=ep_id, items=[]).model_dump_json(indent=2), encoding="utf-8"
+    )
+
+    # Pass 3: applies filter, stages Stage 4 whole-episode guide gate
+    r3 = run_episode_pipeline(ep_id, cfg, do_export=False)
+    assert r3["status"] == "paused" and r3["gate"] == "stage4_guide"
+    g_req = json.loads((work_dir / "tasks" / "stage4_guide_episode_request.json").read_text(encoding="utf-8"))
+    (work_dir / "tasks" / "stage4_guide_episode_response.json").write_text(
+        GuideTaskResponse(
+            episode_id=ep_id,
+            chunk_idx=0,
+            scene_title="Office Key",
+            scene_summary="Looking for a key.",
+            card_enrichments=[
+                CardEnrichment(
+                    card_id=c["card_id"],
+                    sentence_verbatim_html=c["sentence_verbatim"].replace("clé", "<b>clé</b>"),
+                    sentence_translation="I don't have the office key.",
+                    target_display=f"{c['target_lemma']} ({c['target_pos']})",
+                    gloss="key",
+                )
+                for c in g_req["candidates"]
+            ],
+        ).model_dump_json(indent=2),
+        encoding="utf-8",
+    )
+
+    # Pass 4: applies guide, pauses at Stage 4c curation gate
+    r4 = run_episode_pipeline(ep_id, cfg, do_export=False)
+    assert r4["status"] == "paused" and r4["gate"] == "stage4_curate"
+
+    # Pass 5: completes curation + Stage 5 whole-episode workbook + media
+    r5 = run_episode_pipeline(ep_id, cfg, approve_all=True, do_export=False)
+    assert r5["status"] == "complete"
+    assert (ep_dir / "output" / "episode_workbook.html").exists()
+    assert (ep_dir / "output" / "index.html").exists()

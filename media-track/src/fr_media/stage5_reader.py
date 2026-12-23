@@ -7,6 +7,7 @@ import http.server
 import json
 import shutil
 import socketserver
+import webbrowser
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -278,19 +279,47 @@ def build_scene_reader(
     return scene_html_path, index_path
 
 
-def serve_episode_reader(episode_id: str, cfg: PipelineConfig, *, port: int = 8766) -> None:
-    """Serve episodes/<ep>/output/ on 127.0.0.1 only for smooth local browser playback."""
-    output_dir = cfg.episode_dir(episode_id) / "output"
-    if not output_dir.exists():
-        raise FileNotFoundError(f"Output directory not found: {output_dir}. Run `build-media` first.")
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(output_dir))
+def serve_episode_reader(
+    episode_id: str | None,
+    cfg: PipelineConfig,
+    *,
+    port: int = 8766,
+    open_browser: bool = False,
+) -> None:
+    """
+    Serve the full workspace root on 127.0.0.1 so Root Hub, Tutoring Workbooks,
+    public Media Notes, and every private local Episode Workbook share one local HTTP origin
+    (avoiding Safari's file:// sandbox restrictions).
+    """
+    serve_root = cfg.repo_root
+    if episode_id:
+        ep_out = cfg.episode_dir(episode_id) / "output"
+        if not ep_out.exists():
+            raise FileNotFoundError(f"Output directory not found: {ep_out}. Run `build-media` or `run` first.")
+
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(serve_root))
     socketserver.TCPServer.allow_reuse_address = True
+    base = f"http://127.0.0.1:{port}"
+    target_url = (
+        f"{base}/media-track/episodes/{episode_id}/output/index.html"
+        if episode_id
+        else f"{base}/index.html"
+    )
+
     with socketserver.TCPServer(("127.0.0.1", port), handler) as httpd:
-        console.print(
-            f"[green]Serving local Episode Workbook at http://127.0.0.1:{port}/index.html "
-            f"(Ctrl+C to stop)[/green]"
-        )
+        console.print(f"[green]Local Workspace Preview Server ({serve_root}) — Ctrl+C to stop[/green]")
+        console.print(f"  • Course Hub & Public Notes : {base}/index.html")
+        if cfg.episodes_dir.exists():
+            for ep_dir in sorted(cfg.episodes_dir.iterdir()):
+                idx_file = ep_dir / "output" / "index.html"
+                if idx_file.exists():
+                    console.print(
+                        f"  • Local Episode ({ep_dir.name}) : "
+                        f"{base}/media-track/episodes/{ep_dir.name}/output/index.html"
+                    )
+        if open_browser:
+            webbrowser.open(target_url)
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
-            console.print("\n[yellow]Local reader server stopped.[/yellow]")
+            console.print("\n[yellow]Local preview server stopped.[/yellow]")

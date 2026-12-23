@@ -21,8 +21,8 @@ from fr_media.stage1_asr import (
 )
 from fr_media.stage2_diff import apply_diff, prepare_diff
 from fr_media.stage3_filter import apply_filter, prepare_filter
-from fr_media.stage4_guide import apply_guide, prepare_guide, run_curation
-from fr_media.stage5_media import build_chunk_media
+from fr_media.stage4_guide import apply_guide, prepare_guide, run_curation, scope_suffix
+from fr_media.stage5_media import _find_source_video, build_chunk_media
 from fr_media.stage5_reader import build_scene_reader, serve_episode_reader
 from fr_media.stage6_anki import (
     AnkiConnectClient,
@@ -431,14 +431,250 @@ def export(
         console.print(f"[green]Portable Anki package written:[/green] {apkg_path}")
 
 
+def _is_fresh(target: Path, dependency: Path | None = None) -> bool:
+    if not target.exists():
+        return False
+    if dependency is not None and dependency.exists():
+        return target.stat().st_mtime >= dependency.stat().st_mtime
+    return True
+
+
+def run_episode_pipeline(
+    episode: str,
+    cfg,
+    *,
+    video: Path | None = None,
+    srt: Path | None = None,
+    chunk: int | None = None,
+    mode: Literal["bridge_a1_a2", "strict_i_plus_1"] | None = None,
+    backend: Literal["mlx_local", "colab_cli"] | None = None,
+    llm_backend: Literal["agent_handoff", "mlx_local", "colab_cli"] | None = None,
+    start_offset: float | None = None,
+    approve_all: bool = False,
+    from_yaml: bool = False,
+    condensed: bool = True,
+    do_export: bool = True,
+    apkg: bool = False,
+) -> dict[str, str]:
+    """
+    Resumable state-machine runner: deterministically executes all ready stages for an
+    episode or movie and pauses ONLY at pending LLM reasoning or human curation gates.
+    """
+    ep_dir = cfg.episode_dir(episode)
+    work_dir = ep_dir / "work"
+    tasks_dir = work_dir / "tasks"
+    curation_dir = ep_dir / "curation"
+    work_dir.mkdir(parents=True, exist_ok=True)
+    scope_idx = chunk or 0
+    suf = scope_suffix(scope_idx)
+    scope_flag = f" --chunk {scope_idx}" if scope_idx > 0 else ""
+
+    # Stage 1: Ingest (ASR) if work/whisperx.json is absent
+    wx_path = work_dir / "whisperx.json"
+    if not wx_path.exists():
+        resolved_video = video or _find_source_video(ep_dir)
+        if resolved_video is None or not resolved_video.exists():
+            raise FileNotFoundError(
+                f"No video found in {ep_dir / 'raw'}. Symlink/drop an .mkv/.mp4 there or pass --video."
+            )
+        offset = start_offset if start_offset is not None else cfg.asr.start_offset_sec
+        audio_flac, resolved_srt, duration_sec = extract_audio_and_embedded_srt(
+            resolved_video, work_dir, start_offset_sec=offset, external_srt=srt
+        )
+        chosen_backend = backend or cfg.asr.backend
+        if chosen_backend == "mlx_local":
+            doc = run_mlx_local(episode, audio_flac, duration_sec, cfg, work_dir, start_offset_sec=offset)
+        else:
+            doc = run_colab_batch([(episode, audio_flac, work_dir, offset)], cfg)[0]
+        LedgerDB(cfg.db_path).upsert_episode(
+            episode_id=episode,
+            source_video=str(resolved_video.resolve()),
+            source_srt=str(resolved_srt.resolve()) if resolved_srt else None,
+            asr_backend=chosen_backend,
+            diarized=doc.diarized,
+            chunk_count=len(doc.chunks),
+            status="ingested",
+        )
+        console.print(f"[green]Stage 1 complete:[/green] {len(doc.segments)} segments ({len(doc.chunks)} act(s)).")
+
+    # Stage 2: Subtitle Diff Adjudication
+    aligned_path = work_dir / "aligned_lines.json"
+    if not _is_fresh(aligned_path, wx_path):
+        diff_req = tasks_dir / "stage2_diff_request.json"
+        diff_resp = tasks_dir / "stage2_diff_response.json"
+        if _is_fresh(diff_resp, diff_req):
+            aligned_doc = apply_diff(episode, cfg)
+            console.print(f"[green]Stage 2 finalized:[/green] {len(aligned_doc.lines)} aligned lines.")
+        else:
+            aligned_doc, req_path = prepare_diff(
+                episode, cfg, srt_path=srt, llm_backend_override=llm_backend
+            )
+            if req_path is not None:
+                console.print(
+                    f"[cyan]GATE — Stage 2 Diff Adjudication:[/cyan]\n"
+                    f"  Request : {req_path}\n"
+                    f"  Prompt  : {cfg.prompts_dir / 'diff_adjudicator.md'}\n"
+                    f"  Output  : {diff_resp}\n"
+                    f"  Resume  : uv run fr-pipe run -e {episode}{scope_flag}"
+                )
+                return {"status": "paused", "gate": "stage2_diff", "request": str(req_path)}
+            console.print(f"[green]Stage 2 complete ({len(aligned_doc.lines)} lines).[/green]")
+
+    # Stage 3: Best-effort maturity sync + Lemmatization + MWE Extraction + Dual-Mode Filtering
+    cands_path = work_dir / "candidates.json"
+    if not _is_fresh(cands_path, aligned_path):
+        mwe_req = tasks_dir / "stage3_mwe_request.json"
+        mwe_resp = tasks_dir / "stage3_mwe_response.json"
+        if _is_fresh(mwe_resp, mwe_req):
+            cands_doc = apply_filter(episode, cfg, chunk_idx=chunk, mode_override=mode)
+            console.print(
+                f"[green]Stage 3 complete ({cands_doc.mode}):[/green] {len(cands_doc.candidates)} candidate(s)."
+            )
+        else:
+            if AnkiConnectClient(cfg.anki.ankiconnect_url).is_reachable():
+                try:
+                    sres = sync_known_from_anki(cfg)
+                    console.print(
+                        f"[green]Anki maturity sync:[/green] Media +{sres['media_promoted']}, "
+                        f"Tutoring +{sres['tutoring_promoted']}"
+                    )
+                except AnkiConnectError:
+                    pass
+            _analysis, req_path = prepare_filter(
+                episode, cfg, mode_override=mode, llm_backend_override=llm_backend
+            )
+            if req_path is not None:
+                console.print(
+                    f"[cyan]GATE — Stage 3 MWE Extraction:[/cyan]\n"
+                    f"  Request : {req_path}\n"
+                    f"  Prompt  : {cfg.prompts_dir / 'mwe_extractor.md'}\n"
+                    f"  Output  : {mwe_resp}\n"
+                    f"  Resume  : uv run fr-pipe run -e {episode}{scope_flag}"
+                )
+                return {"status": "paused", "gate": "stage3_mwe", "request": str(req_path)}
+            cands_doc = apply_filter(episode, cfg, chunk_idx=chunk, mode_override=mode)
+            console.print(
+                f"[green]Stage 3 complete ({cands_doc.mode}):[/green] {len(cands_doc.candidates)} candidate(s)."
+            )
+
+    # Stage 4: Guide + Full English Translations + Curation Gate
+    guide_req = tasks_dir / f"stage4_guide_{suf}_request.json"
+    guide_resp = tasks_dir / f"stage4_guide_{suf}_response.json"
+    queue_path = curation_dir / f"review_queue_{suf}.yaml"
+    approved_path = curation_dir / f"approved_cards_{suf}.json"
+
+    if not _is_fresh(queue_path, cands_path):
+        if _is_fresh(guide_resp, guide_req):
+            md_path, queue_path = apply_guide(episode, scope_idx, cfg)
+            console.print(f"[green]Stage 4 guide ready:[/green] {md_path}")
+        else:
+            req_path = prepare_guide(episode, scope_idx, cfg, llm_backend_override=llm_backend)
+            if req_path is not None:
+                console.print(
+                    f"[cyan]GATE — Stage 4 Guide & Full English Translations:[/cyan]\n"
+                    f"  Request : {req_path}\n"
+                    f"  Prompt  : {cfg.prompts_dir / 'guide_and_gloss.md'}\n"
+                    f"  Output  : {guide_resp}\n"
+                    f"  Resume  : uv run fr-pipe run -e {episode}{scope_flag}"
+                )
+                return {"status": "paused", "gate": "stage4_guide", "request": str(req_path)}
+
+    if not _is_fresh(approved_path, queue_path):
+        if from_yaml or approve_all:
+            run_curation(episode, scope_idx, cfg, approve_all=approve_all, from_yaml=from_yaml)
+        else:
+            console.print(
+                f"[cyan]GATE — Stage 4c Human Curation:[/cyan]\n"
+                f"  Review queue : {queue_path}\n"
+                f"  Approve YAML : uv run fr-pipe run -e {episode}{scope_flag} --from-yaml\n"
+                f"  Approve all  : uv run fr-pipe run -e {episode}{scope_flag} --approve-all\n"
+                f"  Interactive  : uv run fr-pipe curate -e {episode}{scope_flag}"
+            )
+            return {"status": "paused", "gate": "stage4_curate", "queue": str(queue_path)}
+
+    # Stage 5: Local Media Slicing, Stills, SlowAudio, Condensed Track & Episode Workbook
+    approved_doc, line_audio_map, condensed_path = build_chunk_media(
+        episode, scope_idx, cfg, source_video=video, build_condensed=condensed
+    )
+    scene_html, index_html = build_scene_reader(episode, scope_idx, cfg, line_audio_map=line_audio_map)
+    console.print(
+        f"[green]Stage 5 complete:[/green] {len(approved_doc.cards)} cards, workbook -> {scene_html}"
+        + (f", condensed -> {condensed_path}" if condensed_path else "")
+    )
+
+    # Stage 6: Automatic AnkiConnect + AnkiWeb sync (with .apkg fallback)
+    if do_export:
+        did_live = False
+        try:
+            sres = sync_known_from_anki(cfg)
+            console.print(
+                f"[green]Anki maturity sync:[/green] Media +{sres['media_promoted']}, "
+                f"Tutoring +{sres['tutoring_promoted']}"
+            )
+            res = export_chunk_ankiconnect(episode, scope_idx, cfg)
+            did_live = True
+            web_note = " · AnkiWeb synced" if res.get("ankiweb_synced") else ""
+            upd_note = f", updated={res['updated']}" if res.get("updated") else ""
+            console.print(
+                f"[green]AnkiConnect export complete:[/green] added={res['added']}{upd_note}, "
+                f"skipped={res['skipped']}{web_note}"
+            )
+        except AnkiConnectError as exc:
+            console.print(f"[yellow]{exc} — falling back to portable .apkg export.[/yellow]")
+            apkg = True
+        if apkg or not did_live:
+            apkg_path = export_chunk_apkg(episode, scope_idx, cfg)
+            console.print(f"[green]Portable Anki package written:[/green] {apkg_path}")
+
+    console.print(f"[bold green]Done![/bold green] Preview with: uv run fr-pipe serve -e {episode} --open")
+    return {"status": "complete", "workbook": str(index_html)}
+
+
+@app.command()
+def run(
+    episode: str = typer.Option(..., "--episode", "-e", help="Episode or movie identifier, e.g. lupin_s01e02"),
+    video: Optional[Path] = typer.Option(None, "--video", "-v", help="Optional video path (auto-detected in episodes/<ep>/raw/ if omitted)"),
+    srt: Optional[Path] = typer.Option(None, "--srt", help="Optional external French .srt file"),
+    chunk: Optional[int] = typer.Option(None, "--chunk", "-c", help="Optional single chunk (1..N); omit for the whole episode/movie"),
+    mode: Optional[Literal["bridge_a1_a2", "strict_i_plus_1"]] = typer.Option(None, "--mode"),
+    backend: Optional[Literal["mlx_local", "colab_cli"]] = typer.Option(None, "--backend"),
+    llm_backend: Optional[Literal["agent_handoff", "mlx_local", "colab_cli"]] = typer.Option(None, "--llm-backend"),
+    start_offset: Optional[float] = typer.Option(None, "--start-offset"),
+    approve_all: bool = typer.Option(False, "--approve-all", help="Approve all curated candidates without pausing"),
+    from_yaml: bool = typer.Option(False, "--from-yaml", help="Apply decisions saved in curation/review_queue_*.yaml"),
+    condensed: bool = typer.Option(True, "--condensed/--no-condensed"),
+    do_export: bool = typer.Option(True, "--export/--no-export", help="Run Stage 6 Anki export automatically"),
+    apkg: bool = typer.Option(False, "--apkg", help="Also emit portable .apkg alongside AnkiConnect"),
+) -> None:
+    """Resumable single-command runner: advances all ready stages and pauses only at LLM or curation gates."""
+    cfg = load_config()
+    run_episode_pipeline(
+        episode,
+        cfg,
+        video=video,
+        srt=srt,
+        chunk=chunk,
+        mode=mode,
+        backend=backend,
+        llm_backend=llm_backend,
+        start_offset=start_offset,
+        approve_all=approve_all,
+        from_yaml=from_yaml,
+        condensed=condensed,
+        do_export=do_export,
+        apkg=apkg,
+    )
+
+
 @app.command()
 def serve(
-    episode: str = typer.Option(..., "--episode", "-e"),
+    episode: Optional[str] = typer.Option(None, "--episode", "-e", help="Optional episode ID to highlight/open directly"),
     port: int = typer.Option(8766, "--port", "-p"),
+    open_browser: bool = typer.Option(False, "--open/--no-open", help="Open the preview URL automatically in your browser"),
 ) -> None:
-    """Serve the local interactive HTML Scene Reader on 127.0.0.1."""
+    """Serve the full workspace root on 127.0.0.1 (Hub, Sessions, Public Notes & Local Episode Workbooks)."""
     cfg = load_config()
-    serve_episode_reader(episode, cfg, port=port)
+    serve_episode_reader(episode, cfg, port=port, open_browser=open_browser)
 
 
 @app.command()

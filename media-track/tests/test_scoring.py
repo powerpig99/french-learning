@@ -150,14 +150,23 @@ def test_uncapped_whole_episode_and_existing_line_exclusion(tmp_path: Path) -> N
         _line("ep_02", 610.0, 613.0, "Je vois la maison.", chunk_idx=2),
         # Trailing-comma incomplete clause should be skipped
         _line("ep_03", 620.0, 623.0, "Puis il ouvre la porte,", chunk_idx=2),
+        # Lowercase continuation fragment should be skipped
+        _line("ep_03b", 624.0, 626.5, "et les produits qui entrent.", chunk_idx=2),
+        # Missing terminal punctuation fragment should be skipped
+        _line("ep_03c", 627.0, 629.5, "Sauf les poubelles qui sortent", chunk_idx=2),
+        # Valid quoted sentence should be accepted
+        _line("ep_03d", 630.0, 632.5, '"On garde le livre."', chunk_idx=2),
         # Zero-frequency fragment ("end") even if ep_count>=2 should route to guide_only
-        _line("ep_04", 630.0, 633.0, "Je pars ce week-end.", chunk_idx=2),
+        _line("ep_04", 633.0, 636.0, "Je pars ce week-end.", chunk_idx=2),
         _line("ep_05", 640.0, 643.0, "Bon week-end à tous.", chunk_idx=2),
     ]
     line_tokens = {
         "ep_01": [TokenLemma("clé", "clé", "NOUN")],
         "ep_02": [TokenLemma("maison", "maison", "NOUN")],
         "ep_03": [TokenLemma("porte", "porte", "NOUN")],
+        "ep_03b": [TokenLemma("produit", "produit", "NOUN")],
+        "ep_03c": [TokenLemma("sortent", "sortir", "VERB")],
+        "ep_03d": [TokenLemma("livre", "livre", "NOUN")],
         "ep_04": [TokenLemma("end", "end", "NOUN")],
         "ep_05": [TokenLemma("end", "end", "NOUN")],
     }
@@ -173,6 +182,6 @@ def test_uncapped_whole_episode_and_existing_line_exclusion(tmp_path: Path) -> N
         existing_line_ids={"ep_01"},
     )
     targets = [c.target_lemma for c in doc.candidates]
-    assert targets == ["maison"]
+    assert targets == ["maison", "livre"]
     assert any(g.target_lemma == "end" for g in doc.guide_only)
 
