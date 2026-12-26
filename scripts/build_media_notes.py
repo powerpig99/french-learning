@@ -752,7 +752,7 @@ def main() -> None:
         print(f"Rebuilt {catalog_js}", flush=True)
         return
 
-    slug = args.slug
+    slug = args.slug.strip().replace("_", "-")
     mod_name = f"media_{slug.replace('-', '_')}_data"
     mod = importlib.import_module(mod_name)
 

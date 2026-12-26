@@ -18,12 +18,12 @@ french-learning/
 │   ├── build_class_01.py                      # Class 1 audio + Anki + workbook data builder
 │   ├── class_02_data.py                       # Class 2 structured phrase, drill & quiz source data
 │   ├── build_class_02.py                      # Class 2 audio + Anki + workbook data builder
-│   ├── media_lupin_s01e01_data.py             # Public copyright-safe full-episode Media Immersion notes source
+│   ├── media_lupin_s01e01_data.py             # Public copyright-safe Media Immersion notes sources (25 Lupin S01–S04 guides)
 │   └── build_media_notes.py                   # Media Immersion neural audio + workbook data builder
 ├── media-notes/
 │   ├── assets/                                # Shared Media Immersion Notes stylesheet & app shell
 │   ├── catalog.js                             # Auto-generated guide catalog rendered dynamically by index.html
-│   └── lupin-s01e01/                          # Public full-episode Media Immersion Notes workbook + neural MP3s
+│   └── lupin-s01e01/ … lupin-s04e08/          # 25 public full-episode Media Immersion Notes workbooks + neural MP3s
 ├── media-track/                               # Local-first TV/Movie Immersion pipeline (episodes/ gitignored & excluded from Pages)
 └── sessions/
     ├── class-01/                              # 17/12 — Class 1 (Survival, Intro, Numbers 0–99, Grammar & Culture)
@@ -46,7 +46,7 @@ french-learning/
    Visit **[powerpig99.github.io/french-learning](https://powerpig99.github.io/french-learning/)** online, or preview locally over HTTP with `uv run --directory media-track fr-pipe serve --open` (`http://127.0.0.1:8766/index.html` — avoids macOS Safari `file://` sandbox restrictions and also exposes private local Episode Workbooks).
    - **Class 1 (`sessions/class-01/workbook/`):** Survival phrases, greetings, self-introduction, numbers 0–99 ear trainer, spoken Q&A, `être`/`avoir`/`-er`/`ne…pas`, French etiquette, and 500 exact-text neural MP3s.
    - **Class 2 (`sessions/class-02/workbook/`):** Class 1 recall exercises (Slides 2–8 + Lucas audio studio), family & relationship status (`femme` / `fils` trap soundboard), Catherine model & 2-person family builder, likes/dislikes & intensity builder, singular-vs-plural audio ear trainer, articles, possessives (`mon amie`), `pas de` vs. `pas le`, rapid-fire grammar reflex drill, 4 immersion role-plays, and 493 exact-text neural MP3s.
-   - **Media Immersion Notes (`media-notes/lupin-s01e01/`):** Copyright-safe public full-episode study notes accompanying the local TV/movie immersion track — 60 curated everyday expressions across Acts 1–5, 7 spoken-French grammar & reduction pillars, 16 cultural/slang breakdowns, 10 ear checks, 8 speaking reflexes, full English translations on every card & reveal, and 228 exact-text France French neural MP3s.
+   - **Media Immersion Notes (`media-notes/lupin-s01e01/`–`lupin-s04e08/`):** 25 copyright-safe public full-episode study guides spanning the complete *Lupin* Seasons 1–4 arc (`S01E01`–`S04E08`) — 1,500 unique everyday expressions, 175 spoken-French grammar & reduction pillars, 360 cultural/slang breakdowns, ear checks, speaking reflexes, full English translations, and 5,670 exact-text France French neural MP3s.
    - Drill scores and mastery progress save automatically in browser `localStorage`.
 
 2. **Import the Anki Decks:**
