@@ -503,3 +503,165 @@ def test_secondary_known_mwe_masking_on_multi_mwe_lines_and_literal_guards(tmp_p
     assert by_lid["ep_lit_barrer"].target_lemma == "barrer"
     assert by_lid["ep_lit_raison"].target_lemma == "raison"
 
+
+def test_idiom_swap_lexically_faithful_scoring_and_register_notes_rendering(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """
+    Verify D1-A contract:
+    1. `idiom_swap` keeps authentic spoken colloquialisms/verlan lexically untranslated in
+       `standard_written` (expanding only contractions/elisions/ne-drop), so Stage 3 targets
+       the actually spoken lemma (`choper`) and cleanly masks spoken MWEs (`foutre en l'air`)
+       with zero phantom standard-synonym secondary unknowns.
+    2. Both Markdown (`render_markdown_guide`) and HTML (`build_scene_reader`) render
+       `reduction_notes` even when `standard_written == adjudicated_verbatim`.
+    """
+    from fr_media.models import AlignedEpisodeDocument, GuideTaskResponse
+    from fr_media.stage4_guide import render_markdown_guide
+    from fr_media.stage5_reader import build_scene_reader
+
+    lex_path = tmp_path / "lexique383.tsv"
+    lex_path.write_text(
+        "ortho\tlemme\tcgram\tgenre\tfreqlemfilms2\n"
+        "chopé\tchoper\tVER\t\t17.69\n"
+        "foutue\tfoutre\tVER\t\t400.67\n"
+        "vie\tvie\tNOM\tf\t1021.22\n"
+        "air\tair\tNOM\tm\t485.18\n",
+        encoding="utf-8",
+    )
+    lex = LexiqueIndex(lex_path)
+    cfg = PipelineConfig()
+
+    known_keys = {
+        ("je", "PRON"),
+        ("ne", "ADV"),
+        ("savoir", "VERB"),
+        ("pas", "ADV"),
+        ("où", "ADV"),
+        ("tu", "PRON"),
+        ("avoir", "AUX"),
+        ("ça", "PRON"),
+        ("mon", "DET"),
+        ("vie", "NOUN"),
+        ("aussi", "ADV"),
+        ("il", "PRON"),
+        ("le", "PRON"),
+        ("le", "DET"),
+        ("en", "ADP"),
+        ("air", "NOUN"),
+    }
+    known_strings = {k[0] for k in known_keys}
+
+    # Line 1: contraction + colloquialism (standard_written != adjudicated_verbatim, keeps 'chopé')
+    ln_choper = AlignedLine(
+        line_id="ep_choper",
+        seg_id="seg_ep_choper",
+        chunk_idx=1,
+        start=1.0,
+        end=4.0,
+        asr_text="Chais pas où t'as chopé ça.",
+        srt_text="Je ne sais pas où tu as eu ça.",
+        diff_type="idiom_swap",
+        adjudicated_verbatim="Chais pas où t'as chopé ça.",
+        standard_written="Je ne sais pas où tu as chopé ça.",
+        reduction_notes=[
+            "je ne sais pas → chais pas",
+            "tu as → t'as",
+            "choper (colloquial) = obtenir / avoir",
+        ],
+    )
+    # Line 2: pure colloquial MWE (standard_written == adjudicated_verbatim, keeps 'foutue en l'air')
+    ln_foutre = AlignedLine(
+        line_id="ep_foutre",
+        seg_id="seg_ep_foutre",
+        chunk_idx=1,
+        start=6.0,
+        end=9.0,
+        asr_text="Ma vie aussi, il l'a foutue en l'air.",
+        srt_text="Ma vie aussi, il l'a détruite.",
+        diff_type="idiom_swap",
+        adjudicated_verbatim="Ma vie aussi, il l'a foutue en l'air.",
+        standard_written="Ma vie aussi, il l'a foutue en l'air.",
+        reduction_notes=["foutre en l'air (colloquial) = détruire"],
+    )
+
+    line_tokens = {
+        "ep_choper": [
+            TokenLemma("Je", "je", "PRON"),
+            TokenLemma("ne", "ne", "ADV"),
+            TokenLemma("sais", "savoir", "VERB"),
+            TokenLemma("pas", "pas", "ADV"),
+            TokenLemma("où", "où", "ADV"),
+            TokenLemma("tu", "tu", "PRON"),
+            TokenLemma("as", "avoir", "AUX"),
+            TokenLemma("chopé", "choper", "VERB"),
+            TokenLemma("ça", "ça", "PRON"),
+        ],
+        "ep_foutre": [
+            TokenLemma("Ma", "mon", "DET"),
+            TokenLemma("vie", "vie", "NOUN"),
+            TokenLemma("aussi", "aussi", "ADV"),
+            TokenLemma("il", "il", "PRON"),
+            TokenLemma("l'", "le", "PRON"),
+            TokenLemma("a", "avoir", "AUX"),
+            TokenLemma("foutue", "foutre", "VERB"),
+            TokenLemma("en", "en", "ADP"),
+            TokenLemma("l'", "le", "DET"),
+            TokenLemma("air", "air", "NOUN"),
+        ],
+    }
+    mwes = [
+        ExtractedMwe(
+            line_id="ep_foutre",
+            expression="foutue en l'air",
+            canonical_mwe="foutre en l'air",
+            is_spoken_chunk=False,
+        )
+    ]
+
+    doc = score_and_select_candidates(
+        "ep",
+        [ln_choper, ln_foutre],
+        line_tokens,
+        known_keys,
+        known_strings,
+        lex,
+        cfg,
+        mwe_items=mwes,
+        mode="strict_i_plus_1",
+    )
+    by_lid = {c.line_id: c for c in doc.candidates}
+    assert by_lid["ep_choper"].target_lemma == "choper"
+    assert by_lid["ep_choper"].has_spoken_reduction is True
+    assert by_lid["ep_foutre"].target_lemma == "foutre en l'air"
+    assert by_lid["ep_foutre"].secondary_unknowns == []
+    assert by_lid["ep_foutre"].unknown_count == 1
+
+    # Verify Markdown and HTML transcript rendering preserve reduction_notes on both lines
+    guide = GuideTaskResponse(
+        episode_id="ep_idiom",
+        chunk_idx=0,
+        scene_title="Idiom Test",
+        scene_summary="Testing register notes.",
+    )
+    md = render_markdown_guide("ep_idiom", 0, guide, [ln_choper, ln_foutre], [])
+    assert "- Standard: Je ne sais pas où tu as chopé ça. — *je ne sais pas → chais pas; tu as → t'as; choper (colloquial) = obtenir / avoir*" in md
+    assert "- Register / note: *foutre en l'air (colloquial) = détruire*" in md
+
+    monkeypatch.setattr(PipelineConfig, "episodes_dir", property(lambda self: tmp_path / "episodes"))
+    ep_dir = cfg.episode_dir("ep_idiom")
+    (ep_dir / "work").mkdir(parents=True)
+    aligned_doc = AlignedEpisodeDocument(
+        episode_id="ep_idiom",
+        duration_sec=10.0,
+        lines=[ln_choper, ln_foutre],
+    )
+    (ep_dir / "work" / "aligned_lines.json").write_text(
+        aligned_doc.model_dump_json(indent=2), encoding="utf-8"
+    )
+    html_path, _ = build_scene_reader("ep_idiom", 0, cfg)
+    html_out = html_path.read_text(encoding="utf-8")
+    assert "<strong>Standard FR:</strong> Je ne sais pas où tu as chopé ça." in html_out
+    assert "choper (colloquial) = obtenir / avoir" in html_out
+    assert "<strong>Register / note:</strong> <em>foutre en l&#39;air (colloquial) = détruire</em>" in html_out
+

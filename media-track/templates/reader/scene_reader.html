@@ -439,11 +439,16 @@
                 {% endif %}
               </div>
 
-              {% if row.line.standard_written and row.line.standard_written != row.line.adjudicated_verbatim %}
+              {% set has_std_diff = row.line.standard_written and row.line.standard_written != row.line.adjudicated_verbatim %}
+              {% if has_std_diff or row.line.reduction_notes %}
               <div class="line-standard transcript-only-std">
-                <strong>Standard FR:</strong> {{ row.line.standard_written }}
-                {% if row.line.reduction_notes %}
-                  · <em>{{ row.line.reduction_notes | join(" · ") }}</em>
+                {% if has_std_diff %}
+                  <strong>Standard FR:</strong> {{ row.line.standard_written }}
+                  {% if row.line.reduction_notes %}
+                    · <em>{{ row.line.reduction_notes | join(" · ") }}</em>
+                  {% endif %}
+                {% else %}
+                  <strong>Register / note:</strong> <em>{{ row.line.reduction_notes | join(" · ") }}</em>
                 {% endif %}
               </div>
               {% endif %}

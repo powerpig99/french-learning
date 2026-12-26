@@ -447,6 +447,8 @@ def render_markdown_guide(
         if ln.standard_written and ln.standard_written != ln.adjudicated_verbatim:
             notes = f" — *{'; '.join(ln.reduction_notes)}*" if ln.reduction_notes else ""
             md.append(f"  - Standard: {ln.standard_written}{notes}")
+        elif ln.reduction_notes:
+            md.append(f"  - Register / note: *{'; '.join(ln.reduction_notes)}*")
 
     if guide.footnotes:
         md += ["", "## One-Line Footnotes (Guide Only — Not in Anki)", ""]

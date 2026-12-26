@@ -17,10 +17,10 @@ For every item in `items`, assign exactly one `diff_type`:
 3. **`asr_error`** — ASR genuinely misheard a homophone, proper noun, liaison, or quiet word into nonsense or an implausible phrase (`"raisons de Dieu"` vs. `"présomptueux"`, `"la chamelle"` vs. `"de la javel"`, `"le père des arbres"` vs. `"le père idéal"`, mangled character names), while SRT is clearly accurate in context.
    - `adjudicated_verbatim`: Trust SRT (keeping genuine spoken register if present).
    - `standard_written`: Standard written form.
-4. **`idiom_swap`** — Spoken dialogue uses an authentic colloquial idiom or *verlan* that SRT replaced with a blander synonym (e.g., ASR `"C'est ouf"` vs. SRT `"C'est fou"`).
-   - `adjudicated_verbatim`: Authentic spoken idiom.
-   - `standard_written`: Standard written equivalent. Keep **uninflected pure-English code-switches** (*sorry*, *awesome*, *perfect*, *offline*, *whatever*, *random*) untranslated in `standard_written` (optionally glossing them in `reduction_notes`) so Stage 3 does not generate flashcards for French words absent from the audio; keep established French borrowings (*cool*, *job*, *boss*, *week-end*, *parking*) and French-inflected loan verbs (*checker*, *stresser*) as-is, while normalizing genuine French *verlan*/colloquialisms (*ouf → fou*, *thune → argent*).
-   - `reduction_notes`: Note the colloquial/verlan swap (`"ouf (verlan) = fou"`).
+4. **`idiom_swap`** — Spoken dialogue uses an authentic colloquial idiom or *verlan* that SRT replaced with a blander synonym (e.g., ASR `"C'est ouf"` vs. SRT `"C'est fou"`, or ASR `"qui a chopé mon numéro"` vs. SRT `"qui a eu mon numéro"`).
+   - `adjudicated_verbatim`: Authentic spoken idiom (cleanly punctuated).
+   - `standard_written`: Orthographic/morphosyntactic normalization **only** (expand contractions, elisions, and dropped `ne` — e.g., `"Chais pas où t'as chopé ça"` → `"Je ne sais pas où tu as chopé ça."`, `"J'ai pas la thune"` → `"Je n'ai pas la thune."`, `"C'est ouf"` → `"C'est ouf."`). **Never** substitute authentic spoken French colloquialisms/*verlan* (*choper*, *ouf*, *thune*, *se casser*, *foutre en l'air*) or **uninflected pure-English code-switches** (*sorry*, *awesome*, *perfect*, *offline*, *whatever*, *random*) with different words in `standard_written` — doing so causes Stage 3 to generate flashcards for words absent from the audio, breaks MWE token masking, and desynchronizes `SlowAudio` TTS from the native clip. Keep established French borrowings (*cool*, *job*, *boss*, *week-end*, *parking*) and French-inflected loan verbs (*checker*, *stresser*) as-is.
+   - `reduction_notes`: Record the standard-register equivalent(s) here (and in Stage 4 `gloss`), e.g. `["choper (colloquial) = obtenir / avoir"]`, `["ouf (verlan) = fou"]`, `["foutre en l'air (colloquial) = détruire"]`.
 5. **`clean_match`** — Differences are purely trivial punctuation, capitalization, or filler spacing.
    - `adjudicated_verbatim` and `standard_written` match cleanly.
 
@@ -46,4 +46,4 @@ Return valid JSON ONLY matching:
 
 - Output an entry for **every** `line_id` in `items` — no missing IDs, no extra IDs.
 - Always write proper French accents and clean punctuation in both `adjudicated_verbatim` and `standard_written`.
-- Keep `standard_written` grammatically standard so `fr_dep_news_trf` lemmatizes every verb and noun cleanly.
+- Keep `standard_written` orthographically and grammatically standard (expanding contractions, elisions, and *ne*-drop) while preserving the exact spoken French lexical items so `fr_dep_news_trf`, MWE masking, and `SlowAudio` TTS all stay faithful to the audio.
