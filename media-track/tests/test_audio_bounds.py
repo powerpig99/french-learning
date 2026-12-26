@@ -198,3 +198,132 @@ def test_stage5_slice_and_condensed_pass_audio_stream_map(
     s5.build_condensed_audio(src, [(1.0, 2.0)], 10.0, tmp_path / "cond.mp3", cfg, audio_stream_idx=2)
     assert "-map" in calls[1]
     assert calls[1][calls[1].index("-map") + 1] == "0:2"
+
+
+def test_verify_media_notes_flags_unpatched_ne_dropped_negative_plus_advisory() -> None:
+    import importlib
+    import sys
+    from types import SimpleNamespace
+
+    scripts_dir = str(Path(__file__).resolve().parents[2] / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    bmn = importlib.import_module("build_media_notes")
+
+    def _make_mod(ear_items: list[dict]) -> SimpleNamespace:
+        return SimpleNamespace(
+            META={
+                "slug": "test-ep",
+                "order": 99,
+                "storage_key": "test_ep_v1",
+                "short_title": "Test",
+                "card_title": "Test",
+                "card_summary": "Summary",
+                "title": "Test",
+                "lead": "Lead",
+                "context_summary": "Context",
+                "total_chapters": 4,
+                "excluded_names": [],
+            },
+            ACTS=[{"act": 1, "title": "Act 1"}],
+            VOCAB_ITEMS=[
+                {
+                    "id": "v01",
+                    "voice": "F",
+                    "term": "essayer",
+                    "pos": "v.",
+                    "register": "Standard",
+                    "meaning": "to try",
+                    "usage": "common",
+                    "spoken": "C'est pas forcément plus rapide.",
+                    "standard": "Cela n'est pas forcément plus rapide.",
+                    "english": "It's not necessarily faster.",
+                    "ipa_cue": "/ply ʁa.pid/",
+                    "has_reduction": True,
+                }
+            ],
+            GRAMMAR_PATTERNS=[
+                {
+                    "title": "Negation",
+                    "examples": [
+                        {
+                            "id": "g01",
+                            "voice": "M",
+                            "spoken": "Tu viens pas ? — Moi non plus.",
+                            "standard": "Tu ne viens pas ? — Moi non plus.",
+                            "english": "Not coming? — Me neither.",
+                        },
+                        {
+                            "id": "g02",
+                            "voice": "M",
+                            "spoken": "J'ai plus aucun réseau ici.",
+                            "standard": "Je n'ai plus aucun réseau ici.",
+                            "english": "I have no signal at all here.",
+                        },
+                    ],
+                }
+            ],
+            CULTURAL_NOTES=[
+                {
+                    "id": "c01",
+                    "voice": "F",
+                    "term": "note",
+                    "register": "Standard",
+                    "explanation": "info",
+                    "french": "Bonjour tout le monde.",
+                    "english": "Hello everyone.",
+                    "ipa_cue": "/bɔ̃.ʒuʁ/",
+                }
+            ],
+            EAR_DRILLS=ear_items,
+            SITUATIONAL_DRILLS=[
+                {
+                    "id": "sit01",
+                    "voice": "F",
+                    "prompt": "Prompt",
+                    "hint": "Hint",
+                    "model_spoken": "Ça marche très bien.",
+                    "model_standard": "Cela marche très bien.",
+                    "english": "That works very well.",
+                }
+            ],
+        )
+
+    # Unpatched ne-dropped negative 'plus' before consonant triggers 1 advisory (non-blocking)
+    mod_unpatched = _make_mod(
+        [
+            {
+                "id": "ear07",
+                "voice": "M",
+                "spoken": "Cette vieille serrure marche plus du tout !",
+                "standard": "Cette vieille serrure ne fonctionne plus du tout !",
+                "question": "Q",
+                "options": ["A", "B"],
+                "correct": 0,
+                "english": "This old lock doesn't work at all anymore!",
+                "explain": "Silent -s in negative plus.",
+            }
+        ]
+    )
+    stats_unpatched = bmn.verify_media_notes_module(mod_unpatched, "test-ep", check_copyright=False)
+    assert stats_unpatched["tts_advisories"] == 1
+
+    # Patched with tts_spoken drops advisories to 0 (comparative 'pas plus rapide', 'non plus', and vowel liaison 'plus aucun' stay 0)
+    mod_patched = _make_mod(
+        [
+            {
+                "id": "ear07",
+                "voice": "M",
+                "spoken": "Cette vieille serrure marche plus du tout !",
+                "tts_spoken": "Cette vieille serrure marche plu du tout !",
+                "standard": "Cette vieille serrure ne fonctionne plus du tout !",
+                "question": "Q",
+                "options": ["A", "B"],
+                "correct": 0,
+                "english": "This old lock doesn't work at all anymore!",
+                "explain": "Silent -s in negative plus.",
+            }
+        ]
+    )
+    stats_patched = bmn.verify_media_notes_module(mod_patched, "test-ep", check_copyright=False)
+    assert stats_patched["tts_advisories"] == 0

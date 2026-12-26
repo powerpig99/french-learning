@@ -665,3 +665,120 @@ def test_idiom_swap_lexically_faithful_scoring_and_register_notes_rendering(
     assert "choper (colloquial) = obtenir / avoir" in html_out
     assert "<strong>Register / note:</strong> <em>foutre en l&#39;air (colloquial) = détruire</em>" in html_out
 
+
+def test_intra_episode_selected_mwe_masks_same_episode_constituent_fragments(tmp_path: Path) -> None:
+    """
+    S02 recap regression: when an MWE ('en bas de chez', 'à côté de') is selected as a new
+    card candidate on one line of an episode, Pass 2 must also mask its constituent span on
+    other lines of the SAME episode where the MWE recurs without a second MWE extraction
+    (preventing duplicate fragment cards like 'bas' / 'côté'), while leaving genuine
+    standalone occurrences outside the MWE span fully eligible.
+    """
+    lex_path = tmp_path / "lexique383.tsv"
+    lex_path.write_text(
+        "ortho\tlemme\tcgram\tgenre\tfreqlemfilms2\n"
+        "bas\tbas\tNOM\tm\t120.0\n"
+        "côté\tcôté\tNOM\tm\t310.0\n"
+        "droit\tdroit\tADJ\tm\t150.0\n",
+        encoding="utf-8",
+    )
+    lex = LexiqueIndex(lex_path)
+    cfg = PipelineConfig()
+
+    known_keys = {
+        ("ce", "PRON"),
+        ("être", "AUX"),
+        ("être", "VERB"),
+        ("qui", "PRON"),
+        ("le", "DET"),
+        ("type", "NOUN"),
+        ("en", "ADP"),
+        ("de", "ADP"),
+        ("chez", "ADP"),
+        ("vous", "PRON"),
+        ("à", "ADP"),
+        ("il", "PRON"),
+        ("se", "PRON"),
+        ("asseoir", "VERB"),
+        ("toi", "PRON"),
+        ("gars", "NOUN"),
+        ("regarder", "VERB"),
+        ("droit", "ADJ"),
+    }
+    known_strings = {k[0] for k in known_keys}
+
+    lines = [
+        _line("ep_mwe1", 1.0, 4.0, "C'était qui, les types en bas de chez vous ?"),
+        _line("ep_mwe1_repeat", 6.0, 9.0, "C'était qui, les types en bas de chez vous ?"),
+        _line("ep_mwe2", 11.0, 14.0, "Il s'est assis à côté de toi ?"),
+        _line("ep_mwe2_repeat", 16.0, 19.0, "Le gars à côté de toi est assis."),
+        _line("ep_standalone_cote", 21.0, 24.0, "Regarde le côté droit."),
+    ]
+    line_tokens = {
+        "ep_mwe1": [
+            TokenLemma("C'", "ce", "PRON"),
+            TokenLemma("était", "être", "AUX"),
+            TokenLemma("qui", "qui", "PRON"),
+            TokenLemma("les", "le", "DET"),
+            TokenLemma("types", "type", "NOUN"),
+            TokenLemma("en", "en", "ADP"),
+            TokenLemma("bas", "bas", "NOUN"),
+            TokenLemma("de", "de", "ADP"),
+            TokenLemma("chez", "chez", "ADP"),
+            TokenLemma("vous", "vous", "PRON"),
+        ],
+        "ep_mwe1_repeat": [
+            TokenLemma("C'", "ce", "PRON"),
+            TokenLemma("était", "être", "AUX"),
+            TokenLemma("qui", "qui", "PRON"),
+            TokenLemma("les", "le", "DET"),
+            TokenLemma("types", "type", "NOUN"),
+            TokenLemma("en", "en", "ADP"),
+            TokenLemma("bas", "bas", "NOUN"),
+            TokenLemma("de", "de", "ADP"),
+            TokenLemma("chez", "chez", "ADP"),
+            TokenLemma("vous", "vous", "PRON"),
+        ],
+        "ep_mwe2": [
+            TokenLemma("Il", "il", "PRON"),
+            TokenLemma("s'", "se", "PRON"),
+            TokenLemma("est", "être", "AUX"),
+            TokenLemma("assis", "asseoir", "VERB"),
+            TokenLemma("à", "à", "ADP"),
+            TokenLemma("côté", "côté", "NOUN"),
+            TokenLemma("de", "de", "ADP"),
+            TokenLemma("toi", "toi", "PRON"),
+        ],
+        "ep_mwe2_repeat": [
+            TokenLemma("Le", "le", "DET"),
+            TokenLemma("gars", "gars", "NOUN"),
+            TokenLemma("à", "à", "ADP"),
+            TokenLemma("côté", "côté", "NOUN"),
+            TokenLemma("de", "de", "ADP"),
+            TokenLemma("toi", "toi", "PRON"),
+            TokenLemma("est", "être", "AUX"),
+            TokenLemma("assis", "asseoir", "VERB"),
+        ],
+        "ep_standalone_cote": [
+            TokenLemma("Regarde", "regarder", "VERB"),
+            TokenLemma("le", "le", "DET"),
+            TokenLemma("côté", "côté", "NOUN"),
+            TokenLemma("droit", "droit", "ADJ"),
+        ],
+    }
+    mwes = [
+        ExtractedMwe(line_id="ep_mwe1", expression="en bas de chez", canonical_mwe="en bas de chez"),
+        ExtractedMwe(line_id="ep_mwe2", expression="à côté de", canonical_mwe="à côté de"),
+    ]
+
+    doc = score_and_select_candidates(
+        "ep", lines, line_tokens, known_keys, known_strings, lex, cfg, mwe_items=mwes, mode="bridge_a1_a2"
+    )
+    by_lid = {c.line_id: c for c in doc.candidates}
+    assert by_lid["ep_mwe1"].target_lemma == "en bas de chez"
+    assert by_lid["ep_mwe2"].target_lemma == "à côté de"
+    assert "ep_mwe1_repeat" not in by_lid
+    assert "ep_mwe2_repeat" not in by_lid
+    # Standalone 'côté' outside 'à côté de' remains fully eligible
+    assert by_lid["ep_standalone_cote"].target_lemma == "côté"
+

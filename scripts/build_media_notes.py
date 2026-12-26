@@ -40,6 +40,15 @@ VOICES = {
 SLOW_RATE = "-25%"
 
 WORD_RE = re.compile(r"[a-zà-öø-ÿœæ]+", flags=re.IGNORECASE)
+NEG_NE_PLUS_STD_RE = re.compile(
+    r"\b(?:ne\s+|n['’])(?:(?!\bpas\b|[,;.!?]).){0,60}\bplus\b",
+    flags=re.IGNORECASE,
+)
+SPOKEN_NE_RE = re.compile(r"\b(?:ne\s+|n['’])", flags=re.IGNORECASE)
+SPOKEN_NEG_PLUS_CONS_RE = re.compile(
+    r"(?<!\bnon\s)\bplus\b(?=$|[\s,;:.!?»”\"'\)\]-]+(?:[bcdfghjklmnpqrstvwxzç]|$))",
+    flags=re.IGNORECASE,
+)
 
 TTS_LIAISON_PATCHES = [
     ("Comment allez-vous", "Comment tallez-vous"),
@@ -498,8 +507,24 @@ def verify_media_notes_module(
     if not sit:
         errors.append("SITUATIONAL_DRILLS is empty")
 
+    tts_advisories: list[str] = []
+
+    def _check_neg_plus_advisory(item_id: str, spoken: str, standard: str, tts_override: str | None) -> None:
+        if (tts_override or "").strip():
+            return
+        if (
+            NEG_NE_PLUS_STD_RE.search(standard or "")
+            and not SPOKEN_NE_RE.search(spoken or "")
+            and SPOKEN_NEG_PLUS_CONS_RE.search(spoken or "")
+        ):
+            tts_advisories.append(
+                f"{item_id}: ne-dropped negative 'plus' before consonant/pause without tts_spoken "
+                f"(verify fr-FR-*Neural pronounces /ply/ not /plys/): {spoken!r}"
+            )
+
     for it in vocab:
         _check_item(it, "VOCAB_ITEMS", ("spoken", "standard"))
+        _check_neg_plus_advisory(it.get("id", ""), it.get("spoken", ""), it.get("standard", ""), it.get("tts_spoken"))
         for fld in ("term", "pos", "register", "meaning", "usage", "english", "ipa_cue"):
             if not str(it.get(fld) or "").strip():
                 errors.append(f"VOCAB_ITEMS {it.get('id')}: empty field {fld!r}")
@@ -513,6 +538,7 @@ def verify_media_notes_module(
     for grp in grammar:
         for ex in grp.get("examples") or []:
             _check_item(ex, "GRAMMAR_PATTERNS", ("spoken", "standard"))
+            _check_neg_plus_advisory(ex.get("id", ""), ex.get("spoken", ""), ex.get("standard", ""), ex.get("tts_spoken"))
             if not str(ex.get("english") or "").strip():
                 errors.append(f"GRAMMAR_PATTERNS {ex.get('id')}: empty field 'english'")
     for it in cultural:
@@ -522,6 +548,7 @@ def verify_media_notes_module(
                 errors.append(f"CULTURAL_NOTES {it.get('id')}: empty field {fld!r}")
     for it in ear:
         _check_item(it, "EAR_DRILLS", ("spoken", "standard"))
+        _check_neg_plus_advisory(it.get("id", ""), it.get("spoken", ""), it.get("standard", ""), it.get("tts_spoken"))
         for fld in ("question", "english", "explain"):
             if not str(it.get(fld) or "").strip():
                 errors.append(f"EAR_DRILLS {it.get('id')}: empty field {fld!r}")
@@ -531,6 +558,9 @@ def verify_media_notes_module(
             errors.append(f"EAR_DRILLS {it.get('id')}: invalid options/correct")
     for it in sit:
         _check_item(it, "SITUATIONAL_DRILLS", ("model_spoken", "model_standard"))
+        _check_neg_plus_advisory(
+            it.get("id", ""), it.get("model_spoken", ""), it.get("model_standard", ""), it.get("tts_spoken")
+        )
         for fld in ("prompt", "hint", "english"):
             if not str(it.get(fld) or "").strip():
                 errors.append(f"SITUATIONAL_DRILLS {it.get('id')}: empty field {fld!r}")
@@ -610,12 +640,18 @@ def verify_media_notes_module(
             f"Verification FAILED for {slug} ({len(errors)} issue(s)):\n{preview}{more}"
         )
 
+    if tts_advisories:
+        print(f"  [TTS homograph advisory] {len(tts_advisories)} item(s) to listen-check or patch with tts_spoken:", flush=True)
+        for adv in tts_advisories:
+            print(f"    - {adv}", flush=True)
+
     return {
         "fields": len(all_fields),
         "sentences": len(study_sentences),
         "exact_overlap": exact_hits,
         "fourgram_overlap": ngram_hits,
         "character_names": char_hits,
+        "tts_advisories": len(tts_advisories),
         "vocab": len(vocab),
         "grammar": len(grammar),
         "cultural": len(cultural),

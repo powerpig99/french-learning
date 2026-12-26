@@ -482,82 +482,107 @@ def score_and_select_candidates(
                 used_cids.add(cid)
                 return cid
 
-    for line in lines:
-        if chunk_filter is not None and line.chunk_idx != chunk_filter:
-            # We still counted ep_counts across the whole episode above!
-            continue
-        if line.line_id in skip_lines:
-            continue
+    eligible_lines: list[AlignedLine] = [
+        line
+        for line in lines
+        if (chunk_filter is None or line.chunk_idx == chunk_filter)
+        and line.line_id not in skip_lines
+        and _line_within_bounds(line, cfg)
+        and _is_clean_single_speaker(line)
+    ]
 
-        if not _line_within_bounds(line, cfg):
+    # Pass 1 (Case A): Evaluate extracted MWEs / spoken survival chunks first so any MWE
+    # selected in this episode is also masked during Pass 2 single-word scoring (preventing
+    # same-episode fragment duplicates like 'bas' inside 'en bas de chez' or 'côté' inside
+    # 'à côté de' when the MWE recurs on another line without a second MWE extraction).
+    mwe_handled_lines: set[str] = set()
+    episode_selected_mwes: set[tuple[str, str]] = set()
+    extra_mwe_masks: dict[str, set[int]] = {}
+
+    for line in eligible_lines:
+        mwe = mwe_by_line.get(line.line_id)
+        if mwe is None:
             continue
-        if not _is_clean_single_speaker(line):
+        tokens = line_tokens.get(line.line_id, [])
+        has_reduction = line.diff_type in ("spoken_reduction", "idiom_swap") or bool(line.reduction_notes)
+        masked_mwe_indices: set[int] = _strict_known_mwe_token_indices(tokens, compiled_known_mwes)
+
+        canon_mwe = " ".join(mwe.canonical_mwe.strip().lower().split())
+        mwe_key = (canon_mwe, "MWE")
+        mwe_token_count = len(MWE_WORD_RE.findall(PAREN_SLOT_RE.sub(" ", canon_mwe)))
+        if mwe_token_count < 2:
+            continue
+        covered_idx = _mwe_covered_token_indices(tokens, mwe, lexique=lexique)
+        is_known_mwe = mwe_key in known_keys or canon_mwe in known_lemmas_any_pos
+        if not is_known_mwe:
+            non_mwe_unknowns = _extract_unknowns(
+                tokens,
+                known_keys,
+                known_lemmas_any_pos,
+                lexique,
+                masked_indices=covered_idx | masked_mwe_indices,
+            )
+            max_extra = 1 if is_bridge else 0
+            if len(non_mwe_unknowns) <= max_extra:
+                mwe_count = max(1, mwe_ep_counts[canon_mwe])
+                # Calibrated spoken-corpus proxy frequency so idioms compete fairly with top single words
+                proxy_freq = 450.0 if mwe.is_spoken_chunk else 220.0
+                score = compute_roi_score(
+                    proxy_freq,
+                    mwe_count,
+                    has_spoken_reduction=has_reduction,
+                    unknown_count=1 + len(non_mwe_unknowns),
+                    is_mwe=True,
+                    is_bridge_mode=is_bridge,
+                )
+                raw_candidates.append(
+                    CardCandidate(
+                        card_id=_next_card_id(line.chunk_idx),
+                        line_id=line.line_id,
+                        chunk_idx=line.chunk_idx,
+                        start=line.start,
+                        end=line.end,
+                        speaker=line.speaker,
+                        sentence_verbatim=line.adjudicated_verbatim,
+                        sentence_standard=line.standard_written,
+                        target_lemma=canon_mwe,
+                        target_pos="MWE",
+                        secondary_unknowns=[u[0] for u in non_mwe_unknowns],
+                        unknown_count=1 + len(non_mwe_unknowns),
+                        freqlemfilms2=proxy_freq,
+                        ep_count=mwe_count,
+                        roi_score=score,
+                        is_mwe=True,
+                        has_spoken_reduction=has_reduction,
+                        reduction_notes=line.reduction_notes,
+                        tier="card_candidate",
+                    )
+                )
+                mwe_handled_lines.add(line.line_id)
+                episode_selected_mwes.add(mwe_key)
+        else:
+            # Mask already-known MWE constituent tokens so single-word scoring does not
+            # emit fallback cards from inside an already-known opaque MWE span, while
+            # leaving unknown words (and standalone occurrences of the same word) outside
+            # the span fully eligible.
+            extra_mwe_masks[line.line_id] = covered_idx
+
+    compiled_all_mwes = (
+        _compile_known_mwes(known_keys | episode_selected_mwes, lexique=lexique)
+        if episode_selected_mwes
+        else compiled_known_mwes
+    )
+
+    # Pass 2 (Case B): Single-word i+1 / i+2 scoring on remaining eligible lines
+    for line in eligible_lines:
+        if line.line_id in mwe_handled_lines:
             continue
 
         tokens = line_tokens.get(line.line_id, [])
         has_reduction = line.diff_type in ("spoken_reduction", "idiom_swap") or bool(line.reduction_notes)
-        mwe = mwe_by_line.get(line.line_id)
-        masked_mwe_indices: set[int] = _strict_known_mwe_token_indices(tokens, compiled_known_mwes)
-
-        # Case A: Extracted MWE / spoken survival chunk (must span 2+ word/clitic tokens)
-        if mwe is not None:
-            canon_mwe = " ".join(mwe.canonical_mwe.strip().lower().split())
-            mwe_key = (canon_mwe, "MWE")
-            mwe_token_count = len(MWE_WORD_RE.findall(PAREN_SLOT_RE.sub(" ", canon_mwe)))
-            if mwe_token_count >= 2:
-                covered_idx = _mwe_covered_token_indices(tokens, mwe, lexique=lexique)
-                is_known_mwe = mwe_key in known_keys or canon_mwe in known_lemmas_any_pos
-                if not is_known_mwe:
-                    non_mwe_unknowns = _extract_unknowns(
-                        tokens,
-                        known_keys,
-                        known_lemmas_any_pos,
-                        lexique,
-                        masked_indices=covered_idx | masked_mwe_indices,
-                    )
-                    max_extra = 1 if is_bridge else 0
-                    if len(non_mwe_unknowns) <= max_extra:
-                        mwe_count = max(1, mwe_ep_counts[canon_mwe])
-                        # Calibrated spoken-corpus proxy frequency so idioms compete fairly with top single words
-                        proxy_freq = 450.0 if mwe.is_spoken_chunk else 220.0
-                        score = compute_roi_score(
-                            proxy_freq,
-                            mwe_count,
-                            has_spoken_reduction=has_reduction,
-                            unknown_count=1 + len(non_mwe_unknowns),
-                            is_mwe=True,
-                            is_bridge_mode=is_bridge,
-                        )
-                        raw_candidates.append(
-                            CardCandidate(
-                                card_id=_next_card_id(line.chunk_idx),
-                                line_id=line.line_id,
-                                chunk_idx=line.chunk_idx,
-                                start=line.start,
-                                end=line.end,
-                                speaker=line.speaker,
-                                sentence_verbatim=line.adjudicated_verbatim,
-                                sentence_standard=line.standard_written,
-                                target_lemma=canon_mwe,
-                                target_pos="MWE",
-                                secondary_unknowns=[u[0] for u in non_mwe_unknowns],
-                                unknown_count=1 + len(non_mwe_unknowns),
-                                freqlemfilms2=proxy_freq,
-                                ep_count=mwe_count,
-                                roi_score=score,
-                                is_mwe=True,
-                                has_spoken_reduction=has_reduction,
-                                reduction_notes=line.reduction_notes,
-                                tier="card_candidate",
-                            )
-                        )
-                        continue
-                else:
-                    # Mask already-known MWE constituent tokens so single-word scoring does not
-                    # emit fallback cards from inside an already-known opaque MWE span, while
-                    # leaving unknown words (and standalone occurrences of the same word) outside
-                    # the span fully eligible.
-                    masked_mwe_indices |= covered_idx
+        masked_mwe_indices = _strict_known_mwe_token_indices(tokens, compiled_all_mwes)
+        if line.line_id in extra_mwe_masks:
+            masked_mwe_indices |= extra_mwe_masks[line.line_id]
 
         unknowns = _extract_unknowns(
             tokens, known_keys, known_lemmas_any_pos, lexique, masked_indices=masked_mwe_indices

@@ -91,7 +91,18 @@ _SUIS_OBLIQUE_DEPS: frozenset[str] = frozenset(
 )
 _SUIS_DIRECT_OBJ_DEPS: frozenset[str] = frozenset({"obj", "ccomp", "xcomp"})
 
+# Closed set of French adjectives whose pre-vocalic masculine allomorph spaCy can emit
+# instead of the canonical dictionary lemma (e.g., belle/belles -> bel, folle -> fol, molle -> mol).
+IRREGULAR_ADJ_ALLOMORPHS: dict[str, str] = {
+    "bel": "beau",
+    "fol": "fou",
+    "mol": "mou",
+    "nouvel": "nouveau",
+    "vieil": "vieux",
+}
+
 _VER_ORTHO_CACHE: tuple[frozenset[str], dict[str, str]] | None = None
+_ADJ_ORTHO_CACHE: dict[str, str] | None = None
 
 # Unambiguous pure-English subtitle interjections/connectors that leaked into Lexique 3.83
 # from English dialogue in films and should never become French vocabulary flashcards.
@@ -232,6 +243,42 @@ def _load_verb_ortho_index() -> tuple[frozenset[str], dict[str, str]]:
     return _VER_ORTHO_CACHE
 
 
+def _load_adj_ortho_index() -> dict[str, str]:
+    """
+    Lazily compile and memoize (ortho -> best_canonical_ADJ_lemma) from bundled Lexique383.txt.
+    Used when spaCy tags a lexicalized past-participle adjective as ADJ but emits a VER infinitive
+    lemma that does not exist as ADJ in Lexique 3.83 (e.g., sacré/sacrée -> sacrer => sacré).
+    """
+    global _ADJ_ORTHO_CACHE
+    if _ADJ_ORTHO_CACHE is not None:
+        return _ADJ_ORTHO_CACHE
+
+    src = _locate_bundled_lexique383()
+    best_by_ortho: dict[str, tuple[str, float]] = {}
+
+    with src.open("r", encoding="iso-8859-1", newline="") as fh:
+        reader = csv.reader(fh, delimiter="\t")
+        next(reader, None)
+        for row in reader:
+            if len(row) < 7:
+                continue
+            if normalize_lexique_cgram(row[3]) != "ADJ":
+                continue
+            ortho = row[0].strip().lower()
+            raw_lem = row[2].strip().lower()
+            if not ortho or not raw_lem:
+                continue
+            lemme = raw_lem.split(",", 1)[0].strip()
+            lemme = IRREGULAR_ADJ_ALLOMORPHS.get(lemme, lemme)
+            freq = _parse_fr_float(row[6])
+            prev = best_by_ortho.get(ortho)
+            if prev is None or freq > prev[1]:
+                best_by_ortho[ortho] = (lemme, freq)
+
+    _ADJ_ORTHO_CACHE = {ortho: lemme for ortho, (lemme, _freq) in best_by_ortho.items()}
+    return _ADJ_ORTHO_CACHE
+
+
 def build_lexique_cache(cache_tsv: Path) -> Path:
     """Compile pylexique's iso-8859-1 Lexique383.txt into a fast UTF-8 lemma frequency TSV."""
     src = _locate_bundled_lexique383()
@@ -275,6 +322,7 @@ class LexiqueIndex:
         self._by_exact: dict[tuple[str, str], tuple[float, str]] = {}
         self._by_base: dict[tuple[str, str], tuple[float, str]] = {}
         self._by_lemma: dict[str, tuple[float, str]] = {}
+        self._primary_pos: dict[str, tuple[str, float]] = {}
         self._rows_sorted: list[tuple[str, str, float]] = []
         self._load()
 
@@ -294,6 +342,9 @@ class LexiqueIndex:
                 prev_lem = self._by_lemma.get(lemme)
                 if prev_lem is None or freq > prev_lem[0]:
                     self._by_lemma[lemme] = (freq, genre)
+                prev_pos = self._primary_pos.get(lemme)
+                if prev_pos is None or freq > prev_pos[1]:
+                    self._primary_pos[lemme] = (lexique_cgram_to_ud(cgram), freq)
                 self._rows_sorted.append((lemme, cgram, freq))
 
     @staticmethod
@@ -318,6 +369,41 @@ class LexiqueIndex:
         if not clean:
             return False
         return any(cand in self._by_lemma for cand in self._lemma_candidates(clean))
+
+    def has_pos_lemma(self, lemma: str, ud_pos: str) -> bool:
+        """Return True if `lemma` exists in Lexique 3.83 directly under `ud_pos` (without cross-POS fallback)."""
+        clean = clean_french_lemma(lemma)
+        if not clean:
+            return False
+        lex_tags = UD_TO_LEXIQUE.get((ud_pos or "").strip().upper(), ())
+        for cand in self._lemma_candidates(clean):
+            for tag in lex_tags:
+                if (cand, tag) in self._by_exact or (cand, tag.split(":", 1)[0]) in self._by_base:
+                    return True
+        return False
+
+    def primary_ud_pos(self, lemma: str) -> tuple[str, float] | None:
+        """Return highest-frequency (UD_POS, freqlemfilms2) for `lemma` in Lexique 3.83, or None."""
+        clean = clean_french_lemma(lemma)
+        if not clean:
+            return None
+        for cand in self._lemma_candidates(clean):
+            hit = self._primary_pos.get(cand)
+            if hit is not None:
+                return hit
+        return None
+
+    def resolve_adj_lemma(self, surface: str) -> str | None:
+        """Resolve an inflected French adjective form to its canonical Lexique 3.83 ADJ lemma."""
+        clean = clean_french_lemma(surface)
+        if not clean:
+            return None
+        adj_ortho = _load_adj_ortho_index()
+        for cand in self._lemma_candidates(clean):
+            hit = adj_ortho.get(cand)
+            if hit is not None:
+                return IRREGULAR_ADJ_ALLOMORPHS.get(hit, hit)
+        return None
 
     def is_verb_lemma(self, lemma: str) -> bool:
         """Return True if `lemma` is a genuine French VER/AUX infinitive present in Lexique 3.83."""
@@ -484,7 +570,65 @@ class FrenchLemmatizer:
     @staticmethod
     def _extract_tokens(doc: Any, lexique: LexiqueIndex | None = None) -> list[TokenLemma]:
         out: list[TokenLemma] = []
-        for tok in doc:
+        toks = list(doc)
+        n_toks = len(toks)
+        i = 0
+        while i < n_toks:
+            tok = toks[i]
+
+            # 0. Re-join hyphenated Lexique 3.83 compounds split by spaCy into 3 zero-whitespace tokens
+            #    (e.g., là-bas, là-dedans, peut-être, week-end, portrait-robot, par-derrière, rendez-vous),
+            #    while preserving verb+pronoun inversions (est-ce, dit-il, croyez-moi).
+            if (
+                lexique is not None
+                and i + 2 < n_toks
+                and getattr(tok, "whitespace_", " ") == ""
+                and toks[i + 1].text in {"-", "–"}
+                and getattr(toks[i + 1], "whitespace_", " ") == ""
+                and not tok.is_space
+                and not tok.is_punct
+                and not toks[i + 2].is_space
+                and not toks[i + 2].is_punct
+            ):
+                t2 = toks[i + 2]
+                joined_surf = f"{tok.text}-{t2.text}"
+                surf_cand = clean_french_lemma(joined_surf)
+                lem1 = clean_french_lemma(tok.lemma_ or tok.text)
+                lem2 = clean_french_lemma(t2.lemma_ or t2.text)
+                lem_cand = f"{lem1}-{lem2}" if (lem1 and lem2) else ""
+                merged_hit: tuple[str, str] | None = None
+                for cand in (surf_cand, lem_cand):
+                    if not cand or "-" not in cand:
+                        continue
+                    pos_hit = lexique.primary_ud_pos(cand)
+                    if pos_hit is None:
+                        continue
+                    ud_pos, freq = pos_hit
+                    if freq < 0.2:
+                        continue
+                    if (
+                        tok.pos_.upper() in {"VERB", "AUX"}
+                        and t2.pos_.upper() == "PRON"
+                        and ud_pos != "NOUN"
+                    ):
+                        continue
+                    merged_hit = (cand, ud_pos)
+                    break
+                if merged_hit is not None:
+                    m_lemma, m_pos = merged_hit
+                    if m_pos not in SKIP_UD_POS:
+                        out.append(
+                            TokenLemma(
+                                surface=joined_surf,
+                                lemma=m_lemma,
+                                pos=m_pos,
+                                is_stop=bool(tok.is_stop and t2.is_stop),
+                            )
+                        )
+                    i += 3
+                    continue
+
+            i += 1
             if tok.is_space or tok.is_punct or tok.like_num:
                 continue
             pos = tok.pos_.upper()
@@ -516,6 +660,19 @@ class FrenchLemmatizer:
                 resolved = lexique.resolve_verb_lemma(surf_clean)
                 if resolved is not None:
                     raw_lemma = resolved
+            # 4. Canonicalize irregular pre-vocalic ADJ allomorphs (bel->beau, fol->fou, mol->mou)
+            #    and resolve lexicalized participle ADJs mis-lemmatized as VER infinitives (sacré->sacrer)
+            elif pos == "ADJ":
+                if raw_lemma in IRREGULAR_ADJ_ALLOMORPHS:
+                    raw_lemma = IRREGULAR_ADJ_ALLOMORPHS[raw_lemma]
+                elif (
+                    lexique is not None
+                    and not lexique.has_pos_lemma(raw_lemma, "ADJ")
+                    and lexique.is_verb_lemma(raw_lemma)
+                ):
+                    resolved_adj = lexique.resolve_adj_lemma(surf_clean)
+                    if resolved_adj is not None:
+                        raw_lemma = resolved_adj
 
             if not raw_lemma:
                 continue

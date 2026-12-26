@@ -256,3 +256,25 @@ def test_real_spacy_suis_verb_stubs_and_interjections(tmp_path: Path) -> None:
     ):
         hits = [t for t in lemmatizer.lemmatize(sent) if t.surface.lower() == surf]
         assert hits and hits[0].pos == "INTJ" and hits[0].lemma == surf, (sent, hits)
+
+    # 5. S02 recap: irregular pre-vocalic ADJ allomorphs (bel/fol/mol -> beau/fou/mou),
+    #    hyphen-split Lexique compounds (là-bas, peut-être, week-end, rendez-vous) while
+    #    preserving verb+pronoun inversions (Est-ce), and lexicalized participle ADJs (sacré)
+    for sent, surf, expected_lem, expected_pos in (
+        ("C'est une belle initiative !", "belle", "beau", "ADJ"),
+        ("Tu vas voir, ils ont les plus belles éditions ici.", "belles", "beau", "ADJ"),
+        ("C'est une idée folle.", "folle", "fou", "ADJ"),
+        ("Pour moi, un enfant, c'est sacré.", "sacré", "sacré", "ADJ"),
+        ("Pellegrini sera assis là-bas, au deuxième balcon.", "là-bas", "là-bas", "ADV"),
+        ("Peut-être qu'il vient.", "peut-être", "peut-être", "ADV"),
+        ("J'ai rendez-vous ce week-end.", "rendez-vous", "rendez-vous", "NOUN"),
+        ("J'ai rendez-vous ce week-end.", "week-end", "week-end", "NOUN"),
+    ):
+        toks = lemmatizer.lemmatize(sent)
+        hits = [t for t in toks if t.surface.lower() == surf]
+        assert hits and hits[0].lemma == expected_lem and hits[0].pos == expected_pos, (sent, toks)
+
+    # Ensure verb+pronoun inversion 'Est-ce que' stays split (not merged into ADV 'est-ce')
+    est_ce_toks = lemmatizer.lemmatize("Est-ce que tu sais où il habite ?")
+    assert any(t.lemma == "être" for t in est_ce_toks)
+    assert not any(t.lemma == "est-ce" for t in est_ce_toks)
