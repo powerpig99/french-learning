@@ -134,3 +134,67 @@ def test_tts_config_defaults_no_nested_retries_and_tail_retry(
     assert len(henri_attempts) == 4
     assert henri_attempts[2]["voice"] == "fr-FR-DeniseNeural"
     assert henri_attempts[3]["voice"] == "fr-FR-HenriNeural"
+
+
+def test_find_french_audio_stream_multi_audio_and_demotions() -> None:
+    from fr_media.stage1_asr import find_french_audio_stream
+
+    # Lupin S02 layout: Italian default track #1, French original track #2
+    s02_meta = {
+        "streams": [
+            {"index": 0, "codec_type": "video"},
+            {"index": 1, "codec_type": "audio", "disposition": {"default": 1}, "tags": {"language": "ita", "title": "By Pir8"}},
+            {"index": 2, "codec_type": "audio", "disposition": {"default": 0}, "tags": {"language": "fre", "title": "Original Audio"}},
+        ]
+    }
+    assert find_french_audio_stream(s02_meta) == 2
+
+    # Lupin S04 layout: ITA #1, ENG #2, FRE #3
+    s04_meta = {
+        "streams": [
+            {"index": 0, "codec_type": "video"},
+            {"index": 1, "codec_type": "audio", "tags": {"language": "ita"}},
+            {"index": 2, "codec_type": "audio", "tags": {"language": "eng"}},
+            {"index": 3, "codec_type": "audio", "tags": {"language": "fre"}},
+        ]
+    }
+    assert find_french_audio_stream(s04_meta) == 3
+
+    # Demote French audio-description / commentary tracks below normal French dialogue
+    ad_meta = {
+        "streams": [
+            {"index": 1, "codec_type": "audio", "disposition": {"default": 1, "visual_impaired": 1}, "tags": {"language": "fra", "title": "French AD"}},
+            {"index": 2, "codec_type": "audio", "disposition": {"comment": 1}, "tags": {"language": "fra", "title": "Commentary"}},
+            {"index": 3, "codec_type": "audio", "disposition": {"default": 0}, "tags": {"language": "fra", "title": "French"}},
+        ]
+    }
+    assert find_french_audio_stream(ad_meta) == 3
+
+    # Single unlabeled audio stream -> None (falls back to ffmpeg default)
+    unlabeled = {"streams": [{"index": 1, "codec_type": "audio", "tags": {}}]}
+    assert find_french_audio_stream(unlabeled) is None
+
+
+def test_stage5_slice_and_condensed_pass_audio_stream_map(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import fr_media.stage5_media as s5
+
+    calls: list[list[str]] = []
+
+    def _fake_ffmpeg(args: list[str]) -> None:
+        calls.append(args)
+        Path(args[-1]).write_bytes(b"fake")
+
+    monkeypatch.setattr(s5, "_run_ffmpeg", _fake_ffmpeg)
+    cfg = load_config()
+    src = tmp_path / "Lupin.2x01.ITA.FRA.mkv"
+    src.write_bytes(b"")
+
+    s5.slice_audio_clip(src, tmp_path / "clip.mp3", 1.0, 3.0, audio_stream_idx=2)
+    assert "-map" in calls[0]
+    assert calls[0][calls[0].index("-map") + 1] == "0:2"
+
+    s5.build_condensed_audio(src, [(1.0, 2.0)], 10.0, tmp_path / "cond.mp3", cfg, audio_stream_idx=2)
+    assert "-map" in calls[1]
+    assert calls[1][calls[1].index("-map") + 1] == "0:2"

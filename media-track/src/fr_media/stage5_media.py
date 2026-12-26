@@ -21,6 +21,7 @@ from fr_media.models import (
     ApprovedCardsDocument,
     WhisperXDocument,
 )
+from fr_media.stage1_asr import find_french_audio_stream, probe_media
 from fr_media.stage4_guide import scope_suffix
 
 console = Console()
@@ -118,6 +119,7 @@ def slice_audio_clip(
     *,
     fade_ms: int = 25,
     bitrate: str = "128k",
+    audio_stream_idx: int | None = None,
 ) -> Path:
     """Slice an EBU R128 loudness-normalized MP3 dialogue clip with micro-fades."""
     dur = max(0.08, end - start)
@@ -129,24 +131,27 @@ def slice_audio_clip(
         f"loudnorm=I=-16:TP=-1.5:LRA=11"
     )
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
-    _run_ffmpeg(
-        [
-            "-ss",
-            f"{start:.3f}",
-            "-t",
-            f"{dur:.3f}",
-            "-i",
-            str(source_media),
-            "-vn",
-            "-af",
-            af,
-            "-c:a",
-            "libmp3lame",
-            "-b:a",
-            bitrate,
-            str(out_mp3),
-        ]
-    )
+    cmd = [
+        "-ss",
+        f"{start:.3f}",
+        "-t",
+        f"{dur:.3f}",
+        "-i",
+        str(source_media),
+    ]
+    if audio_stream_idx is not None:
+        cmd += ["-map", f"0:{audio_stream_idx}"]
+    cmd += [
+        "-vn",
+        "-af",
+        af,
+        "-c:a",
+        "libmp3lame",
+        "-b:a",
+        bitrate,
+        str(out_mp3),
+    ]
+    _run_ffmpeg(cmd)
     return out_mp3
 
 
@@ -379,6 +384,8 @@ def build_condensed_audio(
     duration_sec: float,
     out_mp3: Path,
     cfg: PipelineConfig,
+    *,
+    audio_stream_idx: int | None = None,
 ) -> Path | None:
     """Concatenate speech-only intervals into a loudness-normalized condensed.mp3."""
     blocks = merge_speech_intervals(
@@ -396,24 +403,27 @@ def build_condensed_audio(
         list_lines: list[str] = []
         for idx, (s, e) in enumerate(blocks, start=1):
             blk = tmp_dir / f"b_{idx:05d}.wav"
-            _run_ffmpeg(
-                [
-                    "-ss",
-                    f"{s:.3f}",
-                    "-t",
-                    f"{max(0.05, e - s):.3f}",
-                    "-i",
-                    str(source_media),
-                    "-vn",
-                    "-ar",
-                    "24000",
-                    "-ac",
-                    "1",
-                    "-c:a",
-                    "pcm_s16le",
-                    str(blk),
-                ]
-            )
+            cmd = [
+                "-ss",
+                f"{s:.3f}",
+                "-t",
+                f"{max(0.05, e - s):.3f}",
+                "-i",
+                str(source_media),
+            ]
+            if audio_stream_idx is not None:
+                cmd += ["-map", f"0:{audio_stream_idx}"]
+            cmd += [
+                "-vn",
+                "-ar",
+                "24000",
+                "-ac",
+                "1",
+                "-c:a",
+                "pcm_s16le",
+                str(blk),
+            ]
+            _run_ffmpeg(cmd)
             list_lines.append(f"file '{blk.as_posix()}'")
         concat_file = tmp_dir / "concat.txt"
         concat_file.write_text("\n".join(list_lines) + "\n", encoding="utf-8")
@@ -475,6 +485,12 @@ def build_chunk_media(
     if not audio_source.exists():
         raise FileNotFoundError(f"No video or audio source found in {ep_dir}")
 
+    audio_stream_idx: int | None = None
+    if video_path and audio_source == video_path:
+        audio_stream_idx = find_french_audio_stream(probe_media(video_path))
+        if audio_stream_idx is not None:
+            console.print(f"[cyan]Stage 5 slicing French audio stream #0:{audio_stream_idx}[/cyan]")
+
     suf = scope_suffix(chunk_idx)
     wx_doc = WhisperXDocument.model_validate_json((work_dir / "whisperx.json").read_text(encoding="utf-8"))
     aligned = AlignedEpisodeDocument.model_validate_json((work_dir / "aligned_lines.json").read_text(encoding="utf-8"))
@@ -524,6 +540,7 @@ def build_chunk_media(
                     e,
                     fade_ms=cfg.media.fade_ms,
                     bitrate=cfg.media.audio_bitrate,
+                    audio_stream_idx=audio_stream_idx,
                 )
                 for out_mp3, s, e in slice_jobs
             ]
@@ -547,6 +564,7 @@ def build_chunk_media(
                     min(wx_doc.duration_sec, card.end + cfg.media.clip_pad_after_sec),
                     fade_ms=cfg.media.fade_ms,
                     bitrate=cfg.media.audio_bitrate,
+                    audio_stream_idx=audio_stream_idx,
                 )
             card.audio_file = mp3_name
 
@@ -589,7 +607,12 @@ def build_chunk_media(
             console.print("[cyan]Building condensed dialogue track (output/condensed.mp3)...[/cyan]")
             intervals = [(ln.start, ln.end) for ln in aligned.lines]
             condensed_path = build_condensed_audio(
-                audio_source, intervals, wx_doc.duration_sec, condensed_path, cfg
+                audio_source,
+                intervals,
+                wx_doc.duration_sec,
+                condensed_path,
+                cfg,
+                audio_stream_idx=audio_stream_idx,
             )
 
     return approved_doc, line_audio_map, condensed_path

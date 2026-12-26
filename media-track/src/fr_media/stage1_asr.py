@@ -72,12 +72,15 @@ def extract_audio_and_embedded_srt(
     duration_sec = float(meta.get("format", {}).get("duration", 0.0) or 0.0)
 
     if force or not audio_flac.exists():
+        audio_stream_idx = find_french_audio_stream(meta)
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
         if start_offset_sec > 0:
             cmd += ["-ss", f"{start_offset_sec:.3f}"]
+        cmd += ["-i", str(video_path)]
+        if audio_stream_idx is not None:
+            console.print(f"[cyan]Selected French audio stream #0:{audio_stream_idx}[/cyan]")
+            cmd += ["-map", f"0:{audio_stream_idx}"]
         cmd += [
-            "-i",
-            str(video_path),
             "-vn",
             "-ac",
             "1",
@@ -115,6 +118,53 @@ def extract_audio_and_embedded_srt(
                 )
                 resolved_srt = embedded_srt
     return audio_flac, resolved_srt, duration_sec
+
+
+def find_french_audio_stream(probe_meta: dict[str, Any]) -> int | None:
+    """Return stream index of the best French dialogue audio track in multi-audio containers.
+
+    Avoids extracting non-French default dubs (e.g. ITA/ENG default tracks in multi-audio MKVs)
+    while demoting audio-description and commentary tracks. Returns None when no French-tagged
+    audio stream is present (falling back cleanly to ffmpeg's default audio selection).
+    """
+    candidates: list[tuple[int, int]] = []
+    for stream in probe_meta.get("streams", []):
+        if stream.get("codec_type") != "audio":
+            continue
+        tags = {k.lower(): str(v).lower() for k, v in (stream.get("tags") or {}).items()}
+        lang = tags.get("language", "")
+        title = tags.get("title", "")
+        title_words = set(title.replace("-", " ").replace("_", " ").split())
+        is_fr = (
+            lang in FRENCH_LANG_CODES
+            or "french" in title
+            or "français" in title
+            or "francais" in title
+            or bool(title_words & {"vf", "vff", "vfq"})
+        )
+        if not is_fr:
+            continue
+        disp = stream.get("disposition") or {}
+        is_ad = (
+            int(disp.get("visual_impaired", 0))
+            or "audio description" in title
+            or "audiodescription" in title
+            or "ad" in title_words
+        )
+        is_comment = int(disp.get("comment", 0)) or "comment" in title
+        is_orig = "original" in title or "vo" in title_words
+        is_default = int(disp.get("default", 0))
+        priority = (
+            (100 if is_ad else 0)
+            + (50 if is_comment else 0)
+            + (0 if is_orig else 5)
+            + (0 if is_default else 1)
+        )
+        candidates.append((priority, int(stream["index"])))
+    if not candidates:
+        return None
+    candidates.sort()
+    return candidates[0][1]
 
 
 def _find_french_text_subtitle_stream(probe_meta: dict[str, Any]) -> int | None:
