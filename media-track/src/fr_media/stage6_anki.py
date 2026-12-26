@@ -18,7 +18,7 @@ from rich.console import Console
 from fr_media.config import PipelineConfig
 from fr_media.db import LedgerDB
 from fr_media.models import ApprovedCard, ApprovedCardsDocument
-from fr_media.pos_map import FrenchLemmatizer
+from fr_media.pos_map import FrenchLemmatizer, LexiqueIndex
 from fr_media.stage4_guide import scope_suffix
 
 console = Console()
@@ -253,7 +253,8 @@ def sync_known_from_anki(cfg: PipelineConfig) -> dict[str, int]:
             if clean_fr:
                 sentences.append((clean_fr, note_ivl.get(int(ni["noteId"]), ivl_min)))
         if sentences:
-            lemmatizer = FrenchLemmatizer(cfg.nlp.spacy_model)
+            lexique = LexiqueIndex(cfg.data_dir / "lexique383.tsv")
+            lemmatizer = FrenchLemmatizer(cfg.nlp.spacy_model, lexique=lexique)
             tok_lists = lemmatizer.lemmatize_batch([s for s, _ in sentences])
             entries: list[tuple[str, str]] = []
             max_ivl = max(ivl for _, ivl in sentences)

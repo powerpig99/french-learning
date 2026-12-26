@@ -125,6 +125,285 @@ def _is_likely_english_only(text: str) -> bool:
 
 VALID_UTTERANCE_START_RE = re.compile(r'^[«"“\'(\[]?[A-ZÀ-ÖØ-Þ0-9]')
 VALID_UTTERANCE_END_RE = re.compile(r'[.!?][»"”\')\] ]*$')
+MWE_WORD_RE = re.compile(r"[a-zà-öø-ÿœæ]+", flags=re.IGNORECASE)
+PAREN_SLOT_RE = re.compile(r"\([^)]*\)")
+REFL_CLITIC_FORMS: frozenset[str] = frozenset({"se", "s", "me", "m", "te", "t", "nous", "vous"})
+MWE_BRIDGE_LEMMAS: frozenset[str] = frozenset({"ne", "pas", "plus", "jamais", "rien"})
+
+
+def _norm_lig(word: str) -> str:
+    return word.replace("œ", "oe").replace("æ", "ae")
+
+
+def _compile_known_mwes(
+    known_keys: set[tuple[str, str]], lexique: LexiqueIndex | None = None
+) -> list[list[tuple[str, bool, str | None]]]:
+    """Precompile already-known MWEs into ordered (word_norm, is_leading_refl, verb_norm) tuples."""
+    compiled: list[list[tuple[str, bool, str | None]]] = []
+    for lem, pos in sorted(known_keys):
+        if pos != "MWE":
+            continue
+        clean = PAREN_SLOT_RE.sub(" ", lem.strip().lower())
+        words = MWE_WORD_RE.findall(clean)
+        if len(words) < 2:
+            continue
+        spec: list[tuple[str, bool, str | None]] = []
+        for wi, w in enumerate(words):
+            w_norm = _norm_lig(w)
+            is_refl = wi == 0 and w_norm in {"se", "s"}
+            verb_lem = None if (is_refl or lexique is None) else lexique.resolve_verb_lemma(w)
+            verb_norm = _norm_lig(verb_lem) if verb_lem else None
+            spec.append((w_norm, is_refl, verb_norm))
+        compiled.append(spec)
+    return compiled
+
+
+def _strict_known_mwe_token_indices(
+    tokens: list[TokenLemma],
+    compiled_known_mwes: list[list[tuple[str, bool, str | None]]],
+) -> set[int]:
+    """
+    Deterministically mask token spans of already-known MWEs on multi-MWE lines where the
+    1-MWE-per-line Stage 3 extractor could only emit one expression (e.g., 'laisser tomber' +
+    'se barrer', or 'avoir besoin de' + 'en fait').
+    Requires ALL constituent words in exact left-to-right order with gaps <= 2 tokens strictly
+    limited to auxiliaries (AUX) or negation particles ('ne'/'pas'/'plus'/'jamais'/'rien'), so
+    literal/non-idiomatic uses ('J'ai une bonne raison', 'Il a barré la route', 'dans le train')
+    are never masked.
+    """
+    covered: set[int] = set()
+    if not tokens or not compiled_known_mwes:
+        return covered
+
+    n = len(tokens)
+    tok_lemmas = [_norm_lig((t.lemma or "").lower()) for t in tokens]
+    tok_surfs = [
+        {_norm_lig(p) for p in MWE_WORD_RE.findall((t.surface or "").lower())}
+        for t in tokens
+    ]
+    tok_raw_surf = [(t.surface or "").lower().strip("'’") for t in tokens]
+    line_vocab: set[str] = set(tok_lemmas)
+    for sp in tok_surfs:
+        line_vocab.update(sp)
+    has_refl_pron = any(
+        tokens[i].pos == "PRON"
+        and (tok_lemmas[i] in REFL_CLITIC_FORMS or tok_raw_surf[i] in REFL_CLITIC_FORMS)
+        for i in range(n)
+    )
+
+    def _tok_matches(idx: int, w_norm: str, is_refl: bool, verb_norm: str | None) -> bool:
+        tok = tokens[idx]
+        if is_refl:
+            return tok.pos == "PRON" and (
+                tok_lemmas[idx] in REFL_CLITIC_FORMS or tok_raw_surf[idx] in REFL_CLITIC_FORMS
+            )
+        if tok_lemmas[idx] == w_norm or w_norm in tok_surfs[idx]:
+            return True
+        if verb_norm is not None and tok.pos in ("VERB", "AUX") and tok_lemmas[idx] == verb_norm:
+            return True
+        return False
+
+    def _gap_allowed(prev_idx: int, next_idx: int) -> bool:
+        gap = next_idx - prev_idx - 1
+        if gap == 0:
+            return True
+        if gap > 2:
+            return False
+        for mid_i in range(prev_idx + 1, next_idx):
+            mid = tokens[mid_i]
+            if mid.pos != "AUX" and tok_lemmas[mid_i] not in MWE_BRIDGE_LEMMAS:
+                return False
+        return True
+
+    for spec in compiled_known_mwes:
+        # Fast pre-filter before index matching
+        possible = True
+        for w_norm, is_refl, verb_norm in spec:
+            if is_refl:
+                if not has_refl_pron:
+                    possible = False
+                    break
+            elif w_norm not in line_vocab and (verb_norm is None or verb_norm not in line_vocab):
+                possible = False
+                break
+        if not possible:
+            continue
+
+        slot_hits: list[list[int]] = []
+        for w_norm, is_refl, verb_norm in spec:
+            hits = [i for i in range(n) if _tok_matches(i, w_norm, is_refl, verb_norm)]
+            if not hits:
+                slot_hits = []
+                break
+            slot_hits.append(hits)
+        if not slot_hits:
+            continue
+
+        def _dfs(wi: int, prev_idx: int | None, path: list[int]) -> None:
+            if wi == len(slot_hits):
+                covered.update(path)
+                return
+            for i in slot_hits[wi]:
+                if prev_idx is None:
+                    _dfs(wi + 1, i, [i])
+                elif i > prev_idx and _gap_allowed(prev_idx, i):
+                    _dfs(wi + 1, i, path + [i])
+
+        _dfs(0, None, [])
+
+    return covered
+
+
+def _mwe_covered_token_indices(
+    tokens: list[TokenLemma],
+    mwe: ExtractedMwe,
+    lexique: LexiqueIndex | None = None,
+) -> set[int]:
+    """
+    Locate token indices in `tokens` belonging to `mwe.canonical_mwe`'s own constituents.
+    - Strips parenthetical variable-slot annotations (e.g., '(+ durée)', '(+ inf.)') and matches
+      against `canonical_mwe` (never blindly against `mwe.expression`), so variable arguments
+      like 'tomber' in 'vient de tomber' or 'années' in 'Ça faisait des années que' stay unmasked.
+    - Uses tightest-cluster assignment bounded by `canonical_mwe` slot multiplicity so a standalone
+      occurrence of the same word outside the MWE span (e.g., 'Je suis en train de prendre le train'
+      or 'En fait, ce fait est important') remains unmasked and eligible for single-word scoring.
+    """
+    clean_canon = PAREN_SLOT_RE.sub(" ", (mwe.canonical_mwe or "").strip().lower())
+    canon_words = MWE_WORD_RE.findall(clean_canon)
+    if len(canon_words) < 2 or not tokens:
+        return set()
+
+    tok_lemmas = [_norm_lig((t.lemma or "").lower()) for t in tokens]
+    tok_surfs = [
+        {_norm_lig(p) for p in MWE_WORD_RE.findall((t.surface or "").lower())}
+        for t in tokens
+    ]
+    slot_candidates: list[list[int]] = []
+    for w in canon_words:
+        w_norm = _norm_lig(w)
+        verb_lem = lexique.resolve_verb_lemma(w) if lexique is not None else None
+        verb_norm = _norm_lig(verb_lem) if verb_lem else None
+        cands: list[int] = []
+        for idx, tok in enumerate(tokens):
+            if (
+                tok_lemmas[idx] == w_norm
+                or w_norm in tok_surfs[idx]
+                or (
+                    verb_norm is not None
+                    and tok.pos in ("VERB", "AUX")
+                    and tok_lemmas[idx] == verb_norm
+                )
+            ):
+                cands.append(idx)
+        if cands:
+            slot_candidates.append(cands)
+
+    if not slot_candidates:
+        return set()
+
+    covered: set[int] = set()
+    max_repeat_span = len(canon_words) + 3
+
+    for iteration in range(4):
+        avail_slots = [
+            [i for i in cands if i not in covered]
+            for cands in slot_candidates
+        ]
+        avail_slots = [c for c in avail_slots if c]
+        if not avail_slots:
+            break
+
+        # Prefer anchoring on content-POS matching slots so tight span centers on lexical core
+        anchor_slot_idx = next(
+            (
+                s_i
+                for s_i, cands in enumerate(avail_slots)
+                if any(tokens[i].pos in CONTENT_TARGET_POS for i in cands)
+            ),
+            0,
+        )
+
+        best_chosen: list[int] | None = None
+        best_key: tuple[int, int, int, int] | None = None
+        for anchor in avail_slots[anchor_slot_idx]:
+            chosen_map: dict[int, int] = {anchor_slot_idx: anchor}
+            used: set[int] = {anchor}
+            # Process slots with fewest candidates first for crisp greedy matching
+            other_slots = sorted(
+                (s_i for s_i in range(len(avail_slots)) if s_i != anchor_slot_idx),
+                key=lambda s_i: (len(avail_slots[s_i]), abs(s_i - anchor_slot_idx)),
+            )
+            for s_i in other_slots:
+                cands = [i for i in avail_slots[s_i] if i not in used]
+                if not cands:
+                    continue
+                # Pick nearest token to anchor (preferring matching relative order on tie)
+                expected_side = -1 if s_i < anchor_slot_idx else 1
+                pick = min(
+                    cands,
+                    key=lambda i: (
+                        abs(i - anchor),
+                        0 if (i - anchor) * expected_side > 0 else 1,
+                        i,
+                    ),
+                )
+                chosen_map[s_i] = pick
+                used.add(pick)
+
+            chosen_indices = [chosen_map[s_i] for s_i in sorted(chosen_map)]
+            matched_cnt = len(chosen_indices)
+            content_cnt = sum(1 for i in chosen_indices if tokens[i].pos in CONTENT_TARGET_POS)
+            span_w = max(chosen_indices) - min(chosen_indices) if chosen_indices else 0
+            inversions = sum(
+                1
+                for a_i in range(len(chosen_indices))
+                for b_i in range(a_i + 1, len(chosen_indices))
+                if chosen_indices[a_i] > chosen_indices[b_i]
+            )
+            # Maximize matched slots & content slots, minimize span width & order inversions
+            key = (-matched_cnt, -content_cnt, span_w, inversions)
+            if best_key is None or key < best_key:
+                best_key = key
+                best_chosen = chosen_indices
+
+        if not best_chosen:
+            break
+        span_w = max(best_chosen) - min(best_chosen)
+        if iteration > 0 and (len(best_chosen) < 2 or span_w > max_repeat_span):
+            break
+        covered.update(best_chosen)
+
+    return covered
+
+
+def _extract_unknowns(
+    tokens: list[TokenLemma],
+    known_keys: set[tuple[str, str]],
+    known_lemmas_any_pos: set[str],
+    lexique: LexiqueIndex,
+    *,
+    masked_indices: set[int] | None = None,
+) -> list[tuple[str, str, float]]:
+    """Collect deduplicated unknown lexical content lemmas outside `masked_indices`."""
+    masked = masked_indices or set()
+    by_lemma: dict[str, tuple[str, str, float]] = {}
+    for idx, tok in enumerate(tokens):
+        if idx in masked:
+            continue
+        if tok.pos not in CONTENT_TARGET_POS:
+            continue
+        if tok.pos == "ADV" and tok.lemma in TRIVIAL_ADV_LEMMAS:
+            continue
+        key = (tok.lemma, tok.pos)
+        if key in known_keys or tok.lemma in known_lemmas_any_pos:
+            continue
+        if lexique.is_uninflected_english_loan(tok.lemma, tok.surface):
+            continue
+        freq, _genre = lexique.lookup(tok.lemma, tok.pos)
+        prev = by_lemma.get(tok.lemma)
+        if prev is None or freq > prev[2]:
+            by_lemma[tok.lemma] = (tok.lemma, tok.pos, freq)
+    return list(by_lemma.values())
 
 
 def _line_within_bounds(line: AlignedLine, cfg: PipelineConfig) -> bool:
@@ -188,6 +467,7 @@ def score_and_select_candidates(
 
     mwe_by_line: dict[str, ExtractedMwe] = {m.line_id: m for m in (mwe_items or [])}
     mwe_ep_counts: Counter[str] = Counter(m.canonical_mwe.strip().lower() for m in (mwe_items or []))
+    compiled_known_mwes = _compile_known_mwes(known_keys, lexique=lexique)
 
     raw_candidates: list[CardCandidate] = []
     guide_only: list[CardCandidate] = []
@@ -215,79 +495,73 @@ def score_and_select_candidates(
             continue
 
         tokens = line_tokens.get(line.line_id, [])
-        # Deduplicate unknown lexical content lemmas (VERB/NOUN/ADJ/non-trivial ADV)
-        unknowns: list[tuple[str, str, float]] = []
-        seen_u: set[tuple[str, str]] = set()
-        for tok in tokens:
-            if tok.pos not in CONTENT_TARGET_POS:
-                continue
-            if tok.pos == "ADV" and tok.lemma in TRIVIAL_ADV_LEMMAS:
-                continue
-            key = (tok.lemma, tok.pos)
-            if key in known_keys or tok.lemma in known_lemmas_any_pos:
-                continue
-            if lexique.is_uninflected_english_loan(tok.lemma, tok.surface):
-                continue
-            if key in seen_u:
-                continue
-            seen_u.add(key)
-            freq, _genre = lexique.lookup(tok.lemma, tok.pos)
-            unknowns.append((tok.lemma, tok.pos, freq))
-
         has_reduction = line.diff_type in ("spoken_reduction", "idiom_swap") or bool(line.reduction_notes)
         mwe = mwe_by_line.get(line.line_id)
+        masked_mwe_indices: set[int] = _strict_known_mwe_token_indices(tokens, compiled_known_mwes)
 
-        # Case A: Extracted unknown MWE / spoken survival chunk (must span 2+ word/clitic tokens)
+        # Case A: Extracted MWE / spoken survival chunk (must span 2+ word/clitic tokens)
         if mwe is not None:
             canon_mwe = " ".join(mwe.canonical_mwe.strip().lower().split())
             mwe_key = (canon_mwe, "MWE")
-            mwe_token_count = len(re.findall(r"[a-zà-öø-ÿœæ]+", canon_mwe))
-            if mwe_token_count >= 2 and mwe_key not in known_keys and canon_mwe not in known_lemmas_any_pos:
-                # Subtract words belonging to the MWE itself (matching both surface inflections and lemmas)
-                mwe_parts = set(re.findall(r"[a-zà-öø-ÿ]+", f"{canon_mwe} {mwe.expression.lower()}"))
-                mwe_covered_lemmas = set(mwe_parts)
-                for tok in tokens:
-                    surf_parts = set(re.findall(r"[a-zà-öø-ÿ]+", (tok.surface or "").lower()))
-                    if tok.lemma in mwe_parts or (surf_parts & mwe_parts):
-                        mwe_covered_lemmas.add(tok.lemma)
-                non_mwe_unknowns = [u for u in unknowns if u[0] not in mwe_covered_lemmas]
-                max_extra = 1 if is_bridge else 0
-                if len(non_mwe_unknowns) <= max_extra:
-                    mwe_count = max(1, mwe_ep_counts[canon_mwe])
-                    # Calibrated spoken-corpus proxy frequency so idioms compete fairly with top single words
-                    proxy_freq = 450.0 if mwe.is_spoken_chunk else 220.0
-                    score = compute_roi_score(
-                        proxy_freq,
-                        mwe_count,
-                        has_spoken_reduction=has_reduction,
-                        unknown_count=1 + len(non_mwe_unknowns),
-                        is_mwe=True,
-                        is_bridge_mode=is_bridge,
+            mwe_token_count = len(MWE_WORD_RE.findall(PAREN_SLOT_RE.sub(" ", canon_mwe)))
+            if mwe_token_count >= 2:
+                covered_idx = _mwe_covered_token_indices(tokens, mwe, lexique=lexique)
+                is_known_mwe = mwe_key in known_keys or canon_mwe in known_lemmas_any_pos
+                if not is_known_mwe:
+                    non_mwe_unknowns = _extract_unknowns(
+                        tokens,
+                        known_keys,
+                        known_lemmas_any_pos,
+                        lexique,
+                        masked_indices=covered_idx | masked_mwe_indices,
                     )
-                    raw_candidates.append(
-                        CardCandidate(
-                            card_id=_next_card_id(line.chunk_idx),
-                            line_id=line.line_id,
-                            chunk_idx=line.chunk_idx,
-                            start=line.start,
-                            end=line.end,
-                            speaker=line.speaker,
-                            sentence_verbatim=line.adjudicated_verbatim,
-                            sentence_standard=line.standard_written,
-                            target_lemma=canon_mwe,
-                            target_pos="MWE",
-                            secondary_unknowns=[u[0] for u in non_mwe_unknowns],
-                            unknown_count=1 + len(non_mwe_unknowns),
-                            freqlemfilms2=proxy_freq,
-                            ep_count=mwe_count,
-                            roi_score=score,
-                            is_mwe=True,
+                    max_extra = 1 if is_bridge else 0
+                    if len(non_mwe_unknowns) <= max_extra:
+                        mwe_count = max(1, mwe_ep_counts[canon_mwe])
+                        # Calibrated spoken-corpus proxy frequency so idioms compete fairly with top single words
+                        proxy_freq = 450.0 if mwe.is_spoken_chunk else 220.0
+                        score = compute_roi_score(
+                            proxy_freq,
+                            mwe_count,
                             has_spoken_reduction=has_reduction,
-                            reduction_notes=line.reduction_notes,
-                            tier="card_candidate",
+                            unknown_count=1 + len(non_mwe_unknowns),
+                            is_mwe=True,
+                            is_bridge_mode=is_bridge,
                         )
-                    )
-                    continue
+                        raw_candidates.append(
+                            CardCandidate(
+                                card_id=_next_card_id(line.chunk_idx),
+                                line_id=line.line_id,
+                                chunk_idx=line.chunk_idx,
+                                start=line.start,
+                                end=line.end,
+                                speaker=line.speaker,
+                                sentence_verbatim=line.adjudicated_verbatim,
+                                sentence_standard=line.standard_written,
+                                target_lemma=canon_mwe,
+                                target_pos="MWE",
+                                secondary_unknowns=[u[0] for u in non_mwe_unknowns],
+                                unknown_count=1 + len(non_mwe_unknowns),
+                                freqlemfilms2=proxy_freq,
+                                ep_count=mwe_count,
+                                roi_score=score,
+                                is_mwe=True,
+                                has_spoken_reduction=has_reduction,
+                                reduction_notes=line.reduction_notes,
+                                tier="card_candidate",
+                            )
+                        )
+                        continue
+                else:
+                    # Mask already-known MWE constituent tokens so single-word scoring does not
+                    # emit fallback cards from inside an already-known opaque MWE span, while
+                    # leaving unknown words (and standalone occurrences of the same word) outside
+                    # the span fully eligible.
+                    masked_mwe_indices |= covered_idx
+
+        unknowns = _extract_unknowns(
+            tokens, known_keys, known_lemmas_any_pos, lexique, masked_indices=masked_mwe_indices
+        )
 
         if not unknowns:
             continue

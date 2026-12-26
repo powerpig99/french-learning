@@ -45,8 +45,53 @@ LEXIQUE_TO_UD: dict[str, str] = {
 VALID_ONE_CHAR_FR = {"a", "à", "y", "ô"}
 ELISION_PREFIX_RE = re.compile(r"^(?:[cdjlmnst]|qu)['’]", flags=re.IGNORECASE)
 CLITIC_SE_RE = re.compile(r"^(?:se\s+|s['’])", flags=re.IGNORECASE)
+CLITIC_TAIL_RE = re.compile(
+    r"-(?:le|la|les|lui|leur|moi|toi|nous|vous|y|en)"
+    r"(?:-(?:le|la|les|lui|leur|moi|toi|nous|vous|y|en))*$",
+    flags=re.IGNORECASE,
+)
 INTERNAL_NOISE_RE = re.compile(r"[#|«»\"”“]")
 VALID_FR_LEMMA_RE = re.compile(r"^[a-zà-öø-ÿœæ'-]+$", flags=re.IGNORECASE)
+FR_INFINITIVE_ENDINGS = ("er", "ir", "re", "oir", "ïr")
+
+# Unambiguous invariable French interjections, response particles, and presentatives
+# frequently mistagged by fr_dep_news_trf as NOUN/VERB/ADJ/ADV (e.g., voilà->VERB,
+# ok->NOUN/VERB, oui->ADJ, bravo->NOUN, chut->VERB 'choir', allô->ADJ 'allö').
+# Excludes content-word homographs (e.g., 'ouf' verlan adj, 'merci'/'pardon'/'salut').
+UNAMBIGUOUS_INTJ_OR_PRESENTATIVE: frozenset[str] = frozenset(
+    {
+        "ok",
+        "okay",
+        "voilà",
+        "voici",
+        "oui",
+        "non",
+        "ouais",
+        "mouais",
+        "hein",
+        "ben",
+        "bah",
+        "euh",
+        "bof",
+        "bravo",
+        "allô",
+        "allo",
+        "chut",
+        "hop",
+        "eh",
+        "oh",
+        "ah",
+        "aïe",
+        "zut",
+    }
+)
+
+_SUIS_OBLIQUE_DEPS: frozenset[str] = frozenset(
+    {"obl", "obl:arg", "obl:mod", "obl:agent", "iobj", "expl:comp"}
+)
+_SUIS_DIRECT_OBJ_DEPS: frozenset[str] = frozenset({"obj", "ccomp", "xcomp"})
+
+_VER_ORTHO_CACHE: tuple[frozenset[str], dict[str, str]] | None = None
 
 # Unambiguous pure-English subtitle interjections/connectors that leaked into Lexique 3.83
 # from English dialogue in films and should never become French vocabulary flashcards.
@@ -145,6 +190,48 @@ def _locate_bundled_lexique383() -> Path:
     return candidate
 
 
+def _load_verb_ortho_index() -> tuple[frozenset[str], dict[str, str]]:
+    """
+    Lazily compile and memoize (valid_infinitive_ver_lemmas, ortho -> best_infinitive_lemma)
+    from bundled Lexique383.txt. Filters out Lexique's ~25 corrupt non-infinitive VER rows
+    (e.g. 'sais', 'aurai', 'connais') and resolves ambiguous orthos by lemma frequency.
+    """
+    global _VER_ORTHO_CACHE
+    if _VER_ORTHO_CACHE is not None:
+        return _VER_ORTHO_CACHE
+
+    src = _locate_bundled_lexique383()
+    ver_lemmas: set[str] = set()
+    best_by_ortho: dict[str, tuple[str, float]] = {}
+
+    with src.open("r", encoding="iso-8859-1", newline="") as fh:
+        reader = csv.reader(fh, delimiter="\t")
+        next(reader, None)
+        for row in reader:
+            if len(row) < 7:
+                continue
+            cgram = normalize_lexique_cgram(row[3])
+            if cgram not in ("VER", "AUX"):
+                continue
+            lemme = row[2].strip().lower()
+            if not lemme or not lemme.endswith(FR_INFINITIVE_ENDINGS):
+                continue
+            ver_lemmas.add(lemme)
+            ortho = row[0].strip().lower()
+            if not ortho:
+                continue
+            freq = _parse_fr_float(row[6])
+            prev = best_by_ortho.get(ortho)
+            if prev is None or freq > prev[1]:
+                best_by_ortho[ortho] = (lemme, freq)
+
+    _VER_ORTHO_CACHE = (
+        frozenset(ver_lemmas),
+        {ortho: lemme for ortho, (lemme, _freq) in best_by_ortho.items()},
+    )
+    return _VER_ORTHO_CACHE
+
+
 def build_lexique_cache(cache_tsv: Path) -> Path:
     """Compile pylexique's iso-8859-1 Lexique383.txt into a fast UTF-8 lemma frequency TSV."""
     src = _locate_bundled_lexique383()
@@ -232,6 +319,35 @@ class LexiqueIndex:
             return False
         return any(cand in self._by_lemma for cand in self._lemma_candidates(clean))
 
+    def is_verb_lemma(self, lemma: str) -> bool:
+        """Return True if `lemma` is a genuine French VER/AUX infinitive present in Lexique 3.83."""
+        clean = clean_french_lemma(lemma)
+        if not clean:
+            return False
+        ver_lemmas, _ = _load_verb_ortho_index()
+        return any(
+            cand.endswith(FR_INFINITIVE_ENDINGS) and cand in ver_lemmas
+            for cand in self._lemma_candidates(clean)
+        )
+
+    def resolve_verb_lemma(self, surface: str) -> str | None:
+        """Resolve an inflected French verb surface form to its canonical Lexique 3.83 infinitive."""
+        clean = clean_french_lemma(surface)
+        if not clean:
+            return None
+        _, ver_ortho = _load_verb_ortho_index()
+        forms_to_try = self._lemma_candidates(clean)
+        stripped_clitic = CLITIC_TAIL_RE.sub("", clean).strip("-")
+        if stripped_clitic and stripped_clitic != clean:
+            for cand in self._lemma_candidates(stripped_clitic):
+                if cand not in forms_to_try:
+                    forms_to_try.append(cand)
+        for cand in forms_to_try:
+            hit = ver_ortho.get(cand)
+            if hit is not None:
+                return hit
+        return None
+
     def lookup(self, lemma: str, ud_pos: str) -> tuple[float, str]:
         """Return (freqlemfilms2, genre) for (lemma, UD POS) with ligature, reflexive & POS fallbacks."""
         clean = (lemma or "").strip().lower()
@@ -301,6 +417,36 @@ class LexiqueIndex:
         return out
 
 
+def _is_locative_or_copular_suis(tok: Any) -> bool:
+    """
+    Detect when spaCy fr_dep_news_trf mis-lemmatizes locative/existential 1sg 'être'
+    ('je suis dans la maison', 'j'y suis', 'j'en suis', 'je suis avec lui', 'je suis là')
+    as 'suivre' (VERB). Genuine 'suivre' either lacks a 1sg 'je' subject (imperative
+    'Suis-moi !'), takes a direct object ('Je te suis', 'Je suis les cours'), or is bare
+    intransitive without an oblique/locative complement ('Tu vas vite, je ne suis plus').
+    """
+    children = list(getattr(tok, "children", ()))
+    if not children:
+        return False
+    has_1sg_je = any(
+        getattr(c, "dep_", "") == "nsubj"
+        and clean_french_lemma(getattr(c, "text", "")) in {"je", "j"}
+        for c in children
+    )
+    if not has_1sg_je:
+        return False
+    if any(getattr(c, "dep_", "") in _SUIS_DIRECT_OBJ_DEPS for c in children):
+        return False
+    for child in children:
+        dep = getattr(child, "dep_", "")
+        c_pos = getattr(child, "pos_", "").upper()
+        if dep in _SUIS_OBLIQUE_DEPS:
+            return True
+        if dep == "dep" and c_pos in {"PRON", "ADV", "NOUN", "PROPN"}:
+            return True
+    return False
+
+
 class FrenchLemmatizer:
     """Lazy wrapper around spaCy fr_dep_news_trf with quote sanitation, elision cleanup, and OOV PROPN filtering."""
 
@@ -344,7 +490,33 @@ class FrenchLemmatizer:
             pos = tok.pos_.upper()
             if pos in SKIP_UD_POS:
                 continue
+            surf_clean = clean_french_lemma(tok.text)
             raw_lemma = clean_french_lemma(tok.lemma_ or tok.text)
+            if not raw_lemma and not surf_clean:
+                continue
+
+            # 1. Normalize unambiguous interjections/presentatives mistagged as open-class POS
+            if surf_clean in UNAMBIGUOUS_INTJ_OR_PRESENTATIVE:
+                pos = "INTJ"
+                raw_lemma = surf_clean
+            elif surf_clean == "si" and pos == "VERB":
+                pos = "ADV"
+                raw_lemma = "si"
+            # 2. Disambiguate copular/locative 1sg 'suis' mis-lemmatized by UD French as 'suivre'
+            elif (
+                surf_clean == "suis"
+                and pos == "VERB"
+                and raw_lemma == "suivre"
+                and _is_locative_or_copular_suis(tok)
+            ):
+                raw_lemma = "être"
+                pos = "AUX"
+            # 3. Resolve spaCy non-infinitive finite VERB stubs / back-formations via Lexique 3.83
+            elif pos == "VERB" and lexique is not None and not lexique.is_verb_lemma(raw_lemma):
+                resolved = lexique.resolve_verb_lemma(surf_clean)
+                if resolved is not None:
+                    raw_lemma = resolved
+
             if not raw_lemma:
                 continue
             # Filter mid-sentence capitalized proper names mistagged as NOUN/ADJ when absent from Lexique 3.83

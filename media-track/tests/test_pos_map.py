@@ -124,3 +124,135 @@ def test_propn_mid_sentence_oov_filter_and_quote_digit_cleanup(tmp_path: Path) -
     assert "connaître" in lemmas
     assert "porte-monnaie" in lemmas
     assert "sernine" in lemmas  # Sentence-initial token stays when not tagged PROPN by spaCy
+
+
+def test_lexique_verb_stub_resolution_and_corrupt_entries_excluded(tmp_path: Path) -> None:
+    lex = LexiqueIndex(tmp_path / "lexique383.tsv")
+    # Valid infinitives recognized; Lexique's corrupt finite VER entries excluded
+    assert lex.is_verb_lemma("demander")
+    assert lex.is_verb_lemma("planter")
+    assert lex.is_verb_lemma("être")
+    assert not lex.is_verb_lemma("demande")
+    assert not lex.is_verb_lemma("pler")
+    assert not lex.is_verb_lemma("sais")
+    assert not lex.is_verb_lemma("aurai")
+
+    # Non-infinitive finite verb stubs & enclitic imperatives resolve cleanly to canonical infinitives
+    cases = {
+        "demande": "demander",
+        "fixe": "fixer",
+        "donne": "donner",
+        "pose": "poser",
+        "plante": "planter",
+        "dépêche": "dépêcher",
+        "attrape": "attraper",
+        "couche": "coucher",
+        "garde": "garder",
+        "compte": "compter",
+        "saoule": "saouler",
+        "pose-la-moi": "poser",
+        "a.": "avoir",
+    }
+    for surf, expected in cases.items():
+        assert lex.resolve_verb_lemma(surf) == expected, f"{surf} -> {lex.resolve_verb_lemma(surf)}"
+
+
+def test_extract_tokens_verb_stubs_suis_and_interjections_unit(tmp_path: Path) -> None:
+    lex = LexiqueIndex(tmp_path / "lexique383.tsv")
+
+    def _tok(i: int, text: str, lemma: str, pos: str, *, dep: str = "", children: list = (), sent_start: bool = False):
+        return SimpleNamespace(
+            i=i,
+            text=text,
+            lemma_=lemma,
+            pos_=pos,
+            dep_=dep,
+            children=children,
+            is_sent_start=sent_start,
+            is_space=False,
+            is_punct=False,
+            like_num=False,
+            is_stop=False,
+        )
+
+    # Synthetic tokens covering all three spaCy failure modes
+    je_child = SimpleNamespace(text="je", dep_="nsubj", pos_="PRON")
+    y_child = SimpleNamespace(text="y", dep_="iobj", pos_="PRON")
+    te_child = SimpleNamespace(text="te", dep_="obj", pos_="PRON")
+    fake_doc = [
+        _tok(0, "OK", "ok", "NOUN", sent_start=True),
+        _tok(1, "Voilà", "voilà", "VERB"),
+        _tok(2, "oui", "oui", "ADJ"),
+        _tok(3, "Chut", "choir", "VERB"),
+        _tok(4, "Si", "si", "VERB"),
+        _tok(5, "demande", "demande", "VERB"),
+        _tok(6, "plante", "pler", "VERB"),
+        _tok(7, "saoule", "soûl", "VERB"),
+        # Copular/locative 'j'y suis' -> normalized to ('être', 'AUX')
+        _tok(8, "suis", "suivre", "VERB", children=[je_child, y_child]),
+        # Genuine transitive 'je te suis' -> preserved as ('suivre', 'VERB')
+        _tok(9, "suis", "suivre", "VERB", children=[je_child, te_child]),
+        # Genuine imperative 'Suis-moi !' (no nsubj) -> preserved as ('suivre', 'VERB')
+        _tok(10, "Suis", "suivre", "VERB", children=[]),
+    ]
+    toks = FrenchLemmatizer._extract_tokens(fake_doc, lexique=lex)
+    pairs = [(t.surface, t.lemma, t.pos) for t in toks]
+    assert ("OK", "ok", "INTJ") in pairs
+    assert ("Voilà", "voilà", "INTJ") in pairs
+    assert ("oui", "oui", "INTJ") in pairs
+    assert ("Chut", "chut", "INTJ") in pairs
+    assert ("Si", "si", "ADV") in pairs
+    assert ("demande", "demander", "VERB") in pairs
+    assert ("plante", "planter", "VERB") in pairs
+    assert ("saoule", "saouler", "VERB") in pairs
+    assert pairs[8] == ("suis", "être", "AUX")
+    assert pairs[9] == ("suis", "suivre", "VERB")
+    assert pairs[10] == ("Suis", "suivre", "VERB")
+
+
+def test_real_spacy_suis_verb_stubs_and_interjections(tmp_path: Path) -> None:
+    """Integration check against real fr_dep_news_trf for confirmed Lupin S01E02-E05 regressions."""
+    lex = LexiqueIndex(tmp_path / "lexique383.tsv")
+    lemmatizer = FrenchLemmatizer("fr_dep_news_trf", lexique=lex)
+
+    # 1. Locative/copular 'suis' -> 'être' (AUX)
+    for loc_sent in (
+        "Ça fait plus de 30 ans que je suis dans la maison.",
+        "Eh bien, j'en suis toujours sur Paul Sernine.",
+        "Bon eh bien tu as vu, j'y suis.",
+        "Je l'ai retrouvé, je suis avec lui dans le train.",
+    ):
+        suis_toks = [t for t in lemmatizer.lemmatize(loc_sent) if t.surface.lower() == "suis"]
+        assert suis_toks and all(t.lemma == "être" and t.pos == "AUX" for t in suis_toks), (loc_sent, suis_toks)
+
+    # 2. Genuine 'suivre' (transitive, imperative, bare intransitive) preserved as 'suivre'
+    for follow_sent in (
+        "Je te suis.",
+        "Je ne vous suis pas.",
+        "Suis-moi !",
+        "Tu vas trop vite, je ne suis plus.",
+    ):
+        suis_toks = [t for t in lemmatizer.lemmatize(follow_sent) if t.surface.lower() == "suis"]
+        assert suis_toks and all(t.lemma == "suivre" and t.pos == "VERB" for t in suis_toks), (follow_sent, suis_toks)
+
+    # 3. Finite VERB stubs & garbled back-formations resolve to canonical infinitives
+    verb_checks = [
+        ("Je te demande de m'excuser.", "demande", "demander"),
+        ("Et c'est moi qui les fixe.", "fixe", "fixer"),
+        ("Si je te donne un nom, tu arrêtes ?", "donne", "donner"),
+        ("C'est Fabienne qui pose la bonne question !", "pose", "poser"),
+        ("Il me plante toujours.", "plante", "planter"),
+    ]
+    for sent, surf, expected_lem in verb_checks:
+        hits = [t for t in lemmatizer.lemmatize(sent) if t.surface.lower() == surf]
+        assert hits and hits[0].lemma == expected_lem, (sent, hits)
+
+    # 4. Basic interjections/presentatives normalized out of content POS
+    for sent, surf in (
+        ("OK. Merci pour le bouquin.", "ok"),
+        ("Voilà, c'est tout, c'est ça, l'histoire.", "voilà"),
+        ("Ah oui ? Alors que ce n'est pas le cas ?", "oui"),
+        ("Bravo, mon fils.", "bravo"),
+    ):
+        hits = [t for t in lemmatizer.lemmatize(sent) if t.surface.lower() == surf]
+        assert hits and hits[0].pos == "INTJ" and hits[0].lemma == surf, (sent, hits)

@@ -280,3 +280,226 @@ def test_uninflected_english_code_switch_skipped_in_stage3(tmp_path: Path) -> No
     )
     assert [c.target_lemma for c in doc.candidates] == ["montre", "job"]
 
+
+def test_known_mwe_span_masking_suppresses_constituents_and_preserves_outside_words(tmp_path: Path) -> None:
+    """Already-known MWEs mask their own constituent tokens while leaving outside/standalone words eligible."""
+    lex = LexiqueIndex(tmp_path / "lexique383.tsv")
+    cfg = PipelineConfig()
+
+    known_keys = {
+        ("être en train de", "MWE"),
+        ("en fait", "MWE"),
+        ("se foutre de la gueule de", "MWE"),
+        ("venir de", "MWE"),
+        ("ça fait (+ durée) que", "MWE"),
+        ("avoir", "VERB"),
+        ("être", "AUX"),
+        ("faire", "VERB"),
+        ("prendre", "VERB"),
+        ("dire", "VERB"),
+        ("savoir", "VERB"),
+        ("foutre", "VERB"),
+        ("fort", "ADJ"),
+        ("grand", "ADJ"),
+        ("malade", "NOUN"),
+        ("regarder", "VERB"),
+    }
+    known_strings = {k[0] for k in known_keys}
+
+    lines = [
+        # L1: 'train' ONLY inside known 'être en train de' -> suppressed (no bogus 'train' card)
+        _line("ep_mwe1", 1.0, 3.5, "C'est ça que tu es en train de me dire ?"),
+        # L2: 'train' inside known 'être en train de' AND standalone 'le train' -> standalone 'train' preserved!
+        _line("ep_mwe2", 5.0, 7.8, "Je suis en train de prendre le train."),
+        # L3: 'fait' ONLY inside known 'en fait' -> suppressed
+        _line("ep_mwe3", 10.0, 12.5, "Vous êtes deux grands malades, en fait."),
+        # L4: 'fait' inside known 'en fait' AND standalone 'ce fait' -> standalone 'fait' preserved!
+        _line("ep_mwe4", 15.0, 17.8, "En fait, ce fait est important."),
+        # L5: known 'se foutre de la gueule de' masks 'gueule' and promotes outside 'capacité' to strict i+1!
+        _line("ep_mwe5", 20.0, 23.0, "Vous avez une forte capacité à vous foutre de ma gueule."),
+        # L6: known 'venir de' with variable arg 'tomber' in expression='vient de tomber' -> 'tomber' NOT masked!
+        _line("ep_mwe6", 25.0, 28.0, "Regarde, ça vient de tomber sur Twitter."),
+        # L7: known 'ça fait (+ durée) que' with variable arg 'années' -> 'année' NOT masked!
+        _line("ep_mwe7", 30.0, 33.0, "Ça faisait des années que je savais."),
+    ]
+    line_tokens = {
+        "ep_mwe1": [
+            TokenLemma("tu", "tu", "PRON"),
+            TokenLemma("es", "être", "AUX"),
+            TokenLemma("en", "en", "ADP"),
+            TokenLemma("train", "train", "NOUN"),
+            TokenLemma("de", "de", "ADP"),
+            TokenLemma("dire", "dire", "VERB"),
+        ],
+        "ep_mwe2": [
+            TokenLemma("Je", "je", "PRON"),
+            TokenLemma("suis", "être", "AUX"),
+            TokenLemma("en", "en", "ADP"),
+            TokenLemma("train", "train", "NOUN"),
+            TokenLemma("de", "de", "ADP"),
+            TokenLemma("prendre", "prendre", "VERB"),
+            TokenLemma("le", "le", "DET"),
+            TokenLemma("train", "train", "NOUN"),
+        ],
+        "ep_mwe3": [
+            TokenLemma("grands", "grand", "ADJ"),
+            TokenLemma("malades", "malade", "NOUN"),
+            TokenLemma("en", "en", "ADP"),
+            TokenLemma("fait", "fait", "NOUN"),
+        ],
+        "ep_mwe4": [
+            TokenLemma("En", "en", "ADP"),
+            TokenLemma("fait", "fait", "NOUN"),
+            TokenLemma("ce", "ce", "DET"),
+            TokenLemma("fait", "fait", "NOUN"),
+            TokenLemma("est", "être", "AUX"),
+            TokenLemma("important", "important", "ADJ"),
+        ],
+        "ep_mwe5": [
+            TokenLemma("avez", "avoir", "VERB"),
+            TokenLemma("forte", "fort", "ADJ"),
+            TokenLemma("capacité", "capacité", "NOUN"),
+            TokenLemma("à", "à", "ADP"),
+            TokenLemma("vous", "vous", "PRON"),
+            TokenLemma("foutre", "foutre", "VERB"),
+            TokenLemma("de", "de", "ADP"),
+            TokenLemma("ma", "mon", "DET"),
+            TokenLemma("gueule", "gueule", "NOUN"),
+        ],
+        "ep_mwe6": [
+            TokenLemma("Regarde", "regarder", "VERB"),
+            TokenLemma("vient", "venir", "VERB"),
+            TokenLemma("de", "de", "ADP"),
+            TokenLemma("tomber", "tomber", "VERB"),
+        ],
+        "ep_mwe7": [
+            TokenLemma("Ça", "cela", "PRON"),
+            TokenLemma("faisait", "faire", "VERB"),
+            TokenLemma("des", "un", "DET"),
+            TokenLemma("années", "année", "NOUN"),
+            TokenLemma("que", "que", "SCONJ"),
+            TokenLemma("savais", "savoir", "VERB"),
+        ],
+    }
+    mwes = [
+        ExtractedMwe(line_id="ep_mwe1", expression="es en train de", canonical_mwe="être en train de"),
+        ExtractedMwe(line_id="ep_mwe2", expression="en train de", canonical_mwe="être en train de"),
+        ExtractedMwe(line_id="ep_mwe3", expression="en fait", canonical_mwe="en fait"),
+        ExtractedMwe(line_id="ep_mwe4", expression="En fait", canonical_mwe="en fait"),
+        ExtractedMwe(line_id="ep_mwe5", expression="vous foutre de ma gueule", canonical_mwe="se foutre de la gueule de"),
+        ExtractedMwe(line_id="ep_mwe6", expression="vient de tomber", canonical_mwe="venir de"),
+        ExtractedMwe(line_id="ep_mwe7", expression="Ça faisait des années que", canonical_mwe="ça fait (+ durée) que"),
+    ]
+
+    doc = score_and_select_candidates(
+        "ep", lines, line_tokens, known_keys, known_strings, lex, cfg, mwe_items=mwes, mode="strict_i_plus_1"
+    )
+    by_lid = {c.line_id: c for c in doc.candidates}
+    assert "ep_mwe1" not in by_lid  # Suppressed inside known MWE
+    assert "ep_mwe3" not in by_lid  # Suppressed inside known MWE
+    assert by_lid["ep_mwe2"].target_lemma == "train"  # Standalone 'le train' preserved!
+    assert by_lid["ep_mwe5"].target_lemma == "capacité"
+    assert by_lid["ep_mwe5"].unknown_count == 1
+    assert by_lid["ep_mwe6"].target_lemma == "tomber"
+    assert by_lid["ep_mwe7"].target_lemma == "année"
+
+    # In bridge mode, ep_mwe4 (standalone 'fait' + 'important') keeps 'fait' unmasked alongside 'important'
+    doc_bridge = score_and_select_candidates(
+        "ep", [lines[3]], {"ep_mwe4": line_tokens["ep_mwe4"]}, known_keys, known_strings, lex, cfg, mwe_items=[mwes[3]], mode="bridge_a1_a2"
+    )
+    assert len(doc_bridge.candidates) == 1
+    assert {doc_bridge.candidates[0].target_lemma, *doc_bridge.candidates[0].secondary_unknowns} == {"fait", "important"}
+
+
+def test_duplicate_lemma_across_pos_not_double_counted(tmp_path: Path) -> None:
+    lex = LexiqueIndex(tmp_path / "lexique383.tsv")
+    cfg = PipelineConfig()
+    lines = [_line("ep_dup", 1.0, 3.8, "Il a un truc sérieux, un autre truc.")]
+    line_tokens = {
+        "ep_dup": [
+            TokenLemma("truc", "truc", "NOUN"),
+            TokenLemma("truc", "truc", "ADV"),
+        ]
+    }
+    doc = score_and_select_candidates(
+        "ep", lines, line_tokens, set(), set(), lex, cfg, mode="strict_i_plus_1"
+    )
+    assert len(doc.candidates) == 1
+    assert doc.candidates[0].target_lemma == "truc"
+    assert doc.candidates[0].unknown_count == 1
+    assert doc.candidates[0].secondary_unknowns == []
+
+
+def test_secondary_known_mwe_masking_on_multi_mwe_lines_and_literal_guards(tmp_path: Path) -> None:
+    """Secondary known MWEs on multi-MWE lines are masked strictly without affecting literal uses."""
+    lex = LexiqueIndex(tmp_path / "lexique383.tsv")
+    cfg = PipelineConfig()
+    known_keys = {
+        ("laisser tomber", "MWE"),
+        ("se barrer", "MWE"),
+        ("avoir raison", "MWE"),
+        ("avoir", "AUX"),
+        ("avoir", "VERB"),
+        ("être", "AUX"),
+        ("laisser", "VERB"),
+        ("tomber", "VERB"),
+        ("bon", "ADJ"),
+        ("route", "NOUN"),
+    }
+    known_strings = {k[0] for k in known_keys}
+
+    lines = [
+        # L1: 2 known MWEs ('laisser tomber' emitted by LLM + 'se barrer' secondary) -> both masked!
+        _line("ep_2mwe", 1.0, 4.0, "Il a laissé tomber ça en se barrant."),
+        # L2: negated compound tense reflexive ('ne t'es pas barré') -> masked!
+        _line("ep_neg_refl", 5.0, 8.0, "Tu ne t'es pas barré ?"),
+        # L3: literal non-reflexive 'barrer la route' -> NOT masked!
+        _line("ep_lit_barrer", 10.0, 13.0, "Il a barré la route."),
+        # L4: literal 'avoir une bonne raison' (intervening adj/det) -> NOT masked as 'avoir raison'!
+        _line("ep_lit_raison", 15.0, 18.0, "J'ai une bonne raison."),
+    ]
+    line_tokens = {
+        "ep_2mwe": [
+            TokenLemma("Il", "il", "PRON"),
+            TokenLemma("a", "avoir", "AUX"),
+            TokenLemma("laissé", "laisser", "VERB"),
+            TokenLemma("tomber", "tomber", "VERB"),
+            TokenLemma("en", "en", "ADP"),
+            TokenLemma("se", "se", "PRON"),
+            TokenLemma("barrant", "barrer", "VERB"),
+        ],
+        "ep_neg_refl": [
+            TokenLemma("Tu", "tu", "PRON"),
+            TokenLemma("ne", "ne", "ADV"),
+            TokenLemma("t'", "te", "PRON"),
+            TokenLemma("es", "être", "AUX"),
+            TokenLemma("pas", "pas", "ADV"),
+            TokenLemma("barré", "barrer", "VERB"),
+        ],
+        "ep_lit_barrer": [
+            TokenLemma("Il", "il", "PRON"),
+            TokenLemma("a", "avoir", "AUX"),
+            TokenLemma("barré", "barrer", "VERB"),
+            TokenLemma("la", "le", "DET"),
+            TokenLemma("route", "route", "NOUN"),
+        ],
+        "ep_lit_raison": [
+            TokenLemma("J'", "je", "PRON"),
+            TokenLemma("ai", "avoir", "VERB"),
+            TokenLemma("une", "un", "DET"),
+            TokenLemma("bonne", "bon", "ADJ"),
+            TokenLemma("raison", "raison", "NOUN"),
+        ],
+    }
+    mwes = [
+        ExtractedMwe(line_id="ep_2mwe", expression="laissé tomber", canonical_mwe="laisser tomber"),
+    ]
+    doc = score_and_select_candidates(
+        "ep", lines, line_tokens, known_keys, known_strings, lex, cfg, mwe_items=mwes, mode="strict_i_plus_1"
+    )
+    by_lid = {c.line_id: c for c in doc.candidates}
+    assert "ep_2mwe" not in by_lid
+    assert "ep_neg_refl" not in by_lid
+    assert by_lid["ep_lit_barrer"].target_lemma == "barrer"
+    assert by_lid["ep_lit_raison"].target_lemma == "raison"
+

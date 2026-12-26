@@ -98,7 +98,7 @@ def init(
     lex = LexiqueIndex(cfg.data_dir / "lexique383.tsv")
     checks.add_row("Lexique 3.83", "[green]OK[/green]", f"{len(lex._rows_sorted):,} lemma entries cached")
 
-    lemmatizer = FrenchLemmatizer(cfg.nlp.spacy_model)
+    lemmatizer = FrenchLemmatizer(cfg.nlp.spacy_model, lexique=lex)
     spacy_ok = False
     try:
         lemmatizer._ensure_loaded()
