@@ -45,6 +45,61 @@ LEXIQUE_TO_UD: dict[str, str] = {
 VALID_ONE_CHAR_FR = {"a", "à", "y", "ô"}
 ELISION_PREFIX_RE = re.compile(r"^(?:[cdjlmnst]|qu)['’]", flags=re.IGNORECASE)
 CLITIC_SE_RE = re.compile(r"^(?:se\s+|s['’])", flags=re.IGNORECASE)
+INTERNAL_NOISE_RE = re.compile(r"[#|«»\"”“]")
+VALID_FR_LEMMA_RE = re.compile(r"^[a-zà-öø-ÿœæ'-]+$", flags=re.IGNORECASE)
+
+# Unambiguous pure-English subtitle interjections/connectors that leaked into Lexique 3.83
+# from English dialogue in films and should never become French vocabulary flashcards.
+UNAMBIGUOUS_ENGLISH_IN_LEXIQUE: frozenset[str] = frozenset(
+    {"please", "because", "hello", "yeah", "bye"}
+)
+
+# Uninflected pure-English code-switches (Decision 1A) excluded from Stage 3 unknown slots.
+# Intentionally excludes all French cognates/homographs ('issue', 'grave', 'place', 'pain',
+# 'but', 'car', 'fin', 'people'), established French borrowings ('cool', 'job', 'boss',
+# 'parking', 'shopping', 'week-end', 'match', 'film', 'stress', 'look', 'pull', 'ok'),
+# and French-inflected loan verbs ('checker', 'stresser', 'liker').
+PURE_ENGLISH_CODE_SWITCHES: frozenset[str] = frozenset(
+    {
+        "sorry", "please", "thanks", "thank", "whatever", "fuck", "fucking", "bullshit",
+        "awesome", "amazing", "perfect", "offline", "somebody", "everybody", "nobody",
+        "nothing", "something", "anything", "everything", "welcome", "goodbye", "hello",
+        "yeah", "nope", "okay", "dude", "buddy", "honey", "darling", "sweetheart",
+        "bitch", "asshole", "motherfucker", "really", "seriously", "actually", "obviously",
+        "probably", "maybe", "always", "never", "forever", "together", "tonight",
+        "tomorrow", "yesterday", "morning", "beautiful", "wonderful", "crazy", "happy",
+        "ready", "wait", "know", "think", "want", "need", "wrong", "good", "bad", "better",
+        "world", "life", "money", "heart", "mind", "free", "true", "little", "guys",
+        "friend", "fake", "random", "attending", "warm", "rules", "meant", "choose",
+        "born", "valid", "feelings", "judge", "asking", "anyone", "because", "would",
+        "could", "should", "where", "which", "their", "what", "when", "with",
+        "from", "have", "they", "your", "this", "that", "there", "here", "just", "make",
+        "come", "take", "give", "work", "stay", "keep", "hold", "bring", "happen",
+        "write", "lose", "meet", "learn", "watch", "follow", "speak", "read", "allow",
+        "spend", "grow", "walk", "offer", "remember", "love", "buy", "send", "expect",
+        "build", "fall", "reach", "kill", "suggest", "raise", "sell", "wear", "damn",
+        "hell", "omg", "wtf", "oops", "bye", "stuff", "today", "funny", "angry", "scared",
+        "tired", "hungry", "busy", "stupid", "smart", "weak", "easy", "heavy", "empty",
+        "dirty", "alone", "dead", "alive", "sick", "hard", "slow", "young", "small",
+        "great", "still", "again", "nevermind", "anyway",
+    }
+)
+
+
+def clean_french_lemma(raw: str) -> str:
+    """Normalize a French lemma by stripping internal quote/compound artifacts and residual elisions."""
+    s = (raw or "").strip().lower()
+    s = INTERNAL_NOISE_RE.sub("", s)
+    s = s.strip("«»\"'’.,!?;:()[]—–- ")
+    if "'" in s or "’" in s:
+        parts = re.split(r"['’]", s, maxsplit=1)
+        if (
+            len(parts) == 2
+            and parts[0] in {"c", "d", "j", "l", "m", "n", "s", "t", "qu"}
+            and len(parts[1]) >= 2
+        ):
+            s = parts[1]
+    return s
 
 
 @dataclass(frozen=True)
@@ -154,16 +209,36 @@ class LexiqueIndex:
                     self._by_lemma[lemme] = (freq, genre)
                 self._rows_sorted.append((lemme, cgram, freq))
 
+    @staticmethod
+    def _lemma_candidates(clean: str) -> list[str]:
+        """Build lookup variants including iso-8859-1 ligature expansions (œ->oe, æ->ae) and reflexive stripping."""
+        candidates: list[str] = []
+        bases = [clean]
+        expanded = clean.replace("œ", "oe").replace("æ", "ae")
+        if expanded != clean:
+            bases.append(expanded)
+        for base in bases:
+            if base and base not in candidates:
+                candidates.append(base)
+            stripped = CLITIC_SE_RE.sub("", base).strip()
+            if stripped and stripped not in candidates:
+                candidates.append(stripped)
+        return candidates
+
+    def has_lemma(self, lemma: str) -> bool:
+        """Return True if `lemma` (or its ligature/reflexive variant) exists in Lexique 3.83."""
+        clean = clean_french_lemma(lemma)
+        if not clean:
+            return False
+        return any(cand in self._by_lemma for cand in self._lemma_candidates(clean))
+
     def lookup(self, lemma: str, ud_pos: str) -> tuple[float, str]:
-        """Return (freqlemfilms2, genre) for (lemma, UD POS) with reflexive & POS fallbacks."""
+        """Return (freqlemfilms2, genre) for (lemma, UD POS) with ligature, reflexive & POS fallbacks."""
         clean = (lemma or "").strip().lower()
         if not clean:
             return 0.0, ""
         pos_upper = (ud_pos or "").strip().upper()
-        candidates = [clean]
-        stripped_reflexive = CLITIC_SE_RE.sub("", clean).strip()
-        if stripped_reflexive and stripped_reflexive != clean:
-            candidates.append(stripped_reflexive)
+        candidates = self._lemma_candidates(clean)
 
         lex_tags = UD_TO_LEXIQUE.get(pos_upper, ())
         for cand in candidates:
@@ -183,6 +258,33 @@ class LexiqueIndex:
                 return hit
         return 0.0, ""
 
+    def is_uninflected_english_loan(self, lemma: str, surface: str = "") -> bool:
+        """
+        Return True for uninflected pure-English code-switches (e.g. 'perfect', 'offline',
+        'awesome', 'somebody', 'sorry', 'whatever', 'please') so they neither consume i+1
+        unknown slots nor become French flashcards.
+        Preserves French cognates/homographs ('issue', 'grave', 'place', 'pain', 'but'),
+        established French borrowings in Lexique 3.83 ('cool', 'job', 'boss', 'parking',
+        'shopping', 'week-end', 'match', 'film', 'look'), and French-inflected verbs ('checker').
+        """
+        clean_lem = clean_french_lemma(lemma)
+        clean_surf = clean_french_lemma(surface) if surface else ""
+        if not clean_lem and not clean_surf:
+            return False
+        for form in (clean_lem, clean_surf):
+            if form and any(not ch.isascii() for ch in form):
+                return False
+        for form in (clean_lem, clean_surf):
+            if not form or form in UNAMBIGUOUS_ENGLISH_IN_LEXIQUE:
+                continue
+            freq, _ = self.lookup(form, "")
+            if freq >= 1.0:
+                return False
+        return (
+            clean_lem in PURE_ENGLISH_CODE_SWITCHES
+            or clean_surf in PURE_ENGLISH_CODE_SWITCHES
+        )
+
     def top_lemmas(self, n: int) -> list[tuple[str, str]]:
         """Return top-N (lemma, UD_POS) entries ranked by freqlemfilms2."""
         seen: set[tuple[str, str]] = set()
@@ -200,10 +302,11 @@ class LexiqueIndex:
 
 
 class FrenchLemmatizer:
-    """Lazy wrapper around spaCy fr_dep_news_trf with French elision/reflexive cleanup."""
+    """Lazy wrapper around spaCy fr_dep_news_trf with quote sanitation, elision cleanup, and OOV PROPN filtering."""
 
-    def __init__(self, model_name: str = "fr_dep_news_trf"):
+    def __init__(self, model_name: str = "fr_dep_news_trf", lexique: LexiqueIndex | None = None):
         self.model_name = model_name
+        self.lexique = lexique
         self._nlp: Any = None
 
     def _ensure_loaded(self) -> Any:
@@ -224,16 +327,16 @@ class FrenchLemmatizer:
     def lemmatize(self, text: str) -> list[TokenLemma]:
         nlp = self._ensure_loaded()
         doc = nlp(text)
-        return self._extract_tokens(doc)
+        return self._extract_tokens(doc, lexique=self.lexique)
 
     def lemmatize_batch(self, texts: list[str], batch_size: int = 32) -> list[list[TokenLemma]]:
         if not texts:
             return []
         nlp = self._ensure_loaded()
-        return [self._extract_tokens(doc) for doc in nlp.pipe(texts, batch_size=batch_size)]
+        return [self._extract_tokens(doc, lexique=self.lexique) for doc in nlp.pipe(texts, batch_size=batch_size)]
 
     @staticmethod
-    def _extract_tokens(doc: Any) -> list[TokenLemma]:
+    def _extract_tokens(doc: Any, lexique: LexiqueIndex | None = None) -> list[TokenLemma]:
         out: list[TokenLemma] = []
         for tok in doc:
             if tok.is_space or tok.is_punct or tok.like_num:
@@ -241,18 +344,21 @@ class FrenchLemmatizer:
             pos = tok.pos_.upper()
             if pos in SKIP_UD_POS:
                 continue
-            raw_lemma = (tok.lemma_ or tok.text).strip().lower()
-            raw_lemma = raw_lemma.strip("«»\"'’.,!?;:()[]—–- ")
+            raw_lemma = clean_french_lemma(tok.lemma_ or tok.text)
             if not raw_lemma:
                 continue
-            # Clean residual elided prefixes if spaCy kept them attached (e.g. "l'eau" -> "eau")
-            if "'" in raw_lemma or "’" in raw_lemma:
-                parts = re.split(r"['’]", raw_lemma, maxsplit=1)
-                if len(parts) == 2 and parts[0] in {"c", "d", "j", "l", "m", "n", "s", "t", "qu"} and len(parts[1]) >= 2:
-                    raw_lemma = parts[1]
+            # Filter mid-sentence capitalized proper names mistagged as NOUN/ADJ when absent from Lexique 3.83
+            is_mid_cap = (
+                not bool(tok.is_sent_start)
+                and tok.i > 0
+                and tok.text[:1].isupper()
+                and not tok.text.isupper()
+            )
+            if is_mid_cap and lexique is not None and not lexique.has_lemma(raw_lemma):
+                continue
             if len(raw_lemma) == 1 and raw_lemma not in VALID_ONE_CHAR_FR:
                 continue
-            if not any(ch.isalpha() for ch in raw_lemma):
+            if not any(ch.isalpha() for ch in raw_lemma) or not VALID_FR_LEMMA_RE.match(raw_lemma):
                 continue
             out.append(
                 TokenLemma(

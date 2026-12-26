@@ -272,6 +272,13 @@ class LedgerDB:
         with self.connect() as conn:
             conn.execute(
                 """
+                INSERT OR IGNORE INTO episodes (episode_id, title, source_video, status)
+                VALUES (?, ?, '', 'active')
+                """,
+                (episode_id, episode_id),
+            )
+            conn.execute(
+                """
                 INSERT INTO cards_log
                     (card_id, episode_id, chunk_idx, target_lemma, target_pos, anki_note_id, status)
                 VALUES (?, ?, ?, ?, ?, ?, ?)

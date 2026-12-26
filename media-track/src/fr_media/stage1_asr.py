@@ -346,7 +346,7 @@ def run_mlx_local(
         ) from exc
 
     console.print(
-        f"[cyan]Running mlx-whisper ({cfg.asr.mlx_local.hf_repo}) on {audio_path.name}...[/cyan]"
+        f"[cyan]Running mlx-whisper ({cfg.asr.mlx_local.hf_repo}, lang={cfg.asr.language}) on {audio_path.name}...[/cyan]"
     )
     result = mlx_whisper.transcribe(
         str(audio_path),

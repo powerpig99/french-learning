@@ -1,11 +1,19 @@
-"""Unit tests for Stage 2 subtitle SDH stripping, drift measurement, and WhisperX-SRT pairing."""
+"""Unit tests for Stage 2 subtitle SDH stripping, VTT loading, spoken-French routing, drift, and pairing."""
 
-from fr_media.models import TranscriptSegment
+from pathlib import Path
+
+import pytest
+
+from fr_media.config import PipelineConfig
+from fr_media.models import TranscriptSegment, WhisperXDocument
 from fr_media.stage2_diff import (
     CleanCue,
+    has_french_spoken_features,
+    load_clean_subtitles,
     measure_srt_drift_ms,
     normalize_for_match,
     pair_segments_with_cues,
+    prepare_diff,
     strip_sdh,
 )
 
@@ -153,5 +161,96 @@ def test_real_video_hallucinations_and_multiline_cue_splitting() -> None:
         "Un job ?",
     ]
     assert tasks == []
+
+
+def test_strip_sdh_continuation_dash_inline_speakers_and_wrapped_single_speaker() -> None:
+    text, multi = strip_sdh("Je voulais dire, -")
+    assert text == "Je voulais dire,"
+    assert not multi
+
+    text2, multi2 = strip_sdh("Tu viens ? -Non, je reste.")
+    assert multi2
+    assert "Tu viens ?" in text2
+    assert "Non, je reste." in text2
+
+    # Wrapped single-speaker line with leading dash only on line 1 must stay single-speaker
+    text3, multi3 = strip_sdh("- Je crois que\nc'est vrai.")
+    assert not multi3
+    assert text3 == "Je crois que c'est vrai."
+
+
+def test_vtt_loading_and_verbatim_spoken_french_routing(tmp_path: Path) -> None:
+    assert has_french_spoken_features("T'as l'argent ?")
+    assert has_french_spoken_features("J'ai pas la thune.")
+    assert has_french_spoken_features("Bah, t'es en avance ?")
+    assert has_french_spoken_features("T'inquiète, on va le doubler.")
+    assert has_french_spoken_features("Je te demande pas ce que t'as fait.")
+    # Standard reflexive 'tu t'es', standard negation, and comparative 'plus' must NOT trigger false alerts
+    assert not has_french_spoken_features("Tu t'es surpassé, Benjamin.")
+    assert not has_french_spoken_features("Je n'ai pas la clé.")
+    assert not has_french_spoken_features("Ne t'inquiète pas, ça va aller.")
+    assert not has_french_spoken_features("C'est plus grand que prévu.")
+
+    vtt = tmp_path / "lupin.fr.vtt"
+    vtt.write_text(
+        "WEBVTT\n"
+        "X-TIMESTAMP-MAP=LOCAL:00:00:00.000,MPEGTS:180000\n\n"
+        "1\n"
+        "00:00:01.000 --> 00:00:03.500\n"
+        "T'as l'argent ?\n\n"
+        "2\n"
+        "00:00:04.000 --> 00:00:06.500\n"
+        "Tu t'es surpassé, Benjamin.\n",
+        encoding="utf-8",
+    )
+    cues = load_clean_subtitles(vtt)
+    assert len(cues) == 2
+
+    segs = [
+        TranscriptSegment(seg_id="s1", chunk_idx=1, start=1.0, end=3.5, text="T'as l'argent ?"),
+        TranscriptSegment(seg_id="s2", chunk_idx=1, start=4.0, end=6.5, text="Tu t'es surpassé, Benjamin."),
+    ]
+    lines, tasks = pair_segments_with_cues("ep01", segs, cues)
+    assert len(lines) == 2
+    # Line 1 is exact ASR==SRT match, yet has verbatim 'T'as' -> MUST enter Stage 2 task!
+    assert lines[0].diff_type == "spoken_reduction"
+    assert [t.line_id for t in tasks] == [lines[0].line_id]
+    # Line 2 is standard reflexive 'tu t'es' -> clean_match bypasses Stage 2
+    assert lines[1].diff_type == "clean_match"
+
+
+def test_prepare_diff_prefers_raw_subs_over_embedded(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg = PipelineConfig()
+    monkeypatch.setattr(PipelineConfig, "data_dir", property(lambda self: tmp_path / "data"))
+    monkeypatch.setattr(PipelineConfig, "episodes_dir", property(lambda self: tmp_path / "episodes"))
+
+    ep_id = "ep_sub_prio"
+    ep_dir = cfg.episode_dir(ep_id)
+    raw_dir = ep_dir / "raw"
+    work_dir = ep_dir / "work"
+    raw_dir.mkdir(parents=True)
+    work_dir.mkdir(parents=True)
+
+    wx = WhisperXDocument(
+        episode_id=ep_id,
+        backend="mlx_local",
+        model="test",
+        duration_sec=10.0,
+        segments=[TranscriptSegment(seg_id="s1", chunk_idx=1, start=1.0, end=3.5, text="On se retrouve demain.")],
+    )
+    (work_dir / "whisperx.json").write_text(wx.model_dump_json(), encoding="utf-8")
+    (work_dir / "embedded.fr.srt").write_text(
+        "1\n00:00:01,000 --> 00:00:03,500\nEmbedded subtitle text.\n", encoding="utf-8"
+    )
+    raw_srt = raw_dir / "custom.fr.srt"
+    raw_srt.write_text(
+        "1\n00:00:01,000 --> 00:00:03,500\nOn se retrouve demain.\n", encoding="utf-8"
+    )
+
+    doc, req_path = prepare_diff(ep_id, cfg)
+    assert doc.srt_source == str(raw_srt)
+    assert req_path is None
 
 

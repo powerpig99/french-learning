@@ -13,7 +13,7 @@ from rich.table import Table
 
 from fr_media.config import load_config
 from fr_media.db import LedgerDB
-from fr_media.models import ShardedTaskManifest, Stage4GuideManifest, TaskShardRef
+from fr_media.models import ShardedTaskManifest, Stage4GuideManifest, TaskShardRef, WhisperXDocument
 from fr_media.pos_map import FrenchLemmatizer, LexiqueIndex, extract_tutoring_sentences
 from fr_media.stage1_asr import (
     extract_audio_and_embedded_srt,
@@ -70,7 +70,7 @@ def init(
     checks.add_column("Details")
 
     checks.add_row("Python", "[green]OK[/green]", sys.version.split()[0])
-    for tool in ("ffmpeg", "ffprobe", "ffsubsync", "colab"):
+    for tool in ("ffmpeg", "ffprobe", "cwebp", "ffsubsync", "colab"):
         found = shutil.which(tool)
         checks.add_row(tool, "[green]OK[/green]" if found else "[yellow]MISSING[/yellow]", found or "not on PATH")
 
@@ -92,7 +92,7 @@ def init(
     checks.add_row(
         "AnkiConnect",
         "[green]ONLINE[/green]" if anki_ok else "[yellow]OFFLINE[/yellow]",
-        cfg.anki.ankiconnect_url if anki_ok else "Open Anki Desktop for live sync (--apkg works anytime)",
+        cfg.anki.ankiconnect_url if anki_ok else "Auto-launches Anki on sync/export (--apkg works anytime)",
     )
 
     lex = LexiqueIndex(cfg.data_dir / "lexique383.tsv")
@@ -149,11 +149,29 @@ def sync_known() -> None:
     )
 
 
+def _ensure_raw_video_link(ep_dir: Path, video: Path) -> Path:
+    """Symlink an externally supplied --video into episodes/<ep>/raw/ so resumed runs keep full video/WebP access."""
+    resolved = video.expanduser().resolve()
+    if not resolved.exists():
+        raise FileNotFoundError(f"Video file not found: {resolved}")
+    raw_dir = ep_dir / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    if _find_source_video(ep_dir) is None:
+        link_path = raw_dir / resolved.name
+        if link_path.is_symlink() and not link_path.exists():
+            link_path.unlink()
+        if not link_path.exists() and not link_path.is_symlink():
+            link_path.symlink_to(resolved)
+    return resolved
+
+
 @app.command()
 def ingest(
     episode: str = typer.Option(..., "--episode", "-e", help="Episode identifier, e.g. lupin_s01e01"),
-    video: Path = typer.Option(..., "--video", "-v", help="Path to source .mkv/.mp4 video"),
-    srt: Optional[Path] = typer.Option(None, "--srt", help="Optional external French .srt file"),
+    video: Optional[Path] = typer.Option(
+        None, "--video", "-v", help="Path to source .mkv/.mp4 video (auto-detected in episodes/<ep>/raw/ if omitted)"
+    ),
+    srt: Optional[Path] = typer.Option(None, "--srt", help="Optional external French .srt/.vtt file"),
     backend: Optional[Literal["mlx_local", "colab_cli"]] = typer.Option(None, "--backend"),
     start_offset: Optional[float] = typer.Option(None, "--start-offset", help="Skip intro theme seconds"),
     diarize: Optional[bool] = typer.Option(None, "--diarize/--no-diarize", help="Toggle pyannote diarization"),
@@ -166,10 +184,19 @@ def ingest(
     ep_dir = cfg.episode_dir(episode)
     work_dir = ep_dir / "work"
     work_dir.mkdir(parents=True, exist_ok=True)
+    if video is not None:
+        resolved_video = _ensure_raw_video_link(ep_dir, video)
+    else:
+        found = _find_source_video(ep_dir)
+        if found is None or not found.exists():
+            raise FileNotFoundError(
+                f"No video found in {ep_dir / 'raw'}. Symlink/drop an .mkv/.mp4 there or pass --video."
+            )
+        resolved_video = found.resolve()
     offset = start_offset if start_offset is not None else cfg.asr.start_offset_sec
 
     audio_flac, resolved_srt, duration_sec = extract_audio_and_embedded_srt(
-        video, work_dir, start_offset_sec=offset, external_srt=srt, force=force
+        resolved_video, work_dir, start_offset_sec=offset, external_srt=srt, force=force
     )
     wx_path = work_dir / "whisperx.json"
     chosen_backend = backend or cfg.asr.backend
@@ -186,7 +213,7 @@ def ingest(
 
     LedgerDB(cfg.db_path).upsert_episode(
         episode_id=episode,
-        source_video=str(video.resolve()),
+        source_video=str(resolved_video.resolve()),
         source_srt=str(resolved_srt.resolve()) if resolved_srt else None,
         asr_backend=chosen_backend,
         diarized=doc.diarized,
@@ -194,8 +221,8 @@ def ingest(
         status="ingested",
     )
     console.print(
-        f"[green]Stage 1 complete:[/green] {len(doc.segments)} segments across {len(doc.chunks)} chunk(s) "
-        f"(diarized={doc.diarized}) -> {wx_path}"
+        f"[green]Stage 1 complete:[/green] {len(doc.segments)} segments across {len(doc.chunks)} act(s) "
+        f"(subtitles={resolved_srt.name if resolved_srt else 'none'}, diarized={doc.diarized}) -> {wx_path}"
     )
 
 
@@ -541,6 +568,8 @@ def run_episode_pipeline(
     scope_flag = f" --chunk {scope_idx}" if scope_idx > 0 else ""
 
     # Stage 1: Ingest (ASR) if work/whisperx.json is absent
+    if video is not None and video.expanduser().exists():
+        video = _ensure_raw_video_link(ep_dir, video)
     wx_path = work_dir / "whisperx.json"
     if not wx_path.exists():
         resolved_video = video or _find_source_video(ep_dir)
@@ -567,6 +596,23 @@ def run_episode_pipeline(
             status="ingested",
         )
         console.print(f"[green]Stage 1 complete:[/green] {len(doc.segments)} segments ({len(doc.chunks)} act(s)).")
+    else:
+        db = LedgerDB(cfg.db_path)
+        with db.connect() as conn:
+            ep_row = conn.execute(
+                "SELECT source_video, status FROM episodes WHERE episode_id = ?", (episode,)
+            ).fetchone()
+        if ep_row is None or not ep_row["source_video"]:
+            existing_wx = WhisperXDocument.model_validate_json(wx_path.read_text(encoding="utf-8"))
+            found_video = video or _find_source_video(ep_dir)
+            db.upsert_episode(
+                episode_id=episode,
+                source_video=str(found_video.resolve()) if found_video else "",
+                asr_backend=existing_wx.backend,
+                diarized=existing_wx.diarized,
+                chunk_count=len(existing_wx.chunks),
+                status=ep_row["status"] if ep_row is not None else "active",
+            )
 
     # Stage 2: Subtitle Diff Adjudication (monolithic or conditional-mitosis sharded)
     aligned_path = work_dir / "aligned_lines.json"
@@ -842,29 +888,46 @@ def serve(
 
 
 @app.command()
-def status() -> None:
-    """Show SQLite vocabulary ledger stats and all tracked episodes."""
+def status(
+    episode: Optional[str] = typer.Option(None, "--episode", "-e", help="Inspect a single episode or all episodes"),
+) -> None:
+    """Show SQLite vocabulary ledger stats and per-episode pipeline progress."""
     cfg = load_config()
     db = LedgerDB(cfg.db_path)
     stats = db.lemma_stats()
     console.print(
-        f"[bold]Vocabulary Ledger:[/bold] known={stats['known']} · learning={stats['learning']} · ignored={stats['ignored']}"
+        f"[bold]Vocabulary Ledger ({cfg.db_path.name}):[/bold] "
+        f"known={stats['known']} · learning={stats['learning']} · ignored={stats['ignored']}"
     )
     with db.connect() as conn:
         rows = conn.execute(
-            "SELECT episode_id, asr_backend, diarized, chunk_count, status, created_at FROM episodes ORDER BY created_at DESC"
+            "SELECT episode_id, asr_backend, chunk_count, status FROM episodes"
         ).fetchall()
-    tbl = Table(title="Tracked Episodes")
-    for col in ("Episode", "ASR Backend", "Diarized", "Chunks", "Status", "Created"):
+    db_meta = {r["episode_id"]: r for r in rows}
+
+    ep_dirs = (
+        [cfg.episode_dir(episode)]
+        if episode
+        else (sorted(cfg.episodes_dir.iterdir()) if cfg.episodes_dir.exists() else [])
+    )
+    tbl = Table(title="Episodes")
+    for col in ("Episode", "ASR", "Diffed", "Candidates", "Approved", "Workbook", "DB Status"):
         tbl.add_column(col)
-    for r in rows:
+    for ep_dir in ep_dirs:
+        if not ep_dir.is_dir():
+            continue
+        w = ep_dir / "work"
+        c = ep_dir / "curation"
+        o = ep_dir / "output"
+        meta = db_meta.get(ep_dir.name)
         tbl.add_row(
-            r["episode_id"],
-            r["asr_backend"] or "-",
-            "yes" if r["diarized"] else "no",
-            str(r["chunk_count"]),
-            r["status"],
-            str(r["created_at"]),
+            ep_dir.name,
+            "✓" if (w / "whisperx.json").exists() else "—",
+            "✓" if (w / "aligned_lines.json").exists() else "—",
+            "✓" if (w / "candidates.json").exists() else "—",
+            "✓" if (c / "approved_cards_episode.json").exists() else "—",
+            "✓" if (o / "index.html").exists() else "—",
+            meta["status"] if meta is not None else "—",
         )
     console.print(tbl)
 

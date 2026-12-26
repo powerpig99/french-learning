@@ -234,3 +234,110 @@ def test_cleanup_rejected_curated_lemmas_removes_unsynced_orphans(tmp_path: Path
     assert "already_synced" in lemmas
     assert "dropped" not in lemmas
 
+
+def test_log_card_auto_registers_missing_episode_row(tmp_path: Path) -> None:
+    db = LedgerDB(tmp_path / "ledger.sqlite")
+    db.log_card("lupin_s01e02_c01_0001", "lupin_s01e02", 1, "lâcher", "VERB", "approved")
+    with db.connect() as conn:
+        row = conn.execute(
+            "SELECT episode_id, status FROM episodes WHERE episode_id = ?",
+            ("lupin_s01e02",),
+        ).fetchone()
+    assert row is not None
+    assert row["episode_id"] == "lupin_s01e02"
+
+
+def test_ensure_raw_video_link_creates_symlink_for_resumed_runs(tmp_path: Path) -> None:
+    import unicodedata
+
+    from fr_media.cli import _ensure_raw_video_link
+
+    ep_dir = tmp_path / "episodes" / "lupin_s01e02"
+    nfd_name = unicodedata.normalize("NFD", "Lupin Épisode 02 [1080p].mkv")
+    src_mkv = tmp_path / nfd_name
+    src_mkv.write_bytes(b"fake-mkv")
+
+    # Pre-create a broken symlink to ensure it gets cleaned up cleanly
+    raw_dir = ep_dir / "raw"
+    raw_dir.mkdir(parents=True)
+    broken = raw_dir / src_mkv.resolve().name
+    broken.symlink_to(tmp_path / "missing_target.mkv")
+
+    resolved = _ensure_raw_video_link(ep_dir, src_mkv)
+    assert resolved == src_mkv.resolve()
+    linked = raw_dir / resolved.name
+    assert linked.is_symlink()
+    assert linked.exists()
+    assert linked.resolve() == resolved
+
+
+def test_ledger_wal_and_curation_records_and_cleans_learning_lemmas(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import yaml
+
+    from fr_media.stage4_guide import run_curation
+
+    cfg = PipelineConfig()
+    monkeypatch.setattr(PipelineConfig, "episodes_dir", property(lambda self: tmp_path / "episodes"))
+    monkeypatch.setattr(PipelineConfig, "data_dir", property(lambda self: tmp_path / "data"))
+
+    ep_dir = tmp_path / "episodes" / "lupin_wal_test"
+    (ep_dir / "work").mkdir(parents=True)
+    (ep_dir / "curation").mkdir(parents=True)
+
+    card = ApprovedCard(
+        card_id="lupin_wal_test_c01_0001",
+        line_id="lupin_wal_test_0001",
+        chunk_idx=1,
+        start=1.0,
+        end=3.5,
+        sentence_verbatim="Lâche pas l'affaire maintenant.",
+        sentence_standard="Ne lâche pas l'affaire maintenant.",
+        target_lemma="lâcher",
+        target_pos="VERB",
+        sentence_verbatim_html="<b>Lâche</b> pas l'affaire maintenant.",
+        sentence_translation="Don't let go of the case now.",
+        target_display="lâcher (v.)",
+        gloss="to let go / give up on",
+        phonetic_note="ne-drop",
+        source_meta="lupin_wal_test · 00:01",
+        approved=False,
+    )
+    (ep_dir / "work" / "enriched_episode.json").write_text(
+        ApprovedCardsDocument(episode_id="lupin_wal_test", chunk_idx=0, cards=[card]).model_dump_json(),
+        encoding="utf-8",
+    )
+    (ep_dir / "curation" / "review_queue_episode.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "episode_id": "lupin_wal_test",
+                "chunk_idx": 0,
+                "cards": [{"card_id": card.card_id, "decision": "approve"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    run_curation("lupin_wal_test", 0, cfg, from_yaml=True)
+    db = LedgerDB(cfg.db_path)
+    with db.connect() as conn:
+        mode = conn.execute("PRAGMA journal_mode;").fetchone()[0]
+    assert str(mode).lower() == "wal"
+    assert ("lâcher", "VERB") in db.get_known_set(include_learning=True)
+    assert ("lâcher", "VERB") not in db.get_known_set(include_learning=False)
+
+    # Re-curating with decision: skip must clean up the un-synced curated_approved lemma
+    (ep_dir / "curation" / "review_queue_episode.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "episode_id": "lupin_wal_test",
+                "chunk_idx": 0,
+                "cards": [{"card_id": card.card_id, "decision": "skip"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    run_curation("lupin_wal_test", 0, cfg, from_yaml=True)
+    assert ("lâcher", "VERB") not in db.get_known_set(include_learning=True)
+

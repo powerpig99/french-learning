@@ -1,7 +1,20 @@
-"""Unit tests for Stage 5 boundary-clamped audio padding and condensed interval merging."""
+"""Unit tests for Stage 5 boundary-clamped audio padding, condensed merging, and TTS retry hygiene."""
 
+import asyncio
+from pathlib import Path
+import sys
+import types
+
+import pytest
+
+from fr_media.config import load_config
 from fr_media.models import AlignedLine
-from fr_media.stage5_media import compute_clamped_clip_bounds, merge_speech_intervals, prepare_tts_text
+from fr_media.stage5_media import (
+    _synthesize_edge_tts_jobs,
+    compute_clamped_clip_bounds,
+    merge_speech_intervals,
+    prepare_tts_text,
+)
 
 
 def _al(lid: str, start: float, end: float) -> AlignedLine:
@@ -64,3 +77,60 @@ def test_prepare_tts_text_contractions_and_reflexive_guard() -> None:
     # Negative lookbehind MUST preserve standard reflexive 'tu t'es'
     assert prepare_tts_text("Tu t'es surpassé, Benjamin.") == "Tu t'es surpassé, Benjamin."
     assert prepare_tts_text("Comment allez-vous ?") == "Comment tallez-vous ?"
+    assert prepare_tts_text("tu as -> t'as") == "tu as ... ta"
+
+
+def test_tts_config_defaults_no_nested_retries_and_tail_retry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg = load_config()
+    # French dual voices MUST be preserved
+    assert cfg.media.slow_tts.voice_f == "fr-FR-DeniseNeural"
+    assert cfg.media.slow_tts.voice_m == "fr-FR-HenriNeural"
+    assert (cfg.nlp.min_words, cfg.nlp.max_words) == (3, 18)
+    assert (cfg.nlp.min_duration_sec, cfg.nlp.max_duration_sec) == (1.2, 7.5)
+
+    seen_calls: list[dict] = []
+
+    class FakeCommunicate:
+        def __init__(self, **kwargs):
+            seen_calls.append(kwargs)
+            self.kwargs = kwargs
+
+        async def save(self, path: str) -> None:
+            # Fail the entire first pass (3 attempts) for clip 2 so sequential tail-retry exercises pass 2
+            if "fail_first" in path and len([c for c in seen_calls if c["text"] == self.kwargs["text"]]) <= 3:
+                raise RuntimeError("transient WS 1006 throttle")
+            Path(path).write_bytes(b"\x00" * 600)
+
+    async def _instant_sleep(_delay: float) -> None:
+        return None
+
+    fake_mod = types.ModuleType("edge_tts")
+    fake_mod.Communicate = FakeCommunicate
+    monkeypatch.setitem(sys.modules, "edge_tts", fake_mod)
+    monkeypatch.setattr(asyncio, "sleep", _instant_sleep)
+
+    out_ok = tmp_path / "c1_slow.mp3"
+    out_retry = tmp_path / "c2_fail_first_slow.mp3"
+    done, fallbacks = asyncio.run(
+        _synthesize_edge_tts_jobs(
+            [
+                ("T'as compris ?", "fr-FR-DeniseNeural", "-25%", out_ok),
+                ("C'est pas grave.", "fr-FR-HenriNeural", "-25%", out_retry),
+            ],
+            fallback_voice="fr-FR-DeniseNeural",
+        )
+    )
+    assert done == 2
+    assert fallbacks == 0
+    assert out_ok.exists() and out_ok.stat().st_size == 600
+    assert out_retry.exists() and out_retry.stat().st_size == 600
+    assert seen_calls and all(c["max_retries"] == 0 for c in seen_calls)
+    # First clip should have French contraction patched before hitting edge_tts
+    assert any(c["text"] == "Ta compris ?" for c in seen_calls)
+    # Third attempt of pass 1 on male voice should have attempted fallback voice Denise
+    henri_attempts = [c for c in seen_calls if c["text"] == "C'est pas grave."]
+    assert len(henri_attempts) == 4
+    assert henri_attempts[2]["voice"] == "fr-FR-DeniseNeural"
+    assert henri_attempts[3]["voice"] == "fr-FR-HenriNeural"

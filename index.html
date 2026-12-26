@@ -663,6 +663,10 @@
           mediaBadge.textContent = items.length + (items.length === 1 ? " Guide Live" : " Guides Live");
         }
         if (!mediaList) return;
+        if (!items.length) {
+          mediaList.innerHTML = '<div class="upcoming-card">No public guides built yet — run <code>uv run --directory media-track python ../scripts/build_media_notes.py lupin-s01e01</code>.</div>';
+          return;
+        }
         mediaList.innerHTML = items.map(function (item) {
           const saved = readJSON(item.storage_key);
           const ch = saved && Array.isArray(saved.completedChapters) ? saved.completedChapters.length : 0;

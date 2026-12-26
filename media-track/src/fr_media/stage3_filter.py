@@ -36,7 +36,9 @@ from fr_media.pos_map import FrenchLemmatizer, LexiqueIndex, TokenLemma
 
 console = Console()
 
-MULTI_SPEAKER_DASH_RE = re.compile(r"(?:^|\s)[-–—]\s+\S+.*[-–—]\s+\S+")
+MULTI_SPEAKER_DASH_RE = re.compile(
+    r"(?:^|\s)[-–—]\s*\S+.*(?:^|\s)[-–—]\s*\S+|[.!?…»\"”]\s+[-–—]\s*[A-ZÀ-ÖØ-Þ]"
+)
 CONTENT_TARGET_POS = {"VERB", "NOUN", "ADJ", "ADV"}
 TRIVIAL_ADV_LEMMAS = {
     "ne",
@@ -62,6 +64,22 @@ TRIVIAL_ADV_LEMMAS = {
     "peu",
 }
 
+# Pure-English lyrics/dialogue stopwords (excludes French homographs like 'on', 'me', 'ma',
+# 'but', 'or', 'car', 'son', 'ton', 'mon', 'as', 'point', 'fine', 'living', 'stop').
+ENGLISH_STOPWORDS = {
+    "the", "and", "you", "your", "that", "this", "with", "from", "have", "what",
+    "when", "where", "which", "would", "could", "should", "must", "can't", "don't",
+    "won't", "i'm", "it's", "let's", "there", "their", "about", "because", "really",
+    "anyone", "wrong", "hard", "feelings", "judge", "asking", "exist", "were", "was",
+    "they", "our", "all", "can", "will", "make", "not", "own", "just", "know", "think",
+    "want", "need", "born", "choose", "rules", "meant", "die", "valid", "sorry",
+    "please", "thank", "thanks", "yes", "nope", "yeah", "okay", "fuck", "fucking",
+    "warm", "come", "back", "here", "now", "never", "always", "everybody", "somebody",
+    "nothing", "something", "whatever", "hello", "goodbye", "bye", "is", "are", "be",
+    "we", "my", "it", "of", "to", "in", "up", "out", "down",
+}
+FR_ELISION_GUARD_RE = re.compile(r"(?:^|\s)(?:c|d|j|l|m|n|s|t|qu)['’]", flags=re.IGNORECASE)
+
 
 def compute_roi_score(
     freqlemfilms2: float,
@@ -86,8 +104,37 @@ def _word_count(text: str) -> int:
     return sum(1 for w in words if len(w) >= 2 or w.lower() in {"a", "à", "y"})
 
 
+def _is_likely_english_only(text: str) -> bool:
+    """Detect predominantly English lines (e.g. English theme songs or pure-English replies)."""
+    low = (text or "").lower()
+    if not low.strip():
+        return False
+    # Any French diacritic/ligature or French clitic elision guarantees French dialogue
+    if any(ch in low for ch in "àâäæçéèêëîïôöœùûüÿ"):
+        return False
+    if FR_ELISION_GUARD_RE.search(low):
+        return False
+    tokens = re.findall(r"[a-z']+", low)
+    if not tokens:
+        return False
+    en_hits = sum(1 for t in tokens if t in ENGLISH_STOPWORDS)
+    return (en_hits >= 2 and (en_hits / len(tokens)) >= 0.35) or (
+        len(tokens) <= 2 and en_hits == len(tokens)
+    )
+
+
 VALID_UTTERANCE_START_RE = re.compile(r'^[«"“\'(\[]?[A-ZÀ-ÖØ-Þ0-9]')
 VALID_UTTERANCE_END_RE = re.compile(r'[.!?][»"”\')\] ]*$')
+
+
+def _line_within_bounds(line: AlignedLine, cfg: PipelineConfig) -> bool:
+    wc = _word_count(line.adjudicated_verbatim)
+    if wc < cfg.nlp.min_words or wc > cfg.nlp.max_words:
+        return False
+    dur = round(line.end - line.start, 3)
+    if dur < cfg.nlp.min_duration_sec or dur > cfg.nlp.max_duration_sec:
+        return False
+    return True
 
 
 def _is_clean_single_speaker(line: AlignedLine) -> bool:
@@ -96,8 +143,10 @@ def _is_clean_single_speaker(line: AlignedLine) -> bool:
         return False
     if MULTI_SPEAKER_DASH_RE.search(txt):
         return False
-    # Exclude truncated mid-sentence fragments (ellipsis, dangling comma, lowercase continuation, or missing terminal punctuation)
-    if txt.endswith(("…", "...", ",")):
+    # Exclude truncated mid-sentence fragments (ellipsis, dangling comma/dash, lowercase continuation, or missing terminal punctuation)
+    if txt.endswith(("…", "...", ",", "-", "–")):
+        return False
+    if _is_likely_english_only(txt):
         return False
     if not VALID_UTTERANCE_START_RE.match(txt):
         return False
@@ -127,10 +176,6 @@ def score_and_select_candidates(
     """
     active_mode = mode or cfg.nlp.mode
     is_bridge = active_mode == "bridge_a1_a2"
-    min_words = cfg.nlp.min_words if is_bridge else max(4, cfg.nlp.min_words)
-    max_words = cfg.nlp.max_words
-    min_dur = cfg.nlp.min_duration_sec if is_bridge else max(1.5, cfg.nlp.min_duration_sec)
-    max_dur = cfg.nlp.max_duration_sec
     skip_lines = existing_line_ids or set()
     used_cids = set(existing_card_ids or set())
 
@@ -164,11 +209,7 @@ def score_and_select_candidates(
         if line.line_id in skip_lines:
             continue
 
-        wc = _word_count(line.adjudicated_verbatim)
-        dur = round(line.end - line.start, 3)
-        if wc < min_words or wc > max_words:
-            continue
-        if dur < min_dur or dur > max_dur:
+        if not _line_within_bounds(line, cfg):
             continue
         if not _is_clean_single_speaker(line):
             continue
@@ -184,6 +225,8 @@ def score_and_select_candidates(
                 continue
             key = (tok.lemma, tok.pos)
             if key in known_keys or tok.lemma in known_lemmas_any_pos:
+                continue
+            if lexique.is_uninflected_english_loan(tok.lemma, tok.surface):
                 continue
             if key in seen_u:
                 continue
@@ -389,7 +432,8 @@ def prepare_filter(
     existing_lines, _existing_cids = _load_existing_approved_refs(ep_dir)
 
     console.print(f"[cyan]Lemmatizing {len(aligned.lines)} lines with {cfg.nlp.spacy_model}...[/cyan]")
-    lemmatizer = FrenchLemmatizer(cfg.nlp.spacy_model)
+    lexique = LexiqueIndex(cfg.data_dir / "lexique383.tsv")
+    lemmatizer = FrenchLemmatizer(cfg.nlp.spacy_model, lexique=lexique)
     token_lists = lemmatizer.lemmatize_batch([ln.standard_written for ln in aligned.lines])
 
     analysis_payload: dict[str, list[dict[str, object]]] = {}
@@ -400,13 +444,27 @@ def prepare_filter(
             {"surface": t.surface, "lemma": t.lemma, "pos": t.pos, "is_stop": t.is_stop}
             for t in toks
         ]
-        if not toks or ln.line_id in existing_lines or not _is_clean_single_speaker(ln):
+        if (
+            not toks
+            or ln.line_id in existing_lines
+            or not _line_within_bounds(ln, cfg)
+            or not _is_clean_single_speaker(ln)
+        ):
             continue
-        unique_toks = {(t.lemma, t.pos) for t in toks}
-        unknown_cnt = sum(1 for lem, pos in unique_toks if (lem, pos) not in known_keys and lem not in known_strings)
+        content_toks = [
+            t
+            for t in toks
+            if t.pos in CONTENT_TARGET_POS
+            and not (t.pos == "ADV" and t.lemma in TRIVIAL_ADV_LEMMAS)
+            and not lexique.is_uninflected_english_loan(t.lemma, t.surface)
+        ]
+        unique_toks = {(t.lemma, t.pos) for t in content_toks}
+        unknown_cnt = sum(
+            1 for lem, pos in unique_toks if (lem, pos) not in known_keys and lem not in known_strings
+        )
         known_ratio = round(1.0 - (unknown_cnt / max(1, len(unique_toks))), 3)
-        wc = _word_count(ln.adjudicated_verbatim)
-        if unknown_cnt == 0 and wc >= 3:
+        max_mwe_unknowns = 1 if mode == "strict_i_plus_1" else 3
+        if unknown_cnt == 0:
             mwe_items.append(
                 MweTaskItem(
                     line_id=ln.line_id,
@@ -417,7 +475,7 @@ def prepare_filter(
                     known_ratio=known_ratio,
                 )
             )
-        elif mode == "bridge_a1_a2" and unknown_cnt <= 3 and 3 <= wc <= 12:
+        elif unknown_cnt <= max_mwe_unknowns:
             mwe_items.append(
                 MweTaskItem(
                     line_id=ln.line_id,

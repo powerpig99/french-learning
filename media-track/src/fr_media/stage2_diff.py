@@ -44,10 +44,26 @@ SDH_BRACKET_RE = re.compile(r"\[[^\]]*\]|\([^)]*\)")
 MUSIC_RE = re.compile(r"[♪♫]+")
 SPEAKER_PREFIX_RE = re.compile(r"^[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9\s\-]{1,22}\s*:\s*")
 LEADING_DASH_RE = re.compile(r"^\s*[-–—]\s*")
+TRAILING_CONT_DASH_RE = re.compile(r"\s+[-–—]\s*$")
+INLINE_SPEAKER_DASH_RE = re.compile(r"(?<=[.!?])\s+[-–—]\s*(?=[A-ZÀ-ÖØ-Þ])")
 PUNCT_RE = re.compile(r"[^\w\s']", flags=re.UNICODE)
 NE_TOKEN_RE = re.compile(r"(?:^|\s)(?:ne(?:\s|$)|n')")
 SPOKEN_CONTRACT_RE = re.compile(
-    r"(?:^|\s)(?:chuis|chais|t'as|t'es|y'a|j'sais|j'suis|p'tit|p'tite|p'têt|qu'est-ce)(?:\s|$)"
+    r"(?:^|\s)(?:chuis|chais|t'as|t'auras|y'a|j'sais|j'suis|p'tit|p'tite|p'tet|p'tetre|d'hab|m'enfin)(?=\s|$)"
+)
+SPOKEN_TES_RE = re.compile(r"(?:^|\s)(?<!\btu\s)t'es(?=\s|$)")
+SPOKEN_TINQUIETE_RE = re.compile(r"(?:^|\s)(?<!\bne\s)(?<!\btu\s)t'inquiete(?=\s|$)")
+SPOKEN_NE_DROP_RE = re.compile(
+    r"(?:^|\s)(?<!\bne\s)(?<!\bn')(?:"
+    r"c'est|j'ai|j'suis|j'peux|j'sais|j'veux|j'crois|j'vais|t'as|t'es|"
+    r"(?:je|tu|il|elle|on|nous|vous|ils|elles)\s+(?:(?:me|te|se|nous|vous|le|la|les|lui|leur|y|en)\s+)*"
+    r"(?:suis|es|est|sommes|etes|sont|ai|as|a|avons|avez|ont|"
+    r"vais|vas|va|allons|allez|vont|fais|fait|faisons|faites|font|"
+    r"sais|sait|savons|savez|savent|peux|peut|pouvons|pouvez|peuvent|"
+    r"veux|veut|voulons|voulez|veulent|crois|croit|pense|vois|voit|"
+    r"comprends|comprend|connais|connait|demande|dis|dit|faut|tiens|tient|y\s+a)|"
+    r"ca\s+(?:va|marche|fait|sert|compte|change|vaut)"
+    r")\s+(?:pas|jamais|rien)(?=\s|$)"
 )
 WHISPER_HALLUCINATION_RE = re.compile(
     r"^\s*(?:sous-?titr(?:age|es?)\b.*|merci d'avoir regard[eé].*|applaudissements\.?|amara\.org.*)\s*$",
@@ -56,11 +72,34 @@ WHISPER_HALLUCINATION_RE = re.compile(
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?…])\s+")
 
 
+def has_french_spoken_features(text: str) -> bool:
+    """
+    Detect authentic spoken French reductions (contractions like t'as/t'es/y'a/chuis/chais,
+    imperative t'inquiète, or unambiguous ne-drop before pas/jamais/rien) even when both
+    Whisper ASR and French subtitles transcribe the spoken form verbatim.
+    Guards standard reflexive 'tu t'es' and standard 'ne ... pas'.
+    """
+    norm = normalize_for_match(text)
+    if not norm:
+        return False
+    if SPOKEN_CONTRACT_RE.search(norm):
+        return True
+    if SPOKEN_TES_RE.search(norm):
+        return True
+    if SPOKEN_TINQUIETE_RE.search(norm):
+        return True
+    if SPOKEN_NE_DROP_RE.search(norm):
+        return True
+    return False
+
+
 def has_french_spoken_reduction_diff(norm_asr: str, norm_srt: str) -> bool:
     """
-    Detect high-signal French spoken reductions (especially 'ne'-drop and clitic contractions)
-    that can still score >= 0.92 on character similarity in longer sentences.
+    Detect high-signal French spoken reductions (contractions or 'ne'-drop) either when
+    ASR and SRT diverge despite >=0.92 similarity OR when both keep spoken French verbatim.
     """
+    if has_french_spoken_features(norm_asr) or has_french_spoken_features(norm_srt):
+        return True
     if not norm_asr or not norm_srt or norm_asr == norm_srt:
         return False
     # Case 1: SRT has negation particle 'ne' / "n'" that ASR dropped
@@ -84,22 +123,38 @@ class CleanCue:
 
 
 def _extract_cue_sublines(raw_text: str) -> tuple[str, bool, list[str]]:
-    """Strip SDH tags and return (joined_text, is_multi_speaker_dash, atomic_sublines)."""
+    """Strip SDH/HTML/ASS tags, handle trailing continuation dashes & inline speaker turns."""
     text = html.unescape(raw_text or "")
     text = text.replace("\\N", "\n").replace("\\n", "\n")
     text = ASS_TAG_RE.sub("", text)
     text = HTML_TAG_RE.sub("", text)
     text = MUSIC_RE.sub(" ", text)
 
-    raw_lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
-    dash_lines = sum(1 for ln in raw_lines if LEADING_DASH_RE.match(ln))
-    is_multi_speaker_dash = dash_lines >= 2
+    # Split inline second-speaker turns like "Tu viens ? -Non." onto separate lines
+    expanded_lines: list[str] = []
+    for ln in text.splitlines():
+        ln = ln.strip()
+        if not ln:
+            continue
+        parts = INLINE_SPEAKER_DASH_RE.split(ln)
+        if len(parts) > 1:
+            expanded_lines.append(parts[0].strip())
+            for p in parts[1:]:
+                expanded_lines.append("-" + p.strip())
+        else:
+            expanded_lines.append(ln)
+
+    dash_lines = sum(1 for ln in expanded_lines if LEADING_DASH_RE.match(ln))
+    is_multi_speaker_dash = dash_lines >= 2 or (
+        len(expanded_lines) >= 2 and any(LEADING_DASH_RE.match(ln) for ln in expanded_lines[1:])
+    )
 
     cleaned_lines: list[str] = []
     sublines: list[str] = []
-    for ln in raw_lines:
+    for ln in expanded_lines:
         ln = SDH_BRACKET_RE.sub("", ln).strip()
         ln = SPEAKER_PREFIX_RE.sub("", ln).strip()
+        ln = TRAILING_CONT_DASH_RE.sub("", ln).strip()
         plain = LEADING_DASH_RE.sub("", ln).strip()
         if not is_multi_speaker_dash:
             ln = plain
@@ -135,7 +190,15 @@ def normalize_for_match(text: str) -> str:
 
 
 def load_clean_subtitles(srt_path: Path) -> list[CleanCue]:
-    subs = pysubs2.load(str(srt_path), encoding="utf-8")
+    """Load .srt, .vtt, .ass, or .ssa subtitles cleanly (handles WebVTT X-TIMESTAMP-MAP headers)."""
+    if srt_path.suffix.lower() == ".vtt":
+        raw_vtt = srt_path.read_text(encoding="utf-8-sig")
+        cleaned_lines = [
+            ln for ln in raw_vtt.splitlines() if not ln.strip().startswith("X-TIMESTAMP-MAP=")
+        ]
+        subs = pysubs2.SSAFile.from_string("\n".join(cleaned_lines), format_="vtt")
+    else:
+        subs = pysubs2.load(str(srt_path), encoding="utf-8")
     cues: list[CleanCue] = []
     for ev in subs:
         if ev.is_comment:
@@ -219,12 +282,24 @@ def maybe_sync_srt(
         )
         return srt_path, drift_ms, False
 
+    sync_input = srt_path
+    if srt_path.suffix.lower() == ".vtt":
+        conv_srt = work_dir / "source_sub_converted.srt"
+        raw_vtt = srt_path.read_text(encoding="utf-8-sig")
+        cleaned_lines = [
+            ln for ln in raw_vtt.splitlines() if not ln.strip().startswith("X-TIMESTAMP-MAP=")
+        ]
+        pysubs2.SSAFile.from_string("\n".join(cleaned_lines), format_="vtt").save(
+            str(conv_srt), format_="srt"
+        )
+        sync_input = conv_srt
+
     synced_srt = work_dir / "synced.srt"
     console.print(
         f"[cyan]Subtitle drift {drift_ms} ms (> {threshold_ms} ms) — running ffsubsync -> {synced_srt.name}...[/cyan]"
     )
     proc = subprocess.run(
-        [ffsubsync_bin, str(audio_flac), "-i", str(srt_path), "-o", str(synced_srt)],
+        [ffsubsync_bin, str(audio_flac), "-i", str(sync_input), "-o", str(synced_srt)],
         capture_output=True,
         text=True,
     )
@@ -239,7 +314,7 @@ def _cue_candidate_units(cue: CleanCue) -> list[str]:
     if cue.sublines:
         return cue.sublines
     parts: list[str] = []
-    for chunk in re.split(r"\s+-\s+", cue.text):
+    for chunk in re.split(r"\s+[-–—]\s*(?=[A-ZÀ-ÖØ-Þ])|\s+[-–—]\s+", cue.text):
         chunk = LEADING_DASH_RE.sub("", chunk).strip()
         if not chunk:
             continue
@@ -399,9 +474,13 @@ def pair_segments_with_cues(
         norm_srt = normalize_for_match(srt_text)
         sim = (fuzz.ratio(norm_asr, norm_srt) / 100.0) if (norm_asr and norm_srt) else (1.0 if not cues else 0.0)
 
-        if not cues or (
-            sim >= clean_match_threshold and not has_french_spoken_reduction_diff(norm_asr, norm_srt)
-        ):
+        needs_spoken_norm = has_french_spoken_reduction_diff(norm_asr, norm_srt)
+        is_clean_standard = (
+            (not cues and not needs_spoken_norm)
+            or (bool(cues) and sim >= clean_match_threshold and not needs_spoken_norm)
+        )
+
+        if is_clean_standard:
             chosen = srt_text or seg.text
             paired_lines.append(
                 AlignedLine(
@@ -484,22 +563,26 @@ def prepare_diff(
     wx_doc = WhisperXDocument.model_validate_json(whisperx_path.read_text(encoding="utf-8"))
     audio_flac = work_dir / "audio_16k.flac"
 
-    # Resolve SRT priority: explicit --srt > raw/*.srt > embedded.fr.srt
+    # Resolve subtitle priority: explicit --srt > raw/*.{srt,vtt} > embedded.fr.srt
     resolved_srt = srt_path
     if resolved_srt is None:
-        raw_srts = sorted((ep_dir / "raw").glob("*.srt")) if (ep_dir / "raw").exists() else []
-        embedded = work_dir / "embedded.fr.srt"
-        if embedded.exists():
-            resolved_srt = embedded
-        elif raw_srts:
-            resolved_srt = raw_srts[0]
+        raw_dir = ep_dir / "raw"
+        raw_subs = (
+            [p for pat in ("*.srt", "*.vtt") for p in sorted(raw_dir.glob(pat))]
+            if raw_dir.exists()
+            else []
+        )
+        for cand in (*raw_subs[:1], work_dir / "embedded.fr.srt"):
+            if cand.exists():
+                resolved_srt = cand
+                break
 
     drift_ms: float | None = None
     synced = False
     cues: list[CleanCue] = []
     if resolved_srt and resolved_srt.exists():
         is_external = resolved_srt.name != "embedded.fr.srt"
-        if is_external and audio_flac.exists():
+        if audio_flac.exists() and (is_external or force_sync):
             resolved_srt, drift_ms, synced = maybe_sync_srt(
                 audio_flac,
                 resolved_srt,
@@ -508,6 +591,22 @@ def prepare_diff(
                 threshold_ms=cfg.nlp.srt_drift_sync_threshold_ms,
                 force_sync=force_sync,
             )
+        else:
+            cues_probe = load_clean_subtitles(resolved_srt)
+            drift_ms, _ = measure_srt_drift_ms(wx_doc.segments, cues_probe)
+            if (
+                drift_ms is not None
+                and drift_ms > cfg.nlp.srt_drift_sync_threshold_ms
+                and audio_flac.exists()
+            ):
+                resolved_srt, drift_ms, synced = maybe_sync_srt(
+                    audio_flac,
+                    resolved_srt,
+                    work_dir,
+                    wx_doc.segments,
+                    threshold_ms=cfg.nlp.srt_drift_sync_threshold_ms,
+                    force_sync=False,
+                )
         cues = load_clean_subtitles(resolved_srt)
 
     lines, task_items = pair_segments_with_cues(

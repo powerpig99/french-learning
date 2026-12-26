@@ -45,6 +45,7 @@ TTS_LIAISON_PATCHES = [
     ("Comment allez-vous", "Comment tallez-vous"),
     ("comment allez-vous", "comment tallez-vous"),
     (" → ", " ... "),
+    (" -> ", " ... "),
 ]
 
 # Spoken tu-elision regex patches so fr-FR-*Neural never spells out 'T';

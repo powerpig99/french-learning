@@ -4,22 +4,22 @@ One resumable loop processes any TV episode or feature film end-to-end with **ze
 
 ## Process Any Episode or Movie (`<ep>`)
 
-1. **Drop or symlink the video** (and optional `.srt`) into `media-track/episodes/<ep>/raw/`.
-2. **Repeat one command until complete:**
+1. **Start the episode** by passing `--video` (automatically symlinks into `media-track/episodes/<ep>/raw/` and extracts embedded French text subtitles if present; or drop/symlink the video and optional `.srt`/`.vtt` into `raw/` first):
    ```bash
-   cd media-track && uv run fr-pipe run -e <ep>
+   cd media-track && uv run fr-pipe run -e <ep> --video "/path/to/video.mkv"
    ```
+2. **Repeat `uv run fr-pipe run -e <ep>` until complete:**
    `fr-pipe run` advances deterministically through all ready stages and pauses only when an artifact is missing:
-   - **Gate 1 — Stage 2 Diff (`stage2_diff_request.json` or `stage2_diff_manifest.json`):** Read `prompts/diff_adjudicator.md`, write `stage2_diff_response.json` (or each `stage2_diff_shardNN_response.json` when items > `150`), then re-run `fr-pipe run -e <ep>`.
+   - **Gate 1 — Stage 2 Diff (`stage2_diff_request.json` or `stage2_diff_manifest.json`):** Read `prompts/diff_adjudicator.md`, write `stage2_diff_response.json` (or each `stage2_diff_shardNN_response.json` when items > `150`), then re-run `fr-pipe run -e <ep>`. Always produce canonical French in `standard_written` even when subtitles kept spoken reductions (`t'as`, `t'es`, `ne`-drop) verbatim, and leave uninflected pure-English code-switches untranslated in `standard_written`.
    - **Gate 2 — Stage 3 MWE (`stage3_mwe_request.json` or `stage3_mwe_manifest.json`):** Read `prompts/mwe_extractor.md`, write `stage3_mwe_response.json` (or each `stage3_mwe_shardNN_response.json` when items > `250`), then re-run `fr-pipe run -e <ep>`.
    - **Gate 3 — Stage 4 Guide (`stage4_guide_episode_request.json` or `stage4_guide_episode_manifest.json`):**
      - **Monolithic (≤ 80 cards):** Read `prompts/guide_and_gloss.md`, write `stage4_guide_episode_response.json`.
      - **Axis-split (> 80 cards):** Read `prompts/guide_macro_overview.md` for `stage4_guide_episode_overview_response.json` (title, summary, act map, grammar notes, footnotes) and `prompts/guide_card_enricher.md` for each independent `stage4_guide_episode_cards_shardNN_response.json` (60–80 cards with ±2-line dialogue context; mandatory full English `sentence_translation` on every card). Shards can be solved sequentially or in parallel — re-running `fr-pipe run -e <ep>` preserves finished shards and merges automatically once all shards exist.
    - **Gate 4 — Curation (`curation/review_queue_episode.yaml`):** Review/edit decisions (`approve` / `skip` / `known`), then finish with:
      ```bash
-     uv run fr-pipe run -e <ep> --from-yaml   # slices media, builds Episode Workbook, auto-syncs Anki + AnkiWeb
+     uv run fr-pipe run -e <ep> --from-yaml --apkg   # slices media, builds Episode Workbook, auto-launches & syncs Anki + AnkiWeb & writes .apkg
      ```
-     *(Or pass `--approve-all`, or run interactive `uv run fr-pipe curate -e <ep>`.)*
+     *(Omit `--apkg` for live AnkiConnect-only sync, pass `--approve-all`, or run interactive `uv run fr-pipe curate -e <ep>`.)*
 
 3. **Optional — Public Copyright-Safe `Media Immersion Notes`:**
    - Author a **curated highlight set** (~50–80 high-leverage original expressions, even for 2-hour movies whose local Anki deck stays uncapped) in `scripts/media_<slug>_data.py` (populate `META["excluded_names"]` with all episode/series character names; zero copyrighted dialogue or transcripts; `prepare_tts_text()` handles `t'as`/`t'es`/`t'auras` automatically).
@@ -40,7 +40,8 @@ One resumable loop processes any TV episode or feature film end-to-end with **ze
 ## Validation Invariants & Recovery
 
 - Never fabricate or omit a `line_id` or `card_id` from a task request.
-- Preserve genuine spoken French contractions (*chuis*, *t'as*, *y'a*, *ne*-drop) in `adjudicated_verbatim` while supplying canonical French in `standard_written`.
+- Preserve genuine spoken French contractions (*chuis*, *t'as*, *y'a*, *ne*-drop) in `adjudicated_verbatim` while supplying canonical French in `standard_written`; keep uninflected pure-English code-switches untranslated in `standard_written` (Stage 3 skips them automatically while preserving established French borrowings and A1–A2 vocabulary).
+- Stage 3 `prepare-filter` and `apply-filter` enforce identical `config.yaml` word/duration bounds (`min_words=3`, `max_words=18`, `min_duration_sec=1.2`, `max_duration_sec=7.5`), quote-sanitized lemmas, mid-sentence OOV `PROPN` filtering, and single-dash 2-speaker exclusion.
 - Always provide a complete, natural English `sentence_translation` alongside a concise 1-line contextual `gloss` for every curated card.
 - All atomic stage subcommands (`ingest`, `prepare-diff`/`apply-diff`, `prepare-filter`/`apply-filter`, `prepare-guide`/`apply-guide`, `curate`, `build-media`, `export`, `sync-known`, `asr-batch`, `status`) remain available for single-stage re-runs or `--chunk N` debugging.
 - **Multi-Episode / Batch Invariants:** Keep batch workers on `workspace:"inherit"` (gitignored `episodes/`, `.venv`, and SQLite live in the shared working copy), run Stage 1 MLX Whisper and Stage 5/Edge TTS strictly serialized (never two Whisper or two Edge TTS jobs concurrently), always glob-resolve and double-quote `"$VID"` for filenames with spaces or macOS NFD accents, and run Stage 3 → Stage 4 → `curate --from-yaml` strictly sequentially across episodes (`e01 → e02 → …`) so Gate 4 `curated_approved` ledger upserts + orphan cleanup guarantee monotonic cross-episode lemma deduplication.

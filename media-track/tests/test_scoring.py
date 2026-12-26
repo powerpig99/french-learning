@@ -5,7 +5,12 @@ from pathlib import Path
 from fr_media.config import PipelineConfig
 from fr_media.models import AlignedLine, ExtractedMwe
 from fr_media.pos_map import LexiqueIndex, TokenLemma
-from fr_media.stage3_filter import score_and_select_candidates
+from fr_media.stage3_filter import (
+    _is_clean_single_speaker,
+    _is_likely_english_only,
+    _line_within_bounds,
+    score_and_select_candidates,
+)
 
 
 def _line(
@@ -205,4 +210,73 @@ def test_mwe_guard_rejects_single_word_and_preserves_elided_locutions(tmp_path: 
         "ep", lines, line_tokens, {("carrément", "ADV"), ("ailleurs", "ADV")}, {"carrément", "ailleurs"}, lex, cfg, mwe_items=mwes, mode="strict_i_plus_1"
     )
     assert [c.target_lemma for c in doc.candidates] == ["d'ailleurs"]
+
+
+def test_english_line_and_single_dash_two_speaker_filters() -> None:
+    assert _is_likely_english_only("Warm it up, la la-la la la.")
+    assert _is_likely_english_only("No hard feelings.")
+    assert _is_likely_english_only("Sorry, I don't know.")
+    assert not _is_likely_english_only("C'est vraiment cool, ce job.")
+    assert not _is_likely_english_only("Il a un bon parking devant la gare.")
+    assert not _is_likely_english_only("Le but est simple.")
+
+    assert not _is_clean_single_speaker(_line("e1", 1.0, 4.0, "Tu viens ? -Non."))
+    assert not _is_clean_single_speaker(_line("e2", 1.0, 4.0, "Tu viens ? - Non, je reste."))
+    assert not _is_clean_single_speaker(_line("e3", 1.0, 4.0, "-Salut ! -Salut !"))
+    assert not _is_clean_single_speaker(_line("e4", 1.0, 4.0, "Warm it up, la la-la la la."))
+    assert not _is_clean_single_speaker(_line("e5", 1.0, 4.0, "Je voulais te dire -"))
+    assert _is_clean_single_speaker(_line("e6", 1.0, 4.0, "C'est un arc-en-ciel magnifique."))
+    assert _is_clean_single_speaker(_line("e7", 1.0, 4.0, "Il a un nouveau job."))
+
+
+def test_stage3_honors_config_bounds_in_strict_mode(tmp_path: Path) -> None:
+    lex = LexiqueIndex(tmp_path / "lexique383.tsv")
+    cfg = PipelineConfig()  # min_words=3, max_words=18, min_duration_sec=1.2, max_duration_sec=7.5
+
+    # 3 words, 1.3s duration -> previously blocked by hardcoded strict min_words=4 / min_dur=1.5!
+    ok_3w = _line("ep_3w", 1.0, 2.3, "Je garde l'indice.", "Je garde l'indice.")
+    too_short_dur = _line("ep_short", 5.0, 5.9, "Je garde la clé.", "Je garde la clé.")  # 0.9s < 1.2s
+    too_few_words = _line("ep_2w", 8.0, 10.0, "Bonne clé.", "Bonne clé.")  # 2 words < 3
+
+    assert _line_within_bounds(ok_3w, cfg)
+    assert not _line_within_bounds(too_short_dur, cfg)
+    assert not _line_within_bounds(too_few_words, cfg)
+
+    line_tokens = {
+        "ep_3w": [TokenLemma("Je", "je", "PRON"), TokenLemma("garde", "garder", "VERB"), TokenLemma("indice", "indice", "NOUN")],
+        "ep_short": [TokenLemma("Je", "je", "PRON"), TokenLemma("garde", "garder", "VERB"), TokenLemma("clé", "clé", "NOUN")],
+        "ep_2w": [TokenLemma("Bonne", "bon", "ADJ"), TokenLemma("clé", "clé", "NOUN")],
+    }
+    known = {("je", "PRON"), ("garder", "VERB"), ("bon", "ADJ")}
+    doc = score_and_select_candidates(
+        "ep", [ok_3w, too_short_dur, too_few_words], line_tokens, known, {k[0] for k in known}, lex, cfg, mode="strict_i_plus_1"
+    )
+    assert [c.target_lemma for c in doc.candidates] == ["indice"]
+
+
+def test_uninflected_english_code_switch_skipped_in_stage3(tmp_path: Path) -> None:
+    lex = LexiqueIndex(tmp_path / "lexique383.tsv")
+    cfg = PipelineConfig()
+    lines = [
+        # Uninflected English 'awesome' (even with spaCy lemma 'awesom') must NOT block 'montre' from strict i+1!
+        _line("ep_en", 1.0, 3.8, "C'est vraiment awesome, cette montre.", "C'est vraiment awesome, cette montre."),
+        # Established French borrowing 'job' MUST stay eligible as a French vocabulary target
+        _line("ep_loan", 5.0, 7.8, "Figure-toi que j'ai un job.", "Figure-toi que j'ai un job."),
+    ]
+    line_tokens = {
+        "ep_en": [
+            TokenLemma("vraiment", "vraiment", "ADV"),
+            TokenLemma("awesome", "awesom", "ADJ"),
+            TokenLemma("montre", "montre", "NOUN"),
+        ],
+        "ep_loan": [
+            TokenLemma("avoir", "avoir", "VERB"),
+            TokenLemma("job", "job", "NOUN"),
+        ],
+    }
+    known = {("vraiment", "ADV"), ("avoir", "VERB")}
+    doc = score_and_select_candidates(
+        "ep", lines, line_tokens, known, {k[0] for k in known}, lex, cfg, mode="strict_i_plus_1"
+    )
+    assert [c.target_lemma for c in doc.candidates] == ["montre", "job"]
 

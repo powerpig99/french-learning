@@ -49,7 +49,7 @@ class AnkiConnectError(RuntimeError):
 
 
 class AnkiConnectClient:
-    def __init__(self, url: str = "http://127.0.0.1:8765", timeout: float = 6.0):
+    def __init__(self, url: str = "http://127.0.0.1:8765", timeout: float = 15.0):
         self.url = url
         self.timeout = timeout
 
@@ -183,6 +183,17 @@ def ensure_anki_model_and_deck(client: AnkiConnectClient, cfg: PipelineConfig) -
     )
 
 
+def _batched_anki_info(
+    client: AnkiConnectClient, action: str, key: str, ids: list[int], batch_size: int = 500
+) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for i in range(0, len(ids), batch_size):
+        chunk = ids[i : i + batch_size]
+        res = client.invoke(action, _timeout=60.0, **{key: chunk}) or []
+        out.extend(res)
+    return out
+
+
 def sync_known_from_anki(cfg: PipelineConfig) -> dict[str, int]:
     """
     Two-way closed loop: harvest mature cards (interval >= mature_interval_days) from
@@ -203,12 +214,12 @@ def sync_known_from_anki(cfg: PipelineConfig) -> dict[str, int]:
     media_query = f'deck:"{cfg.anki.deck_name}" prop:ivl>={ivl_min}'
     media_card_ids = client.invoke("findCards", query=media_query) or []
     if media_card_ids:
-        cards_info = client.invoke("cardsInfo", cards=media_card_ids) or []
+        cards_info = _batched_anki_info(client, "cardsInfo", "cards", media_card_ids)
         note_ivl: dict[int, int] = {}
         for ci in cards_info:
             nid = int(ci["note"])
             note_ivl[nid] = max(note_ivl.get(nid, 0), int(ci.get("interval", 0)))
-        notes_info = client.invoke("notesInfo", notes=list(note_ivl.keys())) or []
+        notes_info = _batched_anki_info(client, "notesInfo", "notes", list(note_ivl.keys()))
         for ni in notes_info:
             fields = ni.get("fields") or {}
             lem = (fields.get("TargetLemma", {}).get("value") or "").strip().lower()
@@ -227,17 +238,18 @@ def sync_known_from_anki(cfg: PipelineConfig) -> dict[str, int]:
     tut_query = f"{cfg.anki.tutoring_deck_query} prop:ivl>={ivl_min}"
     tut_card_ids = client.invoke("findCards", query=tut_query) or []
     if tut_card_ids:
-        cards_info = client.invoke("cardsInfo", cards=tut_card_ids) or []
+        cards_info = _batched_anki_info(client, "cardsInfo", "cards", tut_card_ids)
         note_ivl = {}
         for ci in cards_info:
             nid = int(ci["note"])
             note_ivl[nid] = max(note_ivl.get(nid, 0), int(ci.get("interval", 0)))
-        notes_info = client.invoke("notesInfo", notes=list(note_ivl.keys())) or []
+        notes_info = _batched_anki_info(client, "notesInfo", "notes", list(note_ivl.keys()))
         sentences: list[tuple[str, int]] = []
         for ni in notes_info:
             fields = ni.get("fields") or {}
             raw_fr = (fields.get("French", {}).get("value") or "").strip()
-            clean_fr = html.unescape(HTML_STRIP_RE.sub("", raw_fr)).strip()
+            clean_fr = html.unescape(HTML_STRIP_RE.sub(" ", raw_fr)).strip()
+            clean_fr = re.sub(r"\[sound:[^\]]+\]", "", clean_fr).strip()
             if clean_fr:
                 sentences.append((clean_fr, note_ivl.get(int(ni["noteId"]), ivl_min)))
         if sentences:
@@ -285,7 +297,7 @@ def export_chunk_ankiconnect(episode_id: str, chunk_idx: int, cfg: PipelineConfi
     live_notes_by_cid: dict[str, tuple[int, str]] = {}
     live_note_ids = client.invoke("findNotes", query=f'deck:"{cfg.anki.deck_name}"') or []
     if live_note_ids:
-        for ni in client.invoke("notesInfo", notes=live_note_ids) or []:
+        for ni in _batched_anki_info(client, "notesInfo", "notes", live_note_ids):
             fields = ni.get("fields") or {}
             cid = (fields.get("CardID", {}).get("value") or "").strip()
             if cid:

@@ -30,6 +30,7 @@ TTS_LIAISON_PATCHES: list[tuple[str, str]] = [
     ("Comment allez-vous", "Comment tallez-vous"),
     ("comment allez-vous", "comment tallez-vous"),
     (" → ", " ... "),
+    (" -> ", " ... "),
 ]
 
 # Spoken tu-elision regex patches so fr-FR-*Neural never spells out 'T';
@@ -443,7 +444,7 @@ def _find_source_video(episode_dir: Path) -> Path | None:
     if not raw_dir.exists():
         return None
     for ext in ("*.mkv", "*.mp4", "*.mov", "*.webm", "*.m4v"):
-        hits = sorted(raw_dir.glob(ext))
+        hits = [p for p in sorted(raw_dir.glob(ext)) if p.exists()]
         if hits:
             return hits[0]
     return None
