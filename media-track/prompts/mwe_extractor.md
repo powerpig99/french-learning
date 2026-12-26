@@ -14,6 +14,7 @@ You are identifying high-leverage French multi-word expressions (MWEs), idioms, 
 
 ## What NOT to Extract
 
+- Single words (e.g., *carrément*, *franchement*, *carré*) — every `canonical_mwe` must span at least **2 words/clitic tokens** (e.g., *quand même*, *d'ailleurs*, *t'inquiète pas*); single words are already handled by Stage 3 lemmatization and cross-episode deduplication.
 - Ordinary transparent phrases whose meaning is literal (*un grand homme*, *ouvrir la porte*, *aller à la maison*).
 - Proper names, show-specific jargon, or rare literary turns.
 - At most **1** highest-leverage MWE per `line_id`. Omit lines that contain no worthwhile MWE/chunk.

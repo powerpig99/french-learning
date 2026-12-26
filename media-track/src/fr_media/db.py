@@ -57,8 +57,10 @@ class LedgerDB:
 
     @contextmanager
     def connect(self) -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(self.db_path)
+        conn = sqlite3.connect(self.db_path, timeout=30.0)
         conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA journal_mode = WAL;")
+        conn.execute("PRAGMA busy_timeout = 30000;")
         conn.execute("PRAGMA foreign_keys = ON;")
         try:
             yield conn
@@ -287,6 +289,39 @@ class LedgerDB:
                     status,
                 ),
             )
+
+    def cleanup_rejected_curated_lemmas(
+        self, episode_id: str, approved_keys: set[tuple[str, str]]
+    ) -> int:
+        """Remove un-synced 'curated_approved' learning lemmas for `episode_id` dropped on re-curation."""
+        clean_approved = {(lem.strip().lower(), pos.strip().upper()) for lem, pos in approved_keys}
+        removed = 0
+        with self.connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT k.lemma, k.pos
+                FROM known_lemmas k
+                WHERE k.status = 'learning'
+                  AND k.source = 'curated_approved'
+                  AND k.first_seen_ep = ?
+                  AND NOT EXISTS (
+                      SELECT 1 FROM cards_log c
+                      WHERE c.target_lemma = k.lemma
+                        AND c.target_pos = k.pos
+                        AND c.status = 'synced'
+                  )
+                """,
+                (episode_id,),
+            ).fetchall()
+            for r in rows:
+                key = (r["lemma"], r["pos"])
+                if key not in clean_approved:
+                    conn.execute(
+                        "DELETE FROM known_lemmas WHERE lemma = ? AND pos = ?",
+                        key,
+                    )
+                    removed += 1
+        return removed
 
     def get_synced_card_ids(self, episode_id: str | None = None) -> set[str]:
         with self.connect() as conn:

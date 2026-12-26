@@ -195,6 +195,40 @@
       gap: 10px;
     }
 
+    .season-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
     .session-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -420,6 +454,7 @@
         <span>French Learning Companion</span>
       </a>
       <div class="topbar-links">
+        <a class="nav-pill" href="https://powerpig99.github.io/finnish-learning/" target="_blank" rel="noopener noreferrer">🇫🇮 Finnish Companion</a>
         <a class="nav-pill" href="https://powerpig99.github.io/not-a-toe/" target="_blank" rel="noopener noreferrer">🌌 Not a ToE</a>
         <a class="nav-pill" href="https://github.com/powerpig99/french-learning" target="_blank" rel="noopener noreferrer">GitHub</a>
         <button id="btnTheme" class="nav-pill" type="button">🌙 Dark</button>
@@ -537,10 +572,11 @@
         <span class="badge badge-soft" id="mediaNotesCountBadge">Loading…</span>
       </h2>
 
+      <div id="seasonFilterBar" class="season-filter-bar" role="tablist" aria-label="Filter guides by season"></div>
       <div id="mediaNotesList"></div>
 
       <div class="upcoming-card">
-        <strong>Upcoming Episodes &amp; Films:</strong> Each new full-episode or feature-film immersion guide (<code>Lupin S01E02–E05</code> and beyond) appears automatically above when built via <code>scripts/build_media_notes.py &lt;slug&gt;</code> — one unified workbook per title with Act navigation inside.
+        <strong>Upcoming Episodes &amp; Films:</strong> Each new full-episode or feature-film immersion guide (<code>Lupin S01E02–E05</code> and beyond) appears automatically above when built via <code>uv run --directory media-track python ../scripts/build_media_notes.py &lt;slug&gt;</code> — one unified workbook per title with Act navigation inside.
       </div>
     </section>
 
@@ -548,6 +584,7 @@
       <h3 class="footer-title">Extended Memory &amp; Field Practice Ecosystem</h3>
       <ul class="eco-list">
         <li><a href="https://powerpig99.github.io/not-a-toe/" target="_blank" rel="noopener noreferrer">🌌 <strong>Not a ToE (Author Blog)</strong> — Living Book &amp; First-Person Philosophy</a></li>
+        <li><a href="https://powerpig99.github.io/finnish-learning/" target="_blank" rel="noopener noreferrer">🇫🇮 <strong>Finnish Learning Companion</strong> — Puhekieli &amp; Media Immersion</a></li>
         <li><a href="https://powerpig99.github.io/adult-piano-guide/" target="_blank" rel="noopener noreferrer">🎹 <strong>The Adult Piano Companion</strong> — Deliberate Practice &amp; Tool Matrix</a></li>
         <li><a href="https://powerpig99.github.io/hunting-in-finland/" target="_blank" rel="noopener noreferrer">🌲 <strong>Hunting in Finland</strong> — Trilingual Resident Field Guide</a></li>
         <li><a href="https://powerpig99.github.io/fishing-in-finland/" target="_blank" rel="noopener noreferrer">🎣 <strong>Fishing in Finland</strong> — Trilingual Angling &amp; Lure Manual</a></li>
@@ -589,14 +626,44 @@
       const saved1 = readJSON(C1_KEY);
       const saved2 = readJSON(C2_KEY);
 
-      // Render Media Immersion Notes dynamically from media-notes/catalog.js
+      // Render Media Immersion Notes dynamically from media-notes/catalog.js with automatic Season/Series filter pills
       const mediaBadge = document.getElementById("mediaNotesCountBadge");
       const mediaList = document.getElementById("mediaNotesList");
-      if (mediaBadge) {
-        mediaBadge.textContent = CATALOG.length + (CATALOG.length === 1 ? " Guide Live" : " Guides Live");
+      const filterBar = document.getElementById("seasonFilterBar");
+
+      function seasonGroupOf(item) {
+        const slug = String(item.slug || "");
+        const m = slug.match(/^([a-z0-9-]+?)-s(\d+)e\d+$/i);
+        if (m) {
+          const title = m[1].replace(/(^|-)([a-z])/g, function (_, d, c) { return (d ? " " : "") + c.toUpperCase(); });
+          return { key: m[1].toLowerCase() + "-s" + m[2], label: title + " · S" + m[2] };
+        }
+        return { key: "other", label: "Films & Specials" };
       }
-      if (mediaList) {
-        mediaList.innerHTML = CATALOG.map(function (item) {
+
+      const seasonGroups = [];
+      const groupCounts = {};
+      CATALOG.forEach(function (item) {
+        const g = seasonGroupOf(item);
+        if (!groupCounts[g.key]) {
+          groupCounts[g.key] = 0;
+          seasonGroups.push(g);
+        }
+        groupCounts[g.key] += 1;
+      });
+
+      let activeGroup = "all";
+
+      function renderMediaCards() {
+        const items = activeGroup === "all"
+          ? CATALOG
+          : CATALOG.filter(function (item) { return seasonGroupOf(item).key === activeGroup; });
+
+        if (mediaBadge) {
+          mediaBadge.textContent = items.length + (items.length === 1 ? " Guide Live" : " Guides Live");
+        }
+        if (!mediaList) return;
+        mediaList.innerHTML = items.map(function (item) {
           const saved = readJSON(item.storage_key);
           const ch = saved && Array.isArray(saved.completedChapters) ? saved.completedChapters.length : 0;
           const mastered = saved && Array.isArray(saved.masteredCards) ? saved.masteredCards.length : 0;
@@ -639,6 +706,33 @@
           );
         }).join("");
       }
+
+      function renderFilterBar() {
+        if (!filterBar) return;
+        if (seasonGroups.length <= 1) {
+          filterBar.style.display = "none";
+          return;
+        }
+        filterBar.style.display = "flex";
+        const pills = [{ key: "all", label: "All (" + CATALOG.length + ")" }].concat(
+          seasonGroups.map(function (g) {
+            return { key: g.key, label: g.label + " (" + groupCounts[g.key] + ")" };
+          })
+        );
+        filterBar.innerHTML = pills.map(function (p) {
+          return '<button type="button" class="filter-pill' + (activeGroup === p.key ? ' active' : '') + '" data-group="' + esc(p.key) + '">' + esc(p.label) + '</button>';
+        }).join("");
+        filterBar.querySelectorAll(".filter-pill").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeGroup = btn.getAttribute("data-group") || "all";
+            renderFilterBar();
+            renderMediaCards();
+          });
+        });
+      }
+
+      renderFilterBar();
+      renderMediaCards();
 
       const btnTheme = document.getElementById("btnTheme");
       function applyTheme(theme) {

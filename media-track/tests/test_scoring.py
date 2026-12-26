@@ -185,3 +185,24 @@ def test_uncapped_whole_episode_and_existing_line_exclusion(tmp_path: Path) -> N
     assert targets == ["maison", "livre"]
     assert any(g.target_lemma == "end" for g in doc.guide_only)
 
+
+def test_mwe_guard_rejects_single_word_and_preserves_elided_locutions(tmp_path: Path) -> None:
+    lex = LexiqueIndex(tmp_path / "lexique383.tsv")
+    cfg = PipelineConfig()
+    lines = [
+        _line("ep_m1", 1.0, 3.5, "C'est carrément un truc de fou.", "C'est carrément un truc de fou."),
+        _line("ep_m2", 4.0, 6.5, "D'ailleurs, je viens tout juste d'arriver.", "D'ailleurs, je viens tout juste d'arriver."),
+    ]
+    line_tokens = {
+        "ep_m1": [TokenLemma("carrément", "carrément", "ADV")],
+        "ep_m2": [TokenLemma("ailleurs", "ailleurs", "ADV")],
+    }
+    mwes = [
+        ExtractedMwe(line_id="ep_m1", expression="carrément", canonical_mwe="carrément", is_spoken_chunk=True),
+        ExtractedMwe(line_id="ep_m2", expression="d'ailleurs", canonical_mwe="d'ailleurs", is_spoken_chunk=True),
+    ]
+    doc = score_and_select_candidates(
+        "ep", lines, line_tokens, {("carrément", "ADV"), ("ailleurs", "ADV")}, {"carrément", "ailleurs"}, lex, cfg, mwe_items=mwes, mode="strict_i_plus_1"
+    )
+    assert [c.target_lemma for c in doc.candidates] == ["d'ailleurs"]
+

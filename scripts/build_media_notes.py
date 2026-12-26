@@ -11,11 +11,14 @@ Builds copyright-safe public Media Immersion study workbooks under `media-notes/
    with zero manual HTML/JS edits per episode or movie.
 
 Usage:
-  uv run --with edge-tts python3 scripts/build_media_notes.py lupin-s01e01
+  uv run --directory media-track python ../scripts/build_media_notes.py lupin-s01e01
+  uv run --directory media-track python ../scripts/build_media_notes.py lupin-s01e02 --verify-only
+  uv run --directory media-track python ../scripts/build_media_notes.py --catalog-only
 """
 
 from __future__ import annotations
 
+import argparse
 import asyncio
 import html
 import importlib
@@ -35,6 +38,8 @@ VOICES = {
     "M": "fr-FR-HenriNeural",
 }
 SLOW_RATE = "-25%"
+
+WORD_RE = re.compile(r"[a-zà-öø-ÿœæ]+", flags=re.IGNORECASE)
 
 TTS_LIAISON_PATCHES = [
     ("Comment allez-vous", "Comment tallez-vous"),
@@ -147,9 +152,9 @@ def render_shell_html(meta: dict) -> str:
       <div class="sb-ext-links">
         <a href="../../sessions/class-02/workbook/index.html">Class 2</a>
         <span>·</span>
-        <a href="https://powerpig99.github.io/not-a-toe/" target="_blank" rel="noopener noreferrer">🌌 Not a ToE</a>
+        <a href="https://powerpig99.github.io/finnish-learning/" target="_blank" rel="noopener noreferrer">🇫🇮 Finnish</a>
         <span>·</span>
-        <a href="https://github.com/powerpig99/french-learning" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://powerpig99.github.io/not-a-toe/" target="_blank" rel="noopener noreferrer">🌌 Not a ToE</a>
       </div>
     </aside>
 
@@ -319,43 +324,303 @@ def build_audio_and_payload(mod) -> tuple[list[tuple[str, str, str, str]], dict]
 
 async def synthesize_all(jobs: list[tuple[str, str, str, str]], audio_dir: Path) -> tuple[int, int]:
     audio_dir.mkdir(parents=True, exist_ok=True)
-    sem = asyncio.Semaphore(5)
+    sem = asyncio.Semaphore(4)
     total = len(jobs)
     generated = 0
     reused = 0
+    fallbacks = 0
     done = 0
     t0 = time.time()
+    failed: list[tuple[str, str, str, str]] = []
 
-    async def _one(filename: str, text: str, voice_code: str, rate: str) -> None:
-        nonlocal generated, reused, done
+    async def _try_save(
+        filename: str,
+        text: str,
+        voice_code: str,
+        rate: str,
+        *,
+        attempts: int,
+        base_delay: float,
+        timeout_sec: float,
+    ) -> bool:
+        nonlocal generated, reused, fallbacks, done
         out = audio_dir / filename
         if out.exists() and out.stat().st_size > 1000:
             reused += 1
             done += 1
-            return
+            return True
         voice = VOICES[voice_code]
         spoken = prepare_tts_text(text)
+        tmp = out.with_suffix(".mp3.tmp")
+        for attempt in range(attempts):
+            used_fallback = bool(attempt >= attempts - 1 and VOICES["F"] != voice)
+            active_voice = VOICES["F"] if used_fallback else voice
+            try:
+                comm = edge_tts.Communicate(
+                    text=spoken, voice=active_voice, rate=rate, max_retries=0
+                )
+                await asyncio.wait_for(comm.save(str(tmp)), timeout=timeout_sec)
+                if tmp.exists() and tmp.stat().st_size > 500:
+                    tmp.replace(out)
+                    generated += 1
+                    if used_fallback:
+                        fallbacks += 1
+                    done += 1
+                    if done % 20 == 0 or done == total:
+                        fb_note = f" fallback_f={fallbacks}" if fallbacks else ""
+                        print(
+                            f"  [audio {done}/{total}] generated={generated} reused={reused}{fb_note} ({time.time() - t0:.1f}s)",
+                            flush=True,
+                        )
+                    await asyncio.sleep(0.1)
+                    return True
+            except Exception:
+                tmp.unlink(missing_ok=True)
+                if attempt < attempts - 1:
+                    await asyncio.sleep(base_delay * (attempt + 1))
+        return False
+
+    async def _one(filename: str, text: str, voice_code: str, rate: str) -> None:
+        out = audio_dir / filename
+        if out.exists() and out.stat().st_size > 1000:
+            await _try_save(filename, text, voice_code, rate, attempts=1, base_delay=0.0, timeout_sec=10.0)
+            return
         async with sem:
-            for attempt in range(3):
-                try:
-                    comm = edge_tts.Communicate(text=spoken, voice=voice, rate=rate)
-                    await comm.save(str(out))
-                    if out.exists() and out.stat().st_size > 500:
-                        generated += 1
-                        done += 1
-                        if done % 25 == 0 or done == total:
-                            print(
-                                f"  [audio {done}/{total}] generated={generated} reused={reused} ({time.time() - t0:.1f}s)",
-                                flush=True,
-                            )
-                        return
-                except Exception:
-                    if attempt == 2:
-                        raise
-                    await asyncio.sleep(1.0 + attempt)
+            ok = await _try_save(
+                filename, text, voice_code, rate, attempts=3, base_delay=0.5, timeout_sec=10.0
+            )
+            if not ok:
+                failed.append((filename, text, voice_code, rate))
 
     await asyncio.gather(*(_one(f, t, v, r) for f, t, v, r in jobs))
+
+    if failed:
+        print(
+            f"  [audio retry] {len(failed)} clip(s) hit transient TTS throttle; cooling down 3s then retrying sequentially...",
+            flush=True,
+        )
+        await asyncio.sleep(3.0)
+        still_failed: list[str] = []
+        for filename, text, voice_code, rate in failed:
+            ok = await _try_save(
+                filename, text, voice_code, rate, attempts=4, base_delay=1.5, timeout_sec=12.0
+            )
+            if not ok:
+                still_failed.append(filename)
+        if still_failed:
+            raise RuntimeError(
+                f"Edge TTS synthesis failed after sequential retry for {len(still_failed)} clip(s): {still_failed[:10]}"
+            )
+
     return generated, reused
+
+
+def _norm_words(text: str) -> list[str]:
+    return [w.lower() for w in WORD_RE.findall(text or "")]
+
+
+def _ngrams(words: list[str], n: int = 4) -> set[tuple[str, ...]]:
+    if len(words) < n:
+        return set()
+    return {tuple(words[i : i + n]) for i in range(len(words) - n + 1)}
+
+
+def verify_media_notes_module(
+    mod,
+    slug: str,
+    *,
+    check_copyright: bool = True,
+    extra_excluded_names: set[str] | None = None,
+) -> dict[str, int]:
+    """
+    Validate module schema completeness, `has_reduction` consistency, and full-field
+    copyright safety (0 exact overlaps on study sentences, 0 4-gram overlaps & 0 excluded
+    character names across all prose/metadata fields) BEFORE running Edge TTS.
+    """
+    errors: list[str] = []
+    meta = getattr(mod, "META", None) or {}
+    for req_key in (
+        "slug",
+        "order",
+        "storage_key",
+        "short_title",
+        "card_title",
+        "card_summary",
+        "title",
+        "lead",
+        "context_summary",
+        "total_chapters",
+    ):
+        if not meta.get(req_key):
+            errors.append(f"META missing required field: {req_key}")
+    if meta.get("slug") != slug:
+        errors.append(f"META['slug']={meta.get('slug')!r} does not match requested slug {slug!r}")
+
+    seen_ids: set[str] = set()
+    study_sentences: list[tuple[str, str]] = []
+
+    def _check_item(item: dict, section: str, text_fields: tuple[str, ...]) -> None:
+        item_id = (item.get("id") or "").strip()
+        if not item_id:
+            errors.append(f"{section}: item missing 'id'")
+        elif item_id in seen_ids:
+            errors.append(f"{section}: duplicate id {item_id!r}")
+        else:
+            seen_ids.add(item_id)
+        voice = item.get("voice")
+        if voice not in VOICES:
+            errors.append(f"{section} {item_id}: invalid voice {voice!r}")
+        for fld in text_fields:
+            val = (item.get(fld) or "").strip()
+            if not val:
+                errors.append(f"{section} {item_id}: empty field {fld!r}")
+            else:
+                study_sentences.append((f"{item_id}:{fld}", val))
+
+    acts = getattr(mod, "ACTS", [])
+    vocab = getattr(mod, "VOCAB_ITEMS", [])
+    grammar = getattr(mod, "GRAMMAR_PATTERNS", [])
+    cultural = getattr(mod, "CULTURAL_NOTES", [])
+    ear = getattr(mod, "EAR_DRILLS", [])
+    sit = getattr(mod, "SITUATIONAL_DRILLS", [])
+
+    if not acts:
+        errors.append("ACTS is empty")
+    if not vocab:
+        errors.append("VOCAB_ITEMS is empty")
+    if not grammar:
+        errors.append("GRAMMAR_PATTERNS is empty")
+    if not cultural:
+        errors.append("CULTURAL_NOTES is empty")
+    if not ear:
+        errors.append("EAR_DRILLS is empty")
+    if not sit:
+        errors.append("SITUATIONAL_DRILLS is empty")
+
+    for it in vocab:
+        _check_item(it, "VOCAB_ITEMS", ("spoken", "standard"))
+        for fld in ("term", "pos", "register", "meaning", "usage", "english", "ipa_cue"):
+            if not str(it.get(fld) or "").strip():
+                errors.append(f"VOCAB_ITEMS {it.get('id')}: empty field {fld!r}")
+        if "has_reduction" in it:
+            actual_diff = (it.get("spoken") or "").strip() != (it.get("standard") or "").strip()
+            if bool(it["has_reduction"]) != actual_diff:
+                errors.append(
+                    f"VOCAB_ITEMS {it.get('id')}: has_reduction={it['has_reduction']!r} "
+                    f"mismatches spoken!=standard ({actual_diff})"
+                )
+    for grp in grammar:
+        for ex in grp.get("examples") or []:
+            _check_item(ex, "GRAMMAR_PATTERNS", ("spoken", "standard"))
+            if not str(ex.get("english") or "").strip():
+                errors.append(f"GRAMMAR_PATTERNS {ex.get('id')}: empty field 'english'")
+    for it in cultural:
+        _check_item(it, "CULTURAL_NOTES", ("french",))
+        for fld in ("term", "register", "explanation", "english", "ipa_cue"):
+            if not str(it.get(fld) or "").strip():
+                errors.append(f"CULTURAL_NOTES {it.get('id')}: empty field {fld!r}")
+    for it in ear:
+        _check_item(it, "EAR_DRILLS", ("spoken", "standard"))
+        for fld in ("question", "english", "explain"):
+            if not str(it.get(fld) or "").strip():
+                errors.append(f"EAR_DRILLS {it.get('id')}: empty field {fld!r}")
+        opts = it.get("options") or []
+        corr = it.get("correct")
+        if not isinstance(opts, list) or len(opts) < 2 or not isinstance(corr, int) or not (0 <= corr < len(opts)):
+            errors.append(f"EAR_DRILLS {it.get('id')}: invalid options/correct")
+    for it in sit:
+        _check_item(it, "SITUATIONAL_DRILLS", ("model_spoken", "model_standard"))
+        for fld in ("prompt", "hint", "english"):
+            if not str(it.get(fld) or "").strip():
+                errors.append(f"SITUATIONAL_DRILLS {it.get('id')}: empty field {fld!r}")
+
+    def _iter_all_strings(obj, path: str = ""):
+        if isinstance(obj, str):
+            yield path, obj
+        elif isinstance(obj, dict):
+            for k, v in obj.items():
+                if k in ("excluded_names", "storage_key", "slug"):
+                    continue
+                yield from _iter_all_strings(v, f"{path}.{k}" if path else str(k))
+        elif isinstance(obj, list):
+            for idx, v in enumerate(obj):
+                yield from _iter_all_strings(v, f"{path}[{idx}]")
+
+    all_fields: list[tuple[str, str]] = []
+    for sec_name, sec_val in (
+        ("META", meta),
+        ("ACTS", acts),
+        ("VOCAB_ITEMS", vocab),
+        ("GRAMMAR_PATTERNS", grammar),
+        ("CULTURAL_NOTES", cultural),
+        ("EAR_DRILLS", ear),
+        ("SITUATIONAL_DRILLS", sit),
+    ):
+        all_fields.extend(_iter_all_strings(sec_val, sec_name))
+
+    exact_hits = 0
+    ngram_hits = 0
+    char_hits = 0
+
+    if check_copyright:
+        excluded_names: set[str] = set()
+        for extra in meta.get("excluded_names") or []:
+            excluded_names.add(str(extra).strip().lower())
+        if extra_excluded_names:
+            excluded_names |= {n.strip().lower() for n in extra_excluded_names if n.strip()}
+
+        ep_id = slug.replace("-", "_")
+        aligned_path = ROOT / "media-track" / "episodes" / ep_id / "work" / "aligned_lines.json"
+        ep_sents: set[str] = set()
+        ep_4grams: set[tuple[str, ...]] = set()
+        if aligned_path.exists():
+            aligned = json.loads(aligned_path.read_text(encoding="utf-8"))
+            for ln in aligned.get("lines") or []:
+                for fld in ("adjudicated_verbatim", "standard_written", "srt_text", "asr_text"):
+                    words = _norm_words(ln.get(fld, ""))
+                    if words:
+                        ep_sents.add(" ".join(words))
+                        ep_4grams |= _ngrams(words, 4)
+
+        for label, sent in study_sentences:
+            words = _norm_words(sent)
+            joined = " ".join(words)
+            if ep_sents and joined in ep_sents:
+                exact_hits += 1
+                errors.append(f"COPYRIGHT exact overlap in {label}: {sent!r}")
+
+        for label, val in all_fields:
+            words = _norm_words(val)
+            if ep_4grams:
+                ov = _ngrams(words, 4) & ep_4grams
+                if ov:
+                    ngram_hits += 1
+                    sample = " ".join(sorted(ov)[0])
+                    errors.append(f"COPYRIGHT 4-gram overlap ({sample!r}) in {label}: {val!r}")
+            name_ov = set(words) & excluded_names
+            if name_ov:
+                char_hits += 1
+                errors.append(f"COPYRIGHT character name {sorted(name_ov)} in {label}: {val!r}")
+
+    if errors:
+        preview = "\n".join(f"  - {e}" for e in errors[:25])
+        more = f"\n  ... (+{len(errors) - 25} more)" if len(errors) > 25 else ""
+        raise SystemExit(
+            f"Verification FAILED for {slug} ({len(errors)} issue(s)):\n{preview}{more}"
+        )
+
+    return {
+        "fields": len(all_fields),
+        "sentences": len(study_sentences),
+        "exact_overlap": exact_hits,
+        "fourgram_overlap": ngram_hits,
+        "character_names": char_hits,
+        "vocab": len(vocab),
+        "grammar": len(grammar),
+        "cultural": len(cultural),
+        "ear": len(ear),
+        "situational": len(sit),
+    }
 
 
 def rebuild_catalog() -> Path:
@@ -404,16 +669,62 @@ def rebuild_catalog() -> Path:
 
 
 def main() -> None:
-    slug = sys.argv[1] if len(sys.argv) > 1 else "lupin-s01e01"
+    parser = argparse.ArgumentParser(description="Build & verify copyright-safe French Media Immersion study notes.")
+    parser.add_argument("slug", nargs="?", default="lupin-s01e01", help="Episode or movie slug (e.g. lupin-s01e02)")
+    parser.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="Validate schema, has_reduction parity, and full-field copyright safety without synthesizing audio.",
+    )
+    parser.add_argument(
+        "--skip-copyright-check",
+        action="store_true",
+        help="Skip episode overlap verification (for legacy rebuilds only).",
+    )
+    parser.add_argument(
+        "--catalog-only",
+        action="store_true",
+        help="Only rebuild media-notes/catalog.js from existing media-notes/*/data.js files.",
+    )
+    parser.add_argument(
+        "--extra-names",
+        default="",
+        help="Comma-separated extra character names to forbid in public study notes.",
+    )
+    args = parser.parse_args()
+
+    if args.catalog_only:
+        catalog_js = rebuild_catalog()
+        print(f"Rebuilt {catalog_js}", flush=True)
+        return
+
+    slug = args.slug
     mod_name = f"media_{slug.replace('-', '_')}_data"
     mod = importlib.import_module(mod_name)
+
+    extra_names = {n.strip().lower() for n in args.extra_names.split(",") if n.strip()}
+    stats = verify_media_notes_module(
+        mod,
+        slug,
+        check_copyright=not args.skip_copyright_check,
+        extra_excluded_names=extra_names,
+    )
+    jobs, payload = build_audio_and_payload(mod)
+    print(
+        f"Verified {slug}: {stats['fields']} fields ({stats['sentences']} sentences), "
+        f"exact={stats['exact_overlap']}, 4gram={stats['fourgram_overlap']}, chars={stats['character_names']}, "
+        f"audio_jobs={len(jobs)} ({stats['vocab']} vocab, {stats['grammar']} grammar, "
+        f"{stats['cultural']} cultural, {stats['ear']} ear + {stats['situational']} sit)",
+        flush=True,
+    )
+    if args.verify_only:
+        return
 
     out_dir = ROOT / "media-notes" / slug
     audio_dir = out_dir / "audio"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     t0 = time.time()
-    jobs, payload = build_audio_and_payload(mod)
     generated, reused = asyncio.run(synthesize_all(jobs, audio_dir))
 
     data_js = out_dir / "data.js"

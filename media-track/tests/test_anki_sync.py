@@ -218,3 +218,19 @@ def test_ensure_anki_reachable_auto_launches_macos(monkeypatch: pytest.MonkeyPat
     assert ensure_anki_reachable(client, cfg) is True
     assert calls["opened"] == [["open", "-g", "-a", "Anki"]]
 
+
+def test_cleanup_rejected_curated_lemmas_removes_unsynced_orphans(tmp_path: Path) -> None:
+    db = LedgerDB(tmp_path / "ledger.sqlite")
+    db.upsert_episode("ep_cleanup", "/tmp/v.mp4", None, "mlx_local", False, 1, "curated")
+    db.upsert_lemma("kept", "NOUN", status="learning", source="curated_approved", first_seen_ep="ep_cleanup")
+    db.upsert_lemma("dropped", "NOUN", status="learning", source="curated_approved", first_seen_ep="ep_cleanup")
+    db.upsert_lemma("already_synced", "VERB", status="learning", source="curated_approved", first_seen_ep="ep_cleanup")
+    db.log_card("c_sync", "ep_cleanup", 0, "already_synced", "VERB", "synced", anki_note_id=99)
+
+    removed = db.cleanup_rejected_curated_lemmas("ep_cleanup", {("kept", "NOUN")})
+    assert removed == 1
+    lemmas = db.get_known_lemma_strings(include_learning=True)
+    assert "kept" in lemmas
+    assert "already_synced" in lemmas
+    assert "dropped" not in lemmas
+

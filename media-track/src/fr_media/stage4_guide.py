@@ -621,6 +621,13 @@ def run_curation(
                 card.approved = True
                 approved.append(card)
                 db.log_card(card.card_id, episode_id, card.chunk_idx, card.target_lemma, card.target_pos, "approved")
+                db.upsert_lemma(
+                    card.target_lemma,
+                    card.target_pos,
+                    status="learning",
+                    source="curated_approved",
+                    first_seen_ep=episode_id,
+                )
             elif dec in ("known", "k"):
                 db.upsert_lemma(
                     card.target_lemma, card.target_pos, status="known", source="manual_curate", first_seen_ep=episode_id
@@ -633,6 +640,13 @@ def run_curation(
             card.approved = True
             approved.append(card)
             db.log_card(card.card_id, episode_id, card.chunk_idx, card.target_lemma, card.target_pos, "approved")
+            db.upsert_lemma(
+                card.target_lemma,
+                card.target_pos,
+                status="learning",
+                source="curated_approved",
+                first_seen_ep=episode_id,
+            )
     else:
         total = len(enriched_doc.cards)
         label = f"{episode_id} · Full Episode" if chunk_idx == 0 else f"{episode_id} · Chunk {chunk_idx:02d}"
@@ -670,6 +684,13 @@ def run_curation(
                 card.approved = True
                 approved.append(card)
                 db.log_card(card.card_id, episode_id, card.chunk_idx, card.target_lemma, card.target_pos, "approved")
+                db.upsert_lemma(
+                    card.target_lemma,
+                    card.target_pos,
+                    status="learning",
+                    source="curated_approved",
+                    first_seen_ep=episode_id,
+                )
             elif choice == "k":
                 db.upsert_lemma(
                     card.target_lemma, card.target_pos, status="known", source="manual_curate", first_seen_ep=episode_id
@@ -677,6 +698,9 @@ def run_curation(
                 db.log_card(card.card_id, episode_id, card.chunk_idx, card.target_lemma, card.target_pos, "rejected")
             else:
                 db.log_card(card.card_id, episode_id, card.chunk_idx, card.target_lemma, card.target_pos, "rejected")
+
+    approved_keys = {(c.target_lemma.strip().lower(), c.target_pos.strip().upper()) for c in approved}
+    db.cleanup_rejected_curated_lemmas(episode_id, approved_keys)
 
     out_doc = ApprovedCardsDocument(episode_id=episode_id, chunk_idx=chunk_idx, cards=approved)
     out_path = ep_dir / "curation" / f"approved_cards_{suf}.json"
