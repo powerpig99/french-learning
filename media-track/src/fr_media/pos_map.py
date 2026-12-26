@@ -101,7 +101,7 @@ IRREGULAR_ADJ_ALLOMORPHS: dict[str, str] = {
     "vieil": "vieux",
 }
 
-_VER_ORTHO_CACHE: tuple[frozenset[str], dict[str, str]] | None = None
+_VER_ORTHO_CACHE: tuple[frozenset[str], dict[str, str], dict[str, frozenset[str]]] | None = None
 _ADJ_ORTHO_CACHE: dict[str, str] | None = None
 
 # Unambiguous pure-English subtitle interjections/connectors that leaked into Lexique 3.83
@@ -201,11 +201,12 @@ def _locate_bundled_lexique383() -> Path:
     return candidate
 
 
-def _load_verb_ortho_index() -> tuple[frozenset[str], dict[str, str]]:
+def _load_verb_ortho_index() -> tuple[frozenset[str], dict[str, str], dict[str, frozenset[str]]]:
     """
-    Lazily compile and memoize (valid_infinitive_ver_lemmas, ortho -> best_infinitive_lemma)
-    from bundled Lexique383.txt. Filters out Lexique's ~25 corrupt non-infinitive VER rows
-    (e.g. 'sais', 'aurai', 'connais') and resolves ambiguous orthos by lemma frequency.
+    Lazily compile and memoize (valid_infinitive_ver_lemmas, ortho -> best_infinitive_lemma,
+    ortho -> frozenset[valid_infinitive_lemmas]) from bundled Lexique383.txt. Filters out
+    Lexique's ~25 corrupt non-infinitive VER rows (e.g. 'sais', 'aurai', 'connais') and
+    resolves ambiguous orthos by lemma frequency.
     """
     global _VER_ORTHO_CACHE
     if _VER_ORTHO_CACHE is not None:
@@ -214,6 +215,7 @@ def _load_verb_ortho_index() -> tuple[frozenset[str], dict[str, str]]:
     src = _locate_bundled_lexique383()
     ver_lemmas: set[str] = set()
     best_by_ortho: dict[str, tuple[str, float]] = {}
+    all_by_ortho: dict[str, set[str]] = {}
 
     with src.open("r", encoding="iso-8859-1", newline="") as fh:
         reader = csv.reader(fh, delimiter="\t")
@@ -231,6 +233,7 @@ def _load_verb_ortho_index() -> tuple[frozenset[str], dict[str, str]]:
             ortho = row[0].strip().lower()
             if not ortho:
                 continue
+            all_by_ortho.setdefault(ortho, set()).add(lemme)
             freq = _parse_fr_float(row[6])
             prev = best_by_ortho.get(ortho)
             if prev is None or freq > prev[1]:
@@ -239,6 +242,7 @@ def _load_verb_ortho_index() -> tuple[frozenset[str], dict[str, str]]:
     _VER_ORTHO_CACHE = (
         frozenset(ver_lemmas),
         {ortho: lemme for ortho, (lemme, _freq) in best_by_ortho.items()},
+        {ortho: frozenset(lems) for ortho, lems in all_by_ortho.items()},
     )
     return _VER_ORTHO_CACHE
 
@@ -410,24 +414,53 @@ class LexiqueIndex:
         clean = clean_french_lemma(lemma)
         if not clean:
             return False
-        ver_lemmas, _ = _load_verb_ortho_index()
+        ver_lemmas, _, _ = _load_verb_ortho_index()
         return any(
             cand.endswith(FR_INFINITIVE_ENDINGS) and cand in ver_lemmas
             for cand in self._lemma_candidates(clean)
         )
 
-    def resolve_verb_lemma(self, surface: str) -> str | None:
-        """Resolve an inflected French verb surface form to its canonical Lexique 3.83 infinitive."""
+    def _verb_surface_candidates(self, surface: str) -> list[str]:
         clean = clean_french_lemma(surface)
         if not clean:
-            return None
-        _, ver_ortho = _load_verb_ortho_index()
+            return []
         forms_to_try = self._lemma_candidates(clean)
         stripped_clitic = CLITIC_TAIL_RE.sub("", clean).strip("-")
         if stripped_clitic and stripped_clitic != clean:
             for cand in self._lemma_candidates(stripped_clitic):
                 if cand not in forms_to_try:
                     forms_to_try.append(cand)
+        return forms_to_try
+
+    def verb_lemmas_for_surface(self, surface: str) -> frozenset[str]:
+        """Return all valid Lexique 3.83 VER/AUX infinitive lemmas matching an inflected surface form."""
+        forms_to_try = self._verb_surface_candidates(surface)
+        if not forms_to_try:
+            return frozenset()
+        _, _, all_by_ortho = _load_verb_ortho_index()
+        out: set[str] = set()
+        for cand in forms_to_try:
+            hits = all_by_ortho.get(cand)
+            if hits:
+                out.update(hits)
+        return frozenset(out)
+
+    def is_valid_verb_surface(self, surface: str, lemma: str) -> bool:
+        """Return True if `lemma` is consistent with Lexique 3.83 VER/AUX forms for `surface` (or OOV)."""
+        valid_for_surf = self.verb_lemmas_for_surface(surface)
+        if not valid_for_surf:
+            return True
+        clean = clean_french_lemma(lemma)
+        if not clean:
+            return False
+        return any(cand in valid_for_surf for cand in self._lemma_candidates(clean))
+
+    def resolve_verb_lemma(self, surface: str) -> str | None:
+        """Resolve an inflected French verb surface form to its canonical Lexique 3.83 infinitive."""
+        forms_to_try = self._verb_surface_candidates(surface)
+        if not forms_to_try:
+            return None
+        _, ver_ortho, _ = _load_verb_ortho_index()
         for cand in forms_to_try:
             hit = ver_ortho.get(cand)
             if hit is not None:
@@ -639,10 +672,17 @@ class FrenchLemmatizer:
             if not raw_lemma and not surf_clean:
                 continue
 
-            # 1. Normalize unambiguous interjections/presentatives mistagged as open-class POS
+            # 1. Normalize unambiguous interjections/presentatives & invariable closed-class words
+            #    mistagged as open-class POS (e.g., enclitic -là/-ci -> NOUN/ADJ, de quoi -> NOUN, si -> VERB)
             if surf_clean in UNAMBIGUOUS_INTJ_OR_PRESENTATIVE:
                 pos = "INTJ"
                 raw_lemma = surf_clean
+            elif surf_clean in {"là", "ci"} and pos in {"NOUN", "ADJ", "VERB"}:
+                pos = "ADV"
+                raw_lemma = surf_clean
+            elif surf_clean == "quoi" and pos in {"NOUN", "VERB"}:
+                pos = "PRON"
+                raw_lemma = "quoi"
             elif surf_clean == "si" and pos == "VERB":
                 pos = "ADV"
                 raw_lemma = "si"
@@ -655,11 +695,21 @@ class FrenchLemmatizer:
             ):
                 raw_lemma = "être"
                 pos = "AUX"
-            # 3. Resolve spaCy non-infinitive finite VERB stubs / back-formations via Lexique 3.83
-            elif pos == "VERB" and lexique is not None and not lexique.is_verb_lemma(raw_lemma):
-                resolved = lexique.resolve_verb_lemma(surf_clean)
-                if resolved is not None:
-                    raw_lemma = resolved
+            # 3. Resolve spaCy non-infinitive finite VERB stubs / back-formations AND finite VERB
+            #    wrong-infinitive confusions (e.g. tue/tues->taire, traite->traire, alliez->allier)
+            #    via Lexique 3.83 while preserving inflected past participles (e.g. 'elle s'est tue')
+            elif pos == "VERB" and lexique is not None:
+                if not lexique.is_verb_lemma(raw_lemma):
+                    resolved = lexique.resolve_verb_lemma(surf_clean)
+                    if resolved is not None:
+                        raw_lemma = resolved
+                else:
+                    morph = getattr(tok, "morph", None)
+                    is_participle = bool(morph and "Part" in morph.get("VerbForm"))
+                    if not is_participle and not lexique.is_valid_verb_surface(surf_clean, raw_lemma):
+                        resolved = lexique.resolve_verb_lemma(surf_clean)
+                        if resolved is not None:
+                            raw_lemma = resolved
             # 4. Canonicalize irregular pre-vocalic ADJ allomorphs (bel->beau, fol->fou, mol->mou)
             #    and resolve lexicalized participle ADJs mis-lemmatized as VER infinitives (sacré->sacrer)
             elif pos == "ADJ":

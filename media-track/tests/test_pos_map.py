@@ -278,3 +278,21 @@ def test_real_spacy_suis_verb_stubs_and_interjections(tmp_path: Path) -> None:
     est_ce_toks = lemmatizer.lemmatize("Est-ce que tu sais où il habite ?")
     assert any(t.lemma == "être" for t in est_ce_toks)
     assert not any(t.lemma == "est-ce" for t in est_ce_toks)
+
+    # 6. S03 recap: finite VERB surface-vs-lemma verification against Lexique 3.83
+    #    (tue/tues -> tuer, traite -> traiter, alliez -> aller) while preserving past
+    #    participle 'tue/tues' of 'taire', plus enclitic -là/-ci -> ADV and 'de quoi' -> PRON
+    for sent, surf, expected_lem, expected_pos in (
+        ("Dès qu'on en a fini avec le tableau, on tue Mariama.", "tue", "tuer", "VERB"),
+        ("Tu tues la femme de Diop, je m'occupe de la vieille.", "tues", "tuer", "VERB"),
+        ("Il me traite de menteur, là.", "traite", "traiter", "VERB"),
+        ("Je savais que vous alliez dire ça.", "alliez", "aller", "VERB"),
+        ("Elle s'est tue toute la soirée.", "tue", "taire", "VERB"),
+        ("Elles se sont tues.", "tues", "taire", "VERB"),
+        ("Cette beauté-là, elle n'appartient à personne.", "-là", "là", "ADV"),
+        ("Ils veulent cette nuit-là et ce soir-ci.", "ci", "ci", "ADV"),
+        ("Donc si je trouve de quoi lui mettre la pression, il ne pourra rien refuser.", "quoi", "quoi", "PRON"),
+    ):
+        toks = lemmatizer.lemmatize(sent)
+        hits = [t for t in toks if t.surface.lower() == surf]
+        assert hits and hits[0].lemma == expected_lem and hits[0].pos == expected_pos, (sent, toks)

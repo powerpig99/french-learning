@@ -49,6 +49,10 @@ SPOKEN_NEG_PLUS_CONS_RE = re.compile(
     r"(?<!\bnon\s)\bplus\b(?=$|[\s,;:.!?»”\"'\)\]-]+(?:[bcdfghjklmnpqrstvwxzç]|$))",
     flags=re.IGNORECASE,
 )
+IMPERATIVE_ES_EN_RE = re.compile(
+    r"\b[a-zà-öø-ÿœæ]+es-en\b",
+    flags=re.IGNORECASE,
+)
 
 TTS_LIAISON_PATCHES = [
     ("Comment allez-vous", "Comment tallez-vous"),
@@ -465,6 +469,10 @@ def verify_media_notes_module(
             errors.append(f"META missing required field: {req_key}")
     if meta.get("slug") != slug:
         errors.append(f"META['slug']={meta.get('slug')!r} does not match requested slug {slug!r}")
+    if meta.get("total_chapters") != 4:
+        errors.append(
+            f"META['total_chapters']={meta.get('total_chapters')!r} must be 4 (matching render_shell_html)"
+        )
 
     seen_ids: set[str] = set()
     study_sentences: list[tuple[str, str]] = []
@@ -509,7 +517,9 @@ def verify_media_notes_module(
 
     tts_advisories: list[str] = []
 
-    def _check_neg_plus_advisory(item_id: str, spoken: str, standard: str, tts_override: str | None) -> None:
+    def _check_tts_advisories(
+        item_id: str, spoken: str, standard: str, tts_override: str | None
+    ) -> None:
         if (tts_override or "").strip():
             return
         if (
@@ -521,10 +531,16 @@ def verify_media_notes_module(
                 f"{item_id}: ne-dropped negative 'plus' before consonant/pause without tts_spoken "
                 f"(verify fr-FR-*Neural pronounces /ply/ not /plys/): {spoken!r}"
             )
+        es_en = IMPERATIVE_ES_EN_RE.search(spoken or "")
+        if es_en:
+            tts_advisories.append(
+                f"{item_id}: imperative '{es_en.group(0)}' without tts_spoken/tts_french "
+                f"(fr-FR-*Neural drops /z/ liaison; patch e.g. '<stem> zan' & listen-verify): {spoken!r}"
+            )
 
     for it in vocab:
         _check_item(it, "VOCAB_ITEMS", ("spoken", "standard"))
-        _check_neg_plus_advisory(it.get("id", ""), it.get("spoken", ""), it.get("standard", ""), it.get("tts_spoken"))
+        _check_tts_advisories(it.get("id", ""), it.get("spoken", ""), it.get("standard", ""), it.get("tts_spoken"))
         for fld in ("term", "pos", "register", "meaning", "usage", "english", "ipa_cue"):
             if not str(it.get(fld) or "").strip():
                 errors.append(f"VOCAB_ITEMS {it.get('id')}: empty field {fld!r}")
@@ -538,17 +554,18 @@ def verify_media_notes_module(
     for grp in grammar:
         for ex in grp.get("examples") or []:
             _check_item(ex, "GRAMMAR_PATTERNS", ("spoken", "standard"))
-            _check_neg_plus_advisory(ex.get("id", ""), ex.get("spoken", ""), ex.get("standard", ""), ex.get("tts_spoken"))
+            _check_tts_advisories(ex.get("id", ""), ex.get("spoken", ""), ex.get("standard", ""), ex.get("tts_spoken"))
             if not str(ex.get("english") or "").strip():
                 errors.append(f"GRAMMAR_PATTERNS {ex.get('id')}: empty field 'english'")
     for it in cultural:
         _check_item(it, "CULTURAL_NOTES", ("french",))
+        _check_tts_advisories(it.get("id", ""), it.get("french", ""), it.get("french", ""), it.get("tts_french"))
         for fld in ("term", "register", "explanation", "english", "ipa_cue"):
             if not str(it.get(fld) or "").strip():
                 errors.append(f"CULTURAL_NOTES {it.get('id')}: empty field {fld!r}")
     for it in ear:
         _check_item(it, "EAR_DRILLS", ("spoken", "standard"))
-        _check_neg_plus_advisory(it.get("id", ""), it.get("spoken", ""), it.get("standard", ""), it.get("tts_spoken"))
+        _check_tts_advisories(it.get("id", ""), it.get("spoken", ""), it.get("standard", ""), it.get("tts_spoken"))
         for fld in ("question", "english", "explain"):
             if not str(it.get(fld) or "").strip():
                 errors.append(f"EAR_DRILLS {it.get('id')}: empty field {fld!r}")
@@ -558,7 +575,7 @@ def verify_media_notes_module(
             errors.append(f"EAR_DRILLS {it.get('id')}: invalid options/correct")
     for it in sit:
         _check_item(it, "SITUATIONAL_DRILLS", ("model_spoken", "model_standard"))
-        _check_neg_plus_advisory(
+        _check_tts_advisories(
             it.get("id", ""), it.get("model_spoken", ""), it.get("model_standard", ""), it.get("tts_spoken")
         )
         for fld in ("prompt", "hint", "english"):
@@ -641,7 +658,7 @@ def verify_media_notes_module(
         )
 
     if tts_advisories:
-        print(f"  [TTS homograph advisory] {len(tts_advisories)} item(s) to listen-check or patch with tts_spoken:", flush=True)
+        print(f"  [TTS homograph/liaison advisory] {len(tts_advisories)} item(s) to listen-check or patch with tts_spoken:", flush=True)
         for adv in tts_advisories:
             print(f"    - {adv}", flush=True)
 

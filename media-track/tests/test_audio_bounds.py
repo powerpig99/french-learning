@@ -327,3 +327,49 @@ def test_verify_media_notes_flags_unpatched_ne_dropped_negative_plus_advisory() 
     )
     stats_patched = bmn.verify_media_notes_module(mod_patched, "test-ep", check_copyright=False)
     assert stats_patched["tts_advisories"] == 0
+
+    # Unpatched imperative '-es-en' (e.g. goûtes-en / parles-en) triggers 1 advisory; patched tts_spoken clears it
+    mod_es_en = _make_mod(
+        [
+            {
+                "id": "ear03",
+                "voice": "F",
+                "spoken": "Ces abricots sont parfaits : goûtes-en un !",
+                "standard": "Ces abricots sont parfaits : goûtes-en un !",
+                "question": "Q",
+                "options": ["A", "B"],
+                "correct": 0,
+                "english": "These apricots are perfect: taste one!",
+                "explain": "Euphonic -s liaison.",
+            }
+        ]
+    )
+    stats_es_en = bmn.verify_media_notes_module(mod_es_en, "test-ep", check_copyright=False)
+    assert stats_es_en["tts_advisories"] == 1
+
+    mod_es_en_patched = _make_mod(
+        [
+            {
+                "id": "ear03",
+                "voice": "F",
+                "spoken": "Ces abricots sont parfaits : goûtes-en un !",
+                "tts_spoken": "Ces abricots sont parfaits : goûte zan un !",
+                "standard": "Ces abricots sont parfaits : goûtes-en un !",
+                "question": "Q",
+                "options": ["A", "B"],
+                "correct": 0,
+                "english": "These apricots are perfect: taste one!",
+                "explain": "Euphonic -s liaison.",
+            }
+        ]
+    )
+    assert bmn.verify_media_notes_module(mod_es_en_patched, "test-ep", check_copyright=False)["tts_advisories"] == 0
+
+    # META['total_chapters'] != 4 must fail hard (render_shell_html hardcodes 4 guided chapters)
+    mod_bad_chapters = _make_mod(mod_patched.EAR_DRILLS)
+    mod_bad_chapters.META = dict(mod_bad_chapters.META, total_chapters=5)
+    try:
+        bmn.verify_media_notes_module(mod_bad_chapters, "test-ep", check_copyright=False)
+        raise AssertionError("Expected SystemExit for total_chapters=5")
+    except SystemExit as exc:
+        assert "total_chapters" in str(exc)
