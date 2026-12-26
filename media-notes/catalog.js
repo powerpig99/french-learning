@@ -8,12 +8,12 @@ window.MEDIA_NOTES_CATALOG = [
     "badge": "Lupin · S01E01 (Full Episode · Acts 1–5)",
     "short_title": "Lupin · S01E01",
     "card_title": "Full-Episode Parisian French, Spoken Reductions & Register Shifts",
-    "card_summary": "Original, copyright-safe full-episode study notes spanning all five acts of Lupin S01E01: 60 everyday expressions (mettre aux enchères, avoir de quoi se payer, du coup, prévenir, poser une question, avoir un coup d'avance, avoir la classe…), 7 spoken-French grammar pillars (ne-drop, t'as/t'es/y a contractions, left-dislocation, in-situ questions, street-vs-formal registers), 16 slang & cultural notes, 10 spoken-reduction ear checks, and 8 speaking reflexes — with Act 1–5 filters and full English translations on every card and drill reveal.",
+    "card_summary": "Original, copyright-safe full-episode study notes spanning all five acts of Lupin S01E01: 60 everyday expressions (mettre aux enchères, avoir de quoi se payer, du coup, prévenir, poser une question, avoir deux coups d'avance, avoir la classe…), 7 spoken-French grammar pillars (ne-drop, t'as/t'es/y a contractions, left-dislocation, in-situ questions, street-vs-formal registers), 16 slang & cultural notes, 10 spoken-reduction ear checks, and 8 speaking reflexes — with Act 1–5 filters and full English translations on every card and drill reveal.",
     "total_chapters": 4,
     "acts_count": 5,
     "vocab_count": 60,
     "grammar_count": 7,
     "cultural_count": 16,
-    "audio_clip_count": 228
+    "audio_clip_count": 230
   }
 ];
