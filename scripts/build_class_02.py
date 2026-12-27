@@ -5,19 +5,14 @@ Builds all Class 2 deliverables:
    at both Natural speed and Slow (0.75x / -25%) speed using edge-tts.
    Enforces exact-text audio bindings across all cards, exercises, situational replies,
    role-play models, pronunciation traps, and rapid-fire grammar reflex drills.
-2. Ready-to-import Anki package (.apkg) with embedded normal + slow audio + .tsv backup.
+2. Ready-to-import Anki package (.apkg) + .tsv backup AND default-on AnkiConnect + AnkiWeb sync.
 3. Structured JavaScript dataset (sessions/class-02/workbook/data.js) for the Interactive Web Workbook.
 """
 
 import asyncio
-import csv
 import json
 import sys
-import time
 from pathlib import Path
-
-import edge_tts
-import genanki
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -36,23 +31,27 @@ from class_02_data import (
     ROLEPLAYS,
     SITUATIONAL_DRILLS,
 )
+from tutoring_common import (
+    SLOW_RATE,
+    build_anki_package as build_shared_anki_package,
+    generate_all_audio,
+    parse_build_args,
+    sync_to_ankiconnect,
+)
 
 SESSION_DIR = ROOT / "sessions" / "class-02"
 WORKBOOK_DIR = SESSION_DIR / "workbook"
 AUDIO_DIR = WORKBOOK_DIR / "audio"
 ANKI_DIR = SESSION_DIR / "anki"
 
-VOICES = {
-    "F": "fr-FR-DeniseNeural",
-    "M": "fr-FR-HenriNeural",
-}
-
-SLOW_RATE = "-25%"
-
 # Fixed deterministic IDs for genanki (distinct from Class 1 so both decks coexist cleanly!)
 MODEL_ID = 1847291042
 DECK_ID = 2048917316
-
+MODEL_NAME = "French Class 2 — Real Sentence Mastery (Audio Normal + Slow)"
+DECK_NAME = "French Tutoring::Class 02 — Family, Tastes & Grammar"
+TAG_PREFIX = "Class02"
+GUID_NAMESPACE = "french-learning-class-02"
+FILE_STEM = "class-02-french-mastery"
 
 # Normalize ONLY the TTS input string so displayed text stays standard while
 # ensuring natural French liaisons and clean pauses on arrow contrast cards.
@@ -205,7 +204,6 @@ def build_audio_plan():
         items_out = []
         for idx, item in enumerate(ex["items"], 1):
             if "direct_audio" in item:
-                # Slide 5 numbers (rnum_07.mp3 etc.) — verify exact clip exists in jobs!
                 direct_fn = Path(item["direct_audio"]).name
                 assert direct_fn in job_spec_by_file, f"Missing direct_audio job {direct_fn}"
                 items_out.append({
@@ -252,415 +250,6 @@ def build_audio_plan():
         resolved_exercises,
         resolved_grammar_drills,
     )
-
-
-async def synthesize_one(sem: asyncio.Semaphore, filename: str, text: str, voice_code: str, rate: str, stats: dict):
-    out_path = AUDIO_DIR / filename
-    if out_path.exists() and out_path.stat().st_size > 1000:
-        stats["skipped"] += 1
-        return
-
-    voice = VOICES[voice_code]
-    tts_input = prepare_tts_text(text)
-    tmp_path = AUDIO_DIR / f".tmp_{filename}"
-
-    for attempt in range(1, 5):
-        async with sem:
-            try:
-                comm = edge_tts.Communicate(tts_input, voice, rate=rate)
-                data = bytearray()
-                async for chunk in comm.stream():
-                    if chunk["type"] == "audio":
-                        data.extend(chunk["data"])
-                if len(data) < 500:
-                    raise RuntimeError(f"Empty audio ({len(data)} bytes) for {filename}")
-                tmp_path.write_bytes(data)
-                tmp_path.replace(out_path)
-                stats["generated"] += 1
-                done = stats["generated"] + stats["skipped"]
-                if done % 50 == 0 or done == stats["total"]:
-                    print(f"  [audio] {done}/{stats['total']} ready (generated={stats['generated']}, cached={stats['skipped']})", flush=True)
-                return
-            except Exception as exc:
-                if tmp_path.exists():
-                    tmp_path.unlink(missing_ok=True)
-                if attempt == 4:
-                    stats["failed"].append((filename, str(exc)))
-                    print(f"  [ERROR] Failed {filename}: {exc}", flush=True)
-                    return
-                await asyncio.sleep(0.8 * attempt)
-
-
-async def generate_all_audio(jobs):
-    AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-    stats = {"total": len(jobs), "generated": 0, "skipped": 0, "failed": []}
-    print(f"Generating {len(jobs)} France French neural MP3 files into {AUDIO_DIR}...", flush=True)
-    t0 = time.time()
-    sem = asyncio.Semaphore(6)
-    tasks = [synthesize_one(sem, fn, txt, vc, rt, stats) for fn, txt, vc, rt in jobs]
-    await asyncio.gather(*tasks)
-    elapsed = time.time() - t0
-    print(f"Audio done in {elapsed:.1f}s — generated={stats['generated']}, cached={stats['skipped']}, failed={len(stats['failed'])}", flush=True)
-    if stats["failed"]:
-        raise RuntimeError(f"{len(stats['failed'])} audio files failed: {stats['failed'][:5]}")
-    return len(jobs)
-
-
-ANKI_CSS = """
-.card {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 18px;
-  line-height: 1.5;
-  color: #1c2434;
-  background-color: #f6f7fb;
-  margin: 0;
-  padding: 18px 14px;
-  text-align: left;
-}
-.nightMode .card {
-  color: #e8edf7;
-  background-color: #131822;
-}
-.wrap {
-  max-width: 640px;
-  margin: 0 auto;
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 22px 24px;
-  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
-  border: 1px solid #e5e9f2;
-}
-.nightMode .wrap {
-  background: #1c2331;
-  border-color: #2d374c;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-}
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 16px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-.pill {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #eef2ff;
-  color: #3730a3;
-}
-.nightMode .pill {
-  background: #273056;
-  color: #c7d2fe;
-}
-.reg {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
-}
-.nightMode .reg {
-  background: #283244;
-  color: #cbd5e1;
-}
-.voice {
-  margin-left: auto;
-  color: #64748b;
-  font-weight: 500;
-}
-.nightMode .voice {
-  color: #94a3b8;
-}
-.fr-sentence {
-  font-size: 27px;
-  font-weight: 650;
-  line-height: 1.38;
-  color: #0f172a;
-  margin: 10px 0 16px 0;
-  letter-spacing: -0.01em;
-}
-.nightMode .fr-sentence {
-  color: #f8fafc;
-}
-.fr-sentence.blurred {
-  filter: blur(9px);
-  user-select: none;
-  cursor: pointer;
-}
-.hl {
-  color: #1d4ed8;
-  background: rgba(59, 130, 246, 0.11);
-  padding: 1px 5px;
-  border-radius: 6px;
-}
-.nightMode .hl {
-  color: #93c5fd;
-  background: rgba(96, 165, 250, 0.18);
-}
-.audio-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-.audio-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  font-size: 13px;
-  font-weight: 600;
-  color: #334155;
-}
-.nightMode .audio-chip {
-  background: #232c3d;
-  border-color: #354158;
-  color: #cbd5e1;
-}
-.toggle-btn {
-  margin-left: auto;
-  background: transparent;
-  border: 1px dashed #cbd5e1;
-  color: #64748b;
-  border-radius: 8px;
-  padding: 5px 10px;
-  font-size: 12px;
-  cursor: pointer;
-}
-.nightMode .toggle-btn {
-  border-color: #475569;
-  color: #94a3b8;
-}
-.english {
-  font-size: 21px;
-  font-weight: 600;
-  color: #0f766e;
-  margin-bottom: 14px;
-}
-.nightMode .english {
-  color: #5eead4;
-}
-.pron-box {
-  background: #f8fafc;
-  border-left: 3px solid #3b82f6;
-  border-radius: 8px;
-  padding: 10px 14px;
-  margin-bottom: 12px;
-}
-.nightMode .pron-box {
-  background: #232c3e;
-  border-left-color: #60a5fa;
-}
-.ipa {
-  font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: 15px;
-  color: #1e40af;
-  font-weight: 600;
-}
-.nightMode .ipa {
-  color: #93c5fd;
-}
-.sound-cue {
-  font-size: 14px;
-  color: #475569;
-  margin-top: 3px;
-}
-.nightMode .sound-cue {
-  color: #cbd5e1;
-}
-.note-box {
-  font-size: 15px;
-  color: #334155;
-  background: #fffbeb;
-  border-left: 3px solid #f59e0b;
-  border-radius: 8px;
-  padding: 10px 14px;
-  margin-bottom: 12px;
-}
-.nightMode .note-box {
-  background: #2b2619;
-  color: #fde68a;
-  border-left-color: #fbbf24;
-}
-.speak-box {
-  font-size: 14px;
-  color: #3730a3;
-  background: #eef2ff;
-  border-radius: 8px;
-  padding: 9px 13px;
-  margin-top: 10px;
-}
-.nightMode .speak-box {
-  background: #222947;
-  color: #c7d2fe;
-}
-.label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 700;
-  opacity: 0.75;
-  display: block;
-  margin-bottom: 2px;
-}
-"""
-
-ANKI_FRONT = """
-<div class="wrap">
-  <div class="meta">
-    <span class="pill">{{Category}}</span>
-    <span class="reg">{{Register}}</span>
-    <span class="voice">{{VoiceLabel}}</span>
-  </div>
-
-  <div id="frText" class="fr-sentence">{{FrenchHTML}}</div>
-
-  <div class="audio-row">
-    <div class="audio-chip">🔊 Natural {{AudioNormal}}</div>
-    <button type="button" class="toggle-btn" onclick="var el=document.getElementById('frText'); el.classList.toggle('blurred');">👁 Blur / Reveal Text</button>
-  </div>
-</div>
-"""
-
-ANKI_BACK = """
-{{FrontSide}}
-
-<div class="wrap back-card" style="margin-top: 12px;">
-  <div class="audio-row" style="margin-top: 0; margin-bottom: 14px;">
-    <div class="audio-chip">🐢 Slow (0.75×) {{AudioSlow}}</div>
-  </div>
-
-  <div class="english">{{English}}</div>
-
-  <div class="pron-box">
-    <span class="label">Pronunciation &amp; Liaison</span>
-    <div class="ipa">{{IPA}}</div>
-    <div class="sound-cue">{{SoundCue}}</div>
-  </div>
-
-  <div class="note-box">
-    <span class="label">Grammar &amp; Usage Note</span>
-    {{GrammarNote}}
-  </div>
-
-  <div class="speak-box">
-    <span class="label">Live Speaking Reflex</span>
-    {{SpeakingCue}}
-  </div>
-</div>
-<script>
-  (function() {
-    var fr = document.getElementById('frText');
-    if (fr) fr.classList.remove('blurred');
-    var btn = document.querySelector('.toggle-btn');
-    if (btn) btn.style.display = 'none';
-  })();
-</script>
-"""
-
-
-def build_anki_package():
-    ANKI_DIR.mkdir(parents=True, exist_ok=True)
-    cat_title_map = {k: title for k, title, _ in CATEGORIES}
-
-    model = genanki.Model(
-        MODEL_ID,
-        "French Class 2 — Real Sentence Mastery (Audio Normal + Slow)",
-        fields=[
-            {"name": "NoteID"},
-            {"name": "Category"},
-            {"name": "Register"},
-            {"name": "VoiceLabel"},
-            {"name": "French"},
-            {"name": "FrenchHTML"},
-            {"name": "English"},
-            {"name": "IPA"},
-            {"name": "SoundCue"},
-            {"name": "GrammarNote"},
-            {"name": "SpeakingCue"},
-            {"name": "AudioNormal"},
-            {"name": "AudioSlow"},
-        ],
-        templates=[
-            {
-                "name": "Recognition & Listening (FR → EN)",
-                "qfmt": ANKI_FRONT,
-                "afmt": ANKI_BACK,
-            }
-        ],
-        css=ANKI_CSS,
-    )
-
-    deck = genanki.Deck(DECK_ID, "French Tutoring::Class 02 — Family, Tastes & Grammar")
-    media_files = []
-
-    tsv_path = ANKI_DIR / "class-02-french-mastery.tsv"
-    tsv_rows = []
-
-    for c in CARDS:
-        normal_fn = f"{c['id']}.mp3"
-        slow_fn = f"{c['id']}_slow.mp3"
-        normal_path = AUDIO_DIR / normal_fn
-        slow_path = AUDIO_DIR / slow_fn
-        assert normal_path.exists() and normal_path.stat().st_size > 1000, f"Missing {normal_path}"
-        assert slow_path.exists() and slow_path.stat().st_size > 1000, f"Missing {slow_path}"
-        media_files.extend([str(normal_path), str(slow_path)])
-
-        cat_label = cat_title_map[c["cat_key"]]
-        voice_label = "♀ Denise (FR)" if c["voice"] == "F" else "♂ Henri (FR)"
-        tag_full = f"Class02::{c['cat_key']}"
-        reg_tag = "Register::" + c["register"].split()[0].replace("(", "").replace(")", "")
-        tags = ["Class02", tag_full, reg_tag]
-
-        fields = [
-            c["id"],
-            cat_label,
-            c["register"],
-            voice_label,
-            c["french"],
-            c["french_html"],
-            c["english"],
-            c["ipa"],
-            c["sound_cue"],
-            c["grammar_note"],
-            c["speaking_cue"],
-            f"[sound:{normal_fn}]",
-            f"[sound:{slow_fn}]",
-        ]
-
-        note = genanki.Note(
-            model=model,
-            fields=fields,
-            tags=tags,
-            guid=genanki.guid_for("french-learning-class-02", c["id"]),
-        )
-        deck.add_note(note)
-        tsv_rows.append(fields + [" ".join(tags)])
-
-    apkg_path = ANKI_DIR / "class-02-french-mastery.apkg"
-    pkg = genanki.Package(deck)
-    pkg.media_files = media_files
-    pkg.write_to_file(str(apkg_path))
-
-    with tsv_path.open("w", encoding="utf-8", newline="") as f:
-        f.write("#separator:tab\n")
-        f.write("#html:true\n")
-        f.write("#tags column:14\n")
-        f.write("#columns:NoteID\tCategory\tRegister\tVoiceLabel\tFrench\tFrenchHTML\tEnglish\tIPA\tSoundCue\tGrammarNote\tSpeakingCue\tAudioNormal\tAudioSlow\tTags\n")
-        writer = csv.writer(f, delimiter="\t", quoting=csv.QUOTE_MINIMAL)
-        for row in tsv_rows:
-            writer.writerow(row)
-
-    print(f"Built Anki package: {apkg_path} ({apkg_path.stat().st_size / (1024*1024):.2f} MB, {len(CARDS)} notes, {len(media_files)} audio files)")
-    print(f"Built TSV backup:   {tsv_path} ({len(tsv_rows)} rows)")
 
 
 def build_workbook_data_js(
@@ -722,7 +311,22 @@ def build_workbook_data_js(
 
 
 def main():
+    args = parse_build_args("Class 2")
     validate_data()
+    if args.anki_only:
+        sync_to_ankiconnect(
+            cards=CARDS,
+            categories=CATEGORIES,
+            audio_dir=AUDIO_DIR,
+            model_name=MODEL_NAME,
+            deck_name=DECK_NAME,
+            tag_prefix=TAG_PREFIX,
+            sync_ankiweb=not args.no_ankiweb_sync,
+            strict=True,
+        )
+        print("CLASS 2 ANKICONNECT SYNC SUCCEEDED!")
+        return
+
     (
         jobs,
         resolved_ear_pairs,
@@ -732,8 +336,20 @@ def main():
         resolved_exercises,
         resolved_grammar_drills,
     ) = build_audio_plan()
-    total_audio = asyncio.run(generate_all_audio(jobs))
-    build_anki_package()
+    total_audio, newly_generated = asyncio.run(generate_all_audio(jobs, AUDIO_DIR, prepare_tts_text))
+    build_shared_anki_package(
+        cards=CARDS,
+        categories=CATEGORIES,
+        audio_dir=AUDIO_DIR,
+        anki_dir=ANKI_DIR,
+        model_id=MODEL_ID,
+        deck_id=DECK_ID,
+        model_name=MODEL_NAME,
+        deck_name=DECK_NAME,
+        tag_prefix=TAG_PREFIX,
+        guid_namespace=GUID_NAMESPACE,
+        file_stem=FILE_STEM,
+    )
     build_workbook_data_js(
         total_audio,
         resolved_ear_pairs,
@@ -743,6 +359,18 @@ def main():
         resolved_exercises,
         resolved_grammar_drills,
     )
+    if not args.no_anki_sync:
+        sync_to_ankiconnect(
+            cards=CARDS,
+            categories=CATEGORIES,
+            audio_dir=AUDIO_DIR,
+            model_name=MODEL_NAME,
+            deck_name=DECK_NAME,
+            tag_prefix=TAG_PREFIX,
+            sync_ankiweb=not args.no_ankiweb_sync,
+            strict=False,
+            force_media_upload=newly_generated > 0,
+        )
     print("ALL CLASS 2 BUILD STEPS SUCCEEDED!")
 
 

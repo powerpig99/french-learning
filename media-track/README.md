@@ -21,7 +21,7 @@ uv run python -m spacy download fr_dep_news_trf
 uv tool install --python 3.12 ffsubsync
 uv tool install -U google-colab-cli   # Optional: full-season GPU ASR batches
 
-# Initialize SQLite ledger and seed vocabulary from Class 1 + Class 2 tutoring decks
+# Initialize SQLite ledger and seed vocabulary from Class 1–3 tutoring decks
 uv run fr-pipe init --from-tutoring
 ```
 
@@ -46,6 +46,6 @@ uv run fr-pipe serve -e lupin_s01e02 --open
 
 ## Learner Modes & Feature-Film Scaling (`config.yaml`)
 
-- **`bridge_a1_a2` (default):** Tailored for A1/A2 learners transitioning from Class 1–2 tutoring + Duolingo. Seeds known lemmas from `sessions/class-*/anki/*.tsv` + mature Anki cards, accepts $i+1$ and high-frequency $i+2$ lines plus spoken survival chunks, and selects all content-driven unique targets across the episode or feature film without an arbitrary hard cap (`cards_per_chunk_cap: null`, paced by Anki's daily new-card limit; public `media-notes/` stays a curated highlight set).
+- **`bridge_a1_a2` (default):** Tailored for A1/A2 learners transitioning from Class 1–3 tutoring + Duolingo. Seeds known lemmas from `sessions/class-*/anki/*.tsv` + mature Anki cards, accepts $i+1$ and high-frequency $i+2$ lines plus spoken survival chunks, and selects all content-driven unique targets across the episode or feature film without an arbitrary hard cap (`cards_per_chunk_cap: null`, paced by Anki's daily new-card limit; public `media-notes/` stays a curated highlight set).
 - **`strict_i_plus_1`:** Switch once your known ledger reaches ~800+ lemmas for strict single-unknown filtering and 85–90% comprehension discipline.
 - **Movie Scaling Topology (90–150m films):** `asr.max_acts: 6` scales long feature films into 5–6 balanced acts (~15–25m each) instead of 12–15 tiny acts, while conditional mitosis (`llm.diff_shard_threshold: 150`, `llm.mwe_shard_threshold: 250`, `llm.guide_card_shard_threshold: 80`) automatically shards oversized Stage 2/3 tasks and axis-splits Stage 4 (>80 cards) into 1 macro overview + balanced 60–80 card enrichment shards.

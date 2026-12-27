@@ -7,12 +7,12 @@
 
 ## How to Sync or Import into Anki
 
-### Option 1 — Automatic AnkiConnect + AnkiWeb Sync (Recommended)
-With Anki Desktop installed (and AnkiConnect add-on `2055492159` enabled), push all 150 notes + 300 MP3s idempotently and trigger AnkiWeb cloud sync in one command:
+### Option 1 — Automatic AnkiConnect + AnkiWeb Sync (Default on Build)
+With Anki Desktop installed (and AnkiConnect add-on `2055492159` enabled), running `build_class_03.py` pushes all 150 notes + 300 MP3s idempotently and triggers AnkiWeb cloud sync by default (gracefully warning if Anki is offline while still writing `.apkg`/`.tsv`; pass `--no-anki-sync` to skip). To sync existing MP3s without rebuilding audio:
 ```bash
 uv run --with edge-tts --with genanki python3 scripts/build_class_03.py --anki-only
 ```
-*(Or pass `--anki-sync` during a full rebuild; existing scheduling is always preserved and only changed fields are updated.)*
+*(Existing card scheduling is always preserved and only changed fields are updated.)*
 
 ### Option 2 — Offline `.apkg` Import
 1. Open **Anki** on macOS (or transfer the `.apkg` to iPhone/iPad/Android).

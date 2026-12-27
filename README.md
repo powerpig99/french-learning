@@ -14,6 +14,7 @@ french-learning/
 │   └── workflows/
 │       └── deploy.yml                         # GitHub Pages static deployment workflow
 ├── scripts/
+│   ├── tutoring_common.py                     # Shared Edge-TTS, genanki & default-on AnkiConnect + AnkiWeb sync
 │   ├── class_01_data.py                       # Class 1 structured phrase, drill & quiz source data
 │   ├── build_class_01.py                      # Class 1 audio + Anki + workbook data builder
 │   ├── class_02_data.py                       # Class 2 structured phrase, drill & quiz source data
@@ -58,10 +59,12 @@ french-learning/
    - **Media Immersion Notes (`media-notes/lupin-s01e01/`–`lupin-s04e08/`):** 25 copyright-safe public full-episode study guides spanning the complete *Lupin* Seasons 1–4 arc (`S01E01`–`S04E08`) — 1,500 unique everyday expressions, 175 spoken-French grammar & reduction pillars, 360 cultural/slang breakdowns, ear checks, speaking reflexes, full English translations, and 5,670 exact-text France French neural MP3s.
    - Drill scores and mastery progress save automatically in browser `localStorage`.
 
-2. **Import the Anki Decks:**
-   - Class 1: [`sessions/class-01/anki/class-01-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-01/anki/class-01-french-mastery.apkg) (150 notes + 300 audio clips)
-   - Class 2: [`sessions/class-02/anki/class-02-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-02/anki/class-02-french-mastery.apkg) (150 notes + 300 audio clips; nests cleanly under `French Tutoring::Class 02`)
-   - Class 3: [`sessions/class-03/anki/class-03-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-03/anki/class-03-french-mastery.apkg) (150 notes + 300 audio clips; nests cleanly under `French Tutoring::Class 03`)
+2. **Sync or Import the Anki Decks:**
+   - **Automatic AnkiConnect + AnkiWeb sync (default when building):** Run `uv run --with edge-tts --with genanki python3 scripts/build_class_0X.py` (or `--anki-only` for instant push without rebuilding audio) — powered by `scripts/tutoring_common.py` (auto-launches Anki Desktop quietly on macOS, pushes deck/media/notes idempotently without touching scheduling, and triggers AnkiWeb sync; pass `--no-anki-sync` to skip).
+   - **Offline `.apkg` Downloads:**
+     - Class 1: [`sessions/class-01/anki/class-01-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-01/anki/class-01-french-mastery.apkg) (150 notes + 300 audio clips)
+     - Class 2: [`sessions/class-02/anki/class-02-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-02/anki/class-02-french-mastery.apkg) (150 notes + 300 audio clips; nests cleanly under `French Tutoring::Class 02`)
+     - Class 3: [`sessions/class-03/anki/class-03-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-03/anki/class-03-french-mastery.apkg) (150 notes + 300 audio clips; nests cleanly under `French Tutoring::Class 03`)
    - See `README-anki.md` inside each session's `anki/` folder for recommended FSRS (0.90) and 30 new cards/day settings.
 
 3. **Follow the 7-Day Prep Plans:**
