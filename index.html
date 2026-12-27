@@ -476,8 +476,49 @@
     <section aria-label="Course Sessions">
       <h2 class="section-heading">
         <span>Tutoring Sessions</span>
-        <span class="badge badge-soft">2 Sessions Live</span>
+        <span class="badge badge-soft">3 Sessions Live</span>
       </h2>
+
+      <article class="session-card">
+        <div class="session-meta">
+          <span class="badge badge-accent">Session 03 · Cours 3</span>
+          <span class="badge badge-sage" id="c3StatusBadge">Ready to Start</span>
+        </div>
+        <h3 class="session-title">Class 3 — Dates, 12h/24h Time, Daily Routine, <code>Aller</code> &amp; <code>Futur Proche</code>, Reflexives &amp; Culture</h3>
+        <p class="session-desc">
+          Follows all 25 slides of <em>Cours de français 3</em> in order: Class 2 recall warm-up (Ex. 1–8 + Sophie audio studio), days/months/seasons/dates (<code>le premier</code>, <code>mars</code>, <code>août</code> + Birthday Builder), 12h &amp; 24h Clock Ear Trainer, daily routine studio + Routine Builder + Dentist phone dialogue, <code>aller</code> &amp; <code>futur proche</code>, places/countries (<code>au / en / aux / du / des</code>), reflexive verbs, time prepositions (<code>au printemps</code>, <code>le lundi</code> vs <code>lundi</code>), French culture, 4 immersion role-plays, and a 16-question Class 4 mock test.
+        </p>
+
+        <div class="stats-row">
+          <span><strong>7</strong> Guided Chapters</span>
+          <span><strong>150</strong> Real Sentences</span>
+          <span><strong>540</strong> Native FR Audio Clips (Denise &amp; Henri)</span>
+          <span><strong>7-Day</strong> Prep Plan</span>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-top">
+            <span>Your Local Browser Progress</span>
+            <span id="c3ProgressText">0 / 7 chapters · 0 / 150 phrases mastered</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="c3ProgressBar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="sessions/class-03/workbook/index.html">Open Class 3 Workbook →</a>
+          <a class="btn" href="sessions/class-03/anki/class-03-french-mastery.apkg" download>⬇ Download Anki Deck (.apkg)</a>
+        </div>
+
+        <div class="sub-links">
+          <a href="sessions/class-03/anki/class-03-french-mastery.tsv" download>Anki TSV Backup</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-03/01-study-guide.md" target="_blank" rel="noopener noreferrer">Study Guide (MD)</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-03/02-7-day-prep-plan.md" target="_blank" rel="noopener noreferrer">7-Day Prep Plan (MD)</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-03/00-original-notes-transcription.md" target="_blank" rel="noopener noreferrer">Original Slides Transcription</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-03/anki/README-anki.md" target="_blank" rel="noopener noreferrer">Anki Import &amp; FSRS Guide</a>
+        </div>
+      </article>
 
       <article class="session-card">
         <div class="session-meta">
@@ -562,7 +603,7 @@
       </article>
 
       <div class="upcoming-card">
-        <strong>Session 03 &amp; Ongoing Classes:</strong> Each new tutoring session is added chronologically under <code>sessions/class-03/</code>, <code>sessions/class-04/</code>, and beyond — reusing the same reproducible neural-audio, workbook, and Anki pipeline.
+        <strong>Session 04 &amp; Ongoing Classes:</strong> Each new tutoring session is added chronologically under <code>sessions/class-04/</code>, <code>sessions/class-05/</code>, and beyond — reusing the same reproducible neural-audio, workbook, and Anki pipeline.
       </div>
     </section>
 
@@ -605,6 +646,7 @@
     (function () {
       const C1_KEY = "french_class01_guided_v2";
       const C2_KEY = "french_class02_guided_v1";
+      const C3_KEY = "french_class03_guided_v1";
       const THEME_KEY = "french_companion_theme";
       const CATALOG = Array.isArray(window.MEDIA_NOTES_CATALOG) ? window.MEDIA_NOTES_CATALOG : [];
 
@@ -625,6 +667,7 @@
 
       const saved1 = readJSON(C1_KEY);
       const saved2 = readJSON(C2_KEY);
+      const saved3 = readJSON(C3_KEY);
 
       // Render Media Immersion Notes dynamically from media-notes/catalog.js with automatic Season/Series filter pills
       const mediaBadge = document.getElementById("mediaNotesCountBadge");
@@ -749,6 +792,7 @@
         (function () {
           try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
         })() ||
+        (saved3 && saved3.theme) ||
         (saved2 && saved2.theme) ||
         (saved1 && saved1.theme) ||
         "light";
@@ -761,6 +805,7 @@
           localStorage.setItem(THEME_KEY, currentTheme);
           if (saved1) localStorage.setItem(C1_KEY, JSON.stringify(Object.assign({}, saved1, { theme: currentTheme })));
           if (saved2) localStorage.setItem(C2_KEY, JSON.stringify(Object.assign({}, saved2, { theme: currentTheme })));
+          if (saved3) localStorage.setItem(C3_KEY, JSON.stringify(Object.assign({}, saved3, { theme: currentTheme })));
           CATALOG.forEach(function (item) {
             const s = readJSON(item.storage_key);
             if (s) localStorage.setItem(item.storage_key, JSON.stringify(Object.assign({}, s, { theme: currentTheme })));
@@ -785,6 +830,7 @@
 
       renderProgress(saved1, "c1", 7, 150, "phrases");
       renderProgress(saved2, "c2", 7, 150, "phrases");
+      renderProgress(saved3, "c3", 7, 150, "phrases");
     })();
   </script>
 </body>
