@@ -5,8 +5,16 @@
 - **`class-03-french-mastery.apkg`** — Ready-to-import Anki package containing **150 real France French sentences** and **300 embedded neural audio files** (`fr-FR-DeniseNeural` & `fr-FR-HenriNeural` at both **Natural** speed and **Slow 0.75×** speed).
 - **`class-03-french-mastery.tsv`** — UTF-8 tab-separated backup of every note, field, and tag.
 
-## How to Import into Anki
+## How to Sync or Import into Anki
 
+### Option 1 — Automatic AnkiConnect + AnkiWeb Sync (Recommended)
+With Anki Desktop installed (and AnkiConnect add-on `2055492159` enabled), push all 150 notes + 300 MP3s idempotently and trigger AnkiWeb cloud sync in one command:
+```bash
+uv run --with edge-tts --with genanki python3 scripts/build_class_03.py --anki-only
+```
+*(Or pass `--anki-sync` during a full rebuild; existing scheduling is always preserved and only changed fields are updated.)*
+
+### Option 2 — Offline `.apkg` Import
 1. Open **Anki** on macOS (or transfer the `.apkg` to iPhone/iPad/Android).
 2. Double-click `class-03-french-mastery.apkg` (or choose **`File → Import...`**).
 3. Click **Import** — Anki automatically creates the nested subdeck right alongside Class 1 and Class 2:
