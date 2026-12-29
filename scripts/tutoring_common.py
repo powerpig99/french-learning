@@ -9,6 +9,7 @@ import argparse
 import asyncio
 import base64
 import csv
+import hashlib
 import html
 import json
 import re
@@ -18,9 +19,6 @@ import time
 import urllib.request
 from pathlib import Path
 from typing import Callable
-
-import edge_tts
-import genanki
 
 HTML_TAG_RE = re.compile(r"<[^>]+>")
 
@@ -53,7 +51,12 @@ def validate_cards(
     categories: list[tuple[str, str, str]],
     expected_count: int = 150,
 ) -> None:
-    """Enforce structural and exact displayed-vs-spoken invariants across all session cards."""
+    """
+    Enforce structural and displayed-vs-spoken invariants across all session cards.
+    Supports single-source authoring (Class 4+): when `french` is omitted or empty,
+    derives `c["french"] = strip_html_tags(c["french_html"])` in place; when both
+    fields are present, asserts strict parity.
+    """
     card_ids = {c["id"] for c in cards}
     assert len(card_ids) == len(cards) == expected_count, (
         f"Duplicate or wrong card count: unique={len(card_ids)}, total={len(cards)}, expected={expected_count}"
@@ -61,12 +64,75 @@ def validate_cards(
     cat_keys = {k for k, _, _ in categories}
     for c in cards:
         assert c["cat_key"] in cat_keys, f"Unknown category {c['cat_key']} on {c['id']}"
-        plain_html = strip_html_tags(c["french_html"])
-        plain_fr = c["french"].strip()
-        assert plain_html == plain_fr, (
-            f"Displayed FrenchHTML != spoken French on {c['id']}: "
-            f"french_html={plain_html!r} vs french={plain_fr!r}"
+        raw_html = (c.get("french_html") or "").strip()
+        assert raw_html, f"Missing french_html on {c['id']}"
+        plain_html = strip_html_tags(raw_html)
+        assert plain_html, f"Empty text after stripping HTML on {c['id']}"
+        raw_fr = (c.get("french") or "").strip()
+        if not raw_fr:
+            c["french"] = plain_html
+        else:
+            assert plain_html == raw_fr, (
+                f"Displayed FrenchHTML != spoken French on {c['id']}: "
+                f"french_html={plain_html!r} vs french={raw_fr!r}"
+            )
+
+
+def audio_spec_hash(tts_input: str, voice: str, rate: str) -> str:
+    """Return a compact 16-hex digest for an audio clip's synthesis spec."""
+    return hashlib.sha256(f"{voice}|{rate}|{tts_input}".encode("utf-8")).hexdigest()[:16]
+
+
+def _normalize_manifest_entry(val: str | dict[str, str]) -> str:
+    if isinstance(val, str):
+        return val
+    return audio_spec_hash(val["tts_input"], val["voice"], val["rate"])
+
+
+def reconcile_audio_manifest(
+    jobs_specs: dict[str, str],
+    audio_dir: Path,
+    manifest_path: Path | None,
+) -> tuple[int, int]:
+    """
+    Compare planned filename -> spec_hash against an existing compact manifest.
+    When manifest_path exists, unlinks stale MP3s whose spec changed (or became untracked)
+    and prunes orphaned MP3s dropped from the build plan.
+    Seamlessly reads legacy dict-valued manifests during format migration.
+    """
+    if not manifest_path or not manifest_path.exists():
+        return 0, 0
+    raw_prev = json.loads(manifest_path.read_text(encoding="utf-8"))
+    prev_hashes = {fn: _normalize_manifest_entry(v) for fn, v in raw_prev.items()}
+
+    invalidated = 0
+    for fn, spec_hash in jobs_specs.items():
+        out_path = audio_dir / fn
+        if out_path.exists() and prev_hashes.get(fn) != spec_hash:
+            out_path.unlink()
+            invalidated += 1
+
+    pruned = 0
+    for orphan_fn in sorted(set(prev_hashes) - set(jobs_specs)):
+        orphan_path = audio_dir / orphan_fn
+        if orphan_path.exists():
+            orphan_path.unlink()
+            pruned += 1
+
+    if invalidated or pruned:
+        print(
+            f"  [audio] Invalidated {invalidated} stale MP3(s), pruned {pruned} orphan MP3(s).",
+            flush=True,
         )
+    return invalidated, pruned
+
+
+def write_audio_manifest(jobs_specs: dict[str, str], manifest_path: Path) -> None:
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(jobs_specs, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
 
 VOICES = {
     "F": "fr-FR-DeniseNeural",
@@ -394,6 +460,8 @@ async def _synthesize_one(
         stats["skipped"] += 1
         return
 
+    import edge_tts
+
     voice = VOICES[voice_code]
     tts_input = prepare_tts_fn(text)
     tmp_path = audio_dir / f".tmp_{filename}"
@@ -438,42 +506,15 @@ async def generate_all_audio(
 ) -> tuple[int, list[str]]:
     """
     Synthesize missing or spec-changed MP3s into audio_dir; return (total_count, generated_filenames).
-    When manifest_path is given, tracks each clip's (tts_input, voice, rate) so any text/voice/patch edit
-    automatically invalidates and regenerates stale MP3s and prunes orphaned clips dropped from jobs.
+    When manifest_path is given, tracks each clip's compact sha256(voice|rate|tts_input)[:16] so any
+    text/voice/patch edit automatically invalidates stale MP3s and prunes orphaned clips.
     """
     audio_dir.mkdir(parents=True, exist_ok=True)
-    manifest_existed = bool(manifest_path and manifest_path.exists())
-    prev_manifest: dict[str, dict[str, str]] = {}
-    if manifest_existed and manifest_path is not None:
-        prev_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-
-    next_manifest: dict[str, dict[str, str]] = {}
-    invalidated = 0
-    for fn, txt, vc, rt in jobs:
-        spec = {
-            "tts_input": prepare_tts_fn(txt),
-            "voice": VOICES[vc],
-            "rate": rt,
-        }
-        next_manifest[fn] = spec
-        out_path = audio_dir / fn
-        if manifest_existed and out_path.exists() and prev_manifest.get(fn) != spec:
-            out_path.unlink()
-            invalidated += 1
-
-    pruned = 0
-    if manifest_existed:
-        for orphan_fn in sorted(set(prev_manifest) - set(next_manifest)):
-            orphan_path = audio_dir / orphan_fn
-            if orphan_path.exists():
-                orphan_path.unlink()
-                pruned += 1
-
-    if invalidated or pruned:
-        print(
-            f"  [audio] Invalidated {invalidated} stale MP3(s), pruned {pruned} orphan MP3(s).",
-            flush=True,
-        )
+    jobs_specs = {
+        fn: audio_spec_hash(prepare_tts_fn(txt), VOICES[vc], rt)
+        for fn, txt, vc, rt in jobs
+    }
+    reconcile_audio_manifest(jobs_specs, audio_dir, manifest_path)
 
     stats = {"total": len(jobs), "generated": 0, "generated_files": [], "skipped": 0, "failed": []}
     print(f"Generating {len(jobs)} France French neural MP3 files into {audio_dir}...", flush=True)
@@ -493,11 +534,7 @@ async def generate_all_audio(
     if stats["failed"]:
         raise RuntimeError(f"{len(stats['failed'])} audio files failed: {stats['failed'][:5]}")
     if manifest_path:
-        manifest_path.parent.mkdir(parents=True, exist_ok=True)
-        manifest_path.write_text(
-            json.dumps(next_manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-            encoding="utf-8",
-        )
+        write_audio_manifest(jobs_specs, manifest_path)
     return len(jobs), stats["generated_files"]
 
 
@@ -565,6 +602,8 @@ def build_anki_package(
     guid_namespace: str,
     file_stem: str,
 ) -> list[dict]:
+    import genanki
+
     anki_dir.mkdir(parents=True, exist_ok=True)
     records = build_note_records(cards, categories, audio_dir, tag_prefix)
 

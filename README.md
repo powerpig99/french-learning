@@ -14,7 +14,8 @@ french-learning/
 │   └── workflows/
 │       └── deploy.yml                         # GitHub Pages static deployment workflow
 ├── scripts/
-│   ├── tutoring_common.py                     # Shared card/HTML validation, Edge-TTS + manifest invalidation, genanki & default-on AnkiConnect + AnkiWeb sync
+│   ├── tutoring_common.py                     # Shared card derivation/HTML validation, Edge-TTS + compact hash manifests, genanki & default-on AnkiConnect sync
+│   ├── audio_manifests/                       # Compact sha256[:16] TTS spec manifests for automatic stale-MP3 invalidation across Classes 1–3 & Media Notes
 │   ├── class_01_data.py                       # Class 1 structured phrase, drill & quiz source data
 │   ├── build_class_01.py                      # Class 1 audio + Anki + workbook data builder
 │   ├── class_02_data.py                       # Class 2 structured phrase, drill & quiz source data
@@ -22,7 +23,7 @@ french-learning/
 │   ├── class_03_data.py                       # Class 3 structured phrase, drill & quiz source data
 │   ├── build_class_03.py                      # Class 3 audio + Anki + workbook data builder
 │   ├── media_lupin_s01e01_data.py             # Public copyright-safe Media Immersion notes sources (25 Lupin S01–S04 guides)
-│   └── build_media_notes.py                   # Media Immersion neural audio + workbook data builder
+│   └── build_media_notes.py                   # Media Immersion neural audio + manifest-backed workbook data builder
 ├── media-notes/
 │   ├── assets/                                # Shared Media Immersion Notes stylesheet & app shell
 │   ├── catalog.js                             # Auto-generated guide catalog rendered dynamically by index.html

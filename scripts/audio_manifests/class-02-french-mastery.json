@@ -1,2467 +1,495 @@
 {
-  "c02_001.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Je m'appelle Lucas.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_001_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Je m'appelle Lucas.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_002.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je suis français et j'ai vingt-neuf ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_002_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je suis français et j'ai vingt-neuf ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_003.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'habite à Lyon.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_003_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'habite à Lyon.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_004.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je suis professeur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_004_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je suis professeur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_005.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je parle français et anglais.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_005_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je parle français et anglais.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_006.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je ne parle pas espagnol mais j'aimerais apprendre cette langue.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_006_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je ne parle pas espagnol mais j'aimerais apprendre cette langue.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_007.mp3": {
-    "rate": "+0%",
-    "tts_input": "Marc a trente-cinq ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_007_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Marc a trente-cinq ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_008.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous êtes italien ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_008_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous êtes italien ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_009.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elles sont médecins.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_009_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elles sont médecins.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_010.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu es de Berlin ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_010_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu es de Berlin ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_011.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je suis fatigué, mais je ne suis pas malade.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_011_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je suis fatigué, mais je ne suis pas malade.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_012.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je travaille dans un hôpital.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_012_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je travaille dans un hôpital.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_013.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elles étudient l'italien et vous parlez trois langues.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_013_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elles étudient l'italien et vous parlez trois langues.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_014.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous n'habitons pas à Paris et nous ne travaillons pas ici.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_014_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous n'habitons pas à Paris et nous ne travaillons pas ici.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_015.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il n'est pas professeur, il est étudiant.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_015_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il n'est pas professeur, il est étudiant.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_016.mp3": {
-    "rate": "+0%",
-    "tts_input": "Voici mon père, ma mère et mes parents.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_016_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Voici mon père, ma mère et mes parents.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_017.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai un frère et une sœur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_017_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai un frère et une sœur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_018.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous avons deux enfants : un fils et une fille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_018_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous avons deux enfants : un fils et une fille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_019.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon fils a dix ans et ma fille a sept ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_019_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon fils a dix ans et ma fille a sept ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_020.mp3": {
-    "rate": "+0%",
-    "tts_input": "L'enfant joue avec les autres enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_020_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "L'enfant joue avec les autres enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_021.mp3": {
-    "rate": "+0%",
-    "tts_input": "Voici ma femme, elle s'appelle Sophie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_021_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Voici ma femme, elle s'appelle Sophie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_022.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon mari travaille dans une banque à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_022_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon mari travaille dans une banque à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_023.mp3": {
-    "rate": "+0%",
-    "tts_input": "Cette femme est la femme de mon frère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_023_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Cette femme est la femme de mon frère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_024.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon grand-père et ma grand-mère habitent à Bordeaux.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_024_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon grand-père et ma grand-mère habitent à Bordeaux.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_025.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'adore mes grands-parents, ils sont très gentils.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_025_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'adore mes grands-parents, ils sont très gentils.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_026.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon oncle et ma tante habitent à Marseille.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_026_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon oncle et ma tante habitent à Marseille.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_027.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon cousin est italien et ma cousine est française.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_027_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon cousin est italien et ma cousine est française.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_028.mp3": {
-    "rate": "+0%",
-    "tts_input": "Paul est un ami, et Claire est une amie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_028_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Paul est un ami, et Claire est une amie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_029.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je suis marié et j'ai deux enfants.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_029_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je suis marié et j'ai deux enfants.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_030.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma sœur est mariée, elle habite à Lyon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_030_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma sœur est mariée, elle habite à Lyon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_031.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon frère est célibataire, il n'est pas marié.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_031_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon frère est célibataire, il n'est pas marié.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_032.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon oncle est divorcé, mais ma tante est en couple.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_032_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon oncle est divorcé, mais ma tante est en couple.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_033.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma cousine est divorcée et elle a une petite fille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_033_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma cousine est divorcée et elle a une petite fille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_034.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous avez des frères et sœurs ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_034_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous avez des frères et sœurs ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_035.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu as des frères et sœurs ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_035_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu as des frères et sœurs ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_036.mp3": {
-    "rate": "+0%",
-    "tts_input": "Non, je n'ai pas de frères et sœurs, je suis enfant unique.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_036_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Non, je n'ai pas de frères et sœurs, je suis enfant unique.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_037.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous avez combien d'enfants ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_037_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous avez combien d'enfants ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_038.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu as combien de cousins ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_038_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu as combien de cousins ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_039.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous êtes marié ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_039_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous êtes marié ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_040.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu es en couple ou célibataire ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_040_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu es en couple ou célibataire ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_041.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il s'appelle comment, ton frère ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_041_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il s'appelle comment, ton frère ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_042.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle a quel âge, ta sœur ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_042_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle a quel âge, ta sœur ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_043.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils habitent où, tes parents ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_043_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils habitent où, tes parents ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_044.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est comment, ton père ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_044_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est comment, ton père ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_045.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous avez une grande famille ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_045_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous avez une grande famille ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_046.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma sœur s'appelle Catherine.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_046_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma sœur s'appelle Catherine.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_047.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle a vingt-cinq ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_047_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle a vingt-cinq ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_048.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est grande, sérieuse et très gentille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_048_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est grande, sérieuse et très gentille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_049.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon frère est grand et sérieux.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_049_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon frère est grand et sérieux.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_050.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma mère est petite et gentille. Elle a cinquante-huit ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_050_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma mère est petite et gentille. Elle a cinquante-huit ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_051.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon fils est petit, mais il est très gentil.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_051_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon fils est petit, mais il est très gentil.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_052.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon cousin est jeune, il a vingt ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_052_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon cousin est jeune, il a vingt ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_053.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma cousine est jeune et un peu timide.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_053_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma cousine est jeune et un peu timide.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_054.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon grand-père est très âgé, il a quatre-vingt-cinq ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_054_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon grand-père est très âgé, il a quatre-vingt-cinq ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_055.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma grand-mère est âgée, mais elle est très active.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_055_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma grand-mère est âgée, mais elle est très active.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_056.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon père est très sérieux au travail.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_056_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon père est très sérieux au travail.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_057.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon amie Léa est très sérieuse et très timide.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_057_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon amie Léa est très sérieuse et très timide.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_058.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon mari est très grand et un peu timide.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_058_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon mari est très grand et un peu timide.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_059.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma tante est petite, mais elle parle beaucoup !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_059_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma tante est petite, mais elle parle beaucoup !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_060.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mes enfants sont jeunes et très gentils.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_060_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mes enfants sont jeunes et très gentils.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_061.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mes deux filles sont petites, mais elles sont très sérieuses.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_061_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mes deux filles sont petites, mais elles sont très sérieuses.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_062.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime le café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_062_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime le café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_063.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime beaucoup le café le matin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_063_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime beaucoup le café le matin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_064.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime un peu le sport, mais je préfère le cinéma.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_064_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime un peu le sport, mais je préfère le cinéma.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_065.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'aime pas du tout le froid.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_065_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je n'aime pas du tout le froid.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_066.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'adore la musique !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_066_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'adore la musique !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_067.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je déteste les lundis !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_067_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je déteste les lundis !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_068.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime beaucoup le thé, surtout le thé vert.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_068_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime beaucoup le thé, surtout le thé vert.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_069.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous adorons la cuisine française et la cuisine chinoise.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_069_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous adorons la cuisine française et la cuisine chinoise.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_070.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon frère adore le football, mais moi, je n'aime pas du tout le football.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_070_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon frère adore le football, mais moi, je n'aime pas du tout le football.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_071.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il aime le chocolat !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_071_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il aime le chocolat !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_072.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'adore les voyages et les films français.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_072_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'adore les voyages et les films français.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_073.mp3": {
-    "rate": "+0%",
-    "tts_input": "Quelles sont trois choses que tu aimes et une chose que tu détestes ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_073_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Quelles sont trois choses que tu aimes et une chose que tu détestes ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_074.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'adore la musique, j'aime beaucoup les voyages et la cuisine, mais je déteste le froid !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_074_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'adore la musique, j'aime beaucoup les voyages et la cuisine, mais je déteste le froid !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_075.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous aimez le cinéma ou le sport ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_075_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous aimez le cinéma ou le sport ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_076.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu détestes les lundis aussi ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_076_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu détestes les lundis aussi ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_077.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime bien mon collègue Marc, il est très gentil.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_077_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime bien mon collègue Marc, il est très gentil.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_078.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime beaucoup voyager et étudier les langues.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_078_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime beaucoup voyager et étudier les langues.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_079.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elles n'aiment pas beaucoup le chocolat, elles préfèrent le thé.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_079_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elles n'aiment pas beaucoup le chocolat, elles préfèrent le thé.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_080.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il a une fille.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_080_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il a une fille.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_081.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai des cousins.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_081_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai des cousins.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_082.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle a un frère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_082_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle a un frère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_083.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous avons des amis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_083_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous avons des amis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_084.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu as une tante à Lyon ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_084_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu as une tante à Lyon ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_085.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai des frères et des sœurs.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_085_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai des frères et des sœurs.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_086.mp3": {
-    "rate": "+0%",
-    "tts_input": "Voici un ami de Paris et une amie de Lyon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_086_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Voici un ami de Paris et une amie de Lyon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_087.mp3": {
-    "rate": "+0%",
-    "tts_input": "C'est la mère de Manon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_087_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "C'est la mère de Manon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_088.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le père de Lucas habite à Lyon.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_088_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le père de Lucas habite à Lyon.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_089.mp3": {
-    "rate": "+0%",
-    "tts_input": "L'oncle de Paul et l'amie de Claire arrivent à l'hôtel.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_089_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "L'oncle de Paul et l'amie de Claire arrivent à l'hôtel.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_090.mp3": {
-    "rate": "+0%",
-    "tts_input": "Les parents de Sophie travaillent à Paris.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_090_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Les parents de Sophie travaillent à Paris.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_091.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime le café, alors je commande un café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_091_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime le café, alors je commande un café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_092.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous regardons un film. J'adore le film !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_092_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous regardons un film. J'adore le film !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_093.mp3": {
-    "rate": "+0%",
-    "tts_input": "L'hôtel est grand, mais c'est un petit café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_093_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "L'hôtel est grand, mais c'est un petit café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_094.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il y a des enfants dans le parc.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_094_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il y a des enfants dans le parc.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_095.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le frère habite à Paris, et les frères voyagent ensemble.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_095_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le frère habite à Paris, et les frères voyagent ensemble.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_096.mp3": {
-    "rate": "+0%",
-    "tts_input": "La sœur parle français, et les sœurs parlent anglais.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_096_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "La sœur parle français, et les sœurs parlent anglais.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_097.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il a un fils, et elle a deux fils.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_097_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il a un fils, et elle a deux fils.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_098.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je vois un bateau et des bateaux sur la mer.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_098_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je vois un bateau et des bateaux sur la mer.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_099.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime un animal en particulier, mais j'adore tous les animaux !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_099_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime un animal en particulier, mais j'adore tous les animaux !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_100.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il y a des animaux dans le jardin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_100_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il y a des animaux dans le jardin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_101.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma sœur est grande. Mes frères sont grands.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_101_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma sœur est grande. Mes frères sont grands.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_102.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mes sœurs sont grandes et très gentilles.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_102_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mes sœurs sont grandes et très gentilles.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_103.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mes frères sont sérieux, mais mes sœurs sont moins sérieuses.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_103_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mes frères sont sérieux, mais mes sœurs sont moins sérieuses.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_104.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils sont grands, jeunes et un peu timides.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_104_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils sont grands, jeunes et un peu timides.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_105.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mes grands-parents sont âgés et très gentils.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_105_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mes grands-parents sont âgés et très gentils.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_106.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai un ami français et des amis finlandais.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_106_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai un ami français et des amis finlandais.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_107.mp3": {
-    "rate": "+0%",
-    "tts_input": "Les petits enfants adorent les animaux et les bateaux.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_107_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Les petits enfants adorent les animaux et les bateaux.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_108.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ces films sont très bons et mes amis adorent le cinéma.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_108_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ces films sont très bons et mes amis adorent le cinéma.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_109.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je parle de mon père.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_109_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je parle de mon père.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_110.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu aimes ta sœur ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_110_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu aimes ta sœur ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_111.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il habite avec ses parents.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_111_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il habite avec ses parents.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_112.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous aimons notre famille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_112_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous aimons notre famille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_113.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous parlez de vos enfants ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_113_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous parlez de vos enfants ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_114.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elles adorent leur grand-mère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_114_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elles adorent leur grand-mère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_115.mp3": {
-    "rate": "+0%",
-    "tts_input": "Claire parle de son frère, et Marc parle de sa sœur.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_115_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Claire parle de son frère, et Marc parle de sa sœur.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_116.mp3": {
-    "rate": "+0%",
-    "tts_input": "Sophie aime beaucoup son mari et son fils.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_116_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Sophie aime beaucoup son mari et son fils.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_117.mp3": {
-    "rate": "+0%",
-    "tts_input": "Lucas habite avec sa femme et sa fille à Lyon.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_117_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Lucas habite avec sa femme et sa fille à Lyon.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_118.mp3": {
-    "rate": "+0%",
-    "tts_input": "Voici mon amie française : on ne dit jamais « ma amie » !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_118_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Voici mon amie française : on ne dit jamais « ma amie » !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_119.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ton école est près de ton adresse ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_119_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ton école est près de ton adresse ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_120.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je ne connais pas son adresse, mais j'ai son numéro.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_120_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je ne connais pas son adresse, mais j'ai son numéro.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_121.mp3": {
-    "rate": "+0%",
-    "tts_input": "Notre frère habite à Berlin, mais nos parents habitent à Lyon.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_121_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Notre frère habite à Berlin, mais nos parents habitent à Lyon.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_122.mp3": {
-    "rate": "+0%",
-    "tts_input": "Votre sœur est étudiante ? Et vos frères travaillent où ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_122_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Votre sœur est étudiante ? Et vos frères travaillent où ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_123.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils aiment beaucoup leurs enfants et leurs amis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_123_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils aiment beaucoup leurs enfants et leurs amis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_124.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tes grands-parents habitent en France ou en Chine ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_124_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tes grands-parents habitent en France ou en Chine ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_125.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai un frère ... Je n'ai pas de frère.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_125_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai un frère ... Je n'ai pas de frère.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_126.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle a des enfants ... Elle n'a pas d'enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_126_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle a des enfants ... Elle n'a pas d'enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_127.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous avons une voiture ... Nous n'avons pas de voiture.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_127_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous avons une voiture ... Nous n'avons pas de voiture.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_128.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle a des frères ... Elle n'a pas de frères.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_128_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle a des frères ... Elle n'a pas de frères.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_129.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime le café ... Je n'aime pas le café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_129_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime le café ... Je n'aime pas le café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_130.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'ai pas de sœur, j'ai seulement un frère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_130_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je n'ai pas de sœur, j'ai seulement un frère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_131.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il n'a pas d'amis à Berlin, mais il a des amis à Paris.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_131_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il n'a pas d'amis à Berlin, mais il a des amis à Paris.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_132.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous n'avez pas d'animal à la maison ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_132_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous n'avez pas d'animal à la maison ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_133.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'aime pas le thé, j'adore le café !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_133_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je n'aime pas le thé, j'adore le café !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_134.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous n'aimons pas la musique forte.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_134_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous n'aimons pas la musique forte.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_135.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle n'aime pas les films tristes, elle aime les comédies.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_135_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle n'aime pas les films tristes, elle aime les comédies.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_136.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'ai pas de cousins en France.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_136_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je n'ai pas de cousins en France.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_137.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ce n'est pas un problème !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_137_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ce n'est pas un problème !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_138.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous n'avons pas d'hôtel, nous habitons chez mon oncle.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_138_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous n'avons pas d'hôtel, nous habitons chez mon oncle.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_139.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai une petite famille : mes parents habitent en Chine et j'ai une sœur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_139_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai une petite famille : mes parents habitent en Chine et j'ai une sœur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_140.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon frère a trente-deux ans, il est ingénieur et il est marié.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_140_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon frère a trente-deux ans, il est ingénieur et il est marié.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_141.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma mère est très gentille, elle adore la cuisine et les voyages.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_141_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma mère est très gentille, elle adore la cuisine et les voyages.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_142.mp3": {
-    "rate": "+0%",
-    "tts_input": "Et toi, tu aimes le cinéma ? On regarde un film ce soir ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_142_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Et toi, tu aimes le cinéma ? On regarde un film ce soir ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_143.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le matin, j'aime beaucoup le café, mais le soir, je préfère le thé.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_143_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le matin, j'aime beaucoup le café, mais le soir, je préfère le thé.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_144.mp3": {
-    "rate": "+0%",
-    "tts_input": "Votre famille habite loin, ou elle habite ici ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_144_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Votre famille habite loin, ou elle habite ici ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_145.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'ai pas de voiture, mais j'aime beaucoup marcher en ville.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_145_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je n'ai pas de voiture, mais j'aime beaucoup marcher en ville.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_146.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'adore le sport, surtout la course, mais je n'aime pas du tout le football.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_146_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'adore le sport, surtout la course, mais je n'aime pas du tout le football.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_147.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon oncle est médecin, sa femme est professeure et leurs enfants sont étudiants.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_147_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon oncle est médecin, sa femme est professeure et leurs enfants sont étudiants.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_148.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ton amie Catherine est très gentille ! Elle vient d'où ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_148_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ton amie Catherine est très gentille ! Elle vient d'où ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_149.mp3": {
-    "rate": "+0%",
-    "tts_input": "Et vous, vous avez des frères et sœurs ? Vous aimez voyager ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_149_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Et vous, vous avez des frères et sœurs ? Vous aimez voyager ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c02_150.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'adore nos cours de français, mais je déteste les lundis matin !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c02_150_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'adore nos cours de français, mais je déteste les lundis matin !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "catherine_full.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma sœur s'appelle Catherine. Elle a vingt-cinq ans. Elle est grande, sérieuse et très gentille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "catherine_full_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma sœur s'appelle Catherine. Elle a vingt-cinq ans. Elle est grande, sérieuse et très gentille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ear_01_p.mp3": {
-    "rate": "+0%",
-    "tts_input": "les frères",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ear_01_s.mp3": {
-    "rate": "+0%",
-    "tts_input": "le frère",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ear_02_p.mp3": {
-    "rate": "+0%",
-    "tts_input": "les sœurs",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ear_02_s.mp3": {
-    "rate": "+0%",
-    "tts_input": "la sœur",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ear_03_p.mp3": {
-    "rate": "+0%",
-    "tts_input": "les enfants",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ear_03_s.mp3": {
-    "rate": "+0%",
-    "tts_input": "l'enfant",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ear_04_p.mp3": {
-    "rate": "+0%",
-    "tts_input": "des amis",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ear_04_s.mp3": {
-    "rate": "+0%",
-    "tts_input": "un ami",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ear_05_p.mp3": {
-    "rate": "+0%",
-    "tts_input": "des fisse",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ear_05_s.mp3": {
-    "rate": "+0%",
-    "tts_input": "un fils",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ear_06_p.mp3": {
-    "rate": "+0%",
-    "tts_input": "des bateaux",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ear_06_s.mp3": {
-    "rate": "+0%",
-    "tts_input": "un bateau",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ear_07_p.mp3": {
-    "rate": "+0%",
-    "tts_input": "des animaux",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ear_07_s.mp3": {
-    "rate": "+0%",
-    "tts_input": "un animal",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ear_08_p.mp3": {
-    "rate": "+0%",
-    "tts_input": "mes cousines",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ear_08_s.mp3": {
-    "rate": "+0%",
-    "tts_input": "ma cousine",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_expanded_c2_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "C'est mon amie française.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "C'est mon amie française.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ton école est grande.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_expanded_c2_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ton école est grande.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_expanded_c2_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Claire parle de son frère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Claire parle de son frère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle n'a pas d'enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_04_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle n'a pas d'enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'aime pas le café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_expanded_c2_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je n'aime pas le café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_expanded_c2_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Un animal ... des animaux.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Un animal ... des animaux.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "Un bateau ... des bateaux.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_07_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Un bateau ... des bateaux.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_08.mp3": {
-    "rate": "+0%",
-    "tts_input": "Un fisse ... deux fisse.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_expanded_c2_08_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Un fisse ... deux fisse.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_expanded_c2_09.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma mère est gentille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_09_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma mère est gentille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_10.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est sérieuse.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_c2_10_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est sérieuse.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_part3_ex3_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'ai pas de frère.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_part3_ex3_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je n'ai pas de frère.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_part3_ex3_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle n'a pas de frères.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_part3_ex3_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle n'a pas de frères.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_part3_ex3_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous n'avons pas de voiture.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_part3_ex3_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous n'avons pas de voiture.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex1_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai un frère.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex1_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai un frère.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex1_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous avons deux enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex1_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous avons deux enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex1_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est professeur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex1_07_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est professeur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex1_08.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je suis fatigué.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex1_08_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je suis fatigué.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex2_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous habitons à Berlin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous habitons à Berlin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous parlez trois langues.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous parlez trois langues.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il aime le chocolat.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_04_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il aime le chocolat.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elles étudient l'italien.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elles étudient l'italien.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu parles anglais ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex2_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu parles anglais ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex3_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je ne suis pas fatigué.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex3_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je ne suis pas fatigué.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex3_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il ne parle pas espagnol.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex3_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il ne parle pas espagnol.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex3_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous n'habitons pas à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous n'habitons pas à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle n'a pas vingt ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_04_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle n'a pas vingt ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous ne travaillez pas ici.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous ne travaillez pas ici.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex5_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je ne parle pas français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex5_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je ne parle pas français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex5_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il n'est pas professeur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex5_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il n'est pas professeur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex5_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils sont étudiants.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex5_04_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils sont étudiants.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai des frères.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'adore la musique.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "L'hôtel est grand.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "L'oncle de Paul habite ici.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "Voici mon amie française.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd_08.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ton école est à Paris.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd_09.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je connais son adresse.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd_10.mp3": {
-    "rate": "+0%",
-    "tts_input": "Claire parle de son frère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd_11.mp3": {
-    "rate": "+0%",
-    "tts_input": "Marc parle de sa sœur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd_13.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils aiment leurs enfants.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd_16.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'ai pas de frère.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd_17.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle n'a pas d'enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd_18.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous n'avons pas de voiture.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd_19.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'aime pas le café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd_20.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle n'aime pas les films.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd_21.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ce n'est pas un problème.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd_22.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma sœur est gentille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd_23.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est sérieuse.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd_24.mp3": {
-    "rate": "+0%",
-    "tts_input": "Des animaux.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "lucas_full.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Je m'appelle Lucas. Je suis français et j'ai vingt-neuf ans. J'habite à Lyon. Je suis professeur. Je parle français et anglais. Je ne parle pas espagnol mais j'aimerais apprendre cette langue.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "lucas_full_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Je m'appelle Lucas. Je suis français et j'ai vingt-neuf ans. J'habite à Lyon. Je suis professeur. Je parle français et anglais. Je ne parle pas espagnol mais j'aimerais apprendre cette langue.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "pt_01a.mp3": {
-    "rate": "+0%",
-    "tts_input": "la femme",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "pt_01b.mp3": {
-    "rate": "+0%",
-    "tts_input": "le mari",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "pt_02a.mp3": {
-    "rate": "+0%",
-    "tts_input": "le fils",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "pt_02b.mp3": {
-    "rate": "+0%",
-    "tts_input": "la fille",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "pt_03a.mp3": {
-    "rate": "+0%",
-    "tts_input": "le cousin",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "pt_03b.mp3": {
-    "rate": "+0%",
-    "tts_input": "la cousine",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "pt_04a.mp3": {
-    "rate": "+0%",
-    "tts_input": "il est gentil",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "pt_04b.mp3": {
-    "rate": "+0%",
-    "tts_input": "elle est gentille",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rnum_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "sept",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rnum_12.mp3": {
-    "rate": "+0%",
-    "tts_input": "douze",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rnum_15.mp3": {
-    "rate": "+0%",
-    "tts_input": "quinze",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rnum_19.mp3": {
-    "rate": "+0%",
-    "tts_input": "dix-neuf",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rnum_21.mp3": {
-    "rate": "+0%",
-    "tts_input": "vingt-et-un",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rnum_30.mp3": {
-    "rate": "+0%",
-    "tts_input": "trente",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rnum_44.mp3": {
-    "rate": "+0%",
-    "tts_input": "quarante-quatre",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rnum_58.mp3": {
-    "rate": "+0%",
-    "tts_input": "cinquante-huit",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_1_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Comment tallez-vous aujourd'hui ? Vous avez des frères et sœurs ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_1_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Comment tallez-vous aujourd'hui ? Vous avez des frères et sœurs ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_1_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Super ! Pouvez-vous décrire une personne de votre famille ? Elle ou il est comment ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_1_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Super ! Pouvez-vous décrire une personne de votre famille ? Elle ou il est comment ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_1_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Très bien ! Et maintenant, quelles sont trois choses que vous aimez et une chose que vous détestez ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_1_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Très bien ! Et maintenant, quelles sont trois choses que vous aimez et une chose que vous détestez ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_1_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Moi aussi, je n'aime pas du tout le froid ! Et vous avez une voiture ici ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_1_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Moi aussi, je n'aime pas du tout le froid ! Et vous avez une voiture ici ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_2_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Salut ! Un café ou un thé ? Tu aimes le café ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_2_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Salut ! Un café ou un thé ? Tu aimes le café ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_2_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tiens, regarde cette photo : c'est ma famille ! Et toi, tu as une grande famille ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_2_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tiens, regarde cette photo : c'est ma famille ! Et toi, tu as une grande famille ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_2_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Et tu es marié ou célibataire ? Tu as des enfants ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_2_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Et tu es marié ou célibataire ? Tu as des enfants ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_2_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "C'est génial ! Et ton père ou ta mère, il ou elle est comment ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_2_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "C'est génial ! Et ton père ou ta mère, il ou elle est comment ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_3_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Coucou ! Dis-moi, tu aimes le sport ? Tu regardes le football ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_3_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Coucou ! Dis-moi, tu aimes le sport ? Tu regardes le football ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_3_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Haha, moi non plus ! Et tu aimes le cinéma ? On regarde un film ce soir ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_3_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Haha, moi non plus ! Et tu aimes le cinéma ? On regarde un film ce soir ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_3_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Super ! J'apporte du chocolat et du thé ? Tu aimes le chocolat ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_3_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Super ! J'apporte du chocolat et du thé ? Tu aimes le chocolat ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_3_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Parfait ! Demain c'est lundi… tu détestes les lundis aussi ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_3_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Parfait ! Demain c'est lundi… tu détestes les lundis aussi ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_4_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonsoir ! Bienvenue ! Je te présente ma femme Claire, et voici mon amie Léa.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_4_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonsoir ! Bienvenue ! Je te présente ma femme Claire, et voici mon amie Léa.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_4_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Merci ! Là-bas, c'est le père de Claire et sa mère. Ils ont soixante-cinq ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_4_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Merci ! Là-bas, c'est le père de Claire et sa mère. Ils ont soixante-cinq ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_4_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils habitent à Bordeaux, près de mon oncle et ma tante ! Tu as des cousins en France ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_4_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils habitent à Bordeaux, près de mon oncle et ma tante ! Tu as des cousins en France ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_4_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "À table ! Nous adorons la cuisine française et la cuisine chinoise. Bon appétit !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_4_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "À table ! Nous adorons la cuisine française et la cuisine chinoise. Bon appétit !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_1_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Je vais très bien, merci. Oui, j'ai un frère et une sœur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_1_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Je vais très bien, merci. Oui, j'ai un frère et une sœur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_1_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma sœur s'appelle Catherine. Elle a vingt-cinq ans. Elle est grande, sérieuse et très gentille.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_1_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma sœur s'appelle Catherine. Elle a vingt-cinq ans. Elle est grande, sérieuse et très gentille.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_1_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Non, je n'ai pas de voiture, mais j'aime beaucoup marcher en ville. Et vous, vous aimez voyager ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_1_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Non, je n'ai pas de voiture, mais j'aime beaucoup marcher en ville. Et vous, vous aimez voyager ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_2_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Salut Lucas ! Oui, j'aime beaucoup le café le matin, merci !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_2_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Salut Lucas ! Oui, j'aime beaucoup le café le matin, merci !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_2_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je suis marié et nous avons deux enfants : un fils et une fille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_2_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je suis marié et nous avons deux enfants : un fils et une fille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_2_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma mère est très gentille, elle adore la cuisine et les voyages !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_2_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma mère est très gentille, elle adore la cuisine et les voyages !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_3_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime un peu le sport, mais je n'aime pas du tout le football !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_3_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime un peu le sport, mais je n'aime pas du tout le football !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_3_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Oui ! J'adore les voyages et les films français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_3_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Oui ! J'adore les voyages et les films français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_3_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Oui, j'adore le chocolat ! Et le soir, je préfère le thé.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_3_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Oui, j'adore le chocolat ! Et le soir, je préfère le thé.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_3_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Oui, je déteste les lundis ! Mais j'adore nos cours de français !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_3_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Oui, je déteste les lundis ! Mais j'adore nos cours de français !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_4_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonsoir ! Enchanté Claire, enchanté Léa ! Votre amie est très gentille !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_4_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonsoir ! Enchanté Claire, enchanté Léa ! Votre amie est très gentille !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_4_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils habitent où ? Votre famille habite loin, ou elle habite ici ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_4_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils habitent où ? Votre famille habite loin, ou elle habite ici ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_4_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Non, je n'ai pas de cousins en France, mais j'ai des amis ici !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_4_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Non, je n'ai pas de cousins en France, mais j'ai des amis ici !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_4_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Merci, bon appétit ! Moi aussi, j'adore la cuisine française et la cuisine chinoise !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_4_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Merci, bon appétit ! Moi aussi, j'adore la cuisine française et la cuisine chinoise !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit2_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous avez des frères et sœurs ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit2_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous avez combien d'enfants ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit2_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous êtes marié ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit2_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Comment s'appelle votre femme, ou votre mari ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit2_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est comment, ton frère ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit2_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Parle-moi de ta sœur ! Elle est comment ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit2_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "Quelles sont trois choses que tu aimes et une chose que tu détestes ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit2_08.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous aimez le café ou le thé ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit2_09.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu aimes le froid en hiver ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit2_10.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous avez une voiture ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit2_11.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu as des amis ici ? Qui est cette femme ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit2_12.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu aimes le chocolat ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit_ideal_sit2_10.mp3": {
-    "rate": "+0%",
-    "tts_input": "Non, nous n'avons pas de voiture.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit_ideal_sit2_10_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Non, nous n'avons pas de voiture.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit_ideal_sit2_11.mp3": {
-    "rate": "+0%",
-    "tts_input": "Oui, voici mon amie Léa !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit_ideal_sit2_11_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Oui, voici mon amie Léa !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit_ideal_sit2_12.mp3": {
-    "rate": "+0%",
-    "tts_input": "Non, je n'aime pas le chocolat.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit_ideal_sit2_12_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Non, je n'aime pas le chocolat.",
-    "voice": "fr-FR-DeniseNeural"
-  }
+  "c02_001.mp3": "6c1008a791a4c756",
+  "c02_001_slow.mp3": "ebcbe92d6d56fa05",
+  "c02_002.mp3": "fa8a191d97c0827e",
+  "c02_002_slow.mp3": "3a7088d224575576",
+  "c02_003.mp3": "cb5e14ac2d3f48c6",
+  "c02_003_slow.mp3": "1f48b9fab05b7e7c",
+  "c02_004.mp3": "8e29d1eb8ac67e43",
+  "c02_004_slow.mp3": "193acc153797895b",
+  "c02_005.mp3": "a00a641e954733b3",
+  "c02_005_slow.mp3": "8180be22ffed9df6",
+  "c02_006.mp3": "a637995d7b0076cc",
+  "c02_006_slow.mp3": "0dd066ab6ba60f2f",
+  "c02_007.mp3": "878e9c680359afbb",
+  "c02_007_slow.mp3": "07bd2ad6cb7d8183",
+  "c02_008.mp3": "898f9256a20d890c",
+  "c02_008_slow.mp3": "8e59102b56314880",
+  "c02_009.mp3": "31e51856b436c3e0",
+  "c02_009_slow.mp3": "f8d30666b9a89847",
+  "c02_010.mp3": "1c28912d2c4d409c",
+  "c02_010_slow.mp3": "4b334d5f003a4175",
+  "c02_011.mp3": "3392cc4fa19dd6dd",
+  "c02_011_slow.mp3": "5e43cc2aa3dccf17",
+  "c02_012.mp3": "394abaf60e80b798",
+  "c02_012_slow.mp3": "f8469a52e27366d7",
+  "c02_013.mp3": "b1b928c6dd0622d1",
+  "c02_013_slow.mp3": "449dffbe1c7bb83f",
+  "c02_014.mp3": "83c367c8d8c53cbd",
+  "c02_014_slow.mp3": "2ccd5784e56c6a79",
+  "c02_015.mp3": "9300b92366dba51b",
+  "c02_015_slow.mp3": "1b225ec2853e06c8",
+  "c02_016.mp3": "a2d1e38eb4edb727",
+  "c02_016_slow.mp3": "79fb9f1185ff3f14",
+  "c02_017.mp3": "8a562d4058e815fc",
+  "c02_017_slow.mp3": "d227b6fbbb0aed1d",
+  "c02_018.mp3": "db043119138a19b5",
+  "c02_018_slow.mp3": "9eaedb05234d42a5",
+  "c02_019.mp3": "05a43c1e172bb4df",
+  "c02_019_slow.mp3": "d8ef66ab0504b236",
+  "c02_020.mp3": "c4e9b2daabdd2f6c",
+  "c02_020_slow.mp3": "f7b11244dd5d7efb",
+  "c02_021.mp3": "4c4502ac50ca8491",
+  "c02_021_slow.mp3": "0adaf8288ba381b6",
+  "c02_022.mp3": "35112023671c46c8",
+  "c02_022_slow.mp3": "0d506cd3560fbabe",
+  "c02_023.mp3": "6c7f583b9f22eeea",
+  "c02_023_slow.mp3": "b000fe3822b05a21",
+  "c02_024.mp3": "34d50d3ecf7fdc67",
+  "c02_024_slow.mp3": "93fa40ff779c54a9",
+  "c02_025.mp3": "cff406fd5d3eac26",
+  "c02_025_slow.mp3": "358154d7bd4225b0",
+  "c02_026.mp3": "2a0565f20bbe44b8",
+  "c02_026_slow.mp3": "3f14b880274664a0",
+  "c02_027.mp3": "e1f7f9f212228571",
+  "c02_027_slow.mp3": "c435d5991f413283",
+  "c02_028.mp3": "7ac9af3339e6af0d",
+  "c02_028_slow.mp3": "5ed798b9c8d9382d",
+  "c02_029.mp3": "f33046b6c642183e",
+  "c02_029_slow.mp3": "3a11cb30d25ad34c",
+  "c02_030.mp3": "ffe62b60d20a8abd",
+  "c02_030_slow.mp3": "9f36cc1bfe0f192f",
+  "c02_031.mp3": "50d880307fbd8f36",
+  "c02_031_slow.mp3": "f4445e6841f0336e",
+  "c02_032.mp3": "a1890ce36e5c146c",
+  "c02_032_slow.mp3": "c7640c0863d800d9",
+  "c02_033.mp3": "0bf0b32deefe569f",
+  "c02_033_slow.mp3": "4e065d92ae11ddc4",
+  "c02_034.mp3": "fe5abbb4ec354eb6",
+  "c02_034_slow.mp3": "bf2d952334485057",
+  "c02_035.mp3": "9252f0b389b376e3",
+  "c02_035_slow.mp3": "66335e115643edf3",
+  "c02_036.mp3": "db7a892f20218f24",
+  "c02_036_slow.mp3": "5de37ba5f8346f16",
+  "c02_037.mp3": "2471b38d631e36e4",
+  "c02_037_slow.mp3": "f7e1d41c4ce33a05",
+  "c02_038.mp3": "075fbdd9303787f4",
+  "c02_038_slow.mp3": "8334440b7a06db46",
+  "c02_039.mp3": "cb39b0767db0a200",
+  "c02_039_slow.mp3": "fd429af604580441",
+  "c02_040.mp3": "e3cd9efa80e241f8",
+  "c02_040_slow.mp3": "648a4c252bf8f33d",
+  "c02_041.mp3": "3eb9de53314fc4a9",
+  "c02_041_slow.mp3": "1c377ac70c9ad68e",
+  "c02_042.mp3": "3666de349e378674",
+  "c02_042_slow.mp3": "935e0758152d598e",
+  "c02_043.mp3": "0b0f5c6d18561d12",
+  "c02_043_slow.mp3": "db74e1cbb9c6c858",
+  "c02_044.mp3": "8830b1edbef50e1d",
+  "c02_044_slow.mp3": "b47182a2ae18c62e",
+  "c02_045.mp3": "1d6b3cb76ebbbc17",
+  "c02_045_slow.mp3": "92b8f274811e29ce",
+  "c02_046.mp3": "e1bd1bf2ef2d84e9",
+  "c02_046_slow.mp3": "8c52d4bf5773326f",
+  "c02_047.mp3": "81c787b81e2c6436",
+  "c02_047_slow.mp3": "95276b8358509ef8",
+  "c02_048.mp3": "fd6b5ad3fce1f1eb",
+  "c02_048_slow.mp3": "5c292b746d4a6ed1",
+  "c02_049.mp3": "e540aa78114196ac",
+  "c02_049_slow.mp3": "0a50808b2a0cba5b",
+  "c02_050.mp3": "bf94ee0c97bcf0bb",
+  "c02_050_slow.mp3": "6104074c026d46b8",
+  "c02_051.mp3": "2d34bbb547bf018c",
+  "c02_051_slow.mp3": "46c7ed2133854d6f",
+  "c02_052.mp3": "325a431b39a77b09",
+  "c02_052_slow.mp3": "d8618ae981aced38",
+  "c02_053.mp3": "025b23a07267d7d1",
+  "c02_053_slow.mp3": "a90ac2efe8bfe054",
+  "c02_054.mp3": "b6271634629da237",
+  "c02_054_slow.mp3": "cf3e55e0721c071e",
+  "c02_055.mp3": "621d26ba6081dfe1",
+  "c02_055_slow.mp3": "fac6bfa39bbe58e9",
+  "c02_056.mp3": "f59e2d51eb650bd5",
+  "c02_056_slow.mp3": "7ae0d48b3f114191",
+  "c02_057.mp3": "e41820cd7de69544",
+  "c02_057_slow.mp3": "963d8a81bddd0f32",
+  "c02_058.mp3": "70a5db24e441904d",
+  "c02_058_slow.mp3": "41f92fe68a38cbd6",
+  "c02_059.mp3": "4c7586f7d57eb650",
+  "c02_059_slow.mp3": "aa9622f4d1b47577",
+  "c02_060.mp3": "1bf8a017de56d813",
+  "c02_060_slow.mp3": "ea43d1c2dd8d13af",
+  "c02_061.mp3": "35464c7de56a1271",
+  "c02_061_slow.mp3": "70ab232a0a13cdb1",
+  "c02_062.mp3": "0980d602e78877a6",
+  "c02_062_slow.mp3": "056400ffa4852861",
+  "c02_063.mp3": "240afad1e9ad2fed",
+  "c02_063_slow.mp3": "a4b1ff0880305fb6",
+  "c02_064.mp3": "dbfdca2a0a512922",
+  "c02_064_slow.mp3": "f5853787cc4efc1c",
+  "c02_065.mp3": "603df701777fccc0",
+  "c02_065_slow.mp3": "e396aac753372981",
+  "c02_066.mp3": "e5628cc792a517af",
+  "c02_066_slow.mp3": "096eb6ec4d71449d",
+  "c02_067.mp3": "b59d1d7dc4f41df0",
+  "c02_067_slow.mp3": "f3b753819f64b0be",
+  "c02_068.mp3": "dd3bc33d1e767809",
+  "c02_068_slow.mp3": "93ea3e00564d634c",
+  "c02_069.mp3": "558cd1a4925bd7f9",
+  "c02_069_slow.mp3": "991ea86554f19c95",
+  "c02_070.mp3": "2219863a21d3d292",
+  "c02_070_slow.mp3": "5d1c63f903566033",
+  "c02_071.mp3": "11028747d5497530",
+  "c02_071_slow.mp3": "5729837e971ef0fd",
+  "c02_072.mp3": "8b7e7afc90c99e5f",
+  "c02_072_slow.mp3": "ecce29c08f440cf7",
+  "c02_073.mp3": "b06d8f220b9d7f2d",
+  "c02_073_slow.mp3": "7e8262658e5d0546",
+  "c02_074.mp3": "98a77011ba267dd2",
+  "c02_074_slow.mp3": "9fcb01c46eca47ba",
+  "c02_075.mp3": "a2ce70c8a0ae2108",
+  "c02_075_slow.mp3": "57eafa1e11a143e6",
+  "c02_076.mp3": "a47fb40ea611c570",
+  "c02_076_slow.mp3": "0a5b070d694d79fa",
+  "c02_077.mp3": "8faa1409afe7567b",
+  "c02_077_slow.mp3": "5c25cc7522b85d30",
+  "c02_078.mp3": "61b236518fa70d9d",
+  "c02_078_slow.mp3": "c0d3caea10b1d911",
+  "c02_079.mp3": "cb8e26c9038a328c",
+  "c02_079_slow.mp3": "2984006213f04d52",
+  "c02_080.mp3": "4c1b577421ffc043",
+  "c02_080_slow.mp3": "a0a744d11da2628b",
+  "c02_081.mp3": "95d8c45956aa56fe",
+  "c02_081_slow.mp3": "6cdc88cb1e08b236",
+  "c02_082.mp3": "9e478ac83e547b05",
+  "c02_082_slow.mp3": "76b9fea29ffcc1ad",
+  "c02_083.mp3": "a8b70df25aa45de3",
+  "c02_083_slow.mp3": "69563022e52c41b2",
+  "c02_084.mp3": "ebf85880806edc6e",
+  "c02_084_slow.mp3": "cc9fcf1fc51c6890",
+  "c02_085.mp3": "5f3a636050760b5d",
+  "c02_085_slow.mp3": "d4d3a407fcb90b22",
+  "c02_086.mp3": "8eeb309466c729db",
+  "c02_086_slow.mp3": "77c6ed87aac0d32d",
+  "c02_087.mp3": "d5de4beac04eb433",
+  "c02_087_slow.mp3": "b0a7b0b53a7edb14",
+  "c02_088.mp3": "cbad4cbbf56f8542",
+  "c02_088_slow.mp3": "ff8eb9e7f4a62b9b",
+  "c02_089.mp3": "5b9c9249d68c51b7",
+  "c02_089_slow.mp3": "7c65281b744237cf",
+  "c02_090.mp3": "4d840fbaed11da98",
+  "c02_090_slow.mp3": "78e83e8570486c90",
+  "c02_091.mp3": "2f3d8d0ac50ce6e0",
+  "c02_091_slow.mp3": "3237b280eed7c456",
+  "c02_092.mp3": "01d98eef4323607c",
+  "c02_092_slow.mp3": "c481b6d61b7bab21",
+  "c02_093.mp3": "852088d2ea633b04",
+  "c02_093_slow.mp3": "44415e6496b98a43",
+  "c02_094.mp3": "e0295323e088a23a",
+  "c02_094_slow.mp3": "f76401522e92bf63",
+  "c02_095.mp3": "93034eee388357bc",
+  "c02_095_slow.mp3": "c3a70cfde33db471",
+  "c02_096.mp3": "5201f2efca024f67",
+  "c02_096_slow.mp3": "650905e2c6d90154",
+  "c02_097.mp3": "ddb43c747785c21a",
+  "c02_097_slow.mp3": "fd1f7a260bb3f90b",
+  "c02_098.mp3": "1e5f587fea281e47",
+  "c02_098_slow.mp3": "7ab437c3e05e8743",
+  "c02_099.mp3": "824ee4ea059167ff",
+  "c02_099_slow.mp3": "62d938e8a923e370",
+  "c02_100.mp3": "c90b22c017aebd34",
+  "c02_100_slow.mp3": "95314741a05f3c82",
+  "c02_101.mp3": "7addf4c518d0c4d1",
+  "c02_101_slow.mp3": "d9cea0fd09da86be",
+  "c02_102.mp3": "a1fa871c9d0c4486",
+  "c02_102_slow.mp3": "a3b3081fc6907b58",
+  "c02_103.mp3": "22e99ae5a767670c",
+  "c02_103_slow.mp3": "db9a9c36cdf9dd0f",
+  "c02_104.mp3": "4d78fe2e3b25808e",
+  "c02_104_slow.mp3": "95f17ad67e6ce4fd",
+  "c02_105.mp3": "73d808e1ca093aca",
+  "c02_105_slow.mp3": "f929d5ce3f76ce26",
+  "c02_106.mp3": "649f423a976b0cf1",
+  "c02_106_slow.mp3": "fc9835ad3a6a95f1",
+  "c02_107.mp3": "0dbe12905f3548f4",
+  "c02_107_slow.mp3": "1696fddc6e04d026",
+  "c02_108.mp3": "0311b64871718152",
+  "c02_108_slow.mp3": "33a3781e4aa41daa",
+  "c02_109.mp3": "fc7c55b4f9e23435",
+  "c02_109_slow.mp3": "c5f45a11b0e1f4b4",
+  "c02_110.mp3": "ceaf2213ad9e6138",
+  "c02_110_slow.mp3": "18fe7b629f98119d",
+  "c02_111.mp3": "b76a59e219dc5221",
+  "c02_111_slow.mp3": "f3dd746549a2ea7d",
+  "c02_112.mp3": "e8db5c48ef3b78b0",
+  "c02_112_slow.mp3": "9546b8166ee76366",
+  "c02_113.mp3": "2045afad2e9b3aac",
+  "c02_113_slow.mp3": "747e116aaa4d5282",
+  "c02_114.mp3": "61242fabaf5cfcf9",
+  "c02_114_slow.mp3": "387e9f1cabd587d2",
+  "c02_115.mp3": "e36a1eea4a583d17",
+  "c02_115_slow.mp3": "55cd91fcfe69f8b6",
+  "c02_116.mp3": "b39adae83da3e699",
+  "c02_116_slow.mp3": "393bdbddf7159d61",
+  "c02_117.mp3": "fb343cc99ad3cffa",
+  "c02_117_slow.mp3": "d12997dfc78aa0c8",
+  "c02_118.mp3": "176d54106f1f0a43",
+  "c02_118_slow.mp3": "f60b44c67558002b",
+  "c02_119.mp3": "e401b76676dda957",
+  "c02_119_slow.mp3": "4e637299e1efe248",
+  "c02_120.mp3": "36fc92f380e64438",
+  "c02_120_slow.mp3": "95398b6b54a86f8c",
+  "c02_121.mp3": "36abdfd525131f53",
+  "c02_121_slow.mp3": "4546c95bab7a68b2",
+  "c02_122.mp3": "4a34e15ad73e01ab",
+  "c02_122_slow.mp3": "13dcd3d55b949fd4",
+  "c02_123.mp3": "00f79a1070447b21",
+  "c02_123_slow.mp3": "5169e2d655c461d9",
+  "c02_124.mp3": "8d8a66a74cd3a745",
+  "c02_124_slow.mp3": "ca99c419d7b21739",
+  "c02_125.mp3": "ce6fe187eb51601d",
+  "c02_125_slow.mp3": "0c15b0a41b0ffa4a",
+  "c02_126.mp3": "de06fd86bca41fb7",
+  "c02_126_slow.mp3": "b50a08c3ff811f53",
+  "c02_127.mp3": "656a6bc37c134fce",
+  "c02_127_slow.mp3": "6b49bde748af9509",
+  "c02_128.mp3": "8a518bca84edc48a",
+  "c02_128_slow.mp3": "325df46f401a39b0",
+  "c02_129.mp3": "e027f6981ff05c95",
+  "c02_129_slow.mp3": "0874abb9a32c0ed4",
+  "c02_130.mp3": "22538401a4372985",
+  "c02_130_slow.mp3": "722be0ebf98a81b5",
+  "c02_131.mp3": "c372fe1653f9ee57",
+  "c02_131_slow.mp3": "65a6a81a7a0fd135",
+  "c02_132.mp3": "cf4148e14db2f5d8",
+  "c02_132_slow.mp3": "e2a860bc0cd07f8c",
+  "c02_133.mp3": "46fdbd4c367c4b26",
+  "c02_133_slow.mp3": "23f4a80c17f42b7c",
+  "c02_134.mp3": "ca184feb02e69760",
+  "c02_134_slow.mp3": "6bcf7611192c37f8",
+  "c02_135.mp3": "a40d5ab316fba676",
+  "c02_135_slow.mp3": "20a4169256259048",
+  "c02_136.mp3": "b637ca7d4da59534",
+  "c02_136_slow.mp3": "64041fb14a9a44de",
+  "c02_137.mp3": "7525b43516e4416c",
+  "c02_137_slow.mp3": "2877c665099ea7d2",
+  "c02_138.mp3": "74bdb7bd235b6ec4",
+  "c02_138_slow.mp3": "85b41857fd14dbdd",
+  "c02_139.mp3": "e8e595d706de128c",
+  "c02_139_slow.mp3": "b44b5d4657de4676",
+  "c02_140.mp3": "85050da8edd89b89",
+  "c02_140_slow.mp3": "d111db7f41a40331",
+  "c02_141.mp3": "be0b4908a4f361de",
+  "c02_141_slow.mp3": "8896019d2cf01523",
+  "c02_142.mp3": "2f12cfb8b5302142",
+  "c02_142_slow.mp3": "42f9732661050a13",
+  "c02_143.mp3": "cd835a560d7e3e5a",
+  "c02_143_slow.mp3": "d6ce44d04780ca42",
+  "c02_144.mp3": "5cb54f3c3553e133",
+  "c02_144_slow.mp3": "a86c4432d7f6e3c1",
+  "c02_145.mp3": "e4d42a50f297be40",
+  "c02_145_slow.mp3": "5c528165f0d364c8",
+  "c02_146.mp3": "05aebc945fc440ff",
+  "c02_146_slow.mp3": "0cbcc26e606142a9",
+  "c02_147.mp3": "ce81f98a230ccfec",
+  "c02_147_slow.mp3": "5ba0323adae67dee",
+  "c02_148.mp3": "ad9c3a14499e0208",
+  "c02_148_slow.mp3": "a5f031989adedf09",
+  "c02_149.mp3": "4400699f1ea2dcbf",
+  "c02_149_slow.mp3": "bba4324f6d7654c8",
+  "c02_150.mp3": "c880f934aa93ac2b",
+  "c02_150_slow.mp3": "7096b4be6008f859",
+  "catherine_full.mp3": "ab318fb36007fbb0",
+  "catherine_full_slow.mp3": "b62fefb3ff3fe00d",
+  "ear_01_p.mp3": "1e0b09d7b76dfe2e",
+  "ear_01_s.mp3": "eaea5d8c72629cce",
+  "ear_02_p.mp3": "95c99fa8c6d3be63",
+  "ear_02_s.mp3": "1394257c7135e9b2",
+  "ear_03_p.mp3": "0d45276789500094",
+  "ear_03_s.mp3": "b31b3e71d64ed82f",
+  "ear_04_p.mp3": "6f97c6051797c946",
+  "ear_04_s.mp3": "09de8c62b2de0ce7",
+  "ear_05_p.mp3": "c81a1e28a6347145",
+  "ear_05_s.mp3": "d65f0cddd11e2915",
+  "ear_06_p.mp3": "05a81b4767946acb",
+  "ear_06_s.mp3": "114c03513989e478",
+  "ear_07_p.mp3": "43122b6f110196c1",
+  "ear_07_s.mp3": "821f3ef029f2b1d2",
+  "ear_08_p.mp3": "92c0481f007b3d84",
+  "ear_08_s.mp3": "8f8435ed0134b461",
+  "ex_expanded_c2_01.mp3": "f4f8d4f44ecc4613",
+  "ex_expanded_c2_01_slow.mp3": "d9b00fa10e7e24d3",
+  "ex_expanded_c2_02.mp3": "95b7bff4e9224e31",
+  "ex_expanded_c2_02_slow.mp3": "5c98ac8ea7fb5075",
+  "ex_expanded_c2_03.mp3": "8e8c8cb054b1c1c2",
+  "ex_expanded_c2_03_slow.mp3": "ac84830806bde98c",
+  "ex_expanded_c2_04.mp3": "f664d0b42625e286",
+  "ex_expanded_c2_04_slow.mp3": "f4b850fc448deec5",
+  "ex_expanded_c2_05.mp3": "9aa41a8633ad9811",
+  "ex_expanded_c2_05_slow.mp3": "8ffd8f52c6052b1e",
+  "ex_expanded_c2_06.mp3": "a658d81f8abe969b",
+  "ex_expanded_c2_06_slow.mp3": "4e4fe75979eb14a1",
+  "ex_expanded_c2_07.mp3": "7ab5a92cacedc8df",
+  "ex_expanded_c2_07_slow.mp3": "d089ddec431d5b3e",
+  "ex_expanded_c2_08.mp3": "3a824a99eabb41ce",
+  "ex_expanded_c2_08_slow.mp3": "acd3a3173fc6e043",
+  "ex_expanded_c2_09.mp3": "a455a60cb749033d",
+  "ex_expanded_c2_09_slow.mp3": "5a67cce96c84ea77",
+  "ex_expanded_c2_10.mp3": "8524616c91f32cc7",
+  "ex_expanded_c2_10_slow.mp3": "bf785e14770fc6c1",
+  "ex_part3_ex3_01.mp3": "f03b2509e34351b3",
+  "ex_part3_ex3_01_slow.mp3": "981e78c25286016a",
+  "ex_part3_ex3_02.mp3": "384f9d2e0bed0e86",
+  "ex_part3_ex3_02_slow.mp3": "e457c84e534754e9",
+  "ex_part3_ex3_03.mp3": "c5c09a69488e731b",
+  "ex_part3_ex3_03_slow.mp3": "61ae62078cf12b28",
+  "ex_recall_ex1_03.mp3": "0cf5ed62a8c274ca",
+  "ex_recall_ex1_03_slow.mp3": "fad23184741ab36e",
+  "ex_recall_ex1_06.mp3": "05479c9e7e2d3b44",
+  "ex_recall_ex1_06_slow.mp3": "bb145afeacf071b8",
+  "ex_recall_ex1_07.mp3": "4e5a44464a11ff23",
+  "ex_recall_ex1_07_slow.mp3": "14f6b588030326cd",
+  "ex_recall_ex1_08.mp3": "7caa815d4f66b64f",
+  "ex_recall_ex1_08_slow.mp3": "e706d380fb35873c",
+  "ex_recall_ex2_01.mp3": "e90ff081b3ef8a06",
+  "ex_recall_ex2_01_slow.mp3": "f05da4fc87aee82c",
+  "ex_recall_ex2_02.mp3": "5fe1a8e4f6445229",
+  "ex_recall_ex2_02_slow.mp3": "abfbf0bbb621722e",
+  "ex_recall_ex2_04.mp3": "071608fa1c6e145b",
+  "ex_recall_ex2_04_slow.mp3": "3c231e3cc178c23c",
+  "ex_recall_ex2_05.mp3": "3024528f0aa891b3",
+  "ex_recall_ex2_05_slow.mp3": "40b2612c338a9756",
+  "ex_recall_ex2_06.mp3": "a2acb36c434781da",
+  "ex_recall_ex2_06_slow.mp3": "13387e30fc973522",
+  "ex_recall_ex3_01.mp3": "d26cd3e8d1437a93",
+  "ex_recall_ex3_01_slow.mp3": "425436548c6a7e0d",
+  "ex_recall_ex3_02.mp3": "17d3b8222102910a",
+  "ex_recall_ex3_02_slow.mp3": "d5def41c5ea88fe0",
+  "ex_recall_ex3_03.mp3": "4062886d9ecfdf10",
+  "ex_recall_ex3_03_slow.mp3": "c463a9ac9b823edf",
+  "ex_recall_ex3_04.mp3": "7155c37006887ca7",
+  "ex_recall_ex3_04_slow.mp3": "ae9e0bc679c10a4c",
+  "ex_recall_ex3_05.mp3": "6fb90544125e9e4d",
+  "ex_recall_ex3_05_slow.mp3": "9240f006d2106234",
+  "ex_recall_ex5_01.mp3": "1778891e5a1d159d",
+  "ex_recall_ex5_01_slow.mp3": "3d4c9a97fb6e1cb4",
+  "ex_recall_ex5_03.mp3": "7c7ce106a0cddcde",
+  "ex_recall_ex5_03_slow.mp3": "d010aca23146e913",
+  "ex_recall_ex5_04.mp3": "c2fbc495e7babe0c",
+  "ex_recall_ex5_04_slow.mp3": "8d58ca7394a70f2b",
+  "grd_grd_01.mp3": "e0acf3a9924699f3",
+  "grd_grd_03.mp3": "b95d2780207c4dd4",
+  "grd_grd_04.mp3": "a2b21355aae900a2",
+  "grd_grd_05.mp3": "07cc5d404a36161b",
+  "grd_grd_07.mp3": "9f6256a56ad71079",
+  "grd_grd_08.mp3": "64b9cd1638ed932a",
+  "grd_grd_09.mp3": "1582f6c99041adc4",
+  "grd_grd_10.mp3": "8e8c8cb054b1c1c2",
+  "grd_grd_11.mp3": "5e154c7ddeed64b1",
+  "grd_grd_13.mp3": "1aadfa597ddb1ffb",
+  "grd_grd_16.mp3": "f03b2509e34351b3",
+  "grd_grd_17.mp3": "f664d0b42625e286",
+  "grd_grd_18.mp3": "c5c09a69488e731b",
+  "grd_grd_19.mp3": "9aa41a8633ad9811",
+  "grd_grd_20.mp3": "6fccad0ad65aa3cd",
+  "grd_grd_21.mp3": "5a2046dc34d9192b",
+  "grd_grd_22.mp3": "0114f93bbd4dc0d6",
+  "grd_grd_23.mp3": "8524616c91f32cc7",
+  "grd_grd_24.mp3": "e4d79545ae43139e",
+  "lucas_full.mp3": "82cbb263ab812b25",
+  "lucas_full_slow.mp3": "a454c5a05e4c3e10",
+  "pt_01a.mp3": "804e7679b8fc3acb",
+  "pt_01b.mp3": "3fb6d86d81aa2d9f",
+  "pt_02a.mp3": "276702a9a1a95cda",
+  "pt_02b.mp3": "78572a007f9b6d2d",
+  "pt_03a.mp3": "dc98d7da58165655",
+  "pt_03b.mp3": "c82945e78f07c744",
+  "pt_04a.mp3": "cbd21990fa49ea75",
+  "pt_04b.mp3": "3ff7ce1375e30f96",
+  "rnum_07.mp3": "2120360667802aec",
+  "rnum_12.mp3": "9ff33ee3b32fa1a2",
+  "rnum_15.mp3": "4e77404bef439d70",
+  "rnum_19.mp3": "99d26f786ae035b7",
+  "rnum_21.mp3": "27b1ca9765983c97",
+  "rnum_30.mp3": "714e452dd902901b",
+  "rnum_44.mp3": "cf538d253f99ef11",
+  "rnum_58.mp3": "123fb4b60ad0a1c3",
+  "rp2_1_t1.mp3": "83c08aebe6dedfd6",
+  "rp2_1_t1_slow.mp3": "35aae22ca30cfbb3",
+  "rp2_1_t2.mp3": "1ca5e7eda097a6f1",
+  "rp2_1_t2_slow.mp3": "f8653a909a5d8d0d",
+  "rp2_1_t3.mp3": "68b25dee67d00351",
+  "rp2_1_t3_slow.mp3": "49bd052bbbacf8b7",
+  "rp2_1_t4.mp3": "d298a91499a47a6f",
+  "rp2_1_t4_slow.mp3": "aad79a9b5e91de84",
+  "rp2_2_t1.mp3": "a80a272d6e481a76",
+  "rp2_2_t1_slow.mp3": "ff39d9fdc24629a2",
+  "rp2_2_t2.mp3": "8777c742fae9fb70",
+  "rp2_2_t2_slow.mp3": "eab67c9e9eb32f21",
+  "rp2_2_t3.mp3": "057fc05b7cbbf438",
+  "rp2_2_t3_slow.mp3": "17062211ceadc52d",
+  "rp2_2_t4.mp3": "47d7aa3f8ab53ed9",
+  "rp2_2_t4_slow.mp3": "d586f007a1e4c393",
+  "rp2_3_t1.mp3": "cbd9136061aaebd0",
+  "rp2_3_t1_slow.mp3": "83852e9915b21f5b",
+  "rp2_3_t2.mp3": "2eb7721c6ec0514d",
+  "rp2_3_t2_slow.mp3": "932631dff8329c1c",
+  "rp2_3_t3.mp3": "f68ba811f3019b28",
+  "rp2_3_t3_slow.mp3": "2a6f4cf6deddfc02",
+  "rp2_3_t4.mp3": "efed2f53a6018092",
+  "rp2_3_t4_slow.mp3": "e7b6460e79dc47fb",
+  "rp2_4_t1.mp3": "dd5b8f8c3d0dae2e",
+  "rp2_4_t1_slow.mp3": "1aff749b5b4ba57a",
+  "rp2_4_t2.mp3": "48c142f2980bc6cb",
+  "rp2_4_t2_slow.mp3": "3ec42acf2207fab0",
+  "rp2_4_t3.mp3": "71cd442ae1c96c5d",
+  "rp2_4_t3_slow.mp3": "fe289221a7e99aad",
+  "rp2_4_t4.mp3": "cca5bc877497aaf5",
+  "rp2_4_t4_slow.mp3": "992e9100cadc6fed",
+  "rp_sample_rp2_1_t1.mp3": "d81562974aabf1c1",
+  "rp_sample_rp2_1_t1_slow.mp3": "76ed09b2847390d6",
+  "rp_sample_rp2_1_t2.mp3": "df3178c9df0df884",
+  "rp_sample_rp2_1_t2_slow.mp3": "220caea70a6e2c52",
+  "rp_sample_rp2_1_t4.mp3": "a6174aa2c1b39341",
+  "rp_sample_rp2_1_t4_slow.mp3": "6a0941663d7dc36f",
+  "rp_sample_rp2_2_t1.mp3": "a1bc8831b19ec67e",
+  "rp_sample_rp2_2_t1_slow.mp3": "77573fe91e466318",
+  "rp_sample_rp2_2_t3.mp3": "f5435ba572111569",
+  "rp_sample_rp2_2_t3_slow.mp3": "183048bd4b29552b",
+  "rp_sample_rp2_2_t4.mp3": "56cb8821e5906e1a",
+  "rp_sample_rp2_2_t4_slow.mp3": "dcc9f77c371638c1",
+  "rp_sample_rp2_3_t1.mp3": "c0d1c274ad593c7f",
+  "rp_sample_rp2_3_t1_slow.mp3": "e02fe8ddc10ed44f",
+  "rp_sample_rp2_3_t2.mp3": "65941f0a6dd0a6c1",
+  "rp_sample_rp2_3_t2_slow.mp3": "e716b18e56fe8ff0",
+  "rp_sample_rp2_3_t3.mp3": "08c20d6768bffc3d",
+  "rp_sample_rp2_3_t3_slow.mp3": "08ce0a1f336fe51b",
+  "rp_sample_rp2_3_t4.mp3": "70b0d164f95509e6",
+  "rp_sample_rp2_3_t4_slow.mp3": "ae68c1c771f1f603",
+  "rp_sample_rp2_4_t1.mp3": "882984e858626ef9",
+  "rp_sample_rp2_4_t1_slow.mp3": "277b10ea3904c671",
+  "rp_sample_rp2_4_t2.mp3": "e76cf913766eba08",
+  "rp_sample_rp2_4_t2_slow.mp3": "966c88edfd23dc70",
+  "rp_sample_rp2_4_t3.mp3": "33b37e5b1f10c08b",
+  "rp_sample_rp2_4_t3_slow.mp3": "61c160cec6aae10b",
+  "rp_sample_rp2_4_t4.mp3": "a63d5d6df347b18a",
+  "rp_sample_rp2_4_t4_slow.mp3": "38cf599cf8a26fa0",
+  "sit2_01.mp3": "fe5abbb4ec354eb6",
+  "sit2_02.mp3": "c100b67f1dbb47d9",
+  "sit2_03.mp3": "cb39b0767db0a200",
+  "sit2_04.mp3": "7cb64a3f5cf8d97c",
+  "sit2_05.mp3": "a56af9d985fcdd41",
+  "sit2_06.mp3": "cd8ee3eaa5405fd8",
+  "sit2_07.mp3": "b06d8f220b9d7f2d",
+  "sit2_08.mp3": "d4bfeda6c41baee0",
+  "sit2_09.mp3": "515880ed9e6320c7",
+  "sit2_10.mp3": "f6d6e9a451643186",
+  "sit2_11.mp3": "e53f38ea9b30eb91",
+  "sit2_12.mp3": "45213af12fc0fe48",
+  "sit_ideal_sit2_10.mp3": "bff92fe181086e99",
+  "sit_ideal_sit2_10_slow.mp3": "8a2168434cb80ffd",
+  "sit_ideal_sit2_11.mp3": "8ddc7d96f24f892a",
+  "sit_ideal_sit2_11_slow.mp3": "6517f74b2f97fb3f",
+  "sit_ideal_sit2_12.mp3": "ba15793f88d5fefa",
+  "sit_ideal_sit2_12_slow.mp3": "48a0a3b37d6b5dd5"
 }

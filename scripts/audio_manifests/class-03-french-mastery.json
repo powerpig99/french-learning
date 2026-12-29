@@ -1,2702 +1,542 @@
 {
-  "c03_001.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je m'appelle Sophie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_001_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je m'appelle Sophie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_002.mp3": {
-    "rate": "+0%",
-    "tts_input": "Voici ma famille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_002_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Voici ma famille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_003.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon père s'appelle Paul : il a cinquante-huit ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_003_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon père s'appelle Paul : il a cinquante-huit ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_004.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma mère s'appelle Claire : elle a soixante ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_004_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma mère s'appelle Claire : elle a soixante ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_005.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai un frère et deux sœurs.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_005_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai un frère et deux sœurs.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_006.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon frère est grand et drôle.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_006_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon frère est grand et drôle.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_007.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mes sœurs sont petites et gentilles.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_007_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mes sœurs sont petites et gentilles.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_008.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mes grands-parents habitent à Lyon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_008_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mes grands-parents habitent à Lyon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_009.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'ai pas d'enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_009_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je n'ai pas d'enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_010.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle a une amie italienne et ils ont une voiture.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_010_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle a une amie italienne et ils ont une voiture.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_011.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle déteste l'hiver, mais ils adorent les voyages.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_011_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle déteste l'hiver, mais ils adorent les voyages.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_012.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon amie s'appelle Julie ; elle n'a pas d'amie à Londres.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_012_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon amie s'appelle Julie ; elle n'a pas d'amie à Londres.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_013.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il n'a pas de téléphone et tu n'as pas de sœurs.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_013_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il n'a pas de téléphone et tu n'as pas de sœurs.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_014.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le frère de ma mère, c'est mon oncle, et son fils est mon cousin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_014_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le frère de ma mère, c'est mon oncle, et son fils est mon cousin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_015.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon grand-père a quatre-vingt-un ans et ma grand-mère a soixante-quinze ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_015_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon grand-père a quatre-vingt-un ans et ma grand-mère a soixante-quinze ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_016.mp3": {
-    "rate": "+0%",
-    "tts_input": "Les jours de la semaine sont lundi, mardi, mercredi, jeudi, vendredi, samedi et dimanche.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_016_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Les jours de la semaine sont lundi, mardi, mercredi, jeudi, vendredi, samedi et dimanche.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_017.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le week-end, c'est samedi et dimanche.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_017_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le week-end, c'est samedi et dimanche.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_018.mp3": {
-    "rate": "+0%",
-    "tts_input": "Quel jour sommes-nous aujourd'hui ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_018_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Quel jour sommes-nous aujourd'hui ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_019.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous sommes mardi. On est mardi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_019_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous sommes mardi. On est mardi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_020.mp3": {
-    "rate": "+0%",
-    "tts_input": "Quelle est la date ? C'est le vingt-cinq décembre.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_020_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Quelle est la date ? C'est le vingt-cinq décembre.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_021.mp3": {
-    "rate": "+0%",
-    "tts_input": "On est le premier janvier, bonne année !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_021_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "On est le premier janvier, bonne année !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_022.mp3": {
-    "rate": "+0%",
-    "tts_input": "Quand est votre anniversaire ? Mon anniversaire est le douze mars.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_022_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Quand est votre anniversaire ? Mon anniversaire est le douze mars.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_023.mp3": {
-    "rate": "+0%",
-    "tts_input": "Quelle est ta date d'anniversaire ? C'est le trois avril.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_023_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Quelle est ta date d'anniversaire ? C'est le trois avril.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_024.mp3": {
-    "rate": "+0%",
-    "tts_input": "Janvier, février, mars, avril, mai et juin sont les six premiers mois.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_024_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Janvier, février, mars, avril, mai et juin sont les six premiers mois.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_025.mp3": {
-    "rate": "+0%",
-    "tts_input": "Juillet, août, septembre, octobre, novembre et décembre finissent l'année.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_025_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Juillet, août, septembre, octobre, novembre et décembre finissent l'année.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_026.mp3": {
-    "rate": "+0%",
-    "tts_input": "Les quatre saisons sont le printemps, l'été, l'automne et l'hiver.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_026_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Les quatre saisons sont le printemps, l'été, l'automne et l'hiver.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_027.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'adore le printemps et l'été, mais je n'aime pas du tout l'hiver.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_027_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'adore le printemps et l'été, mais je n'aime pas du tout l'hiver.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_028.mp3": {
-    "rate": "+0%",
-    "tts_input": "L'anniversaire de ma mère est le premier mai.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_028_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "L'anniversaire de ma mère est le premier mai.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_029.mp3": {
-    "rate": "+0%",
-    "tts_input": "En août, il fait très chaud, et en février, il fait froid.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_029_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "En août, il fait très chaud, et en février, il fait froid.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_030.mp3": {
-    "rate": "+0%",
-    "tts_input": "Demain, c'est vendredi, et après-demain, c'est le week-end !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_030_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Demain, c'est vendredi, et après-demain, c'est le week-end !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_031.mp3": {
-    "rate": "+0%",
-    "tts_input": "Excusez-moi, quelle heure est-il ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_031_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Excusez-moi, quelle heure est-il ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_032.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est une heure. Il est deux heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_032_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est une heure. Il est deux heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_033.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est huit heures et quart.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_033_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est huit heures et quart.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_034.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est huit heures et demie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_034_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est huit heures et demie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_035.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est neuf heures moins le quart.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_035_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est neuf heures moins le quart.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_036.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est huit heures dix, puis huit heures vingt.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_036_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est huit heures dix, puis huit heures vingt.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_037.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est neuf heures moins dix.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_037_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est neuf heures moins dix.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_038.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est midi. Il est minuit.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_038_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est midi. Il est minuit.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_039.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est midi et demi, on va déjeuner ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_039_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est midi et demi, on va déjeuner ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_040.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est deux heures moins le quart.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_040_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est deux heures moins le quart.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_041.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le train part à quatorze heures quarante-cinq.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_041_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le train part à quatorze heures quarante-cinq.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_042.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est sept heures du matin.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_042_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est sept heures du matin.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_043.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est trois heures de l'après-midi, pas neuf heures du soir.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_043_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est trois heures de l'après-midi, pas neuf heures du soir.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_044.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le cours commence à dix heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_044_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le cours commence à dix heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_045.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le rendez-vous est à onze heures et quart.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_045_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le rendez-vous est à onze heures et quart.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_046.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le film commence à vingt heures trente et finit à vingt-deux heures quinze.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_046_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le film commence à vingt heures trente et finit à vingt-deux heures quinze.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_047.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je me lève à sept heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_047_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je me lève à sept heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_048.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je prends le petit-déjeuner à sept heures et demie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_048_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je prends le petit-déjeuner à sept heures et demie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_049.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je vais au travail à huit heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_049_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je vais au travail à huit heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_050.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je déjeune à midi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_050_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je déjeune à midi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_051.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je rentre à la maison à dix-huit heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_051_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je rentre à la maison à dix-huit heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_052.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je dîne à vingt heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_052_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je dîne à vingt heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_053.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je me couche à vingt-trois heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_053_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je me couche à vingt-trois heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_054.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je me lève tôt, mais je me couche tard.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_054_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je me lève tôt, mais je me couche tard.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_055.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je ne regarde jamais la télé.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_055_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je ne regarde jamais la télé.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_056.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je prends toujours un café le matin.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_056_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je prends toujours un café le matin.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_057.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je travaille souvent jusqu'à dix-huit heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_057_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je travaille souvent jusqu'à dix-huit heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_058.mp3": {
-    "rate": "+0%",
-    "tts_input": "Parfois, je déjeune au café avec mes collègues.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_058_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Parfois, je déjeune au café avec mes collègues.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_059.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je regarde rarement la télé le soir.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_059_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je regarde rarement la télé le soir.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_060.mp3": {
-    "rate": "+0%",
-    "tts_input": "L'après-midi, je travaille, et la nuit, je dors bien.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_060_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "L'après-midi, je travaille, et la nuit, je dors bien.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_061.mp3": {
-    "rate": "+0%",
-    "tts_input": "Aujourd'hui, je rentre tôt, mais demain je travaille tard.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_061_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Aujourd'hui, je rentre tôt, mais demain je travaille tard.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_062.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous prenons le petit-déjeuner ensemble le week-end.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_062_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous prenons le petit-déjeuner ensemble le week-end.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_063.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous vous levez à quelle heure ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_063_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous vous levez à quelle heure ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_064.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous travaillez quand ? Je travaille le lundi, le mardi et le jeudi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_064_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous travaillez quand ? Je travaille le lundi, le mardi et le jeudi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_065.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous déjeunez à quelle heure ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_065_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous déjeunez à quelle heure ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_066.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous allez où ce week-end ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_066_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous allez où ce week-end ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_067.mp3": {
-    "rate": "+0%",
-    "tts_input": "Qu'est-ce que vous faites le dimanche ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_067_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Qu'est-ce que vous faites le dimanche ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_068.mp3": {
-    "rate": "+0%",
-    "tts_input": "Allô ? Bonjour, je voudrais un rendez-vous chez le dentiste.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_068_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Allô ? Bonjour, je voudrais un rendez-vous chez le dentiste.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_069.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour, oui, quel jour ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_069_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour, oui, quel jour ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_070.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mardi, c'est possible ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_070_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mardi, c'est possible ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_071.mp3": {
-    "rate": "+0%",
-    "tts_input": "Non, ce n'est pas possible. Le jeudi ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_071_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Non, ce n'est pas possible. Le jeudi ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_072.mp3": {
-    "rate": "+0%",
-    "tts_input": "Jeudi à quelle heure ? À dix heures et demie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_072_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Jeudi à quelle heure ? À dix heures et demie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_073.mp3": {
-    "rate": "+0%",
-    "tts_input": "À onze heures et quart, c'est possible ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_073_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "À onze heures et quart, c'est possible ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_074.mp3": {
-    "rate": "+0%",
-    "tts_input": "Oui, c'est possible, à jeudi ! Merci, à jeudi !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_074_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Oui, c'est possible, à jeudi ! Merci, à jeudi !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_075.mp3": {
-    "rate": "+0%",
-    "tts_input": "Comment tallez-vous ? Je vais très bien, merci !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_075_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Comment tallez-vous ? Je vais très bien, merci !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_076.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu vas où ? Je vais au travail.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_076_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu vas où ? Je vais au travail.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_077.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous allons au cinéma ce soir.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_077_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous allons au cinéma ce soir.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_078.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils vont à Paris la semaine prochaine.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_078_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils vont à Paris la semaine prochaine.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_079.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle va au supermarché et on va au café.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_079_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle va au supermarché et on va au café.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_080.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous allez au restaurant ce soir ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_080_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous allez au restaurant ce soir ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_081.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je vais manger maintenant.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_081_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je vais manger maintenant.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_082.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous allons travailler demain.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_082_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous allons travailler demain.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_083.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle va parler à Jean cet après-midi.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_083_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle va parler à Jean cet après-midi.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_084.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je ne vais pas travailler ce week-end.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_084_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je ne vais pas travailler ce week-end.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_085.mp3": {
-    "rate": "+0%",
-    "tts_input": "Qu'est-ce que tu vas faire ce soir ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_085_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Qu'est-ce que tu vas faire ce soir ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_086.mp3": {
-    "rate": "+0%",
-    "tts_input": "On va regarder un film français ce soir.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_086_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "On va regarder un film français ce soir.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_087.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils vont bientôt arriver à la gare.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_087_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils vont bientôt arriver à la gare.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_088.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous allez étudier le français la semaine prochaine ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_088_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous allez étudier le français la semaine prochaine ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_089.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous n'allons pas dîner tard ce soir.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_089_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous n'allons pas dîner tard ce soir.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_090.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle ne va pas sortir demain, elle va rester à la maison.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_090_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle ne va pas sortir demain, elle va rester à la maison.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_091.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je vais au supermarché et ensuite au café.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_091_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je vais au supermarché et ensuite au café.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_092.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle va à la banque, puis à la gare.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_092_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle va à la banque, puis à la gare.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_093.mp3": {
-    "rate": "+0%",
-    "tts_input": "Les enfants vont à l'école et ma sœur va à l'université.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_093_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Les enfants vont à l'école et ma sœur va à l'université.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_094.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je travaille à la maison le vendredi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_094_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je travaille à la maison le vendredi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_095.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous allons à Paris et à Londres cet été.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_095_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous allons à Paris et à Londres cet été.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_096.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'habite en France, mais j'adore voyager en Italie et en Espagne.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_096_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'habite en France, mais j'adore voyager en Italie et en Espagne.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_097.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon frère va au Canada, au Japon et au Brésil.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_097_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon frère va au Canada, au Japon et au Brésil.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_098.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils habitent aux États-Unis, et leurs cousins habitent aux Pays-Bas.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_098_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils habitent aux États-Unis, et leurs cousins habitent aux Pays-Bas.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_099.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens de France, mais mon amie vient d'Italie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_099_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens de France, mais mon amie vient d'Italie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_100.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il vient du Canada et elle vient des États-Unis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_100_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il vient du Canada et elle vient des États-Unis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_101.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je rentre du travail à dix-huit heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_101_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je rentre du travail à dix-huit heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_102.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous venons de la gare et de la banque.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_102_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous venons de la gare et de la banque.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_103.mp3": {
-    "rate": "+0%",
-    "tts_input": "Les étudiants sortent de l'université à dix-sept heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_103_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Les étudiants sortent de l'université à dix-sept heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_104.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens de Chine et j'habite en Finlande.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_104_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens de Chine et j'habite en Finlande.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_105.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous allez au Japon ou aux États-Unis cet automne ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_105_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous allez au Japon ou aux États-Unis cet automne ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_106.mp3": {
-    "rate": "+0%",
-    "tts_input": "On va au cinéma, au café ou au restaurant après le travail ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_106_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "On va au cinéma, au café ou au restaurant après le travail ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_107.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu te lèves à quelle heure en semaine ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_107_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu te lèves à quelle heure en semaine ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_108.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il se lève à six heures et elle se lève à sept heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_108_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il se lève à six heures et elle se lève à sept heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_109.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous nous levons tôt du lundi au vendredi.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_109_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous nous levons tôt du lundi au vendredi.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_110.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous vous levez tôt ou tard le week-end ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_110_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous vous levez tôt ou tard le week-end ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_111.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils se lèvent à huit heures et elles se couchent à vingt-deux heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_111_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils se lèvent à huit heures et elles se couchent à vingt-deux heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_112.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je ne me lève pas tôt le dimanche.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_112_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je ne me lève pas tôt le dimanche.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_113.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu t'appelles comment ? Moi, je m'appelle Camille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_113_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu t'appelles comment ? Moi, je m'appelle Camille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_114.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je me couche vers vingt-trois heures en semaine.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_114_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je me couche vers vingt-trois heures en semaine.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_115.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le samedi après-midi, je me repose à la maison.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_115_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le samedi après-midi, je me repose à la maison.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_116.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous nous reposons le dimanche parce que nous travaillons beaucoup.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_116_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous nous reposons le dimanche parce que nous travaillons beaucoup.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_117.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu ne te couches pas tard ce soir ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_117_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu ne te couches pas tard ce soir ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_118.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle ne se repose jamais le week-end !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_118_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle ne se repose jamais le week-end !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_119.mp3": {
-    "rate": "+0%",
-    "tts_input": "Demain matin, je vais me lever à six heures et demie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_119_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Demain matin, je vais me lever à six heures et demie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_120.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ce week-end, nous allons nous reposer et ne pas nous lever tôt.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_120_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ce week-end, nous allons nous reposer et ne pas nous lever tôt.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_121.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils ne s'appellent pas Marc et Paul, ils s'appellent Thomas et Lucas.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_121_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils ne s'appellent pas Marc et Paul, ils s'appellent Thomas et Lucas.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_122.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le lundi, je fais du sport, mais lundi, j'ai un rendez-vous.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_122_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le lundi, je fais du sport, mais lundi, j'ai un rendez-vous.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_123.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le mardi soir, j'ai mon cours de français à dix-huit heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_123_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le mardi soir, j'ai mon cours de français à dix-huit heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_124.mp3": {
-    "rate": "+0%",
-    "tts_input": "Samedi, nous allons dîner chez des amis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_124_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Samedi, nous allons dîner chez des amis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_125.mp3": {
-    "rate": "+0%",
-    "tts_input": "En janvier, il fait froid, et en juillet, nous prenons des vacances.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_125_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "En janvier, il fait froid, et en juillet, nous prenons des vacances.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_126.mp3": {
-    "rate": "+0%",
-    "tts_input": "En été, en hiver et en automne, mais toujours au printemps !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_126_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "En été, en hiver et en automne, mais toujours au printemps !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_127.mp3": {
-    "rate": "+0%",
-    "tts_input": "Au printemps, j'adore marcher dans les parcs à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_127_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Au printemps, j'adore marcher dans les parcs à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_128.mp3": {
-    "rate": "+0%",
-    "tts_input": "En été, nous allons souvent en Espagne ou en Italie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_128_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "En été, nous allons souvent en Espagne ou en Italie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_129.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le soir, je lis un livre, mais ce soir, je vais au cinéma.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_129_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le soir, je lis un livre, mais ce soir, je vais au cinéma.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_130.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le matin, je prends toujours du thé, mais ce matin, je prends un café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_130_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le matin, je prends toujours du thé, mais ce matin, je prends un café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_131.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je travaille de neuf heures à dix-sept heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_131_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je travaille de neuf heures à dix-sept heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_132.mp3": {
-    "rate": "+0%",
-    "tts_input": "La banque est ouverte de neuf heures à seize heures trente.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_132_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "La banque est ouverte de neuf heures à seize heures trente.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_133.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'étudie le français tous les jours pendant deux heures !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_133_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'étudie le français tous les jours pendant deux heures !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_134.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je vais au bureau tous les lundis et tous les mardis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_134_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je vais au bureau tous les lundis et tous les mardis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_135.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon cours commence à huit heures et finit à midi.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_135_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon cours commence à huit heures et finit à midi.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_136.mp3": {
-    "rate": "+0%",
-    "tts_input": "En hiver, il fait nuit très tôt, et en automne, il pleut souvent.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_136_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "En hiver, il fait nuit très tôt, et en automne, il pleut souvent.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_137.mp3": {
-    "rate": "+0%",
-    "tts_input": "En France, les bureaux travaillent souvent de neuf heures à dix-huit heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_137_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "En France, les bureaux travaillent souvent de neuf heures à dix-huit heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_138.mp3": {
-    "rate": "+0%",
-    "tts_input": "La durée légale du travail est de trente-cinq heures par semaine.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_138_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "La durée légale du travail est de trente-cinq heures par semaine.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_139.mp3": {
-    "rate": "+0%",
-    "tts_input": "Les salariés ont cinq semaines de congés payés par an.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_139_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Les salariés ont cinq semaines de congés payés par an.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_140.mp3": {
-    "rate": "+0%",
-    "tts_input": "Les magasins ouvrent entre neuf heures et dix heures et ferment vers dix-neuf heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_140_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Les magasins ouvrent entre neuf heures et dix heures et ferment vers dix-neuf heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_141.mp3": {
-    "rate": "+0%",
-    "tts_input": "Beaucoup de magasins sont fermés le dimanche, sauf les boulangeries le matin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_141_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Beaucoup de magasins sont fermés le dimanche, sauf les boulangeries le matin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_142.mp3": {
-    "rate": "+0%",
-    "tts_input": "Beaucoup de musées sont fermés le lundi ou le mardi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_142_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Beaucoup de musées sont fermés le lundi ou le mardi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_143.mp3": {
-    "rate": "+0%",
-    "tts_input": "Souvent, les restaurants peuvent être fermés le lundi car ils sont ouverts le dimanche.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_143_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Souvent, les restaurants peuvent être fermés le lundi car ils sont ouverts le dimanche.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_144.mp3": {
-    "rate": "+0%",
-    "tts_input": "En France, on déjeune entre midi et quatorze heures et on dîne à partir de dix-neuf heures trente.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_144_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "En France, on déjeune entre midi et quatorze heures et on dîne à partir de dix-neuf heures trente.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_145.mp3": {
-    "rate": "+0%",
-    "tts_input": "Avant le dîner, entre amis, on prend l'apéro vers dix-huit heures ou dix-neuf heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_145_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Avant le dîner, entre amis, on prend l'apéro vers dix-huit heures ou dix-neuf heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_146.mp3": {
-    "rate": "+0%",
-    "tts_input": "Pour l'apéro, on prend une boisson et de petites choses à grignoter.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_146_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Pour l'apéro, on prend une boisson et de petites choses à grignoter.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_147.mp3": {
-    "rate": "+0%",
-    "tts_input": "« Métro, boulot, dodo », c'est l'expression française pour parler de la routine !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_147_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "« Métro, boulot, dodo », c'est l'expression française pour parler de la routine !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_148.mp3": {
-    "rate": "+0%",
-    "tts_input": "La France compte onze jours fériés par an.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_148_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "La France compte onze jours fériés par an.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_149.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le premier janvier, le premier mai, le quatorze juillet et le vingt-cinq décembre sont des jours fériés.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_149_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le premier janvier, le premier mai, le quatorze juillet et le vingt-cinq décembre sont des jours fériés.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c03_150.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le quatorze juillet, c'est la fête nationale en France, et ce week-end nous allons prendre l'apéro !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c03_150_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le quatorze juillet, c'est la fête nationale en France, et ce week-end nous allons prendre l'apéro !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_aller_fp_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle va parler à Jean.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_aller_fp_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle va parler à Jean.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_places_countries_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je vais au supermarché.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_places_countries_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je vais au supermarché.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_places_countries_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle va à la gare.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_places_countries_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle va à la gare.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_places_countries_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma sœur va à l'université.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_places_countries_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma sœur va à l'université.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_places_countries_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils habitent aux États-Unis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_places_countries_04_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils habitent aux États-Unis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_places_countries_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'habite en France.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_places_countries_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'habite en France.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_places_countries_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon frère va au Japon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_places_countries_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon frère va au Japon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_places_countries_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens du Canada.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_places_countries_07_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens du Canada.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_places_countries_08.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon amie vient d'Italie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_places_countries_08_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon amie vient d'Italie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_reflexives_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu te lèves à quelle heure ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_reflexives_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu te lèves à quelle heure ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_reflexives_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elles se couchent à vingt-deux heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_reflexives_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elles se couchent à vingt-deux heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_time_traps_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Au printemps, j'adore marcher.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_time_traps_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Au printemps, j'adore marcher.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_time_traps_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "C'est le premier janvier.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_time_traps_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "C'est le premier janvier.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_time_traps_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le lundi, je fais du sport.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_time_traps_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le lundi, je fais du sport.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_c3_time_traps_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'étudie le français tous les jours.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_time_traps_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'étudie le français tous les jours.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_time_traps_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ce soir, je vais au cinéma.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_time_traps_07_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ce soir, je vais au cinéma.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_time_traps_08.mp3": {
-    "rate": "+0%",
-    "tts_input": "Demain, je vais me lever tôt.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_c3_time_traps_08_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Demain, je vais me lever tôt.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex1_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Marie a une sœur.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex1_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Marie a une sœur.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex1_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai un frère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex1_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai un frère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex1_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous avons des enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex1_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous avons des enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex1_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu as un ami à Paris ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex1_04_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu as un ami à Paris ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex1_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle a une amie italienne.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex1_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle a une amie italienne.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex1_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils ont une voiture.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex1_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils ont une voiture.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex2_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime le café.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime le café.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle adore la musique.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle adore la musique.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous détestons les lundis.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous détestons les lundis.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous aimez le sport ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_04_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous aimez le sport ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle déteste l'hiver.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle déteste l'hiver.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils adorent les voyages.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex2_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils adorent les voyages.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Un frère ... des frères.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Un frère ... des frères.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "La sœur ... les sœurs.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "La sœur ... les sœurs.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "L'enfant ... les enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "L'enfant ... les enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Une amie ... des amies.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex3_04_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Une amie ... des amies.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex3_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le grand-père ... les grands-pères.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le grand-père ... les grands-pères.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Un fisse ... des fisse.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex3_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Un fisse ... des fisse.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex4_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime ma mère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex4_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime ma mère.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex4_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu parles à ton frère ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex4_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu parles à ton frère ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex4_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle habite avec ses enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex4_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle habite avec ses enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex4_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous aimons notre ville.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex4_04_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous aimons notre ville.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex4_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous avez votre téléphone ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex4_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous avez votre téléphone ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex4_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils parlent de leurs parents.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex4_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils parlent de leurs parents.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex4_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon amie s'appelle Julie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex4_07_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon amie s'appelle Julie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex5_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il n'a pas de téléphone.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex5_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il n'a pas de téléphone.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex5_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu n'as pas de sœurs.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex5_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu n'as pas de sœurs.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex5_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle n'a pas d'amie à Londres.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex5_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle n'a pas d'amie à Londres.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex7_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le père de mon père, c'est mon grand-père.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex7_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le père de mon père, c'est mon grand-père.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex7_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "La fille de ma mère, c'est ma sœur.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex7_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "La fille de ma mère, c'est ma sœur.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex7_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le frère de ma mère, c'est mon oncle.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex7_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le frère de ma mère, c'est mon oncle.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex7_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le fils de mon oncle, c'est mon cousin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex7_04_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Le fils de mon oncle, c'est mon cousin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex7_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "La mère de ma mère, c'est ma grand-mère.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex7_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "La mère de ma mère, c'est ma grand-mère.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_recall_ex7_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon père et ma mère sont mes parents.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_recall_ex7_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon père et ma mère sont mes parents.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd3_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je vais au cinéma ce soir.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd3_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils vont à Paris demain.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd3_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je ne vais pas travailler dimanche.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd3_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "On va prendre l'apéro !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd3_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je vais au travail.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd3_08.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle va à la banque.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd3_09.mp3": {
-    "rate": "+0%",
-    "tts_input": "Les enfants vont à l'école.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd3_10.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous voyageons en Italie.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd3_11.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon ami habite aux États-Unis.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd3_12.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il vient du Canada.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd3_14.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous nous levons tôt.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd3_17.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je ne me lève pas tôt.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd3_18.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je vais me reposer ce week-end.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd3_19.mp3": {
-    "rate": "+0%",
-    "tts_input": "Au printemps, il fait beau.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd3_20.mp3": {
-    "rate": "+0%",
-    "tts_input": "En été, nous allons en France.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd3_21.mp3": {
-    "rate": "+0%",
-    "tts_input": "En janvier, il fait froid.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "grd_grd3_22.mp3": {
-    "rate": "+0%",
-    "tts_input": "Le lundi, je travaille.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "grd_grd3_24.mp3": {
-    "rate": "+0%",
-    "tts_input": "C'est le premier mai.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "pt3_01a.mp3": {
-    "rate": "+0%",
-    "tts_input": "en mars",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "pt3_01b.mp3": {
-    "rate": "+0%",
-    "tts_input": "en mai",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "pt3_02a.mp3": {
-    "rate": "+0%",
-    "tts_input": "en août",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "pt3_02b.mp3": {
-    "rate": "+0%",
-    "tts_input": "en automne",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "pt3_03a.mp3": {
-    "rate": "+0%",
-    "tts_input": "neuf heures",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "pt3_03b.mp3": {
-    "rate": "+0%",
-    "tts_input": "deux heures",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "pt3_04a.mp3": {
-    "rate": "+0%",
-    "tts_input": "ils vont",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "pt3_04b.mp3": {
-    "rate": "+0%",
-    "tts_input": "ils ont",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rnum3_100.mp3": {
-    "rate": "+0%",
-    "tts_input": "cent",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rnum3_61.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-et-un",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rnum3_70.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-dix",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rnum3_75.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-quinze",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rnum3_80.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingts",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rnum3_81.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-un",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rnum3_90.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-dix",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rnum3_96.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-seize",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "routine_full.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je me lève à sept heures. Je prends le petit-déjeuner à sept heures et demie. Je vais au travail à huit heures. Je déjeune à midi. Je rentre à la maison à dix-huit heures. Je dîne à vingt heures. Je me couche à vingt-trois heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "routine_full_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je me lève à sept heures. Je prends le petit-déjeuner à sept heures et demie. Je vais au travail à huit heures. Je déjeune à midi. Je rentre à la maison à dix-huit heures. Je dîne à vingt heures. Je me couche à vingt-trois heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp3_1_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Cabinet dentaire, bonjour !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_1_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Cabinet dentaire, bonjour !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_1_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour, oui, quel jour ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_1_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour, oui, quel jour ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_1_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Non, ce n'est pas possible. Le jeudi ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_1_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Non, ce n'est pas possible. Le jeudi ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_1_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "À dix heures et demie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_1_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "À dix heures et demie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_1_t5.mp3": {
-    "rate": "+0%",
-    "tts_input": "Oui, c'est possible, à jeudi !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_1_t5_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Oui, c'est possible, à jeudi !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_2_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Comment tallez-vous ? Quel jour sommes-nous aujourd'hui et quand est votre anniversaire ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_2_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Comment tallez-vous ? Quel jour sommes-nous aujourd'hui et quand est votre anniversaire ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_2_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Super ! Vous vous levez à quelle heure en semaine, et vous déjeunez à quelle heure ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_2_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Super ! Vous vous levez à quelle heure en semaine, et vous déjeunez à quelle heure ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_2_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Très bien ! Vous regardez souvent la télé le soir ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_2_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Très bien ! Vous regardez souvent la télé le soir ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_2_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bravo ! Et vous allez où ce week-end ? Qu'est-ce que vous allez faire ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_2_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bravo ! Et vous allez où ce week-end ? Qu'est-ce que vous allez faire ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_3_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Salut ! Quelle heure est-il ? Il est déjà dix-huit heures ! Tu rentres du travail ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp3_3_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Salut ! Quelle heure est-il ? Il est déjà dix-huit heures ! Tu rentres du travail ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp3_3_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Haha, c'est vrai ! On prend l'apéro ce soir vers dix-huit heures trente au café ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp3_3_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Haha, c'est vrai ! On prend l'apéro ce soir vers dix-huit heures trente au café ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp3_3_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Parfait ! Et pour tes vacances cet été, tu vas voyager ? Tu vas où ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp3_3_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Parfait ! Et pour tes vacances cet été, tu vas voyager ? Tu vas où ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp3_3_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Génial ! Bon, à tout à l'heure au café, vers dix-huit heures trente !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp3_3_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Génial ! Bon, à tout à l'heure au café, vers dix-huit heures trente !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp3_4_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bienvenue à Paris ! Ton train arrive à quelle heure à la gare demain ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_4_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bienvenue à Paris ! Ton train arrive à quelle heure à la gare demain ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_4_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Super ! Attention : dimanche, beaucoup de magasins sont fermés. Tu veux aller où dimanche matin ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_4_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Super ! Attention : dimanche, beaucoup de magasins sont fermés. Tu veux aller où dimanche matin ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_4_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Très bon plan ! Et lundi, tu vas visiter un musée ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_4_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Très bon plan ! Et lundi, tu vas visiter un musée ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_4_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu connais déjà très bien la France ! On déjeune ensemble à midi et demi dimanche ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_4_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu connais déjà très bien la France ! On déjeune ensemble à midi et demi dimanche ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp3_1_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Jeudi à quelle heure ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_1_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Jeudi à quelle heure ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_1_t5.mp3": {
-    "rate": "+0%",
-    "tts_input": "Merci, à jeudi !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_1_t5_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Merci, à jeudi !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_2_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Je vais très bien, merci. On est mardi et mon anniversaire est le douze mars.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_2_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Je vais très bien, merci. On est mardi et mon anniversaire est le douze mars.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_2_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je me lève à sept heures, je prends le petit-déjeuner à sept heures et demie, et je déjeune à midi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_2_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je me lève à sept heures, je prends le petit-déjeuner à sept heures et demie, et je déjeune à midi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_2_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Non, je ne regarde jamais la télé, mais j'étudie le français tous les jours !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_2_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Non, je ne regarde jamais la télé, mais j'étudie le français tous les jours !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_2_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je ne vais pas travailler ce week-end. Je vais me reposer et aller au cinéma !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_2_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je ne vais pas travailler ce week-end. Je vais me reposer et aller au cinéma !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_3_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Oui, je rentre du travail ! Je travaille de neuf heures à dix-huit heures : métro, boulot, dodo !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp3_3_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Oui, je rentre du travail ! Je travaille de neuf heures à dix-huit heures : métro, boulot, dodo !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp3_3_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Oui, super idée ! On prend l'apéro à dix-huit heures trente et on dîne vers vingt heures !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp3_3_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Oui, super idée ! On prend l'apéro à dix-huit heures trente et on dîne vers vingt heures !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp3_3_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "En été, je vais aller en France et en Italie, et au printemps, je vais au Japon !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp3_3_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "En été, je vais aller en France et en Italie, et au printemps, je vais au Japon !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp3_3_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Super, à ce soir !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp3_3_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Super, à ce soir !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp3_4_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon train arrive à la gare à quatorze heures quarante-cinq.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_4_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon train arrive à la gare à quatorze heures quarante-cinq.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_4_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Dimanche matin, je vais aller à la boulangerie et au marché !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_4_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Dimanche matin, je vais aller à la boulangerie et au marché !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_4_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Non, beaucoup de musées sont fermés le lundi ! Nous allons visiter le musée mercredi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_4_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Non, beaucoup de musées sont fermés le lundi ! Nous allons visiter le musée mercredi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_4_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Oui, avec plaisir, à dimanche !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_4_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Oui, avec plaisir, à dimanche !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit3_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Quel jour sommes-nous aujourd'hui ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit3_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Quelle est la date du Nouvel An ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit3_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Quand est votre anniversaire ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit3_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Excusez-moi, quelle heure est-il ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit3_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "À quelle heure part le train pour Lyon ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit3_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est midi ou minuit ? À quelle heure commence le cours ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit3_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous vous levez à quelle heure en semaine ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit3_08.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu regardes souvent la télé le soir ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit3_09.mp3": {
-    "rate": "+0%",
-    "tts_input": "Qu'est-ce que vous faites le dimanche ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit3_10.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu vas travailler ce week-end ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit3_11.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous venez d'où ? Et où allez-vous cet été ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit3_12.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu aimes marcher en quelle saison ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit_ideal_sit3_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon anniversaire est le douze mars.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit_ideal_sit3_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon anniversaire est le douze mars.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sophie_full.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je m'appelle Sophie. Voici ma famille. Mon père s'appelle Paul : il a cinquante-huit ans. Ma mère s'appelle Claire : elle a soixante ans. J'ai un frère et deux sœurs. Mon frère est grand et drôle. Mes sœurs sont petites et gentilles. Mes grands-parents habitent à Lyon. Je n'ai pas d'enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sophie_full_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je m'appelle Sophie. Voici ma famille. Mon père s'appelle Paul : il a cinquante-huit ans. Ma mère s'appelle Claire : elle a soixante ans. J'ai un frère et deux sœurs. Mon frère est grand et drôle. Mes sœurs sont petites et gentilles. Mes grands-parents habitent à Lyon. Je n'ai pas d'enfants.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est une heure.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est une heure.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est huit heures et quart.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "time_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est huit heures et quart.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "time_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est huit heures et demie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est huit heures et demie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est neuf heures moins le quart.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "time_04_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est neuf heures moins le quart.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "time_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est neuf heures moins dix.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est neuf heures moins dix.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est midi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "time_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est midi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "time_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est minuit.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_07_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est minuit.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_08.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est deux heures moins le quart.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "time_08_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est deux heures moins le quart.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "time_09.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est quatorze heures quarante-cinq.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_09_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est quatorze heures quarante-cinq.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_10.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est dix-huit heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "time_10_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est dix-huit heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "time_11.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est dix-neuf heures trente.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_11_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est dix-neuf heures trente.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "time_12.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est vingt-trois heures.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "time_12_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est vingt-trois heures.",
-    "voice": "fr-FR-HenriNeural"
-  }
+  "c03_001.mp3": "e5066ba32e33b285",
+  "c03_001_slow.mp3": "35f310e4da3be48a",
+  "c03_002.mp3": "3e489d6649ba1469",
+  "c03_002_slow.mp3": "525e08516c481826",
+  "c03_003.mp3": "8ecc1ab77e4be784",
+  "c03_003_slow.mp3": "ce93ec462c7957c7",
+  "c03_004.mp3": "62488ccd85d2f0e4",
+  "c03_004_slow.mp3": "47717de5fa57d61a",
+  "c03_005.mp3": "4c272a5a9d82ea4c",
+  "c03_005_slow.mp3": "bfd3a0317665c83f",
+  "c03_006.mp3": "3376579247bc1704",
+  "c03_006_slow.mp3": "3add497cd39becb7",
+  "c03_007.mp3": "24bb960e336750ee",
+  "c03_007_slow.mp3": "85305dc75d074edd",
+  "c03_008.mp3": "501bfd8b5b791973",
+  "c03_008_slow.mp3": "4015c9e189098335",
+  "c03_009.mp3": "da8aeb6db3d97b4a",
+  "c03_009_slow.mp3": "014ffc70bd5f7c20",
+  "c03_010.mp3": "5577853dc0d08f04",
+  "c03_010_slow.mp3": "e3e43a6da87d0eb6",
+  "c03_011.mp3": "71a3c861a18eec50",
+  "c03_011_slow.mp3": "fb00074dab66ad1d",
+  "c03_012.mp3": "e583825103bf590f",
+  "c03_012_slow.mp3": "5b45eb9f3cfa8619",
+  "c03_013.mp3": "ba2e93a9e07c7977",
+  "c03_013_slow.mp3": "370663a74d2e06b4",
+  "c03_014.mp3": "5716e1054ba01b4a",
+  "c03_014_slow.mp3": "33ca65c470ee5bbd",
+  "c03_015.mp3": "7cfc105294027dd7",
+  "c03_015_slow.mp3": "c7e04152918f01ea",
+  "c03_016.mp3": "ed238a0c0ad7665b",
+  "c03_016_slow.mp3": "eec0d5703523fcdb",
+  "c03_017.mp3": "07b881d0078e4bd3",
+  "c03_017_slow.mp3": "cc22f4fff24d3b69",
+  "c03_018.mp3": "9d8903e46cb9e214",
+  "c03_018_slow.mp3": "9c782d466ef2a00b",
+  "c03_019.mp3": "c9606a60688b3856",
+  "c03_019_slow.mp3": "1aa128a97df01625",
+  "c03_020.mp3": "599db8cb4e176b33",
+  "c03_020_slow.mp3": "65915a3a26364662",
+  "c03_021.mp3": "3401c65a4fd786fb",
+  "c03_021_slow.mp3": "838b143c26eaeb46",
+  "c03_022.mp3": "ba2fe4c410dc6cb7",
+  "c03_022_slow.mp3": "f6785a95e78c8309",
+  "c03_023.mp3": "87a5c4cfec86d5b5",
+  "c03_023_slow.mp3": "82c73bc323490789",
+  "c03_024.mp3": "13f26eee8df8dae3",
+  "c03_024_slow.mp3": "530a0064bf14101f",
+  "c03_025.mp3": "c329e5eb38ee229d",
+  "c03_025_slow.mp3": "f8ac7d96e41bd72f",
+  "c03_026.mp3": "547763abd6fe2c31",
+  "c03_026_slow.mp3": "da01cc58b2ee8549",
+  "c03_027.mp3": "689239bd2cf6388c",
+  "c03_027_slow.mp3": "d61121f82208d03d",
+  "c03_028.mp3": "2061a993faac3460",
+  "c03_028_slow.mp3": "f5ae8e0fdbe8199b",
+  "c03_029.mp3": "f376a5c61674fef5",
+  "c03_029_slow.mp3": "6c43d3edbaa4b788",
+  "c03_030.mp3": "6e9e08e37f7ec973",
+  "c03_030_slow.mp3": "8dbf8aa8d2979c7a",
+  "c03_031.mp3": "efd44405064f4313",
+  "c03_031_slow.mp3": "98ec401b1157ec3f",
+  "c03_032.mp3": "a121041bc0dbf6d7",
+  "c03_032_slow.mp3": "3819d1c8ee2481dc",
+  "c03_033.mp3": "50c523f1acc14838",
+  "c03_033_slow.mp3": "88dcd6e50a61c8e9",
+  "c03_034.mp3": "fd75c2de97834578",
+  "c03_034_slow.mp3": "0438401ae501d5b8",
+  "c03_035.mp3": "7bfd024a3e1699bf",
+  "c03_035_slow.mp3": "42f3fa3ce399d97a",
+  "c03_036.mp3": "981383bd075e11cd",
+  "c03_036_slow.mp3": "f3cba46b49203073",
+  "c03_037.mp3": "2a6c7acf58dbd97c",
+  "c03_037_slow.mp3": "33173eb593616ce6",
+  "c03_038.mp3": "229f4e13da0b62aa",
+  "c03_038_slow.mp3": "23c149a76d0a7389",
+  "c03_039.mp3": "ff170ac81d045ab0",
+  "c03_039_slow.mp3": "dfdafe17a877c749",
+  "c03_040.mp3": "91dd8e06a941fec9",
+  "c03_040_slow.mp3": "e54fde03bd434f9e",
+  "c03_041.mp3": "3fed469f33e29ed5",
+  "c03_041_slow.mp3": "9ae92ce2e08601a5",
+  "c03_042.mp3": "429360d9339f7abd",
+  "c03_042_slow.mp3": "e473474e974e0a30",
+  "c03_043.mp3": "c39bc8da0de08495",
+  "c03_043_slow.mp3": "4b63c2c21fbd759f",
+  "c03_044.mp3": "3efff65e182e941e",
+  "c03_044_slow.mp3": "e48ec8f39175663c",
+  "c03_045.mp3": "482a8c40426a5f27",
+  "c03_045_slow.mp3": "b0c8e804c4b93443",
+  "c03_046.mp3": "4e43bf00106d8717",
+  "c03_046_slow.mp3": "c25e0a4486ece960",
+  "c03_047.mp3": "34556c1735f6d347",
+  "c03_047_slow.mp3": "a5a562bc11cc88e0",
+  "c03_048.mp3": "d8ee72cc306778dc",
+  "c03_048_slow.mp3": "77be6b8f10130a01",
+  "c03_049.mp3": "825b76be733e1dd0",
+  "c03_049_slow.mp3": "7bc4d72abc8c1c3c",
+  "c03_050.mp3": "c02ea94271cb00aa",
+  "c03_050_slow.mp3": "6c4a4af2b4c0625f",
+  "c03_051.mp3": "f97e0e0e2437303b",
+  "c03_051_slow.mp3": "b7bf1b6819e87cb2",
+  "c03_052.mp3": "58164fef5590b643",
+  "c03_052_slow.mp3": "6509246cd51a9b9a",
+  "c03_053.mp3": "b176929f04a25a6d",
+  "c03_053_slow.mp3": "cafc97b357ab9ebe",
+  "c03_054.mp3": "cf357a2f4bd850d2",
+  "c03_054_slow.mp3": "5dea08b8d2afbaab",
+  "c03_055.mp3": "3511900f451fc35f",
+  "c03_055_slow.mp3": "dfd27dbd1b43c7a4",
+  "c03_056.mp3": "9f2f767a38472b05",
+  "c03_056_slow.mp3": "f64fe976b2a113de",
+  "c03_057.mp3": "0fd606a1819bd390",
+  "c03_057_slow.mp3": "e200243c7fe2cb1b",
+  "c03_058.mp3": "3ccdb3d290f9687a",
+  "c03_058_slow.mp3": "5583ea8083c39095",
+  "c03_059.mp3": "59bce39fc199712d",
+  "c03_059_slow.mp3": "f67828baddd2f038",
+  "c03_060.mp3": "a126a94876a9dd22",
+  "c03_060_slow.mp3": "bb2abadca8ab4343",
+  "c03_061.mp3": "6a71361d365bd8c0",
+  "c03_061_slow.mp3": "3798a198afde251b",
+  "c03_062.mp3": "67e889d5bdbbd4fe",
+  "c03_062_slow.mp3": "235700baed059164",
+  "c03_063.mp3": "5eba36726e8124bd",
+  "c03_063_slow.mp3": "d218dc413db97974",
+  "c03_064.mp3": "81ebda89a1d517de",
+  "c03_064_slow.mp3": "d116566bb108ef52",
+  "c03_065.mp3": "4512bed7f50a87ea",
+  "c03_065_slow.mp3": "37bee01f2d19f593",
+  "c03_066.mp3": "4d76c76d66caca2f",
+  "c03_066_slow.mp3": "e1bbf2da5f6d0f8c",
+  "c03_067.mp3": "3664a4efc80e8dc6",
+  "c03_067_slow.mp3": "ad9341e44252bc0b",
+  "c03_068.mp3": "0c17e46c55715c64",
+  "c03_068_slow.mp3": "f1fec1fb7dfca7f3",
+  "c03_069.mp3": "ef4d7700908cc310",
+  "c03_069_slow.mp3": "7f8962257e6911c3",
+  "c03_070.mp3": "6542d7fbd22dc1da",
+  "c03_070_slow.mp3": "576b567cbfead426",
+  "c03_071.mp3": "a8af5bf8bb815361",
+  "c03_071_slow.mp3": "991b25245d0d4290",
+  "c03_072.mp3": "b89df57544439930",
+  "c03_072_slow.mp3": "3df32b4d0bc47ffd",
+  "c03_073.mp3": "965881dcdc949618",
+  "c03_073_slow.mp3": "267aa02e125e69b8",
+  "c03_074.mp3": "7fa8a4171aa4b9aa",
+  "c03_074_slow.mp3": "cf7c6309ed8c0b82",
+  "c03_075.mp3": "b4c30f6ff64691c0",
+  "c03_075_slow.mp3": "7735f0d9567c5f56",
+  "c03_076.mp3": "a30ba85f16a2c40e",
+  "c03_076_slow.mp3": "f04554ae0daf98c7",
+  "c03_077.mp3": "af63dfaff94b87b7",
+  "c03_077_slow.mp3": "49f76fc3de53c7e1",
+  "c03_078.mp3": "881bd5eae5910b29",
+  "c03_078_slow.mp3": "2bb721a20c90a6dc",
+  "c03_079.mp3": "f6bc17ba89265460",
+  "c03_079_slow.mp3": "1e2e1fd6544a0d0c",
+  "c03_080.mp3": "1965db993a66960e",
+  "c03_080_slow.mp3": "523f223629933d7f",
+  "c03_081.mp3": "ec39b2b8186570f6",
+  "c03_081_slow.mp3": "abf7b8bb43d44a60",
+  "c03_082.mp3": "7ded1c6ebebed197",
+  "c03_082_slow.mp3": "cedc355c22388be3",
+  "c03_083.mp3": "6c6c1176d53a676d",
+  "c03_083_slow.mp3": "ce8ad60a49a3af44",
+  "c03_084.mp3": "e0af0889660e274e",
+  "c03_084_slow.mp3": "ecedb273ecad8d94",
+  "c03_085.mp3": "0ab76caaa227e3ce",
+  "c03_085_slow.mp3": "cef3905f83dfc9b5",
+  "c03_086.mp3": "1cd73ff3b14f8430",
+  "c03_086_slow.mp3": "96db4b9a0c6141c8",
+  "c03_087.mp3": "5a2b95660b7559b3",
+  "c03_087_slow.mp3": "cf0924328417b883",
+  "c03_088.mp3": "fd373d0a25251a83",
+  "c03_088_slow.mp3": "913a5d1b4aa39118",
+  "c03_089.mp3": "f9e8a66ad08e5360",
+  "c03_089_slow.mp3": "70fd9bcdf4364bda",
+  "c03_090.mp3": "96751e91b9e50218",
+  "c03_090_slow.mp3": "2b7013b170929183",
+  "c03_091.mp3": "b39ab5b2caa9c1ec",
+  "c03_091_slow.mp3": "7466cfe5ce514f8e",
+  "c03_092.mp3": "fdab4aa06af7f9ed",
+  "c03_092_slow.mp3": "45531afd96b5e6a3",
+  "c03_093.mp3": "7280e296a1ab008f",
+  "c03_093_slow.mp3": "74b0796a44354f33",
+  "c03_094.mp3": "03ef9575717a043f",
+  "c03_094_slow.mp3": "90eb0b6ea82fa714",
+  "c03_095.mp3": "82f74590b1e676ec",
+  "c03_095_slow.mp3": "b750949e1b2fa9e6",
+  "c03_096.mp3": "7c3368e3fabbc6a3",
+  "c03_096_slow.mp3": "bf7e3248394fafce",
+  "c03_097.mp3": "e95dbc3579185b8a",
+  "c03_097_slow.mp3": "d31e69f8ba8d2bef",
+  "c03_098.mp3": "32f3da73b8e4f2a6",
+  "c03_098_slow.mp3": "a20865806e5cb191",
+  "c03_099.mp3": "396293f28d9136ec",
+  "c03_099_slow.mp3": "ec035bdd4402e50a",
+  "c03_100.mp3": "e9a7e924bd65db3e",
+  "c03_100_slow.mp3": "c646e78cfa5a2482",
+  "c03_101.mp3": "433a931ff7380866",
+  "c03_101_slow.mp3": "efb19662f208d2d7",
+  "c03_102.mp3": "f7ef1a7f4911bb1d",
+  "c03_102_slow.mp3": "90ddcc8607acd606",
+  "c03_103.mp3": "2103149a1df0805c",
+  "c03_103_slow.mp3": "e3957b9680f12ec5",
+  "c03_104.mp3": "6d9ff4d761153639",
+  "c03_104_slow.mp3": "69ac123189a75b35",
+  "c03_105.mp3": "7a0758af6b291bf5",
+  "c03_105_slow.mp3": "2e70dcc8a104ce82",
+  "c03_106.mp3": "ae6c72a6689ebe04",
+  "c03_106_slow.mp3": "17b4cdc89d58bfe8",
+  "c03_107.mp3": "df36724a9292aa8f",
+  "c03_107_slow.mp3": "ed2779a161b00f10",
+  "c03_108.mp3": "534d37d235939f40",
+  "c03_108_slow.mp3": "8815179e3150e7b1",
+  "c03_109.mp3": "37fd7fa397d1404d",
+  "c03_109_slow.mp3": "40012781c1372904",
+  "c03_110.mp3": "c22c1f25bba4a5d0",
+  "c03_110_slow.mp3": "bd436f0cde144f9b",
+  "c03_111.mp3": "d8fc64cc99c549bf",
+  "c03_111_slow.mp3": "3baed44c9041dec8",
+  "c03_112.mp3": "5e317eadd82d8f02",
+  "c03_112_slow.mp3": "f2ae55e841d2af0f",
+  "c03_113.mp3": "c2ac3506a7c8c1fb",
+  "c03_113_slow.mp3": "a1e3b02a0c7e502d",
+  "c03_114.mp3": "72b207faeb14a2c0",
+  "c03_114_slow.mp3": "708c091b38d32644",
+  "c03_115.mp3": "6f22b78830e55a3c",
+  "c03_115_slow.mp3": "ea94262506199a42",
+  "c03_116.mp3": "5814a79007233db2",
+  "c03_116_slow.mp3": "f378ff0100db6e59",
+  "c03_117.mp3": "1ee528eed5f6a2ca",
+  "c03_117_slow.mp3": "891428f3959910a3",
+  "c03_118.mp3": "1507ebbbf52c0709",
+  "c03_118_slow.mp3": "daf29efdc1f2b951",
+  "c03_119.mp3": "9eaaeaf38b8392ac",
+  "c03_119_slow.mp3": "a53f0ed9614e6743",
+  "c03_120.mp3": "5407ffde1cbde55b",
+  "c03_120_slow.mp3": "b9b905696fe97c4e",
+  "c03_121.mp3": "72baa89d355cf10c",
+  "c03_121_slow.mp3": "7929e77a8211084c",
+  "c03_122.mp3": "3b5f6ef892f0e266",
+  "c03_122_slow.mp3": "2a7832b86067b90b",
+  "c03_123.mp3": "e483512762985d45",
+  "c03_123_slow.mp3": "0b8ee4fab92c447e",
+  "c03_124.mp3": "a8bbf3cbafa2512e",
+  "c03_124_slow.mp3": "8ebc116f7e5b9da7",
+  "c03_125.mp3": "0819608035f4f93e",
+  "c03_125_slow.mp3": "90f40b7342e9f24f",
+  "c03_126.mp3": "2b3e08026d5a44ac",
+  "c03_126_slow.mp3": "018b9e799ea3b02b",
+  "c03_127.mp3": "53768f050a2f7d66",
+  "c03_127_slow.mp3": "64b09ddce52e69b5",
+  "c03_128.mp3": "9398af02687f4d8e",
+  "c03_128_slow.mp3": "db7a98f52f5a275c",
+  "c03_129.mp3": "c218e107ab8d4db6",
+  "c03_129_slow.mp3": "839404c0b38415f4",
+  "c03_130.mp3": "424582afcd6a1127",
+  "c03_130_slow.mp3": "ba9ff47cd3220570",
+  "c03_131.mp3": "36a99bdfea22d4a1",
+  "c03_131_slow.mp3": "c32d966fe92976c5",
+  "c03_132.mp3": "ae64c839aaf1d199",
+  "c03_132_slow.mp3": "3deedf6f756f9ddb",
+  "c03_133.mp3": "7f1a58976638b664",
+  "c03_133_slow.mp3": "6f454a3afa2da84a",
+  "c03_134.mp3": "c9d88b7c24b6d08f",
+  "c03_134_slow.mp3": "83cba4ac63102108",
+  "c03_135.mp3": "8aa3573b74e4ba8f",
+  "c03_135_slow.mp3": "a924cde0e8b573ac",
+  "c03_136.mp3": "867bad7bba925e9b",
+  "c03_136_slow.mp3": "bfa2b6b6960accdb",
+  "c03_137.mp3": "617d417ec23ea270",
+  "c03_137_slow.mp3": "b99b1b844a837bd7",
+  "c03_138.mp3": "8c8eee5a3e5500c3",
+  "c03_138_slow.mp3": "ed436deee124d9cb",
+  "c03_139.mp3": "e3e03672d88311da",
+  "c03_139_slow.mp3": "7d1cfec44754d2b5",
+  "c03_140.mp3": "d59dcb2e7944a5ef",
+  "c03_140_slow.mp3": "734cb7df61928cf4",
+  "c03_141.mp3": "29bdcfbdeed241ee",
+  "c03_141_slow.mp3": "765b56408427ad2c",
+  "c03_142.mp3": "2eaf522983c7b590",
+  "c03_142_slow.mp3": "e888d8dbada3c0fb",
+  "c03_143.mp3": "aa6ea0861d601f29",
+  "c03_143_slow.mp3": "1563a99413ed98cc",
+  "c03_144.mp3": "83ebcee42a0142ac",
+  "c03_144_slow.mp3": "ab249ded71ff00b8",
+  "c03_145.mp3": "fbd9b26cf97f512c",
+  "c03_145_slow.mp3": "336417136aa647e3",
+  "c03_146.mp3": "b3f321c7f4751527",
+  "c03_146_slow.mp3": "39778bd3ca5b0396",
+  "c03_147.mp3": "1bd3ae09c1cbac86",
+  "c03_147_slow.mp3": "916f77f374547e64",
+  "c03_148.mp3": "fbf5636f4ec3f407",
+  "c03_148_slow.mp3": "b7e9430f4e7a4e87",
+  "c03_149.mp3": "79767d90b56532b7",
+  "c03_149_slow.mp3": "a281e9e07046f26f",
+  "c03_150.mp3": "6fc716838e2ed0d7",
+  "c03_150_slow.mp3": "b2833da2dbaa6d2b",
+  "ex_c3_aller_fp_05.mp3": "da208bb0fdc02770",
+  "ex_c3_aller_fp_05_slow.mp3": "4451dcb3d1f19877",
+  "ex_c3_places_countries_01.mp3": "16228d76258810cf",
+  "ex_c3_places_countries_01_slow.mp3": "da9b272a404edb56",
+  "ex_c3_places_countries_02.mp3": "273f6eb9ce818673",
+  "ex_c3_places_countries_02_slow.mp3": "39233bb7a1d66ad4",
+  "ex_c3_places_countries_03.mp3": "e788f797ace97ea9",
+  "ex_c3_places_countries_03_slow.mp3": "58778c669890932f",
+  "ex_c3_places_countries_04.mp3": "9283bc798e73a7ad",
+  "ex_c3_places_countries_04_slow.mp3": "c0bebbbbe58f85df",
+  "ex_c3_places_countries_05.mp3": "0847475add211893",
+  "ex_c3_places_countries_05_slow.mp3": "d82ee2f355f4c8ff",
+  "ex_c3_places_countries_06.mp3": "972f0784b2298c33",
+  "ex_c3_places_countries_06_slow.mp3": "184aab9bce72a9b1",
+  "ex_c3_places_countries_07.mp3": "ed4b2a3f37cb48a2",
+  "ex_c3_places_countries_07_slow.mp3": "48b72ac53f39d219",
+  "ex_c3_places_countries_08.mp3": "8761eff5b8e994d2",
+  "ex_c3_places_countries_08_slow.mp3": "734e42de624ebbc1",
+  "ex_c3_reflexives_02.mp3": "587df89de74e00f6",
+  "ex_c3_reflexives_02_slow.mp3": "77b6194f0b422eb5",
+  "ex_c3_reflexives_05.mp3": "20e1b84595b61363",
+  "ex_c3_reflexives_05_slow.mp3": "1e950d4be79befb5",
+  "ex_c3_time_traps_01.mp3": "6f53c5e3ba4a9ae2",
+  "ex_c3_time_traps_01_slow.mp3": "65d96978fcbcf6b6",
+  "ex_c3_time_traps_02.mp3": "ceb2e078f96a0c3c",
+  "ex_c3_time_traps_02_slow.mp3": "bea6084663336831",
+  "ex_c3_time_traps_03.mp3": "e7d2cc4d00cddb65",
+  "ex_c3_time_traps_03_slow.mp3": "1fd40ee5d3c64205",
+  "ex_c3_time_traps_06.mp3": "c0220452cb08eb1b",
+  "ex_c3_time_traps_06_slow.mp3": "419a6e66342e7275",
+  "ex_c3_time_traps_07.mp3": "2817539e86a190cc",
+  "ex_c3_time_traps_07_slow.mp3": "3f65e1fd41755047",
+  "ex_c3_time_traps_08.mp3": "814b2118b69dcaeb",
+  "ex_c3_time_traps_08_slow.mp3": "09b9bd7fe40ca516",
+  "ex_recall_ex1_01.mp3": "f113340159bbd3c5",
+  "ex_recall_ex1_01_slow.mp3": "f2fa70dcc52c5642",
+  "ex_recall_ex1_02.mp3": "5c8c5af44a872cd2",
+  "ex_recall_ex1_02_slow.mp3": "84ab06f3c77e6c64",
+  "ex_recall_ex1_03.mp3": "86a572ef9def716f",
+  "ex_recall_ex1_03_slow.mp3": "d4d7bf263608df81",
+  "ex_recall_ex1_04.mp3": "a8e0b0424e29e973",
+  "ex_recall_ex1_04_slow.mp3": "63e39f80c80c088c",
+  "ex_recall_ex1_05.mp3": "9e1832eaa95de79d",
+  "ex_recall_ex1_05_slow.mp3": "bb183f2467f839fb",
+  "ex_recall_ex1_06.mp3": "627c428190f27deb",
+  "ex_recall_ex1_06_slow.mp3": "10f7bf72d61204e6",
+  "ex_recall_ex2_01.mp3": "b743bae85e7b7ebb",
+  "ex_recall_ex2_01_slow.mp3": "ce7f416a1853b9a3",
+  "ex_recall_ex2_02.mp3": "69f8d384bb84d4f0",
+  "ex_recall_ex2_02_slow.mp3": "6e0bb8d49f1f9645",
+  "ex_recall_ex2_03.mp3": "05bf4bd45c82d849",
+  "ex_recall_ex2_03_slow.mp3": "524a97abd5b7d3db",
+  "ex_recall_ex2_04.mp3": "5f5bfa98ef5ab2f0",
+  "ex_recall_ex2_04_slow.mp3": "a0046a9c4cf74d87",
+  "ex_recall_ex2_05.mp3": "99fb58ec022bd87f",
+  "ex_recall_ex2_05_slow.mp3": "23ca33d931b425bd",
+  "ex_recall_ex2_06.mp3": "568483cf4f5857d2",
+  "ex_recall_ex2_06_slow.mp3": "3b549a3602d9833c",
+  "ex_recall_ex3_01.mp3": "8c11269090a0b15f",
+  "ex_recall_ex3_01_slow.mp3": "65835428e097b957",
+  "ex_recall_ex3_02.mp3": "50854af615bade43",
+  "ex_recall_ex3_02_slow.mp3": "8303f4eb7eaadd71",
+  "ex_recall_ex3_03.mp3": "9890e3a4f9965002",
+  "ex_recall_ex3_03_slow.mp3": "3244ca06f3e883da",
+  "ex_recall_ex3_04.mp3": "7de01bfc2bc3e259",
+  "ex_recall_ex3_04_slow.mp3": "3e334df884311c9d",
+  "ex_recall_ex3_05.mp3": "68f4d468ff30e72a",
+  "ex_recall_ex3_05_slow.mp3": "305aaf9897cc488a",
+  "ex_recall_ex3_06.mp3": "8ad088cd7cca1455",
+  "ex_recall_ex3_06_slow.mp3": "1389023c0c4000fd",
+  "ex_recall_ex4_01.mp3": "e20913bf5fe53332",
+  "ex_recall_ex4_01_slow.mp3": "e308c9890daf6698",
+  "ex_recall_ex4_02.mp3": "d71968c709d19ce1",
+  "ex_recall_ex4_02_slow.mp3": "8bf2b088e60ce031",
+  "ex_recall_ex4_03.mp3": "b61b02da3daca423",
+  "ex_recall_ex4_03_slow.mp3": "b7a410acaf363a6c",
+  "ex_recall_ex4_04.mp3": "33c625d0ede4aa3f",
+  "ex_recall_ex4_04_slow.mp3": "69fd4e7b7cb6a710",
+  "ex_recall_ex4_05.mp3": "e8fc5be4c4aca9dd",
+  "ex_recall_ex4_05_slow.mp3": "0df8576d13106c12",
+  "ex_recall_ex4_06.mp3": "af53e393d4050543",
+  "ex_recall_ex4_06_slow.mp3": "86655fd7ad61f055",
+  "ex_recall_ex4_07.mp3": "33803ef792cb9c46",
+  "ex_recall_ex4_07_slow.mp3": "ab0cca9d3c158cef",
+  "ex_recall_ex5_01.mp3": "0822f67e3f62c42a",
+  "ex_recall_ex5_01_slow.mp3": "b25517501cd90e31",
+  "ex_recall_ex5_02.mp3": "1666dde26e169619",
+  "ex_recall_ex5_02_slow.mp3": "222707a71e117821",
+  "ex_recall_ex5_03.mp3": "eaf965547bec5506",
+  "ex_recall_ex5_03_slow.mp3": "33feb1364a42a07c",
+  "ex_recall_ex7_01.mp3": "be208180dddc6ddb",
+  "ex_recall_ex7_01_slow.mp3": "389175891c44fe64",
+  "ex_recall_ex7_02.mp3": "2a48103b5bcdbb98",
+  "ex_recall_ex7_02_slow.mp3": "5eccbb57d697e504",
+  "ex_recall_ex7_03.mp3": "25917f38420da00e",
+  "ex_recall_ex7_03_slow.mp3": "9387e0bbd4733ba1",
+  "ex_recall_ex7_04.mp3": "77b99eb943b9c260",
+  "ex_recall_ex7_04_slow.mp3": "363e8859ae996f14",
+  "ex_recall_ex7_05.mp3": "6ada7320bcbb50e5",
+  "ex_recall_ex7_05_slow.mp3": "b51c28cfd8ab40e6",
+  "ex_recall_ex7_06.mp3": "7e77c69ae2b544a8",
+  "ex_recall_ex7_06_slow.mp3": "f480fef23dd15e23",
+  "grd_grd3_01.mp3": "a6d306db2c1ef869",
+  "grd_grd3_04.mp3": "ce944080224d5ec7",
+  "grd_grd3_05.mp3": "8e8e03e1f8ccff19",
+  "grd_grd3_06.mp3": "77a04308ccb3bd71",
+  "grd_grd3_07.mp3": "f6fb9957948d56fd",
+  "grd_grd3_08.mp3": "598e8ac8d2bc6e53",
+  "grd_grd3_09.mp3": "732b344c8d50bf48",
+  "grd_grd3_10.mp3": "c13b01a012abb087",
+  "grd_grd3_11.mp3": "ff2e4442d1b98ea2",
+  "grd_grd3_12.mp3": "2c7c7ce3e7b1987e",
+  "grd_grd3_14.mp3": "fe33d99d08ede733",
+  "grd_grd3_17.mp3": "c2db3e1b13fbff47",
+  "grd_grd3_18.mp3": "08e63256fafd9867",
+  "grd_grd3_19.mp3": "352bc7d530d4f206",
+  "grd_grd3_20.mp3": "41ce5c12f2feda05",
+  "grd_grd3_21.mp3": "5b06e51ca0292897",
+  "grd_grd3_22.mp3": "19f3cbdda132a635",
+  "grd_grd3_24.mp3": "906baabf37de756d",
+  "pt3_01a.mp3": "b6c32a295b151f21",
+  "pt3_01b.mp3": "ce85fd9a44e612f6",
+  "pt3_02a.mp3": "a22d981c98b06c92",
+  "pt3_02b.mp3": "6cbab72a1c4f4e98",
+  "pt3_03a.mp3": "0b94679b7dd0b18c",
+  "pt3_03b.mp3": "83524e16cab81f19",
+  "pt3_04a.mp3": "4a71936834484223",
+  "pt3_04b.mp3": "e9bd303f42ebca7c",
+  "rnum3_100.mp3": "a4c26f4372556162",
+  "rnum3_61.mp3": "653d1c2a70f6b5f2",
+  "rnum3_70.mp3": "8b096e64b09a1777",
+  "rnum3_75.mp3": "2c395cd357bfebcd",
+  "rnum3_80.mp3": "1cf287894ab19884",
+  "rnum3_81.mp3": "08f70436851214d0",
+  "rnum3_90.mp3": "be5321d39ba61602",
+  "rnum3_96.mp3": "c0315b59b4c1348b",
+  "routine_full.mp3": "0f3f65dd1b7b93f0",
+  "routine_full_slow.mp3": "77fc4943c586aec5",
+  "rp3_1_t1.mp3": "bea02e3174ca8311",
+  "rp3_1_t1_slow.mp3": "2d7ceb3e1d1afcfd",
+  "rp3_1_t2.mp3": "ef4d7700908cc310",
+  "rp3_1_t2_slow.mp3": "7f8962257e6911c3",
+  "rp3_1_t3.mp3": "a8af5bf8bb815361",
+  "rp3_1_t3_slow.mp3": "991b25245d0d4290",
+  "rp3_1_t4.mp3": "a09240cd5a274790",
+  "rp3_1_t4_slow.mp3": "a03c768baf12469d",
+  "rp3_1_t5.mp3": "a583a8d7b3c4fe8f",
+  "rp3_1_t5_slow.mp3": "c0d1c6c8977420e9",
+  "rp3_2_t1.mp3": "f91ad7c92e4f6cd0",
+  "rp3_2_t1_slow.mp3": "87200cb45fdcbadd",
+  "rp3_2_t2.mp3": "980ee9180f7d326a",
+  "rp3_2_t2_slow.mp3": "dd4d47b06312e7c2",
+  "rp3_2_t3.mp3": "e0e4aaff7149b90a",
+  "rp3_2_t3_slow.mp3": "4c06ccb5f150efc4",
+  "rp3_2_t4.mp3": "18240cb484f9ff99",
+  "rp3_2_t4_slow.mp3": "41bee36cbfc275ef",
+  "rp3_3_t1.mp3": "18b7d0c0d02cf093",
+  "rp3_3_t1_slow.mp3": "0c6af310b1036662",
+  "rp3_3_t2.mp3": "ced4d9ce3b890233",
+  "rp3_3_t2_slow.mp3": "8c6131af6e47af74",
+  "rp3_3_t3.mp3": "8c3fee53b29dab2c",
+  "rp3_3_t3_slow.mp3": "f9532de41b5ea7dd",
+  "rp3_3_t4.mp3": "0662087106462c06",
+  "rp3_3_t4_slow.mp3": "7cb2e4c46a3f1505",
+  "rp3_4_t1.mp3": "6a64883a1e2eb7f8",
+  "rp3_4_t1_slow.mp3": "5416e7f07d3256b8",
+  "rp3_4_t2.mp3": "d5e66e6a39085bac",
+  "rp3_4_t2_slow.mp3": "cb6522e72fc30729",
+  "rp3_4_t3.mp3": "0c302f1303cc6cc4",
+  "rp3_4_t3_slow.mp3": "a3039d529b7bb39f",
+  "rp3_4_t4.mp3": "df3be8b273067909",
+  "rp3_4_t4_slow.mp3": "dad74bb0f84d49dc",
+  "rp_sample_rp3_1_t3.mp3": "ac53f2a50697c449",
+  "rp_sample_rp3_1_t3_slow.mp3": "3b27e60b96060307",
+  "rp_sample_rp3_1_t5.mp3": "aad6c4f12b103204",
+  "rp_sample_rp3_1_t5_slow.mp3": "cec934292163f04a",
+  "rp_sample_rp3_2_t1.mp3": "0b0ca94d28129c1c",
+  "rp_sample_rp3_2_t1_slow.mp3": "66cf5acb0faf0c94",
+  "rp_sample_rp3_2_t2.mp3": "30d91ded3e9f1b1e",
+  "rp_sample_rp3_2_t2_slow.mp3": "851d9167c180da38",
+  "rp_sample_rp3_2_t3.mp3": "29298ab34702d96d",
+  "rp_sample_rp3_2_t3_slow.mp3": "37ab9690d99a6194",
+  "rp_sample_rp3_2_t4.mp3": "f260ff03c5bf3f46",
+  "rp_sample_rp3_2_t4_slow.mp3": "5b43bfa88c65de74",
+  "rp_sample_rp3_3_t1.mp3": "4c1ff4f5225394ce",
+  "rp_sample_rp3_3_t1_slow.mp3": "fbca3a4005d2cc8b",
+  "rp_sample_rp3_3_t2.mp3": "97a6451dce86f09a",
+  "rp_sample_rp3_3_t2_slow.mp3": "d65c7679b63b9acf",
+  "rp_sample_rp3_3_t3.mp3": "834d9d4793a975ff",
+  "rp_sample_rp3_3_t3_slow.mp3": "f4c5c4b25a841f9a",
+  "rp_sample_rp3_3_t4.mp3": "1db8e24f6a6aaa95",
+  "rp_sample_rp3_3_t4_slow.mp3": "f15d15a3a88da7d7",
+  "rp_sample_rp3_4_t1.mp3": "df7642d04b81a40c",
+  "rp_sample_rp3_4_t1_slow.mp3": "c426722025c5a156",
+  "rp_sample_rp3_4_t2.mp3": "8552d9b77141aae5",
+  "rp_sample_rp3_4_t2_slow.mp3": "883dea88d0e1b27f",
+  "rp_sample_rp3_4_t3.mp3": "39c88d73e907b169",
+  "rp_sample_rp3_4_t3_slow.mp3": "41399551d722937d",
+  "rp_sample_rp3_4_t4.mp3": "5525d9f5fcccb4bd",
+  "rp_sample_rp3_4_t4_slow.mp3": "7a23ee33079ee1ff",
+  "sit3_01.mp3": "9d8903e46cb9e214",
+  "sit3_02.mp3": "8e88e5243b8689bd",
+  "sit3_03.mp3": "d1b5c5ca72b7fcba",
+  "sit3_04.mp3": "75abb2ff4ef086d9",
+  "sit3_05.mp3": "c014ca7550716a69",
+  "sit3_06.mp3": "206bc08a933722b5",
+  "sit3_07.mp3": "5618bb7629cc0f43",
+  "sit3_08.mp3": "ba04d25434fe4a70",
+  "sit3_09.mp3": "3664a4efc80e8dc6",
+  "sit3_10.mp3": "f63cfee0feb69e56",
+  "sit3_11.mp3": "a8763c1d1c5f8465",
+  "sit3_12.mp3": "6a15a2a92be3ff5a",
+  "sit_ideal_sit3_03.mp3": "f4747ba472730061",
+  "sit_ideal_sit3_03_slow.mp3": "9a26b4cbca4faf01",
+  "sophie_full.mp3": "2ce9434ae07d2a6a",
+  "sophie_full_slow.mp3": "94508ce00d0da7c8",
+  "time_01.mp3": "fa00d09636a84af2",
+  "time_01_slow.mp3": "366648ae69c425e2",
+  "time_02.mp3": "2b5cf2cd9b5abad0",
+  "time_02_slow.mp3": "1eea0ed03e416550",
+  "time_03.mp3": "0e8362f07533c994",
+  "time_03_slow.mp3": "104080230c84fddd",
+  "time_04.mp3": "df48e782b8dc6401",
+  "time_04_slow.mp3": "6a66e6707850b1db",
+  "time_05.mp3": "2a6c7acf58dbd97c",
+  "time_05_slow.mp3": "33173eb593616ce6",
+  "time_06.mp3": "06860405d7028336",
+  "time_06_slow.mp3": "1663e3f140f496aa",
+  "time_07.mp3": "2d2d600b964f780a",
+  "time_07_slow.mp3": "8518f991133caf34",
+  "time_08.mp3": "91dd8e06a941fec9",
+  "time_08_slow.mp3": "e54fde03bd434f9e",
+  "time_09.mp3": "2e604e7c2a669c68",
+  "time_09_slow.mp3": "298635651c42f453",
+  "time_10.mp3": "8794d34191b49844",
+  "time_10_slow.mp3": "1f19278757d012cc",
+  "time_11.mp3": "6ba052663fa5d6ce",
+  "time_11_slow.mp3": "d64a61106b425d42",
+  "time_12.mp3": "2eb85ef29a24d62d",
+  "time_12_slow.mp3": "da8dd52b1e7ff1a9"
 }

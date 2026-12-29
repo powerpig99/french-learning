@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import html
+import re
 from pathlib import Path
 
 import yaml
@@ -42,6 +44,22 @@ from fr_media.models import (
 )
 
 console = Console()
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def validate_verbatim_html(sentence_verbatim: str, sentence_verbatim_html: str, card_id: str) -> str:
+    """
+    Verify LLM-authored sentence_verbatim_html preserves sentence_verbatim verbatim once HTML tags
+    are stripped (preventing silent word drops or rewrites in Stage 5 Reader & Stage 6 Anki).
+    """
+    plain_verbatim = " ".join((sentence_verbatim or "").split())
+    plain_html = " ".join(html.unescape(_HTML_TAG_RE.sub("", sentence_verbatim_html or "")).split())
+    if plain_html != plain_verbatim:
+        raise ValueError(
+            f"stage4 guide response altered verbatim text on {card_id}: "
+            f"sentence_verbatim_html={plain_html!r} vs sentence_verbatim={plain_verbatim!r}"
+        )
+    return sentence_verbatim_html
 
 
 def scope_suffix(chunk_idx: int) -> str:
@@ -522,13 +540,16 @@ def apply_guide(episode_id: str, chunk_idx: int, cfg: PipelineConfig) -> tuple[P
     review_rows: list[dict[str, object]] = []
     for cand in scope_cands:
         enr = enrich_by_id[cand.card_id]
+        verified_html = validate_verbatim_html(
+            cand.sentence_verbatim, enr.sentence_verbatim_html, cand.card_id
+        )
         prev = preserved_by_id.get(cand.card_id)
         ts = format_timestamp(cand.start)
         spk_part = f" · {cand.speaker}" if cand.speaker else ""
         source_meta = prev.source_meta if (prev and prev.source_meta) else f"{episode_id} · {ts}{spk_part}"
         card = ApprovedCard(
             **cand.model_dump(),
-            sentence_verbatim_html=enr.sentence_verbatim_html,
+            sentence_verbatim_html=verified_html,
             sentence_translation=enr.sentence_translation,
             target_display=enr.target_display,
             gloss=enr.gloss,

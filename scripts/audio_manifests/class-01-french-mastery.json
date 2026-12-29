@@ -1,2502 +1,502 @@
 {
-  "c01_001.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je ne comprends pas.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_001_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je ne comprends pas.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_002.mp3": {
-    "rate": "+0%",
-    "tts_input": "Excusez-moi, je ne comprends pas ce mot.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_002_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Excusez-moi, je ne comprends pas ce mot.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_003.mp3": {
-    "rate": "+0%",
-    "tts_input": "Répétez, s'il vous plaît.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_003_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Répétez, s'il vous plaît.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_004.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous pouvez répéter, s'il vous plaît ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_004_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous pouvez répéter, s'il vous plaît ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_005.mp3": {
-    "rate": "+0%",
-    "tts_input": "Plus lentement, s'il vous plaît.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_005_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Plus lentement, s'il vous plaît.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_006.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous pouvez parler plus lentement, s'il vous plaît ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_006_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous pouvez parler plus lentement, s'il vous plaît ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_007.mp3": {
-    "rate": "+0%",
-    "tts_input": "Comment dit-on « hello » en français ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_007_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Comment dit-on « hello » en français ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_008.mp3": {
-    "rate": "+0%",
-    "tts_input": "Comment dit-on « coffee » en français ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_008_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Comment dit-on « coffee » en français ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_009.mp3": {
-    "rate": "+0%",
-    "tts_input": "Comment ça s'écrit ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_009_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Comment ça s'écrit ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_010.mp3": {
-    "rate": "+0%",
-    "tts_input": "Pardon, comment ça s'écrit, « Bordeaux » ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_010_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Pardon, comment ça s'écrit, « Bordeaux » ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_011.mp3": {
-    "rate": "+0%",
-    "tts_input": "Excusez-moi, je n'ai pas compris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_011_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Excusez-moi, je n'ai pas compris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_012.mp3": {
-    "rate": "+0%",
-    "tts_input": "Un moment, s'il vous plaît, je réfléchis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_012_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Un moment, s'il vous plaît, je réfléchis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_013.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Comment tallez-vous ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_013_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Comment tallez-vous ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_014.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je vais bien, merci. Et vous ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_014_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je vais bien, merci. Et vous ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_015.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonsoir, madame ! Comment tallez-vous ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_015_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonsoir, madame ! Comment tallez-vous ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_016.mp3": {
-    "rate": "+0%",
-    "tts_input": "Salut ! Ça va ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_016_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Salut ! Ça va ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_017.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ça va très bien, merci, et toi ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_017_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ça va très bien, merci, et toi ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_018.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ça va pas mal, merci !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_018_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ça va pas mal, merci !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_019.mp3": {
-    "rate": "+0%",
-    "tts_input": "Comme ci, comme ça, aujourd'hui.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_019_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Comme ci, comme ça, aujourd'hui.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_020.mp3": {
-    "rate": "+0%",
-    "tts_input": "Au revoir, monsieur ! Bonne journée !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_020_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Au revoir, monsieur ! Bonne journée !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_021.mp3": {
-    "rate": "+0%",
-    "tts_input": "Au revoir ! Bonne soirée !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_021_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Au revoir ! Bonne soirée !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_022.mp3": {
-    "rate": "+0%",
-    "tts_input": "Merci beaucoup, à bientôt !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_022_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Merci beaucoup, à bientôt !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_023.mp3": {
-    "rate": "+0%",
-    "tts_input": "À demain ! Bonne soirée !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_023_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "À demain ! Bonne soirée !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_024.mp3": {
-    "rate": "+0%",
-    "tts_input": "Salut, à demain !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_024_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Salut, à demain !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_025.mp3": {
-    "rate": "+0%",
-    "tts_input": "Un café, s'il vous plaît.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_025_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Un café, s'il vous plaît.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_026.mp3": {
-    "rate": "+0%",
-    "tts_input": "Merci beaucoup ! — De rien !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_026_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Merci beaucoup ! — De rien !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_027.mp3": {
-    "rate": "+0%",
-    "tts_input": "Excusez-moi, vous parlez anglais ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_027_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Excusez-moi, vous parlez anglais ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_028.mp3": {
-    "rate": "+0%",
-    "tts_input": "Pardon, je ne comprends pas.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_028_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Pardon, je ne comprends pas.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_029.mp3": {
-    "rate": "+0%",
-    "tts_input": "Enchanté de vous rencontrer !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_029_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Enchanté de vous rencontrer !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_030.mp3": {
-    "rate": "+0%",
-    "tts_input": "Enchantée ! Je m'appelle Emma.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_030_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Enchantée ! Je m'appelle Emma.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_031.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Je m'appelle Emma.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_031_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Je m'appelle Emma.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_032.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je suis française.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_032_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je suis française.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_033.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens de Bordeaux, mais j'habite à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_033_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens de Bordeaux, mais j'habite à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_034.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai vingt-huit ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_034_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai vingt-huit ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_035.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je suis journaliste.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_035_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je suis journaliste.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_036.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je parle français, anglais et un peu italien.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_036_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je parle français, anglais et un peu italien.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_037.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens de Chine, de Shanghai.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_037_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens de Chine, de Shanghai.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_038.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens de France, mais j'habite à Londres.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_038_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens de France, mais j'habite à Londres.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_039.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens de Finlande, j'habite à Helsinki.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_039_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens de Finlande, j'habite à Helsinki.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_040.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens de Tunisie, mais j'habite à Lyon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_040_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens de Tunisie, mais j'habite à Lyon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_041.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens du Liban.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_041_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens du Liban.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_042.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens d'Italie, mais je travaille à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_042_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens d'Italie, mais je travaille à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_043.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens d'Espagne, de Madrid.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_043_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens d'Espagne, de Madrid.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_044.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens d'Inde et je parle anglais.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_044_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens d'Inde et je parle anglais.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_045.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens des États-Unis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_045_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens des États-Unis.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_046.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'habite à Marseille et j'étudie le français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_046_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'habite à Marseille et j'étudie le français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_047.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est américain et elle est américaine.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_047_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est américain et elle est américaine.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_048.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est chinois, mais sa femme est française.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_048_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est chinois, mais sa femme est française.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_049.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est chinoise et elle habite à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_049_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est chinoise et elle habite à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_050.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est finlandais et il parle anglais.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_050_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est finlandais et il parle anglais.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_051.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est finlandaise et elle étudie le français.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_051_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est finlandaise et elle étudie le français.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_052.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est tunisien, il travaille à Lyon.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_052_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est tunisien, il travaille à Lyon.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_053.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est tunisienne, elle est journaliste.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_053_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est tunisienne, elle est journaliste.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_054.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est libanais et il parle français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_054_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est libanais et il parle français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_055.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est libanaise et elle parle trois langues.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_055_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est libanaise et elle parle trois langues.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_056.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est italien, il vient de Rome.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_056_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est italien, il vient de Rome.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_057.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu es italienne ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_057_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu es italienne ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_058.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est espagnol et elle est espagnole.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_058_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est espagnol et elle est espagnole.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_059.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est indien et il travaille à Londres.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_059_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est indien et il travaille à Londres.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_060.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est indienne et elle est médecin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_060_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est indienne et elle est médecin.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_061.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est étudiant à Paris.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_061_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est étudiant à Paris.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_062.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est étudiante à Bordeaux.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_062_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est étudiante à Bordeaux.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_063.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est avocat et elle est avocate.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_063_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est avocat et elle est avocate.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_064.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je suis banquier.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_064_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je suis banquier.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_065.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma sœur est banquière à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_065_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma sœur est banquière à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_066.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est serveur dans un café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_066_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est serveur dans un café.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_067.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est serveuse à Marseille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_067_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est serveuse à Marseille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_068.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est médecin et elle est médecin aussi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_068_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est médecin et elle est médecin aussi.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_069.mp3": {
-    "rate": "+0%",
-    "tts_input": "Zéro, un, deux, trois, quatre, cinq.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_069_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Zéro, un, deux, trois, quatre, cinq.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_070.mp3": {
-    "rate": "+0%",
-    "tts_input": "Six, sept, huit, neuf, dix.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_070_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Six, sept, huit, neuf, dix.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_071.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai onze ans et mon frère a douze ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_071_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai onze ans et mon frère a douze ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_072.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est treize heures quatorze.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_072_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est treize heures quatorze.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_073.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'habite au quinze, rue Victor Hugo.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_073_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'habite au quinze, rue Victor Hugo.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_074.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle a seize ans, elle est étudiante.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_074_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle a seize ans, elle est étudiante.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_075.mp3": {
-    "rate": "+0%",
-    "tts_input": "Dix-sept, dix-huit, dix-neuf, vingt !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_075_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Dix-sept, dix-huit, dix-neuf, vingt !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_076.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai vingt-et-un ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_076_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai vingt-et-un ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_077.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il a vingt-deux ans et elle a vingt-trois ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_077_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il a vingt-deux ans et elle a vingt-trois ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_078.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai trente ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_078_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai trente ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_079.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle a trente-et-un ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_079_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle a trente-et-un ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_080.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous avons quarante ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_080_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous avons quarante ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_081.mp3": {
-    "rate": "+0%",
-    "tts_input": "Mon père a cinquante-cinq ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_081_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Mon père a cinquante-cinq ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_082.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle a soixante ans et elle voyage beaucoup.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_082_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle a soixante ans et elle voyage beaucoup.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_083.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il a soixante-dix ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_083_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il a soixante-dix ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_084.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'habite au soixante-douze, avenue de la République.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_084_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'habite au soixante-douze, avenue de la République.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_085.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ça fait soixante-quinze euros, s'il vous plaît.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_085_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ça fait soixante-quinze euros, s'il vous plaît.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_086.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ma grand-mère a quatre-vingts ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_086_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ma grand-mère a quatre-vingts ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_087.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il habite au quatre-vingt-un.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_087_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il habite au quatre-vingt-un.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_088.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle a quatre-vingt-dix ans, et son frère a quatre-vingt-quinze ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_088_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle a quatre-vingt-dix ans, et son frère a quatre-vingt-quinze ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_089.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous vous appelez comment ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_089_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous vous appelez comment ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_090.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu t'appelles comment ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_090_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu t'appelles comment ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_091.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous avez quel âge ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_091_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous avez quel âge ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_092.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu as quel âge ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_092_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu as quel âge ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_093.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous habitez où ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_093_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous habitez où ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_094.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu habites où ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_094_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu habites où ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_095.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous parlez anglais ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_095_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous parlez anglais ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_096.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu parles français ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_096_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu parles français ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_097.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous venez d'où ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_097_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous venez d'où ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_098.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu viens d'où ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_098_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu viens d'où ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_099.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous êtes de quelle nationalité ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_099_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous êtes de quelle nationalité ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_100.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous travaillez où ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_100_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous travaillez où ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_101.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous aimez voyager ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_101_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous aimez voyager ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_102.mp3": {
-    "rate": "+0%",
-    "tts_input": "Qu'est-ce que tu as appris aujourd'hui ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_102_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Qu'est-ce que tu as appris aujourd'hui ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_103.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je suis banquier à Paris.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_103_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je suis banquier à Paris.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_104.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu es étudiant ou journaliste ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_104_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu es étudiant ou journaliste ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_105.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est français, mais il habite à Londres.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_105_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il est français, mais il habite à Londres.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_106.mp3": {
-    "rate": "+0%",
-    "tts_input": "On est français et on habite à Lyon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_106_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "On est français et on habite à Lyon.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_107.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous sommes français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_107_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous sommes français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_108.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous êtes chinois ou finlandais ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_108_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous êtes chinois ou finlandais ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_109.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elles sont étudiantes à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_109_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elles sont étudiantes à Paris.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_110.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'ai vingt-cinq ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_110_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'ai vingt-cinq ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_111.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu as quel âge ? — J'ai trente ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_111_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu as quel âge ? — J'ai trente ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_112.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle a vingt ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_112_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle a vingt ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_113.mp3": {
-    "rate": "+0%",
-    "tts_input": "On a cours de français aujourd'hui.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_113_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "On a cours de français aujourd'hui.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_114.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous avons un ami italien à Paris.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_114_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous avons un ami italien à Paris.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_115.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous avez un stylo, s'il vous plaît ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_115_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous avez un stylo, s'il vous plaît ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_116.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils ont vingt ans et ils sont étudiants.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_116_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils ont vingt ans et ils sont étudiants.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_117.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je parle anglais et français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_117_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je parle anglais et français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_118.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu parles très bien français !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_118_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu parles très bien français !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_119.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il parle chinois et un peu anglais.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_119_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il parle chinois et un peu anglais.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_120.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous parlons français en classe.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_120_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous parlons français en classe.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_121.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous parlez espagnol ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_121_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous parlez espagnol ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_122.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils parlent espagnol.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_122_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils parlent espagnol.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_123.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle travaille à Londres.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_123_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle travaille à Londres.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_124.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je travaille à Paris, et vous ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_124_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je travaille à Paris, et vous ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_125.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous étudiez le français.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_125_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous étudiez le français.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_126.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'étudie le français tous les jours.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_126_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'étudie le français tous les jours.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_127.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous aimons le café.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_127_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous aimons le café.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_128.mp3": {
-    "rate": "+0%",
-    "tts_input": "J'aime beaucoup voyager en France.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_128_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "J'aime beaucoup voyager en France.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_129.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous voyageons souvent en Europe.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_129_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous voyageons souvent en Europe.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_130.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils habitent à Bordeaux et ils aiment la ville.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_130_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils habitent à Bordeaux et ils aiment la ville.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_131.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je ne parle pas allemand.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_131_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je ne parle pas allemand.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_132.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle n'est pas française.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_132_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle n'est pas française.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_133.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle n'habite pas à Marseille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_133_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle n'habite pas à Marseille.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_134.mp3": {
-    "rate": "+0%",
-    "tts_input": "Nous ne sommes pas français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_134_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Nous ne sommes pas français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_135.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'ai pas trente ans, j'ai vingt-huit ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_135_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je n'ai pas trente ans, j'ai vingt-huit ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_136.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il ne travaille pas aujourd'hui.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_136_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Il ne travaille pas aujourd'hui.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_137.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu n'aimes pas le café ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_137_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu n'aimes pas le café ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_138.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'étudie pas l'allemand, j'étudie le français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_138_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je n'étudie pas l'allemand, j'étudie le français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_139.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils ne voyagent pas beaucoup.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_139_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils ne voyagent pas beaucoup.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_140.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous n'habitez pas à Paris ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_140_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous n'habitez pas à Paris ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_141.mp3": {
-    "rate": "+0%",
-    "tts_input": "On se tutoie ? — Oui, bien sûr !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_141_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "On se tutoie ? — Oui, bien sûr !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_142.mp3": {
-    "rate": "+0%",
-    "tts_input": "En cas de doute, on utilise « vous ».",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_142_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "En cas de doute, on utilise « vous ».",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_143.mp3": {
-    "rate": "+0%",
-    "tts_input": "Dans un contexte professionnel, on fait une poignée de main.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_143_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Dans un contexte professionnel, on fait une poignée de main.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_144.mp3": {
-    "rate": "+0%",
-    "tts_input": "Entre amis ou en famille, on fait la bise.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_144_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Entre amis ou en famille, on fait la bise.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_145.mp3": {
-    "rate": "+0%",
-    "tts_input": "En France, on fait deux, trois ou quatre bises selon la région.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_145_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "En France, on fait deux, trois ou quatre bises selon la région.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_146.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bon appétit ! — Merci, bon appétit à vous aussi !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_146_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bon appétit ! — Merci, bon appétit à vous aussi !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_147.mp3": {
-    "rate": "+0%",
-    "tts_input": "Santé ! À notre premier cours de français !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_147_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Santé ! À notre premier cours de français !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_148.mp3": {
-    "rate": "+0%",
-    "tts_input": "Pour trinquer, on dit « Santé ! » en regardant dans les yeux.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_148_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Pour trinquer, on dit « Santé ! » en regardant dans les yeux.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_149.mp3": {
-    "rate": "+0%",
-    "tts_input": "En Chine, on ne fait pas la bise pour saluer.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_149_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "En Chine, on ne fait pas la bise pour saluer.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "c01_150.mp3": {
-    "rate": "+0%",
-    "tts_input": "En Chine aussi, il y a « tu » et « vous » pour les personnes plus âgées.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "c01_150_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "En Chine aussi, il y a « tu » et « vous » pour les personnes plus âgées.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "emma_full.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Je m'appelle Emma. Je suis française. Je viens de Bordeaux, mais j'habite à Paris. J'ai vingt-huit ans. Je suis journaliste. Je parle français, anglais et un peu italien.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "emma_full_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Je m'appelle Emma. Je suis française. Je viens de Bordeaux, mais j'habite à Paris. J'ai vingt-huit ans. Je suis journaliste. Je parle français, anglais et un peu italien.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_gaps_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est tunisienne.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_gaps_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est tunisienne.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_gaps_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est banquière.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_gaps_02_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est banquière.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_gaps_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est serveuse.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_gaps_03_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est serveuse.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_gaps_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Elle est médecin.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_expanded_gaps_04_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Elle est médecin.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_expanded_gaps_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens d'Italie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_gaps_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens d'Italie.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_gaps_09.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je n'ai pas trente ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_gaps_09_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je n'ai pas trente ans.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_expanded_gaps_10.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils ont vingt ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_expanded_gaps_10_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils ont vingt ans.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_part4_ex1_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Tu es italienne.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_part4_ex1_05_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Tu es italienne.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "ex_part4_ex1_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ils sont étudiants.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_part4_ex1_06_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ils sont étudiants.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_part4_ex2_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je parle anglais.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "ex_part4_ex2_01_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je parle anglais.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_00.mp3": {
-    "rate": "+0%",
-    "tts_input": "zéro",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "un",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "deux",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "trois",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "cinq",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "six",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "sept",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_08.mp3": {
-    "rate": "+0%",
-    "tts_input": "huit",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_09.mp3": {
-    "rate": "+0%",
-    "tts_input": "neuf",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_10.mp3": {
-    "rate": "+0%",
-    "tts_input": "dix",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_11.mp3": {
-    "rate": "+0%",
-    "tts_input": "onze",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_12.mp3": {
-    "rate": "+0%",
-    "tts_input": "douze",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_13.mp3": {
-    "rate": "+0%",
-    "tts_input": "treize",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_14.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatorze",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_15.mp3": {
-    "rate": "+0%",
-    "tts_input": "quinze",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_16.mp3": {
-    "rate": "+0%",
-    "tts_input": "seize",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_17.mp3": {
-    "rate": "+0%",
-    "tts_input": "dix-sept",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_18.mp3": {
-    "rate": "+0%",
-    "tts_input": "dix-huit",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_19.mp3": {
-    "rate": "+0%",
-    "tts_input": "dix-neuf",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_20.mp3": {
-    "rate": "+0%",
-    "tts_input": "vingt",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_21.mp3": {
-    "rate": "+0%",
-    "tts_input": "vingt-et-un",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_22.mp3": {
-    "rate": "+0%",
-    "tts_input": "vingt-deux",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_23.mp3": {
-    "rate": "+0%",
-    "tts_input": "vingt-trois",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_24.mp3": {
-    "rate": "+0%",
-    "tts_input": "vingt-quatre",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_25.mp3": {
-    "rate": "+0%",
-    "tts_input": "vingt-cinq",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_26.mp3": {
-    "rate": "+0%",
-    "tts_input": "vingt-six",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_27.mp3": {
-    "rate": "+0%",
-    "tts_input": "vingt-sept",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_28.mp3": {
-    "rate": "+0%",
-    "tts_input": "vingt-huit",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_29.mp3": {
-    "rate": "+0%",
-    "tts_input": "vingt-neuf",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_30.mp3": {
-    "rate": "+0%",
-    "tts_input": "trente",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_31.mp3": {
-    "rate": "+0%",
-    "tts_input": "trente-et-un",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_32.mp3": {
-    "rate": "+0%",
-    "tts_input": "trente-deux",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_33.mp3": {
-    "rate": "+0%",
-    "tts_input": "trente-trois",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_34.mp3": {
-    "rate": "+0%",
-    "tts_input": "trente-quatre",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_35.mp3": {
-    "rate": "+0%",
-    "tts_input": "trente-cinq",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_36.mp3": {
-    "rate": "+0%",
-    "tts_input": "trente-six",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_37.mp3": {
-    "rate": "+0%",
-    "tts_input": "trente-sept",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_38.mp3": {
-    "rate": "+0%",
-    "tts_input": "trente-huit",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_39.mp3": {
-    "rate": "+0%",
-    "tts_input": "trente-neuf",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_40.mp3": {
-    "rate": "+0%",
-    "tts_input": "quarante",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_41.mp3": {
-    "rate": "+0%",
-    "tts_input": "quarante-et-un",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_42.mp3": {
-    "rate": "+0%",
-    "tts_input": "quarante-deux",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_43.mp3": {
-    "rate": "+0%",
-    "tts_input": "quarante-trois",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_44.mp3": {
-    "rate": "+0%",
-    "tts_input": "quarante-quatre",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_45.mp3": {
-    "rate": "+0%",
-    "tts_input": "quarante-cinq",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_46.mp3": {
-    "rate": "+0%",
-    "tts_input": "quarante-six",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_47.mp3": {
-    "rate": "+0%",
-    "tts_input": "quarante-sept",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_48.mp3": {
-    "rate": "+0%",
-    "tts_input": "quarante-huit",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_49.mp3": {
-    "rate": "+0%",
-    "tts_input": "quarante-neuf",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_50.mp3": {
-    "rate": "+0%",
-    "tts_input": "cinquante",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_51.mp3": {
-    "rate": "+0%",
-    "tts_input": "cinquante-et-un",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_52.mp3": {
-    "rate": "+0%",
-    "tts_input": "cinquante-deux",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_53.mp3": {
-    "rate": "+0%",
-    "tts_input": "cinquante-trois",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_54.mp3": {
-    "rate": "+0%",
-    "tts_input": "cinquante-quatre",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_55.mp3": {
-    "rate": "+0%",
-    "tts_input": "cinquante-cinq",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_56.mp3": {
-    "rate": "+0%",
-    "tts_input": "cinquante-six",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_57.mp3": {
-    "rate": "+0%",
-    "tts_input": "cinquante-sept",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_58.mp3": {
-    "rate": "+0%",
-    "tts_input": "cinquante-huit",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_59.mp3": {
-    "rate": "+0%",
-    "tts_input": "cinquante-neuf",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_60.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_61.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-et-un",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_62.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-deux",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_63.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-trois",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_64.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-quatre",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_65.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-cinq",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_66.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-six",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_67.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-sept",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_68.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-huit",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_69.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-neuf",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_70.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-dix",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_71.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-et-onze",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_72.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-douze",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_73.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-treize",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_74.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-quatorze",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_75.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-quinze",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_76.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-seize",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_77.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-dix-sept",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_78.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-dix-huit",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_79.mp3": {
-    "rate": "+0%",
-    "tts_input": "soixante-dix-neuf",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_80.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingts",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_81.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-un",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_82.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-deux",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_83.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-trois",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_84.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-quatre",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_85.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-cinq",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_86.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-six",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_87.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-sept",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_88.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-huit",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_89.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-neuf",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_90.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-dix",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_91.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-onze",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_92.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-douze",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_93.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-treize",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_94.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-quatorze",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_95.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-quinze",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_96.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-seize",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_97.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-dix-sept",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "num_98.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-dix-huit",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "num_99.mp3": {
-    "rate": "+0%",
-    "tts_input": "quatre-vingt-dix-neuf",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp1_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Comment tallez-vous aujourd'hui ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp1_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Comment tallez-vous aujourd'hui ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp1_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je vais très bien, merci ! Qu'est-ce que tu as appris la dernière fois ? Tu peux te présenter ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp1_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je vais très bien, merci ! Qu'est-ce que tu as appris la dernière fois ? Tu peux te présenter ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp1_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Super ! Maintenant on inverse les rôles : pose-moi deux questions !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp1_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Super ! Maintenant on inverse les rôles : pose-moi deux questions !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp1_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je viens de Bordeaux, mais j'habite à Paris ! Et toi, tu aimes voyager ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp1_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je viens de Bordeaux, mais j'habite à Paris ! Et toi, tu aimes voyager ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp2_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Vous voulez un café ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Vous voulez un café ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Voilà votre café ! Excusez-moi, vous vous appelez comment ? Vous venez d'où ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Voilà votre café ! Excusez-moi, vous vous appelez comment ? Vous venez d'où ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Enchanté ! Moi je m'appelle Lucas, je suis serveur ici et j'étudie à l'université. Vous travaillez où ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Enchanté ! Moi je m'appelle Lucas, je suis serveur ici et j'étudie à l'université. Vous travaillez où ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Pas de problème ! Merci beaucoup et bonne journée !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp2_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Pas de problème ! Merci beaucoup et bonne journée !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp3_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Enchantée, je m'appelle Claire. Je suis banquière ici.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Enchantée, je m'appelle Claire. Je suis banquière ici.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "On travaille ensemble maintenant : on se tutoie ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "On travaille ensemble maintenant : on se tutoie ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Non, je n'habite pas à Paris, j'habite à Lyon ! Et toi, tu parles quelles langues ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Non, je n'habite pas à Paris, j'habite à Lyon ! Et toi, tu parles quelles langues ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Génial ! Il est dix-huit heures, je quitte le travail. À demain !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp3_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Génial ! Il est dix-huit heures, je quitte le travail. À demain !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp4_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonsoir ! Bienvenue chez moi ! Ça va ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp4_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonsoir ! Bienvenue chez moi ! Ça va ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp4_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Ça va pas mal ! On trinque ? Santé !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp4_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Ça va pas mal ! On trinque ? Santé !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp4_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Dis-moi, en Chine, est-ce qu'on fait la bise pour saluer ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp4_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Dis-moi, en Chine, est-ce qu'on fait la bise pour saluer ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp4_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Intéressant ! Et il y a « tu » et « vous » en Chine aussi ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp4_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Intéressant ! Et il y a « tu » et « vous » en Chine aussi ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp1_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Je vais très bien, merci. Et vous ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp1_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Je vais très bien, merci. Et vous ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp1_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je m'appelle Alex. Je viens de Chine, mais j'habite à Helsinki. J'ai trente ans. Je parle chinois, anglais et un peu français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp1_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je m'appelle Alex. Je viens de Chine, mais j'habite à Helsinki. J'ai trente ans. Je parle chinois, anglais et un peu français.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp1_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous venez d'où ? Et vous habitez où ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp1_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Vous venez d'où ? Et vous habitez où ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp1_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Oui, j'aime beaucoup voyager en France !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp1_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Oui, j'aime beaucoup voyager en France !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp2_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour ! Oui, un café, s'il vous plaît.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour ! Oui, un café, s'il vous plaît.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Merci beaucoup ! Je m'appelle Alex et je viens de Chine.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Merci beaucoup ! Je m'appelle Alex et je viens de Chine.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Enchanté ! Pardon, plus lentement s'il vous plaît ? Je travaille à Helsinki.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Enchanté ! Pardon, plus lentement s'il vous plaît ? Je travaille à Helsinki.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Merci beaucoup ! Au revoir, bonne journée !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp2_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Merci beaucoup ! Au revoir, bonne journée !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp3_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonjour Claire ! Enchanté ! Je m'appelle Alex, je suis ingénieur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonjour Claire ! Enchanté ! Je m'appelle Alex, je suis ingénieur.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Oui, bien sûr ! Tu habites à Paris ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Oui, bien sûr ! Tu habites à Paris ?",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Je parle chinois, anglais et un peu français, mais je ne parle pas allemand.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Je parle chinois, anglais et un peu français, mais je ne parle pas allemand.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "À demain Claire ! Bonne soirée !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp3_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "À demain Claire ! Bonne soirée !",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "rp_sample_rp4_t1.mp3": {
-    "rate": "+0%",
-    "tts_input": "Bonsoir Antoine ! Ça va très bien, merci, et toi ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp4_t1_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Bonsoir Antoine ! Ça va très bien, merci, et toi ?",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp4_t2.mp3": {
-    "rate": "+0%",
-    "tts_input": "Santé ! Bon appétit !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp4_t2_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Santé ! Bon appétit !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp4_t3.mp3": {
-    "rate": "+0%",
-    "tts_input": "Non, en Chine on ne fait pas la bise pour saluer. Dans un contexte professionnel, on fait une poignée de main.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp4_t3_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Non, en Chine on ne fait pas la bise pour saluer. Dans un contexte professionnel, on fait une poignée de main.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp4_t4.mp3": {
-    "rate": "+0%",
-    "tts_input": "Oui, en Chine aussi, il y a « tu » et « vous » pour les personnes plus âgées.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "rp_sample_rp4_t4_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Oui, en Chine aussi, il y a « tu » et « vous » pour les personnes plus âgées.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit_01.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est huit heures du matin. Vous arrivez au travail.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit_02.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est dix-neuf heures. Vous arrivez au restaurant.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit_03.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous quittez le travail à dix-huit heures.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit_04.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous arrivez chez un ami.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit_05.mp3": {
-    "rate": "+0%",
-    "tts_input": "Votre professeur parle trop vite en français.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit_06.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous entendez un nouveau mot, mais vous ne connaissez pas l'orthographe.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit_07.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous voulez dire un mot anglais en français.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit_08.mp3": {
-    "rate": "+0%",
-    "tts_input": "Il est midi. Vous quittez un café après un espresso.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit_09.mp3": {
-    "rate": "+0%",
-    "tts_input": "Un collègue sourit et vous demande : « On se tutoie ? »",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit_10.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vous êtes au dîner avec des amis français. Tout le monde lève son verre.",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit_11.mp3": {
-    "rate": "+0%",
-    "tts_input": "Vos amis commencent à manger au restaurant.",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit_12.mp3": {
-    "rate": "+0%",
-    "tts_input": "Quelqu'un vous demande : « Vous avez quel âge ? »",
-    "voice": "fr-FR-HenriNeural"
-  },
-  "sit_ideal_sit_10.mp3": {
-    "rate": "+0%",
-    "tts_input": "Santé !",
-    "voice": "fr-FR-DeniseNeural"
-  },
-  "sit_ideal_sit_10_slow.mp3": {
-    "rate": "-25%",
-    "tts_input": "Santé !",
-    "voice": "fr-FR-DeniseNeural"
-  }
+  "c01_001.mp3": "e1f6964be023901e",
+  "c01_001_slow.mp3": "da87f8f9fa403f94",
+  "c01_002.mp3": "68e6bb84c02ca0cb",
+  "c01_002_slow.mp3": "d0e5b385f7ecb0d2",
+  "c01_003.mp3": "3d361cdfc2c869c0",
+  "c01_003_slow.mp3": "2e55480358493049",
+  "c01_004.mp3": "feda7cfe5791e14b",
+  "c01_004_slow.mp3": "70ea9def3d53d668",
+  "c01_005.mp3": "361b0fed31f64808",
+  "c01_005_slow.mp3": "44a4abba5d409fd4",
+  "c01_006.mp3": "979d70cd7c38b115",
+  "c01_006_slow.mp3": "4ccaf424cdf45d7f",
+  "c01_007.mp3": "8a6f0dc8d0a0ccc2",
+  "c01_007_slow.mp3": "cd1a919e4da07140",
+  "c01_008.mp3": "4ce72576fc62155b",
+  "c01_008_slow.mp3": "d4a22d3123dd38ce",
+  "c01_009.mp3": "53fd774262fb2f5e",
+  "c01_009_slow.mp3": "b5a98ac365074c0d",
+  "c01_010.mp3": "c89de3626a7173c7",
+  "c01_010_slow.mp3": "d84f5fa6650632a0",
+  "c01_011.mp3": "26722532923a57b0",
+  "c01_011_slow.mp3": "29c35873d52c7704",
+  "c01_012.mp3": "11f53f3e8a3cc082",
+  "c01_012_slow.mp3": "67ce0ec0b8f82e64",
+  "c01_013.mp3": "f437ec9cd5621d75",
+  "c01_013_slow.mp3": "2c2e223ccd79ce38",
+  "c01_014.mp3": "d4a65301de8ab335",
+  "c01_014_slow.mp3": "ffffee6f7db2dc66",
+  "c01_015.mp3": "df9abd2ad4ebbeac",
+  "c01_015_slow.mp3": "ae27d36282b1754b",
+  "c01_016.mp3": "57503ed3cbe353a2",
+  "c01_016_slow.mp3": "74c06e07fac1d5d4",
+  "c01_017.mp3": "f788c7b79caa7c29",
+  "c01_017_slow.mp3": "4fe5e94691cb3918",
+  "c01_018.mp3": "98a0596c96c5e973",
+  "c01_018_slow.mp3": "eb3cd437af68e9a3",
+  "c01_019.mp3": "ba50de76ff7a05e2",
+  "c01_019_slow.mp3": "71bf3ce42601f634",
+  "c01_020.mp3": "505f1e06f264e8c5",
+  "c01_020_slow.mp3": "4f632d95a81ae1fb",
+  "c01_021.mp3": "9ae0ade609e52571",
+  "c01_021_slow.mp3": "0f568bc428f0e404",
+  "c01_022.mp3": "199fdccad370ab87",
+  "c01_022_slow.mp3": "17893d1fa9eaa022",
+  "c01_023.mp3": "26ab54c2acd68769",
+  "c01_023_slow.mp3": "0d31191bd1d0f8d7",
+  "c01_024.mp3": "ccf59434159f53fb",
+  "c01_024_slow.mp3": "70c6f785a358b1b1",
+  "c01_025.mp3": "39bf60ee79edc182",
+  "c01_025_slow.mp3": "a165f7c7d7e773d6",
+  "c01_026.mp3": "7f0244c97de15534",
+  "c01_026_slow.mp3": "610f42cf6f9b2af1",
+  "c01_027.mp3": "9e2ebbe5864169f4",
+  "c01_027_slow.mp3": "f28d5eacb2ea4616",
+  "c01_028.mp3": "0659e676b0a3d9b1",
+  "c01_028_slow.mp3": "e5f0bea4fe936805",
+  "c01_029.mp3": "0621810e3c45014c",
+  "c01_029_slow.mp3": "257e31f4b88751c6",
+  "c01_030.mp3": "96f404cf2578e6e4",
+  "c01_030_slow.mp3": "a53ba2750b0cf24d",
+  "c01_031.mp3": "2e0bfe961ee141c8",
+  "c01_031_slow.mp3": "f83452264015375a",
+  "c01_032.mp3": "9b06d16067cba9f2",
+  "c01_032_slow.mp3": "c4646df3ee1bc424",
+  "c01_033.mp3": "ad794d2b06c7d786",
+  "c01_033_slow.mp3": "6e2807f574ac44be",
+  "c01_034.mp3": "3d3aafca0f813e7e",
+  "c01_034_slow.mp3": "1f7255150c575ae9",
+  "c01_035.mp3": "ea27715c9b7689c1",
+  "c01_035_slow.mp3": "26eefc639403a996",
+  "c01_036.mp3": "254cdc418d50ea0f",
+  "c01_036_slow.mp3": "dfcbc8bb9ce09cf5",
+  "c01_037.mp3": "74c2922a15784dd3",
+  "c01_037_slow.mp3": "f7a1bdc734c52ad1",
+  "c01_038.mp3": "092f5bb7f03a9ddc",
+  "c01_038_slow.mp3": "87d8bc89920f78c8",
+  "c01_039.mp3": "1003500db342cab7",
+  "c01_039_slow.mp3": "7fb6e64348b8c37c",
+  "c01_040.mp3": "bd8637daacfb5d0d",
+  "c01_040_slow.mp3": "ebbf4d9e694f0f1f",
+  "c01_041.mp3": "c8ec0df626c1ca28",
+  "c01_041_slow.mp3": "0377422efd4a0547",
+  "c01_042.mp3": "21a8756ea52e9350",
+  "c01_042_slow.mp3": "b0cda28ac20025d3",
+  "c01_043.mp3": "bf8f48d90bf2cb1b",
+  "c01_043_slow.mp3": "b6b00c70d03c9928",
+  "c01_044.mp3": "c911c7026ec47f14",
+  "c01_044_slow.mp3": "e2f7c67b09cdbd87",
+  "c01_045.mp3": "e81786599d9551b5",
+  "c01_045_slow.mp3": "6628bfb5b75ddb47",
+  "c01_046.mp3": "2d6d1676d3dc20b9",
+  "c01_046_slow.mp3": "2f37c6056739536f",
+  "c01_047.mp3": "cb03e3942f4b5e19",
+  "c01_047_slow.mp3": "91bd288364f944b8",
+  "c01_048.mp3": "aa87508a94734dba",
+  "c01_048_slow.mp3": "8faabfae510486f4",
+  "c01_049.mp3": "09660a45d1b43a33",
+  "c01_049_slow.mp3": "f29972c6b51db87f",
+  "c01_050.mp3": "0d829a5c5ea4d2cf",
+  "c01_050_slow.mp3": "36a1f5606c3ea453",
+  "c01_051.mp3": "bdd2c2a3cd7b3160",
+  "c01_051_slow.mp3": "941f7ca849af3983",
+  "c01_052.mp3": "c3a9c2c215c877bc",
+  "c01_052_slow.mp3": "e25139f20ae4a281",
+  "c01_053.mp3": "9301cb555dee42c7",
+  "c01_053_slow.mp3": "a4fba5e5aabfdb4e",
+  "c01_054.mp3": "3a2cb9677e1b3364",
+  "c01_054_slow.mp3": "8b0af6b053eb3dbe",
+  "c01_055.mp3": "126ccfefa2ebfcec",
+  "c01_055_slow.mp3": "11b2c718279848ef",
+  "c01_056.mp3": "0e878d400813cddf",
+  "c01_056_slow.mp3": "bd726751f5a637ec",
+  "c01_057.mp3": "a0c7cfbf390b0588",
+  "c01_057_slow.mp3": "4ce475b1b103c7ac",
+  "c01_058.mp3": "d907898bf6078924",
+  "c01_058_slow.mp3": "6d62ae7ce610fb6c",
+  "c01_059.mp3": "c09fb2bcafe0daa1",
+  "c01_059_slow.mp3": "30fc8c7a025fb70c",
+  "c01_060.mp3": "228e0d012191dc28",
+  "c01_060_slow.mp3": "04691db5431e7e31",
+  "c01_061.mp3": "e056473598d0b3fd",
+  "c01_061_slow.mp3": "c3bc29cff50ee2e2",
+  "c01_062.mp3": "b6d39e7e3257fb7a",
+  "c01_062_slow.mp3": "7053386e72f89dd8",
+  "c01_063.mp3": "e1605355337093b9",
+  "c01_063_slow.mp3": "20ad82b11c5a3cf1",
+  "c01_064.mp3": "5328524286fa4bc0",
+  "c01_064_slow.mp3": "807959d4f797ed89",
+  "c01_065.mp3": "10bf2d440d6ce9cc",
+  "c01_065_slow.mp3": "c1400c28ea296279",
+  "c01_066.mp3": "03ec9fbf472333e2",
+  "c01_066_slow.mp3": "b3266b4fd511191f",
+  "c01_067.mp3": "d938d9b1139fe24e",
+  "c01_067_slow.mp3": "3213fa49b96ffa2f",
+  "c01_068.mp3": "f1a643c61a7ec635",
+  "c01_068_slow.mp3": "ea38790302e5d792",
+  "c01_069.mp3": "ff72956d62dd64da",
+  "c01_069_slow.mp3": "804bbd97bb3abc7c",
+  "c01_070.mp3": "1bf111b00312c04b",
+  "c01_070_slow.mp3": "70f7ed10114d08be",
+  "c01_071.mp3": "a9757832073d6eb8",
+  "c01_071_slow.mp3": "c733a41250875f6a",
+  "c01_072.mp3": "a6f602aadd305d62",
+  "c01_072_slow.mp3": "e7bd21be859eebd5",
+  "c01_073.mp3": "7e82762a26457eea",
+  "c01_073_slow.mp3": "84a8f485e7fe5533",
+  "c01_074.mp3": "d10b9c6e3cb38a23",
+  "c01_074_slow.mp3": "2c4add85743021cb",
+  "c01_075.mp3": "73f5cbfdda1e414d",
+  "c01_075_slow.mp3": "856f95cbb89a416d",
+  "c01_076.mp3": "2cb716c71225a578",
+  "c01_076_slow.mp3": "ec6414d17c2d103a",
+  "c01_077.mp3": "d6bc1b0563d3bde1",
+  "c01_077_slow.mp3": "c3505e955859faf6",
+  "c01_078.mp3": "b161a6005497a278",
+  "c01_078_slow.mp3": "02ffe9aacd264b7e",
+  "c01_079.mp3": "e86beeb8786e1b24",
+  "c01_079_slow.mp3": "2f4eb54599549ddb",
+  "c01_080.mp3": "b9664c1e0dc2b06a",
+  "c01_080_slow.mp3": "3d281677f87e16f9",
+  "c01_081.mp3": "dfb2afdb04af8508",
+  "c01_081_slow.mp3": "49ababfb3a0a403c",
+  "c01_082.mp3": "892ec1d3b3a63b28",
+  "c01_082_slow.mp3": "17b6a86c5ba20052",
+  "c01_083.mp3": "ffdd653a63ff42c1",
+  "c01_083_slow.mp3": "f156891e27ecbc1f",
+  "c01_084.mp3": "ee0c0a8e66621eaf",
+  "c01_084_slow.mp3": "d8a00e6867d18b90",
+  "c01_085.mp3": "4eac58a5e109f6ea",
+  "c01_085_slow.mp3": "2c20b258d07b06cd",
+  "c01_086.mp3": "a51d72e871337db9",
+  "c01_086_slow.mp3": "dede7763f68d493e",
+  "c01_087.mp3": "e920f24ea30b27d4",
+  "c01_087_slow.mp3": "9fe3fc0cfe4d9c5a",
+  "c01_088.mp3": "2ac51cb96f2d4d0d",
+  "c01_088_slow.mp3": "ce28d32bcbab1529",
+  "c01_089.mp3": "fce75d96f5d01be3",
+  "c01_089_slow.mp3": "ca4a1aad73f8a24b",
+  "c01_090.mp3": "ecaebd14c7f4f8f8",
+  "c01_090_slow.mp3": "a204ce442f773dbc",
+  "c01_091.mp3": "264d5f56b5f2ca91",
+  "c01_091_slow.mp3": "da1984eb1400bd27",
+  "c01_092.mp3": "2f2ddc4a207e6100",
+  "c01_092_slow.mp3": "5ad871dcef8677c6",
+  "c01_093.mp3": "953b543563571ffc",
+  "c01_093_slow.mp3": "ad642424e9ad3a54",
+  "c01_094.mp3": "448f13733aaa98ae",
+  "c01_094_slow.mp3": "3dbd05c3633aa32e",
+  "c01_095.mp3": "f0bde2677e1fb4f9",
+  "c01_095_slow.mp3": "b085aebfcfecb7ca",
+  "c01_096.mp3": "a9c7835048f0ad52",
+  "c01_096_slow.mp3": "13f6ad5fdbdd7d30",
+  "c01_097.mp3": "6528c817a539a580",
+  "c01_097_slow.mp3": "472125eee9e9e1b4",
+  "c01_098.mp3": "d58f2f64b4570323",
+  "c01_098_slow.mp3": "484657595c513e86",
+  "c01_099.mp3": "04fcc7a956789ff4",
+  "c01_099_slow.mp3": "fd964dce9311e472",
+  "c01_100.mp3": "85f693d35df6c8b5",
+  "c01_100_slow.mp3": "b994d298e9df3fdf",
+  "c01_101.mp3": "c0d6ad112d9b640d",
+  "c01_101_slow.mp3": "6d4199524d9cae2d",
+  "c01_102.mp3": "b813566a7d634daa",
+  "c01_102_slow.mp3": "92fdfdf873209c86",
+  "c01_103.mp3": "13639a5b6f57296a",
+  "c01_103_slow.mp3": "8404e83516742af6",
+  "c01_104.mp3": "f756e4c8a0232d38",
+  "c01_104_slow.mp3": "da37aa0ec30dcd6c",
+  "c01_105.mp3": "b3881bd473650374",
+  "c01_105_slow.mp3": "5d90ce7e7432da31",
+  "c01_106.mp3": "1be7f342c8c0db73",
+  "c01_106_slow.mp3": "98c2ed39e5d30614",
+  "c01_107.mp3": "11af7856ea6f2c0b",
+  "c01_107_slow.mp3": "f1097f91c8358e33",
+  "c01_108.mp3": "70dc891c644d273c",
+  "c01_108_slow.mp3": "2f2ac4587b14f725",
+  "c01_109.mp3": "b68311f78e8e23f8",
+  "c01_109_slow.mp3": "188d5a73f6450637",
+  "c01_110.mp3": "467d89e43dfeb1ca",
+  "c01_110_slow.mp3": "835d21e815ca5254",
+  "c01_111.mp3": "5a2b6a717a0d5f8e",
+  "c01_111_slow.mp3": "f26da0a401160cf6",
+  "c01_112.mp3": "a337b7f85e6bc8a3",
+  "c01_112_slow.mp3": "7ce76d60f05e3974",
+  "c01_113.mp3": "4c889e730769ab09",
+  "c01_113_slow.mp3": "1c2e5bfe46d508bf",
+  "c01_114.mp3": "22e0d6d4d000f263",
+  "c01_114_slow.mp3": "ee74421d064675ac",
+  "c01_115.mp3": "b84d75e18646f968",
+  "c01_115_slow.mp3": "d521e9635e44cdfe",
+  "c01_116.mp3": "a52c4ab3059053ae",
+  "c01_116_slow.mp3": "9aa4bad63a59306d",
+  "c01_117.mp3": "bb4ce8b68434b067",
+  "c01_117_slow.mp3": "a7c314e08bb6895d",
+  "c01_118.mp3": "58173f4606af0009",
+  "c01_118_slow.mp3": "5d2d54b0ea888718",
+  "c01_119.mp3": "bb40d54351c25c01",
+  "c01_119_slow.mp3": "82ba97c5a970b254",
+  "c01_120.mp3": "76f843432a873ffa",
+  "c01_120_slow.mp3": "e4b1e5987bc97c2c",
+  "c01_121.mp3": "a296c42c205b1b91",
+  "c01_121_slow.mp3": "9d9c76d520b949a7",
+  "c01_122.mp3": "fe02ce571bebbc6c",
+  "c01_122_slow.mp3": "686bb3261bed9a51",
+  "c01_123.mp3": "45701188ddddc5c5",
+  "c01_123_slow.mp3": "6a711bae221073f8",
+  "c01_124.mp3": "893d23cb21768db3",
+  "c01_124_slow.mp3": "14b14fedbf681c21",
+  "c01_125.mp3": "9fd7e7121ffcf598",
+  "c01_125_slow.mp3": "93c24c3dba2faf5a",
+  "c01_126.mp3": "c546f4c47d7f9cdc",
+  "c01_126_slow.mp3": "d63673d4d0e3c92a",
+  "c01_127.mp3": "cd238172525b9ddd",
+  "c01_127_slow.mp3": "110a99b342b86ad3",
+  "c01_128.mp3": "65982239f8ad4d37",
+  "c01_128_slow.mp3": "a3bce0f43ab26ad6",
+  "c01_129.mp3": "31ac69a9fb121e9b",
+  "c01_129_slow.mp3": "679683b642c47d0d",
+  "c01_130.mp3": "19393cd7fc883aca",
+  "c01_130_slow.mp3": "88bf49af60f22f9d",
+  "c01_131.mp3": "096e4137f8b9c008",
+  "c01_131_slow.mp3": "5460ccd9ac8086da",
+  "c01_132.mp3": "46f615b15108e67f",
+  "c01_132_slow.mp3": "408524cf061b6cdc",
+  "c01_133.mp3": "0c73778d756c3182",
+  "c01_133_slow.mp3": "43889d5d414072f0",
+  "c01_134.mp3": "10704bc6ef74b7b8",
+  "c01_134_slow.mp3": "5033274106b3e74d",
+  "c01_135.mp3": "90d347256c2a743a",
+  "c01_135_slow.mp3": "b476ed05148ac54d",
+  "c01_136.mp3": "7d4e3b4cca48cccb",
+  "c01_136_slow.mp3": "80162bb7dda82ca7",
+  "c01_137.mp3": "755c54c2855f6771",
+  "c01_137_slow.mp3": "2e113496e53db53f",
+  "c01_138.mp3": "c305d008a8e5f1db",
+  "c01_138_slow.mp3": "e834b32efa7e6d2e",
+  "c01_139.mp3": "8ed27609906b66ca",
+  "c01_139_slow.mp3": "cb16edf76f50143a",
+  "c01_140.mp3": "63207ccacf6f6ff6",
+  "c01_140_slow.mp3": "d702035e29ad2611",
+  "c01_141.mp3": "162765ba04be405b",
+  "c01_141_slow.mp3": "c2751a21c1d1c0d3",
+  "c01_142.mp3": "f4927f1cee475e34",
+  "c01_142_slow.mp3": "2ea8c18b9e742ddc",
+  "c01_143.mp3": "051209a5a3983770",
+  "c01_143_slow.mp3": "b79f7bf8abda360f",
+  "c01_144.mp3": "17b8833747313bb1",
+  "c01_144_slow.mp3": "558973c3ca9377dc",
+  "c01_145.mp3": "a429452650fd70cb",
+  "c01_145_slow.mp3": "9a95f4d05e918adc",
+  "c01_146.mp3": "8e086950047cb059",
+  "c01_146_slow.mp3": "ef7cfe6fc63c7fb8",
+  "c01_147.mp3": "7f38e315ab5ae53b",
+  "c01_147_slow.mp3": "c5a3b6536f6c0041",
+  "c01_148.mp3": "45dd1db4d4325d73",
+  "c01_148_slow.mp3": "c3ab6ff7ba06558e",
+  "c01_149.mp3": "3de8ee6e58baff60",
+  "c01_149_slow.mp3": "3cb32f3c70942754",
+  "c01_150.mp3": "999f0ac6f151d4f6",
+  "c01_150_slow.mp3": "b35ae7f5f91bd6be",
+  "emma_full.mp3": "0ea48de589a48336",
+  "emma_full_slow.mp3": "d5f07217b47c47c3",
+  "ex_expanded_gaps_01.mp3": "8796a1767ae409ef",
+  "ex_expanded_gaps_01_slow.mp3": "085d9e6aa4fee3b0",
+  "ex_expanded_gaps_02.mp3": "5c1968981a0d18ba",
+  "ex_expanded_gaps_02_slow.mp3": "a58ff584d839dce9",
+  "ex_expanded_gaps_03.mp3": "be4c6cb46a183156",
+  "ex_expanded_gaps_03_slow.mp3": "8373fba6d8bb3640",
+  "ex_expanded_gaps_04.mp3": "01c310cb84abb736",
+  "ex_expanded_gaps_04_slow.mp3": "9e067fff24b3572c",
+  "ex_expanded_gaps_06.mp3": "5f28e224cdb049fa",
+  "ex_expanded_gaps_06_slow.mp3": "6d06474727555e24",
+  "ex_expanded_gaps_09.mp3": "406e073f15998498",
+  "ex_expanded_gaps_09_slow.mp3": "f9fc04956b70b977",
+  "ex_expanded_gaps_10.mp3": "99d747de872b3879",
+  "ex_expanded_gaps_10_slow.mp3": "e5b73bc0f9139028",
+  "ex_part4_ex1_05.mp3": "bfde49c7e0b4e417",
+  "ex_part4_ex1_05_slow.mp3": "5d73785e6997694f",
+  "ex_part4_ex1_06.mp3": "c2fbc495e7babe0c",
+  "ex_part4_ex1_06_slow.mp3": "8d58ca7394a70f2b",
+  "ex_part4_ex2_01.mp3": "8452ba63167ce54e",
+  "ex_part4_ex2_01_slow.mp3": "e60462eccce6777d",
+  "num_00.mp3": "e74c401c55db4b05",
+  "num_01.mp3": "87b1c7f55a955273",
+  "num_02.mp3": "4c90d8534e39deb3",
+  "num_03.mp3": "c63522f6f87a8785",
+  "num_04.mp3": "21ad18e9d9549adc",
+  "num_05.mp3": "b62e834fdddc8936",
+  "num_06.mp3": "8eb17e3aa968b062",
+  "num_07.mp3": "cb843002e084c4ab",
+  "num_08.mp3": "e56407395024fffe",
+  "num_09.mp3": "503234d5760f74d4",
+  "num_10.mp3": "bb8c5466e61085d7",
+  "num_11.mp3": "f3da30d39bbec1d3",
+  "num_12.mp3": "b27cc2dca9432c07",
+  "num_13.mp3": "5f3763110e1a0f05",
+  "num_14.mp3": "ffe6aad32bf54440",
+  "num_15.mp3": "1b475c046c368be8",
+  "num_16.mp3": "9b6e7efd9fdf3650",
+  "num_17.mp3": "075a0cbb90349e3e",
+  "num_18.mp3": "373f9f46d8905b6b",
+  "num_19.mp3": "99d26f786ae035b7",
+  "num_20.mp3": "9e42634850074113",
+  "num_21.mp3": "c2a85625e6db97f2",
+  "num_22.mp3": "377dfdaee79221c5",
+  "num_23.mp3": "22228f620feb7fc7",
+  "num_24.mp3": "2223b070c51436fc",
+  "num_25.mp3": "c23a1ad18166d31c",
+  "num_26.mp3": "685c86ba78de1c5b",
+  "num_27.mp3": "e36856f817bd034a",
+  "num_28.mp3": "41eb1f58144b6e6f",
+  "num_29.mp3": "d652b756fe8c9f0e",
+  "num_30.mp3": "7ca5825a1bcbefe5",
+  "num_31.mp3": "0d94ec7192a75a65",
+  "num_32.mp3": "230d1707cbb27c91",
+  "num_33.mp3": "242c0856229b6988",
+  "num_34.mp3": "8ca107bb56e1e144",
+  "num_35.mp3": "85720935e892822f",
+  "num_36.mp3": "c3b7d9e065e543f6",
+  "num_37.mp3": "7799e27506427371",
+  "num_38.mp3": "79166780a40bd086",
+  "num_39.mp3": "04aa9985f1b35a18",
+  "num_40.mp3": "7d29575325fff132",
+  "num_41.mp3": "f1f2a8074b6f0bdf",
+  "num_42.mp3": "eb62917724657286",
+  "num_43.mp3": "ec57ce8fe2b5bc15",
+  "num_44.mp3": "cf538d253f99ef11",
+  "num_45.mp3": "1ec9be3f6a3d8197",
+  "num_46.mp3": "eaf950e51426fe37",
+  "num_47.mp3": "65b342c934796fdd",
+  "num_48.mp3": "d236bb2de5a9702c",
+  "num_49.mp3": "0893c7ce596ae21a",
+  "num_50.mp3": "2683c2fef8c73048",
+  "num_51.mp3": "8c0c70ebd5d2406b",
+  "num_52.mp3": "e4a3753a1dce7a67",
+  "num_53.mp3": "fdcfe265da9e8166",
+  "num_54.mp3": "451463dcc8d94ba5",
+  "num_55.mp3": "35d5cc838e6d7ed5",
+  "num_56.mp3": "7cc37d0a4c4f5683",
+  "num_57.mp3": "b0ebc89446997d09",
+  "num_58.mp3": "11c958a6011039e7",
+  "num_59.mp3": "55f95e82fd7cf6b3",
+  "num_60.mp3": "1415faaafd651b36",
+  "num_61.mp3": "082825f01c19f951",
+  "num_62.mp3": "192bb50980f6be43",
+  "num_63.mp3": "5ddcc27c29741ade",
+  "num_64.mp3": "740e0325390a2110",
+  "num_65.mp3": "2c47eb393c47b0c6",
+  "num_66.mp3": "e5dea9565607795b",
+  "num_67.mp3": "144f19bc76e6f5c8",
+  "num_68.mp3": "49abfccd5e95b0a3",
+  "num_69.mp3": "11984d1f7b537c5f",
+  "num_70.mp3": "fbd3ad2e3b9cb82f",
+  "num_71.mp3": "aa0934e8759eda9b",
+  "num_72.mp3": "5360dacd55efb0df",
+  "num_73.mp3": "baa72bfee7de6572",
+  "num_74.mp3": "f0511882f4068dc8",
+  "num_75.mp3": "04802199e67fe50c",
+  "num_76.mp3": "88386a52b1bfdcbf",
+  "num_77.mp3": "3d515745220a7ccc",
+  "num_78.mp3": "fb49876750695ca3",
+  "num_79.mp3": "5decb772a330b86a",
+  "num_80.mp3": "6022674d42ff99f3",
+  "num_81.mp3": "08f70436851214d0",
+  "num_82.mp3": "1b62080bdca114be",
+  "num_83.mp3": "f8cc100803f19dbc",
+  "num_84.mp3": "11d82cdddf2b4b00",
+  "num_85.mp3": "c5f5e5c756fca9aa",
+  "num_86.mp3": "caaf1c95a8e80d5e",
+  "num_87.mp3": "52cacbb7fe4e505a",
+  "num_88.mp3": "e315102797d2af27",
+  "num_89.mp3": "9410c265c7f22c52",
+  "num_90.mp3": "26c291930e1ba6eb",
+  "num_91.mp3": "0b4712d875a1b4a8",
+  "num_92.mp3": "547df92bfae53526",
+  "num_93.mp3": "7771bfbd228ca98f",
+  "num_94.mp3": "c1fcba00225aeb5d",
+  "num_95.mp3": "e8161e6b1ed0b23a",
+  "num_96.mp3": "c0315b59b4c1348b",
+  "num_97.mp3": "7157cd2ff7d9cfd0",
+  "num_98.mp3": "4947556bf14122f6",
+  "num_99.mp3": "392ed0d9e287e4c5",
+  "rp1_t1.mp3": "26b759494ddeaef4",
+  "rp1_t1_slow.mp3": "01489a44cff241e6",
+  "rp1_t2.mp3": "0dfdf5efb477d509",
+  "rp1_t2_slow.mp3": "f589a7df33500ef9",
+  "rp1_t3.mp3": "88630dd7cb70bb52",
+  "rp1_t3_slow.mp3": "d4f7eb76c404e27e",
+  "rp1_t4.mp3": "467bbf8f4838f408",
+  "rp1_t4_slow.mp3": "ee961fd46828f02b",
+  "rp2_t1.mp3": "592e15e8fccf4b08",
+  "rp2_t1_slow.mp3": "bba74bc447d98a12",
+  "rp2_t2.mp3": "35cb6e1131505df5",
+  "rp2_t2_slow.mp3": "5cac14b7ef9a62e8",
+  "rp2_t3.mp3": "0c1fae67e124decc",
+  "rp2_t3_slow.mp3": "c39535d38f99a9b9",
+  "rp2_t4.mp3": "32479f1359ee0c6b",
+  "rp2_t4_slow.mp3": "227ccabc871a5ed2",
+  "rp3_t1.mp3": "5701b9e449c650f9",
+  "rp3_t1_slow.mp3": "019d71cb432e2e73",
+  "rp3_t2.mp3": "6d99da3a64be90d0",
+  "rp3_t2_slow.mp3": "4064d96923184903",
+  "rp3_t3.mp3": "a562426ab60f329d",
+  "rp3_t3_slow.mp3": "ff1e6ce56fd59bc2",
+  "rp3_t4.mp3": "7944a7f7a7444dbc",
+  "rp3_t4_slow.mp3": "26e0fe84ffdd5b9a",
+  "rp4_t1.mp3": "ad8e2bd75060e5ea",
+  "rp4_t1_slow.mp3": "bfee0d99589294c2",
+  "rp4_t2.mp3": "c37cff8e22af003e",
+  "rp4_t2_slow.mp3": "d9e31f60cc70aca0",
+  "rp4_t3.mp3": "06a8a7057654695a",
+  "rp4_t3_slow.mp3": "0167c38cec9a1f3b",
+  "rp4_t4.mp3": "5da4ccadfb352752",
+  "rp4_t4_slow.mp3": "9fd18de43cb0539f",
+  "rp_sample_rp1_t1.mp3": "a6a414d37337c209",
+  "rp_sample_rp1_t1_slow.mp3": "060080aedf12087f",
+  "rp_sample_rp1_t2.mp3": "c4c7f8983460c8c3",
+  "rp_sample_rp1_t2_slow.mp3": "a5cd0cf675106cf9",
+  "rp_sample_rp1_t3.mp3": "a6c0e895c18f5c7a",
+  "rp_sample_rp1_t3_slow.mp3": "55adc7f0e8fa65f3",
+  "rp_sample_rp1_t4.mp3": "d26d43739fb9d5ab",
+  "rp_sample_rp1_t4_slow.mp3": "701e5aceac8f8fe4",
+  "rp_sample_rp2_t1.mp3": "70424e3b95ebd622",
+  "rp_sample_rp2_t1_slow.mp3": "46d09e7f48857ac7",
+  "rp_sample_rp2_t2.mp3": "160cfbd20f8b01e3",
+  "rp_sample_rp2_t2_slow.mp3": "54481a75e73e542e",
+  "rp_sample_rp2_t3.mp3": "154133920546d671",
+  "rp_sample_rp2_t3_slow.mp3": "2a3f2458b53676f6",
+  "rp_sample_rp2_t4.mp3": "5f2bbc24913bd581",
+  "rp_sample_rp2_t4_slow.mp3": "550a1a37f891e5a6",
+  "rp_sample_rp3_t1.mp3": "160ded125ac7bc19",
+  "rp_sample_rp3_t1_slow.mp3": "37f523b3b302b305",
+  "rp_sample_rp3_t2.mp3": "eb34de1b1da1b8cf",
+  "rp_sample_rp3_t2_slow.mp3": "b4e6a3aba1e2b172",
+  "rp_sample_rp3_t3.mp3": "3dcc346d55cf5900",
+  "rp_sample_rp3_t3_slow.mp3": "3c3ee330762b010e",
+  "rp_sample_rp3_t4.mp3": "a3934ecfbb98d9d1",
+  "rp_sample_rp3_t4_slow.mp3": "c4b3af5eb29d08bd",
+  "rp_sample_rp4_t1.mp3": "c1f7840c5cdb7e98",
+  "rp_sample_rp4_t1_slow.mp3": "a78be99a46852866",
+  "rp_sample_rp4_t2.mp3": "9cfedfda38e53a6d",
+  "rp_sample_rp4_t2_slow.mp3": "6215ae64622af172",
+  "rp_sample_rp4_t3.mp3": "a4eb5ec15ee661aa",
+  "rp_sample_rp4_t3_slow.mp3": "bf81aedb8d073458",
+  "rp_sample_rp4_t4.mp3": "ebf085df825a3db4",
+  "rp_sample_rp4_t4_slow.mp3": "da72e50d2e688b0d",
+  "sit_01.mp3": "ce9bb4fda8785ba9",
+  "sit_02.mp3": "7c71d5970b54d2e3",
+  "sit_03.mp3": "a8518df77d906c5f",
+  "sit_04.mp3": "e462d08d1a9ad9a7",
+  "sit_05.mp3": "5824364f316447b3",
+  "sit_06.mp3": "0b2c6ca3060d508f",
+  "sit_07.mp3": "223eb3e3e85ccd1b",
+  "sit_08.mp3": "137f7de7e6b12e00",
+  "sit_09.mp3": "3521991c6ebaf2bf",
+  "sit_10.mp3": "95a0004e0ebb1fe8",
+  "sit_11.mp3": "e21b7437567ac4da",
+  "sit_12.mp3": "8348bbc96fd69ccf",
+  "sit_ideal_sit_10.mp3": "30e3078d150f1e29",
+  "sit_ideal_sit_10_slow.mp3": "db8d88820759bf34"
 }

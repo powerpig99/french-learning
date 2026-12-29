@@ -33,6 +33,12 @@ import edge_tts
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from tutoring_common import (
+    audio_spec_hash,
+    reconcile_audio_manifest,
+    write_audio_manifest,
+)
+
 VOICES = {
     "F": "fr-FR-DeniseNeural",
     "M": "fr-FR-HenriNeural",
@@ -336,8 +342,18 @@ def build_audio_and_payload(mod) -> tuple[list[tuple[str, str, str, str]], dict]
     return jobs, payload
 
 
-async def synthesize_all(jobs: list[tuple[str, str, str, str]], audio_dir: Path) -> tuple[int, int]:
+async def synthesize_all(
+    jobs: list[tuple[str, str, str, str]],
+    audio_dir: Path,
+    manifest_path: Path | None = None,
+) -> tuple[int, int]:
     audio_dir.mkdir(parents=True, exist_ok=True)
+    jobs_specs = {
+        fn: audio_spec_hash(prepare_tts_text(txt), VOICES[vc], rt)
+        for fn, txt, vc, rt in jobs
+    }
+    reconcile_audio_manifest(jobs_specs, audio_dir, manifest_path)
+
     sem = asyncio.Semaphore(4)
     total = len(jobs)
     generated = 0
@@ -426,6 +442,8 @@ async def synthesize_all(jobs: list[tuple[str, str, str, str]], audio_dir: Path)
                 f"Edge TTS synthesis failed after sequential retry for {len(still_failed)} clip(s): {still_failed[:10]}"
             )
 
+    if manifest_path:
+        write_audio_manifest(jobs_specs, manifest_path)
     return generated, reused
 
 
@@ -779,7 +797,8 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     t0 = time.time()
-    generated, reused = asyncio.run(synthesize_all(jobs, audio_dir))
+    manifest_path = ROOT / "scripts" / "audio_manifests" / f"media-{slug}.json"
+    generated, reused = asyncio.run(synthesize_all(jobs, audio_dir, manifest_path=manifest_path))
 
     data_js = out_dir / "data.js"
     data_js.write_text(

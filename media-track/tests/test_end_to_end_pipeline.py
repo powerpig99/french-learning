@@ -364,3 +364,28 @@ def test_resumable_run_episode_pipeline_pauses_only_at_gates(tmp_path: Path, mon
     assert r5["status"] == "complete"
     assert (ep_dir / "output" / "episode_workbook.html").exists()
     assert (ep_dir / "output" / "index.html").exists()
+
+
+def test_validate_verbatim_html_enforces_exact_parity():
+    from fr_media.stage4_guide import validate_verbatim_html
+
+    # Valid markup preserving verbatim text (including HTML entities & nested spans)
+    html_ok = "J&apos;ai pas la <span class='hl'><b>clé</b></span>."
+    assert validate_verbatim_html("J'ai pas la clé.", html_ok, "card_001") == html_ok
+
+    # Dropped leading clause must raise ValueError
+    with pytest.raises(ValueError, match="altered verbatim text on card_002"):
+        validate_verbatim_html(
+            "En France, on déjeune à midi.",
+            "On déjeune <span class='hl'>à midi</span>.",
+            "card_002",
+        )
+
+    # Mutated word must raise ValueError
+    with pytest.raises(ValueError, match="altered verbatim text on card_003"):
+        validate_verbatim_html(
+            "Mais tu rigoles, ou quoi ?",
+            "Mais <span class='hl'>tu blagues</span>, ou quoi ?",
+            "card_003",
+        )
+
