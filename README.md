@@ -15,13 +15,15 @@ french-learning/
 │       └── deploy.yml                         # GitHub Pages static deployment workflow
 ├── scripts/
 │   ├── tutoring_common.py                     # Shared card derivation/HTML validation, Edge-TTS + compact hash manifests, genanki & default-on AnkiConnect sync
-│   ├── audio_manifests/                       # Compact sha256[:16] TTS spec manifests for automatic stale-MP3 invalidation across Classes 1–3 & Media Notes
+│   ├── audio_manifests/                       # Compact sha256[:16] TTS spec manifests for automatic stale-MP3 invalidation across Classes 1–4 & Media Notes
 │   ├── class_01_data.py                       # Class 1 structured phrase, drill & quiz source data
 │   ├── build_class_01.py                      # Class 1 audio + Anki + workbook data builder
 │   ├── class_02_data.py                       # Class 2 structured phrase, drill & quiz source data
 │   ├── build_class_02.py                      # Class 2 audio + Anki + workbook data builder
 │   ├── class_03_data.py                       # Class 3 structured phrase, drill & quiz source data
 │   ├── build_class_03.py                      # Class 3 audio + Anki + workbook data builder
+│   ├── class_04_data.py                       # Class 4 structured phrase, drill & quiz source data
+│   ├── build_class_04.py                      # Class 4 audio + Anki + workbook data builder
 │   ├── media_lupin_s01e01_data.py             # Public copyright-safe Media Immersion notes sources (25 Lupin S01–S04 guides)
 │   └── build_media_notes.py                   # Media Immersion neural audio + manifest-backed workbook data builder
 ├── media-notes/
@@ -42,21 +44,28 @@ french-learning/
     │   ├── 02-7-day-prep-plan.md              # 7-day Class 2 → Class 3 prep plan
     │   ├── workbook/                          # Interactive Guided Web Workbook + 493 neural MP3s
     │   └── anki/                              # Ready-to-import .apkg (150 notes + 300 audio) & .tsv
-    └── class-03/                              # Cours 3 — Class 3 (Dates, 12h/24h Time, Daily Routine, Aller & Futur Proche, Places/Countries, Reflexives & Culture)
+    ├── class-03/                              # Cours 3 — Class 3 (Dates, 12h/24h Time, Daily Routine, Aller & Futur Proche, Places/Countries, Reflexives & Culture)
+    │   ├── 00-original-notes-transcription.md # Faithful transcription of all 25 slides
+    │   ├── 01-study-guide.md                  # Full study guide with IPA, ear traps & complete answer keys
+    │   ├── 02-7-day-prep-plan.md              # 7-day Class 3 → Class 4 prep plan
+    │   ├── workbook/                          # Interactive Guided Web Workbook + 540 neural MP3s
+    │   └── anki/                              # Ready-to-import .apkg (150 notes + 300 audio) & .tsv
+    └── class-04/                              # Cours 4 — Class 4 (Food & Drinks, Quantities + de, Restaurant Ordering, Partitives, Prendre, Boire, Il y a & Culture)
         ├── 00-original-notes-transcription.md # Faithful transcription of all 25 slides
         ├── 01-study-guide.md                  # Full study guide with IPA, ear traps & complete answer keys
-        ├── 02-7-day-prep-plan.md              # 7-day Class 3 → Class 4 prep plan
-        ├── workbook/                          # Interactive Guided Web Workbook + 540 neural MP3s
+        ├── 02-7-day-prep-plan.md              # 7-day Class 4 pre-session & mastery prep plan
+        ├── workbook/                          # Interactive Guided Web Workbook + 520 neural MP3s
         └── anki/                              # Ready-to-import .apkg (150 notes + 300 audio) & .tsv
 ```
 
-## Quick Start (Classes 1–3)
+## Quick Start (Classes 1–4)
 
 1. **Open the Interactive Web Workbooks:**
    Visit **[powerpig99.github.io/french-learning](https://powerpig99.github.io/french-learning/)** online, or preview locally over HTTP with `uv run --directory media-track fr-pipe serve --open` (`http://127.0.0.1:8766/index.html` — avoids macOS Safari `file://` sandbox restrictions and also exposes private local Episode Workbooks).
    - **Class 1 (`sessions/class-01/workbook/`):** Survival phrases, greetings, self-introduction, numbers 0–99 ear trainer, spoken Q&A, `être`/`avoir`/`-er`/`ne…pas`, French etiquette, and 500 exact-text neural MP3s.
    - **Class 2 (`sessions/class-02/workbook/`):** Class 1 recall exercises (Slides 2–8 + Lucas audio studio), family & relationship status (`femme` / `fils` trap soundboard), Catherine model & 2-person family builder, likes/dislikes & intensity builder, singular-vs-plural audio ear trainer, articles, possessives (`mon amie`), `pas de` vs. `pas le`, rapid-fire grammar reflex drill, 4 immersion role-plays, and 493 exact-text neural MP3s.
    - **Class 3 (`sessions/class-03/workbook/`):** Class 2 recall exercises (Slides 2–9 + Sophie audio studio), days/months/seasons/dates (`le premier`, `mars`, `août`, Birthday Builder), 12h & 24h Clock Ear Trainer, daily routine studio + Routine Builder + Dentist appointment dialogue, `aller` & `futur proche`, places/countries (`au / en / aux / du / des`), reflexive verbs, time prepositions (`au printemps`, `le lundi` vs `lundi`), rapid-fire grammar reflex drill, French culture (`35h`, `l'apéro`, `métro, boulot, dodo`, 11 public holidays), 4 immersion role-plays, and 540 exact-text neural MP3s.
+   - **Class 4 (`sessions/class-04/workbook/`):** Class 3 recall exercises (Slides 2–7 + Emma audio studio), food/drinks/meals & tastes (`un œuf` vs `des œufs`, `du bœuf` vs `des bœufs`, Meal & Taste Builder), shopping & quantities (`toujours de / d'`, Quantity & Price Ear Trainer), restaurant Client/Serveur dialogue studio + *bœuf bourguignon* + Bistro Order Builder, partitives (`du / de la / de l' / des` → `pas de`) & invariable `Il y a`, `prendre` & `boire` + polite `je voudrais`, Part IV exercises, rapid-fire grammar reflex drill, French dining culture (`baguette`, free `carafe d'eau`, course order, `service compris`, local markets), 4 immersion role-plays, and 520 exact-text neural MP3s.
    - **Media Immersion Notes (`media-notes/lupin-s01e01/`–`lupin-s04e08/`):** 25 copyright-safe public full-episode study guides spanning the complete *Lupin* Seasons 1–4 arc (`S01E01`–`S04E08`) — 1,500 unique everyday expressions, 175 spoken-French grammar & reduction pillars, 360 cultural/slang breakdowns, ear checks, speaking reflexes, full English translations, and 5,670 exact-text France French neural MP3s.
    - Drill scores and mastery progress save automatically in browser `localStorage`.
 
@@ -66,6 +75,7 @@ french-learning/
      - Class 1: [`sessions/class-01/anki/class-01-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-01/anki/class-01-french-mastery.apkg) (150 notes + 300 audio clips)
      - Class 2: [`sessions/class-02/anki/class-02-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-02/anki/class-02-french-mastery.apkg) (150 notes + 300 audio clips; nests cleanly under `French Tutoring::Class 02`)
      - Class 3: [`sessions/class-03/anki/class-03-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-03/anki/class-03-french-mastery.apkg) (150 notes + 300 audio clips; nests cleanly under `French Tutoring::Class 03`)
+     - Class 4: [`sessions/class-04/anki/class-04-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-04/anki/class-04-french-mastery.apkg) (150 notes + 300 audio clips; nests cleanly under `French Tutoring::Class 04`)
    - See `README-anki.md` inside each session's `anki/` folder for recommended FSRS (0.90) and 30 new cards/day settings.
 
 3. **Follow the 7-Day Prep Plans:**
@@ -73,7 +83,7 @@ french-learning/
 
 ## Adding Future Sessions
 
-When finishing Class 4, add the new session under `sessions/class-04/` using the same layout (`00-original-notes-transcription.md`, `01-study-guide.md`, `02-7-day-prep-plan.md`, `workbook/`, `anki/`), add a card to root `index.html`, and push to `main` — GitHub Actions publishes automatically.
+When finishing Class 5, add the new session under `sessions/class-05/` using the same layout (`00-original-notes-transcription.md`, `01-study-guide.md`, `02-7-day-prep-plan.md`, `workbook/`, `anki/`), add a card to root `index.html`, and push to `main` — GitHub Actions publishes automatically.
 
 ---
 

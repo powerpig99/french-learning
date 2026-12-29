@@ -476,8 +476,49 @@
     <section aria-label="Course Sessions">
       <h2 class="section-heading">
         <span>Tutoring Sessions</span>
-        <span class="badge badge-soft">3 Sessions Live</span>
+        <span class="badge badge-soft">4 Sessions Live</span>
       </h2>
+
+      <article class="session-card">
+        <div class="session-meta">
+          <span class="badge badge-accent">Session 04 · Cours 4</span>
+          <span class="badge badge-sage" id="c4StatusBadge">Ready to Start</span>
+        </div>
+        <h3 class="session-title">Class 4 — Food &amp; Drinks, Market Quantities, Restaurant Ordering, Partitives, <code>Prendre</code>, <code>Boire</code> &amp; <code>Il y a</code></h3>
+        <p class="session-desc">
+          Follows all 25 slides of <em>Cours de français 4</em> in order: Class 3 recall warm-up (Ex. 1–6 + Emma audio studio), food/drinks/meals &amp; tastes (<code>un œuf</code> vs. <code>des œufs</code> &amp; Meal Builder), Quantity &amp; Price Ear Trainer (<code>toujours de / d'</code>), restaurant Client/Serveur dialogue studio + <em>bœuf bourguignon</em> + Bistro Order Builder, partitives (<code>du / de la / de l' / des</code> → <code>pas de</code>) &amp; invariable <code>Il y a</code>, <code>prendre</code> &amp; <code>boire</code> + polite <code>je voudrais</code>, Part IV exercises, French dining culture, 4 immersion role-plays, and a 16-question Class 4 mastery mock test.
+        </p>
+
+        <div class="stats-row">
+          <span><strong>7</strong> Guided Chapters</span>
+          <span><strong>150</strong> Real Sentences</span>
+          <span><strong>520</strong> Native FR Audio Clips (Denise &amp; Henri)</span>
+          <span><strong>7-Day</strong> Prep Plan</span>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-top">
+            <span>Your Local Browser Progress</span>
+            <span id="c4ProgressText">0 / 7 chapters · 0 / 150 phrases mastered</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="c4ProgressBar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="sessions/class-04/workbook/index.html">Open Class 4 Workbook →</a>
+          <a class="btn" href="sessions/class-04/anki/class-04-french-mastery.apkg" download>⬇ Download Anki Deck (.apkg)</a>
+        </div>
+
+        <div class="sub-links">
+          <a href="sessions/class-04/anki/class-04-french-mastery.tsv" download>Anki TSV Backup</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-04/01-study-guide.md" target="_blank" rel="noopener noreferrer">Study Guide (MD)</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-04/02-7-day-prep-plan.md" target="_blank" rel="noopener noreferrer">7-Day Prep Plan (MD)</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-04/00-original-notes-transcription.md" target="_blank" rel="noopener noreferrer">Original Slides Transcription</a>
+          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-04/anki/README-anki.md" target="_blank" rel="noopener noreferrer">Anki Import &amp; FSRS Guide</a>
+        </div>
+      </article>
 
       <article class="session-card">
         <div class="session-meta">
@@ -603,7 +644,7 @@
       </article>
 
       <div class="upcoming-card">
-        <strong>Session 04 &amp; Ongoing Classes:</strong> Each new tutoring session is added chronologically under <code>sessions/class-04/</code>, <code>sessions/class-05/</code>, and beyond — reusing the same reproducible neural-audio, workbook, and Anki pipeline.
+        <strong>Session 05 &amp; Ongoing Classes:</strong> Each new tutoring session is added chronologically under <code>sessions/class-05/</code>, <code>sessions/class-06/</code>, and beyond — reusing the same reproducible neural-audio, workbook, and Anki pipeline.
       </div>
     </section>
 
@@ -647,6 +688,7 @@
       const C1_KEY = "french_class01_guided_v2";
       const C2_KEY = "french_class02_guided_v1";
       const C3_KEY = "french_class03_guided_v1";
+      const C4_KEY = "french_class04_guided_v1";
       const THEME_KEY = "french_companion_theme";
       const CATALOG = Array.isArray(window.MEDIA_NOTES_CATALOG) ? window.MEDIA_NOTES_CATALOG : [];
 
@@ -668,6 +710,7 @@
       const saved1 = readJSON(C1_KEY);
       const saved2 = readJSON(C2_KEY);
       const saved3 = readJSON(C3_KEY);
+      const saved4 = readJSON(C4_KEY);
 
       // Render Media Immersion Notes dynamically from media-notes/catalog.js with automatic Season/Series filter pills
       const mediaBadge = document.getElementById("mediaNotesCountBadge");
@@ -792,6 +835,7 @@
         (function () {
           try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
         })() ||
+        (saved4 && saved4.theme) ||
         (saved3 && saved3.theme) ||
         (saved2 && saved2.theme) ||
         (saved1 && saved1.theme) ||
@@ -806,6 +850,7 @@
           if (saved1) localStorage.setItem(C1_KEY, JSON.stringify(Object.assign({}, saved1, { theme: currentTheme })));
           if (saved2) localStorage.setItem(C2_KEY, JSON.stringify(Object.assign({}, saved2, { theme: currentTheme })));
           if (saved3) localStorage.setItem(C3_KEY, JSON.stringify(Object.assign({}, saved3, { theme: currentTheme })));
+          if (saved4) localStorage.setItem(C4_KEY, JSON.stringify(Object.assign({}, saved4, { theme: currentTheme })));
           CATALOG.forEach(function (item) {
             const s = readJSON(item.storage_key);
             if (s) localStorage.setItem(item.storage_key, JSON.stringify(Object.assign({}, s, { theme: currentTheme })));
@@ -831,6 +876,7 @@
       renderProgress(saved1, "c1", 7, 150, "phrases");
       renderProgress(saved2, "c2", 7, 150, "phrases");
       renderProgress(saved3, "c3", 7, 150, "phrases");
+      renderProgress(saved4, "c4", 7, 150, "phrases");
     })();
   </script>
 </body>
