@@ -14,7 +14,7 @@ french-learning/
 │   └── workflows/
 │       └── deploy.yml                         # GitHub Pages static deployment workflow
 ├── scripts/
-│   ├── tutoring_common.py                     # Shared Edge-TTS, genanki & default-on AnkiConnect + AnkiWeb sync
+│   ├── tutoring_common.py                     # Shared card/HTML validation, Edge-TTS + manifest invalidation, genanki & default-on AnkiConnect + AnkiWeb sync
 │   ├── class_01_data.py                       # Class 1 structured phrase, drill & quiz source data
 │   ├── build_class_01.py                      # Class 1 audio + Anki + workbook data builder
 │   ├── class_02_data.py                       # Class 2 structured phrase, drill & quiz source data

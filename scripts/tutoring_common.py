@@ -9,6 +9,7 @@ import argparse
 import asyncio
 import base64
 import csv
+import html
 import json
 import re
 import subprocess
@@ -23,9 +24,28 @@ import genanki
 
 HTML_TAG_RE = re.compile(r"<[^>]+>")
 
+# Shared TTS normalization applied ONLY to Edge-TTS input strings so displayed French stays standard
+# while ensuring natural liaisons, clean arrow pauses, and ordinal readings across all sessions.
+DEFAULT_TTS_LIAISON_PATCHES = [
+    ("Comment allez-vous", "Comment tallez-vous"),
+    ("comment allez-vous", "comment tallez-vous"),
+    (" → ", " ... "),
+    ("1er ", "premier "),
+]
+
+
+def prepare_tts_text(text: str, extra_patches: list[tuple[str, str]] | None = None) -> str:
+    out = text
+    for src, dst in DEFAULT_TTS_LIAISON_PATCHES:
+        out = out.replace(src, dst)
+    if extra_patches:
+        for src, dst in extra_patches:
+            out = out.replace(src, dst)
+    return out
+
 
 def strip_html_tags(html_text: str) -> str:
-    return HTML_TAG_RE.sub("", html_text).strip()
+    return html.unescape(HTML_TAG_RE.sub("", html_text)).strip()
 
 
 def validate_cards(
@@ -391,6 +411,7 @@ async def _synthesize_one(
                 tmp_path.write_bytes(data)
                 tmp_path.replace(out_path)
                 stats["generated"] += 1
+                stats["generated_files"].append(filename)
                 done = stats["generated"] + stats["skipped"]
                 if done % 50 == 0 or done == stats["total"]:
                     print(
@@ -414,15 +435,16 @@ async def generate_all_audio(
     audio_dir: Path,
     prepare_tts_fn: Callable[[str], str],
     manifest_path: Path | None = None,
-) -> tuple[int, int]:
+) -> tuple[int, list[str]]:
     """
-    Synthesize missing or spec-changed MP3s into audio_dir; return (total_count, newly_generated_count).
+    Synthesize missing or spec-changed MP3s into audio_dir; return (total_count, generated_filenames).
     When manifest_path is given, tracks each clip's (tts_input, voice, rate) so any text/voice/patch edit
-    automatically invalidates and regenerates stale MP3s instead of reusing old audio.
+    automatically invalidates and regenerates stale MP3s and prunes orphaned clips dropped from jobs.
     """
     audio_dir.mkdir(parents=True, exist_ok=True)
+    manifest_existed = bool(manifest_path and manifest_path.exists())
     prev_manifest: dict[str, dict[str, str]] = {}
-    if manifest_path and manifest_path.exists():
+    if manifest_existed and manifest_path is not None:
         prev_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     next_manifest: dict[str, dict[str, str]] = {}
@@ -435,14 +457,25 @@ async def generate_all_audio(
         }
         next_manifest[fn] = spec
         out_path = audio_dir / fn
-        if fn in prev_manifest and prev_manifest[fn] != spec and out_path.exists():
+        if manifest_existed and out_path.exists() and prev_manifest.get(fn) != spec:
             out_path.unlink()
             invalidated += 1
 
-    if invalidated:
-        print(f"  [audio] Invalidated {invalidated} stale MP3 file(s) due to text/voice/TTS changes.", flush=True)
+    pruned = 0
+    if manifest_existed:
+        for orphan_fn in sorted(set(prev_manifest) - set(next_manifest)):
+            orphan_path = audio_dir / orphan_fn
+            if orphan_path.exists():
+                orphan_path.unlink()
+                pruned += 1
 
-    stats = {"total": len(jobs), "generated": 0, "skipped": 0, "failed": []}
+    if invalidated or pruned:
+        print(
+            f"  [audio] Invalidated {invalidated} stale MP3(s), pruned {pruned} orphan MP3(s).",
+            flush=True,
+        )
+
+    stats = {"total": len(jobs), "generated": 0, "generated_files": [], "skipped": 0, "failed": []}
     print(f"Generating {len(jobs)} France French neural MP3 files into {audio_dir}...", flush=True)
     t0 = time.time()
     sem = asyncio.Semaphore(6)
@@ -465,7 +498,7 @@ async def generate_all_audio(
             json.dumps(next_manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
-    return len(jobs), stats["generated"]
+    return len(jobs), stats["generated_files"]
 
 
 def build_note_records(
@@ -631,6 +664,7 @@ def sync_to_ankiconnect(
     sync_ankiweb: bool = True,
     strict: bool = False,
     force_media_upload: bool = True,
+    changed_media: set[str] | None = None,
 ) -> dict | None:
     """
     Idempotently push deck, note type, MP3 media, and notes to Anki Desktop via AnkiConnect,
@@ -686,12 +720,22 @@ def sync_to_ankiconnect(
 
     records = build_note_records(cards, categories, audio_dir, tag_prefix)
     uploaded = 0
+    uploaded_names: set[str] = set()
     if force_media_upload:
         for rec in records:
             for fname, mpath in rec["media"]:
                 b64 = base64.b64encode(mpath.read_bytes()).decode("ascii")
                 ankiconnect_invoke("storeMediaFile", filename=fname, data=b64)
                 uploaded += 1
+                uploaded_names.add(fname)
+    elif changed_media:
+        for rec in records:
+            for fname, mpath in rec["media"]:
+                if fname in changed_media:
+                    b64 = base64.b64encode(mpath.read_bytes()).decode("ascii")
+                    ankiconnect_invoke("storeMediaFile", filename=fname, data=b64)
+                    uploaded += 1
+                    uploaded_names.add(fname)
 
     to_add = []
     updated = 0
@@ -706,11 +750,12 @@ def sync_to_ankiconnect(
             else:
                 skipped += 1
         else:
-            if not force_media_upload:
-                for fname, mpath in rec["media"]:
+            for fname, mpath in rec["media"]:
+                if fname not in uploaded_names:
                     b64 = base64.b64encode(mpath.read_bytes()).decode("ascii")
                     ankiconnect_invoke("storeMediaFile", filename=fname, data=b64)
                     uploaded += 1
+                    uploaded_names.add(fname)
             to_add.append(
                 {
                     "deckName": deck_name,

@@ -1762,7 +1762,8 @@ SITUATIONAL_DRILLS = [
     },
     {
         "id": "sit2_12", "voice": "M", "category": "Grammar",
-        "prompt_fr": "Tu aimes le chocolat ? (Answer NO!)",
+        "prompt_fr": "Tu aimes le chocolat ?",
+        "prompt_cue": "Answer NO!",
         "prompt_en": "Do you like chocolate? (Answer NO — watch the article!)",
         "ideal_fr": "Non, je n'aime pas le chocolat.",
         "ideal_audio_ref": "c02_129",

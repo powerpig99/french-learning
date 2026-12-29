@@ -2431,7 +2431,7 @@
   },
   "sit2_12.mp3": {
     "rate": "+0%",
-    "tts_input": "Tu aimes le chocolat ? (Answer NO!)",
+    "tts_input": "Tu aimes le chocolat ?",
     "voice": "fr-FR-HenriNeural"
   },
   "sit_ideal_sit2_10.mp3": {

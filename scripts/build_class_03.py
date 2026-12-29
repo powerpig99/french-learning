@@ -37,6 +37,7 @@ from tutoring_common import (
     build_anki_package as build_shared_anki_package,
     generate_all_audio,
     parse_build_args,
+    prepare_tts_text,
     sync_to_ankiconnect,
     validate_cards,
 )
@@ -55,21 +56,7 @@ TAG_PREFIX = "Class03"
 GUID_NAMESPACE = "french-learning-class-03"
 FILE_STEM = "class-03-french-mastery"
 
-# Normalize ONLY the TTS input string so displayed text stays standard while
-# ensuring natural French liaisons and clean pauses on arrow contrast cards.
-TTS_LIAISON_PATCHES = [
-    ("Comment allez-vous", "Comment tallez-vous"),
-    ("comment allez-vous", "comment tallez-vous"),
-    (" → ", " ... "),
-    ("1er ", "premier "),
-]
-
-
-def prepare_tts_text(text: str) -> str:
-    out = text
-    for src, dst in TTS_LIAISON_PATCHES:
-        out = out.replace(src, dst)
-    return out
+# Shared TTS liaison & pause normalization lives in tutoring_common.prepare_tts_text()
 
 
 def validate_data():
@@ -362,7 +349,7 @@ def main():
         resolved_grammar_drills,
     ) = build_audio_plan()
     manifest_path = ROOT / "scripts" / "audio_manifests" / f"{FILE_STEM}.json"
-    total_audio, newly_generated = asyncio.run(
+    total_audio, generated_files = asyncio.run(
         generate_all_audio(jobs, AUDIO_DIR, prepare_tts_text, manifest_path=manifest_path)
     )
     build_shared_anki_package(
@@ -397,7 +384,8 @@ def main():
             tag_prefix=TAG_PREFIX,
             sync_ankiweb=not args.no_ankiweb_sync,
             strict=False,
-            force_media_upload=newly_generated > 0,
+            force_media_upload=False,
+            changed_media=set(generated_files),
         )
     print("ALL CLASS 3 BUILD STEPS SUCCEEDED!")
 

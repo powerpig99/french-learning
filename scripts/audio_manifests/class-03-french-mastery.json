@@ -2516,17 +2516,17 @@
   },
   "sit3_04.mp3": {
     "rate": "+0%",
-    "tts_input": "Excusez-moi, quelle heure est-il ? (Say 8:45!)",
+    "tts_input": "Excusez-moi, quelle heure est-il ?",
     "voice": "fr-FR-HenriNeural"
   },
   "sit3_05.mp3": {
     "rate": "+0%",
-    "tts_input": "À quelle heure part le train pour Lyon ? (Say 14:45 in 24h!)",
+    "tts_input": "À quelle heure part le train pour Lyon ?",
     "voice": "fr-FR-DeniseNeural"
   },
   "sit3_06.mp3": {
     "rate": "+0%",
-    "tts_input": "Il est midi ou minuit ? À quelle heure commence le cours ? (Say 10:00!)",
+    "tts_input": "Il est midi ou minuit ? À quelle heure commence le cours ?",
     "voice": "fr-FR-HenriNeural"
   },
   "sit3_07.mp3": {
@@ -2536,7 +2536,7 @@
   },
   "sit3_08.mp3": {
     "rate": "+0%",
-    "tts_input": "Tu regardes souvent la télé le soir ? (Answer NEVER!)",
+    "tts_input": "Tu regardes souvent la télé le soir ?",
     "voice": "fr-FR-HenriNeural"
   },
   "sit3_09.mp3": {
@@ -2546,17 +2546,17 @@
   },
   "sit3_10.mp3": {
     "rate": "+0%",
-    "tts_input": "Tu vas travailler ce week-end ? (Answer NO using futur proche!)",
+    "tts_input": "Tu vas travailler ce week-end ?",
     "voice": "fr-FR-HenriNeural"
   },
   "sit3_11.mp3": {
     "rate": "+0%",
-    "tts_input": "Vous venez d'où ? Et où allez-vous cet été ? (Canada / Japon / États-Unis)",
+    "tts_input": "Vous venez d'où ? Et où allez-vous cet été ?",
     "voice": "fr-FR-DeniseNeural"
   },
   "sit3_12.mp3": {
     "rate": "+0%",
-    "tts_input": "Tu aimes marcher en quelle saison ? (Answer IN SPRING!)",
+    "tts_input": "Tu aimes marcher en quelle saison ?",
     "voice": "fr-FR-HenriNeural"
   },
   "sit_ideal_sit3_03.mp3": {

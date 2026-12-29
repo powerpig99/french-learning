@@ -1715,7 +1715,8 @@ SITUATIONAL_DRILLS = [
     },
     {
         "id": "sit3_04", "voice": "M", "category": "Time",
-        "prompt_fr": "Excusez-moi, quelle heure est-il ? (Say 8:45!)",
+        "prompt_fr": "Excusez-moi, quelle heure est-il ?",
+        "prompt_cue": "Say 8:45!",
         "prompt_en": "Excuse me, what time is it? (Say 8:45 in 12h French!)",
         "ideal_fr": "Il est neuf heures moins le quart.",
         "alternatives": ["Il est huit heures quarante-cinq. (24h/digital style)"],
@@ -1723,7 +1724,8 @@ SITUATIONAL_DRILLS = [
     },
     {
         "id": "sit3_05", "voice": "F", "category": "Time",
-        "prompt_fr": "À quelle heure part le train pour Lyon ? (Say 14:45 in 24h!)",
+        "prompt_fr": "À quelle heure part le train pour Lyon ?",
+        "prompt_cue": "Say 14:45 in 24h!",
         "prompt_en": "What time does the train for Lyon leave? (Official 24h: 14:45)",
         "ideal_fr": "Le train part à quatorze heures quarante-cinq.",
         "alternatives": ["À quatorze heures quarante-cinq."],
@@ -1731,7 +1733,8 @@ SITUATIONAL_DRILLS = [
     },
     {
         "id": "sit3_06", "voice": "M", "category": "Time",
-        "prompt_fr": "Il est midi ou minuit ? À quelle heure commence le cours ? (Say 10:00!)",
+        "prompt_fr": "Il est midi ou minuit ? À quelle heure commence le cours ?",
+        "prompt_cue": "Say 10:00!",
         "prompt_en": "What time does the class start? (Say 10:00!)",
         "ideal_fr": "Le cours commence à dix heures.",
         "alternatives": ["À dix heures.", "Le cours commence à dix heures du matin."],
@@ -1747,7 +1750,8 @@ SITUATIONAL_DRILLS = [
     },
     {
         "id": "sit3_08", "voice": "M", "category": "Routine",
-        "prompt_fr": "Tu regardes souvent la télé le soir ? (Answer NEVER!)",
+        "prompt_fr": "Tu regardes souvent la télé le soir ?",
+        "prompt_cue": "Answer NEVER!",
         "prompt_en": "Do you often watch TV in the evening? (Answer NEVER!)",
         "ideal_fr": "Je ne regarde jamais la télé.",
         "alternatives": ["Non, je ne regarde jamais la télé le soir."],
@@ -1763,7 +1767,8 @@ SITUATIONAL_DRILLS = [
     },
     {
         "id": "sit3_10", "voice": "M", "category": "Grammar",
-        "prompt_fr": "Tu vas travailler ce week-end ? (Answer NO using futur proche!)",
+        "prompt_fr": "Tu vas travailler ce week-end ?",
+        "prompt_cue": "Answer NO using futur proche!",
         "prompt_en": "Are you going to work this weekend? (Answer NO!)",
         "ideal_fr": "Je ne vais pas travailler ce week-end.",
         "alternatives": ["Non, je ne vais pas travailler ce week-end, je vais me reposer !"],
@@ -1771,7 +1776,8 @@ SITUATIONAL_DRILLS = [
     },
     {
         "id": "sit3_11", "voice": "F", "category": "Grammar",
-        "prompt_fr": "Vous venez d'où ? Et où allez-vous cet été ? (Canada / Japon / États-Unis)",
+        "prompt_fr": "Vous venez d'où ? Et où allez-vous cet été ?",
+        "prompt_cue": "Canada / Japon / États-Unis",
         "prompt_en": "Where are you from and where are you going this summer?",
         "ideal_fr": "Il vient du Canada et elle vient des États-Unis.",
         "alternatives": ["Je viens de France et je vais au Japon.", "Je viens de Chine et je vais aux États-Unis."],
@@ -1779,7 +1785,8 @@ SITUATIONAL_DRILLS = [
     },
     {
         "id": "sit3_12", "voice": "M", "category": "Grammar",
-        "prompt_fr": "Tu aimes marcher en quelle saison ? (Answer IN SPRING!)",
+        "prompt_fr": "Tu aimes marcher en quelle saison ?",
+        "prompt_cue": "Answer IN SPRING!",
         "prompt_en": "In which season do you like walking? (Answer IN SPRING!)",
         "ideal_fr": "Au printemps, j'adore marcher dans les parcs à Paris.",
         "alternatives": ["Au printemps !", "J'adore marcher au printemps."],

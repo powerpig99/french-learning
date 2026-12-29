@@ -373,7 +373,7 @@
           </div>
 
           <div style="font-family:var(--font-display); font-size:20px; font-weight:700; margin-bottom:6px;">
-            « ${esc(item.prompt_fr)} »
+            « ${esc(item.prompt_fr)} »${item.prompt_cue ? ` <span class="badge badge-soft" style="vertical-align:middle; font-family:var(--font-sans);">${esc(item.prompt_cue)}</span>` : ""}
           </div>
           <div style="font-size:14px; color:var(--ink-muted); margin-bottom:12px; display:${showEn ? "block" : "none"};">
             English cue: ${esc(item.prompt_en)}

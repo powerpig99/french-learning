@@ -32,6 +32,7 @@ from tutoring_common import (
     build_anki_package as build_shared_anki_package,
     generate_all_audio,
     parse_build_args,
+    prepare_tts_text,
     sync_to_ankiconnect,
     validate_cards,
 )
@@ -50,20 +51,7 @@ TAG_PREFIX = "Class01"
 GUID_NAMESPACE = "french-learning-class-01"
 FILE_STEM = "class-01-french-mastery"
 
-# Microsoft Edge French G2P applies the general "no liaison after interrogative 'comment'"
-# rule to the fixed expression "Comment allez-vous ?", dropping the classic [t] liaison
-# (/kɔ.mɑ̃.t‿a.le.vu/). We normalize ONLY the TTS input string so displayed text stays standard.
-TTS_LIAISON_PATCHES = [
-    ("Comment allez-vous", "Comment tallez-vous"),
-    ("comment allez-vous", "comment tallez-vous"),
-]
-
-
-def prepare_tts_text(text: str) -> str:
-    out = text
-    for src, dst in TTS_LIAISON_PATCHES:
-        out = out.replace(src, dst)
-    return out
+# Shared TTS liaison & pause normalization lives in tutoring_common.prepare_tts_text()
 
 
 def build_audio_plan():
@@ -85,46 +73,54 @@ def build_audio_plan():
         job_text_by_file[filename] = (text, voice_code, rate)
         jobs.append((filename, text, voice_code, rate))
 
-    def resolve_exact_clip(text: str, voice_code: str, fallback_stem: str, need_slow: bool = True):
-        """Reuse an existing CARDS clip ONLY when french text matches verbatim; else synthesize dedicated MP3."""
+    def resolve_exact_clip(text: str, voice_code: str, fallback_stem: str, tts_override: str = None, need_slow: bool = True):
+        """Reuse an existing CARDS clip ONLY when french text matches verbatim and no tts_override is set."""
         clean = text.strip()
-        exact = card_by_exact_text.get(clean)
-        if exact is not None:
-            norm_fn = f"{exact['id']}.mp3"
-            slow_fn = f"{exact['id']}_slow.mp3"
-            return norm_fn, slow_fn, exact["french"]
+        if not tts_override:
+            exact = card_by_exact_text.get(clean)
+            if exact is not None:
+                norm_fn = f"{exact['id']}.mp3"
+                slow_fn = f"{exact['id']}_slow.mp3"
+                return norm_fn, slow_fn, exact["french"]
+        spoken = (tts_override or clean).strip()
         norm_fn = f"{fallback_stem}.mp3"
         slow_fn = f"{fallback_stem}_slow.mp3"
-        add_job(norm_fn, clean, voice_code, "+0%")
+        add_job(norm_fn, spoken, voice_code, "+0%")
         if need_slow:
-            add_job(slow_fn, clean, voice_code, SLOW_RATE)
+            add_job(slow_fn, spoken, voice_code, SLOW_RATE)
         return norm_fn, slow_fn, clean
 
-    # 1. All 150 Anki / workbook sentences (normal + slow)
+    # 1. All 150 Anki / workbook sentences (normal + slow; honors per-card optional tts_text)
     for c in CARDS:
-        add_job(f"{c['id']}.mp3", c["french"], c["voice"], "+0%")
-        add_job(f"{c['id']}_slow.mp3", c["french"], c["voice"], SLOW_RATE)
+        spoken = c.get("tts_text", c["french"])
+        add_job(f"{c['id']}.mp3", spoken, c["voice"], "+0%")
+        add_job(f"{c['id']}_slow.mp3", spoken, c["voice"], SLOW_RATE)
 
     # 2. Emma's full read-aloud passage (normal + slow)
-    add_job(f"{EMMA_PASSAGE['id']}.mp3", EMMA_PASSAGE["french"], EMMA_PASSAGE["voice"], "+0%")
-    add_job(f"{EMMA_PASSAGE['id']}_slow.mp3", EMMA_PASSAGE["french"], EMMA_PASSAGE["voice"], SLOW_RATE)
+    emma_spoken = EMMA_PASSAGE.get("tts_text", EMMA_PASSAGE["french"])
+    add_job(f"{EMMA_PASSAGE['id']}.mp3", emma_spoken, EMMA_PASSAGE["voice"], "+0%")
+    add_job(f"{EMMA_PASSAGE['id']}_slow.mp3", emma_spoken, EMMA_PASSAGE["voice"], SLOW_RATE)
 
     # 3. All 100 numbers 0-99
     for num in NUMBERS_0_99:
-        add_job(f"{num['id']}.mp3", num["word"], num["voice"], "+0%")
+        add_job(f"{num['id']}.mp3", num.get("tts_text", num["word"]), num["voice"], "+0%")
 
     # 4. Situational reflex prompts + exact-text model replies
     resolved_situations = []
     for sit in SITUATIONAL_DRILLS:
         prompt_fn = f"{sit['id']}.mp3"
-        add_job(prompt_fn, sit["prompt_fr"], sit["voice"], "+0%")
+        add_job(prompt_fn, sit.get("prompt_tts", sit["prompt_fr"]), sit["voice"], "+0%")
         reply_voice = "M" if sit["voice"] == "F" else "F"
         norm_fn, slow_fn, bound_text = resolve_exact_clip(
-            sit["ideal_fr"], reply_voice, f"sit_ideal_{sit['id']}", need_slow=True
+            sit["ideal_fr"],
+            reply_voice,
+            f"sit_ideal_{sit['id']}",
+            tts_override=sit.get("ideal_tts"),
+            need_slow=True,
         )
         assert bound_text.strip() == sit["ideal_fr"].strip()
         resolved_situations.append({
-            **sit,
+            **{k: v for k, v in sit.items() if k not in ("prompt_tts", "ideal_tts")},
             "promptAudio": f"audio/{prompt_fn}",
             "idealAudio": f"audio/{norm_fn}",
             "idealAudioSlow": f"audio/{slow_fn}",
@@ -138,14 +134,19 @@ def build_audio_plan():
         for t in rp["turns"]:
             p_norm = f"{t['id']}.mp3"
             p_slow = f"{t['id']}_slow.mp3"
-            add_job(p_norm, t["partner_fr"], rp["voice"], "+0%")
-            add_job(p_slow, t["partner_fr"], rp["voice"], SLOW_RATE)
+            p_spoken = t.get("partner_tts", t["partner_fr"])
+            add_job(p_norm, p_spoken, rp["voice"], "+0%")
+            add_job(p_slow, p_spoken, rp["voice"], SLOW_RATE)
             s_norm, s_slow, bound_text = resolve_exact_clip(
-                t["sample_fr"], user_voice, f"rp_sample_{t['id']}", need_slow=True
+                t["sample_fr"],
+                user_voice,
+                f"rp_sample_{t['id']}",
+                tts_override=t.get("sample_tts"),
+                need_slow=True,
             )
             assert bound_text.strip() == t["sample_fr"].strip()
             turns_out.append({
-                **t,
+                **{k: v for k, v in t.items() if k not in ("partner_tts", "sample_tts")},
                 "partnerAudio": f"audio/{p_norm}",
                 "partnerAudioSlow": f"audio/{p_slow}",
                 "sampleAudio": f"audio/{s_norm}",
@@ -161,15 +162,26 @@ def build_audio_plan():
             ref_card = cards_by_id.get(item.get("audio_ref", ""))
             voice = ref_card["voice"] if ref_card else ("F" if idx % 2 == 0 else "M")
             norm_fn, slow_fn, bound_text = resolve_exact_clip(
-                item["full"], voice, f"ex_{ex_key}_{idx:02d}", need_slow=True
+                item["full"],
+                voice,
+                f"ex_{ex_key}_{idx:02d}",
+                tts_override=item.get("tts_text"),
+                need_slow=True,
             )
             assert bound_text.strip() == item["full"].strip()
+            clean_item = {k: v for k, v in item.items() if k != "tts_text"}
             items_out.append({
-                **item,
+                **clean_item,
                 "audio": f"audio/{norm_fn}",
                 "audioSlow": f"audio/{slow_fn}",
             })
         resolved_exercises[ex_key] = {**ex, "items": items_out}
+
+    # 7. Validate all mockTest audio_id references exist in planned jobs!
+    for idx, mq in enumerate(MOCK_TEST, 1):
+        aid = mq.get("audio_id")
+        if aid:
+            assert f"{aid}.mp3" in job_text_by_file, f"Mock test Q{idx} references missing audio_id {aid}"
 
     return jobs, resolved_situations, resolved_roleplays, resolved_exercises
 
@@ -189,20 +201,20 @@ def build_workbook_data_js(total_audio_count, resolved_situations, resolved_role
         ],
         "cards": [
             {
-                **c,
+                **{k: v for k, v in c.items() if k != "tts_text"},
                 "audioNormal": f"audio/{c['id']}.mp3",
                 "audioSlow": f"audio/{c['id']}_slow.mp3",
             }
             for c in CARDS
         ],
         "emma": {
-            **EMMA_PASSAGE,
+            **{k: v for k, v in EMMA_PASSAGE.items() if k != "tts_text"},
             "audioNormal": f"audio/{EMMA_PASSAGE['id']}.mp3",
             "audioSlow": f"audio/{EMMA_PASSAGE['id']}_slow.mp3",
         },
         "numbers": [
             {
-                **n,
+                **{k: v for k, v in n.items() if k != "tts_text"},
                 "audio": f"audio/{n['id']}.mp3",
             }
             for n in NUMBERS_0_99
@@ -247,7 +259,7 @@ def main():
 
     jobs, resolved_situations, resolved_roleplays, resolved_exercises = build_audio_plan()
     manifest_path = ROOT / "scripts" / "audio_manifests" / f"{FILE_STEM}.json"
-    total_audio, newly_generated = asyncio.run(
+    total_audio, generated_files = asyncio.run(
         generate_all_audio(jobs, AUDIO_DIR, prepare_tts_text, manifest_path=manifest_path)
     )
     build_shared_anki_package(
@@ -274,7 +286,8 @@ def main():
             tag_prefix=TAG_PREFIX,
             sync_ankiweb=not args.no_ankiweb_sync,
             strict=False,
-            force_media_upload=newly_generated > 0,
+            force_media_upload=False,
+            changed_media=set(generated_files),
         )
     print("ALL CLASS 1 BUILD STEPS SUCCEEDED!")
 

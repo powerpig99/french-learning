@@ -36,6 +36,7 @@ from tutoring_common import (
     build_anki_package as build_shared_anki_package,
     generate_all_audio,
     parse_build_args,
+    prepare_tts_text,
     sync_to_ankiconnect,
     validate_cards,
 )
@@ -54,20 +55,7 @@ TAG_PREFIX = "Class02"
 GUID_NAMESPACE = "french-learning-class-02"
 FILE_STEM = "class-02-french-mastery"
 
-# Normalize ONLY the TTS input string so displayed text stays standard while
-# ensuring natural French liaisons and clean pauses on arrow contrast cards.
-TTS_LIAISON_PATCHES = [
-    ("Comment allez-vous", "Comment tallez-vous"),
-    ("comment allez-vous", "comment tallez-vous"),
-    (" → ", " ... "),
-]
-
-
-def prepare_tts_text(text: str) -> str:
-    out = text
-    for src, dst in TTS_LIAISON_PATCHES:
-        out = out.replace(src, dst)
-    return out
+# Shared TTS liaison & pause normalization lives in tutoring_common.prepare_tts_text()
 
 
 def validate_data():
@@ -114,19 +102,21 @@ def build_audio_plan():
             add_job(slow_fn, spoken, voice_code, SLOW_RATE)
         return norm_fn, slow_fn, clean
 
-    # 1. All 150 Anki / workbook sentences (normal + slow)
+    # 1. All 150 Anki / workbook sentences (normal + slow; honors per-card optional tts_text)
     for c in CARDS:
-        add_job(f"{c['id']}.mp3", c["french"], c["voice"], "+0%")
-        add_job(f"{c['id']}_slow.mp3", c["french"], c["voice"], SLOW_RATE)
+        spoken = c.get("tts_text", c["french"])
+        add_job(f"{c['id']}.mp3", spoken, c["voice"], "+0%")
+        add_job(f"{c['id']}_slow.mp3", spoken, c["voice"], SLOW_RATE)
 
     # 2. Lucas & Catherine full passages (normal + slow)
     for passage in (LUCAS_PASSAGE, CATHERINE_PASSAGE):
-        add_job(f"{passage['id']}.mp3", passage["french"], passage["voice"], "+0%")
-        add_job(f"{passage['id']}_slow.mp3", passage["french"], passage["voice"], SLOW_RATE)
+        spoken = passage.get("tts_text", passage["french"])
+        add_job(f"{passage['id']}.mp3", spoken, passage["voice"], "+0%")
+        add_job(f"{passage['id']}_slow.mp3", spoken, passage["voice"], SLOW_RATE)
 
     # 3. Slide 5 Recall numbers (8 numbers, crisp natural audio)
     for num in RECALL_NUMBERS:
-        add_job(f"{num['id']}.mp3", num["word"], num["voice"], "+0%")
+        add_job(f"{num['id']}.mp3", num.get("tts_text", num["word"]), num["voice"], "+0%")
 
     # 4. Singular vs. Plural audio ear trainer (16 minimal-pair clips; honors tts_text homograph overrides!)
     resolved_ear_pairs = []
@@ -152,22 +142,26 @@ def build_audio_plan():
             "id": pt["id"],
             "title": pt["title"],
             "note": pt["note"],
-            "a": {**pt["a"], "audio": f"audio/{pt['a']['id']}.mp3"},
-            "b": {**pt["b"], "audio": f"audio/{pt['b']['id']}.mp3"},
+            "a": {k: v for k, v in pt["a"].items() if k != "tts_text"} | {"audio": f"audio/{pt['a']['id']}.mp3"},
+            "b": {k: v for k, v in pt["b"].items() if k != "tts_text"} | {"audio": f"audio/{pt['b']['id']}.mp3"},
         })
 
     # 6. Situational reflex prompts + exact-text model replies
     resolved_situations = []
     for sit in SITUATIONAL_DRILLS:
         prompt_fn = f"{sit['id']}.mp3"
-        add_job(prompt_fn, sit["prompt_fr"], sit["voice"], "+0%")
+        add_job(prompt_fn, sit.get("prompt_tts", sit["prompt_fr"]), sit["voice"], "+0%")
         reply_voice = "M" if sit["voice"] == "F" else "F"
         norm_fn, slow_fn, bound_text = resolve_exact_clip(
-            sit["ideal_fr"], reply_voice, f"sit_ideal_{sit['id']}", need_slow=True
+            sit["ideal_fr"],
+            reply_voice,
+            f"sit_ideal_{sit['id']}",
+            tts_override=sit.get("ideal_tts"),
+            need_slow=True,
         )
         assert bound_text.strip() == sit["ideal_fr"].strip()
         resolved_situations.append({
-            **sit,
+            **{k: v for k, v in sit.items() if k not in ("prompt_tts", "ideal_tts")},
             "promptAudio": f"audio/{prompt_fn}",
             "idealAudio": f"audio/{norm_fn}",
             "idealAudioSlow": f"audio/{slow_fn}",
@@ -181,14 +175,19 @@ def build_audio_plan():
         for t in rp["turns"]:
             p_norm = f"{t['id']}.mp3"
             p_slow = f"{t['id']}_slow.mp3"
-            add_job(p_norm, t["partner_fr"], rp["voice"], "+0%")
-            add_job(p_slow, t["partner_fr"], rp["voice"], SLOW_RATE)
+            p_spoken = t.get("partner_tts", t["partner_fr"])
+            add_job(p_norm, p_spoken, rp["voice"], "+0%")
+            add_job(p_slow, p_spoken, rp["voice"], SLOW_RATE)
             s_norm, s_slow, bound_text = resolve_exact_clip(
-                t["sample_fr"], user_voice, f"rp_sample_{t['id']}", need_slow=True
+                t["sample_fr"],
+                user_voice,
+                f"rp_sample_{t['id']}",
+                tts_override=t.get("sample_tts"),
+                need_slow=True,
             )
             assert bound_text.strip() == t["sample_fr"].strip()
             turns_out.append({
-                **t,
+                **{k: v for k, v in t.items() if k not in ("partner_tts", "sample_tts")},
                 "partnerAudio": f"audio/{p_norm}",
                 "partnerAudioSlow": f"audio/{p_slow}",
                 "sampleAudio": f"audio/{s_norm}",
@@ -231,13 +230,23 @@ def build_audio_plan():
     resolved_grammar_drills = []
     for gd in GRAMMAR_REFLEX_DRILLS:
         norm_fn, _, bound_text = resolve_exact_clip(
-            gd["full"], gd["voice"], f"grd_{gd['id']}", need_slow=False
+            gd["full"],
+            gd["voice"],
+            f"grd_{gd['id']}",
+            tts_override=gd.get("tts_text"),
+            need_slow=False,
         )
         assert bound_text.strip() == gd["full"].strip()
         resolved_grammar_drills.append({
-            **gd,
+            **{k: v for k, v in gd.items() if k != "tts_text"},
             "audio": f"audio/{norm_fn}",
         })
+
+    # 10. Validate all mockTest audio_id references exist in planned jobs!
+    for idx, mq in enumerate(MOCK_TEST, 1):
+        aid = mq.get("audio_id")
+        if aid:
+            assert f"{aid}.mp3" in job_spec_by_file, f"Mock test Q{idx} references missing audio_id {aid}"
 
     return (
         jobs,
@@ -273,24 +282,25 @@ def build_workbook_data_js(
         ],
         "cards": [
             {
-                **c,
+                **{k: v for k, v in c.items() if k != "tts_text"},
                 "audioNormal": f"audio/{c['id']}.mp3",
                 "audioSlow": f"audio/{c['id']}_slow.mp3",
             }
             for c in CARDS
         ],
         "lucas": {
-            **LUCAS_PASSAGE,
+            **{k: v for k, v in LUCAS_PASSAGE.items() if k != "tts_text"},
             "audioNormal": f"audio/{LUCAS_PASSAGE['id']}.mp3",
             "audioSlow": f"audio/{LUCAS_PASSAGE['id']}_slow.mp3",
         },
         "catherine": {
-            **CATHERINE_PASSAGE,
+            **{k: v for k, v in CATHERINE_PASSAGE.items() if k != "tts_text"},
             "audioNormal": f"audio/{CATHERINE_PASSAGE['id']}.mp3",
             "audioSlow": f"audio/{CATHERINE_PASSAGE['id']}_slow.mp3",
         },
         "recallNumbers": [
-            {**n, "audio": f"audio/{n['id']}.mp3"} for n in RECALL_NUMBERS
+            {**{k: v for k, v in n.items() if k != "tts_text"}, "audio": f"audio/{n['id']}.mp3"}
+            for n in RECALL_NUMBERS
         ],
         "earPairs": resolved_ear_pairs,
         "pronTraps": resolved_pron_traps,
@@ -335,7 +345,7 @@ def main():
         resolved_grammar_drills,
     ) = build_audio_plan()
     manifest_path = ROOT / "scripts" / "audio_manifests" / f"{FILE_STEM}.json"
-    total_audio, newly_generated = asyncio.run(
+    total_audio, generated_files = asyncio.run(
         generate_all_audio(jobs, AUDIO_DIR, prepare_tts_text, manifest_path=manifest_path)
     )
     build_shared_anki_package(
@@ -370,7 +380,8 @@ def main():
             tag_prefix=TAG_PREFIX,
             sync_ankiweb=not args.no_ankiweb_sync,
             strict=False,
-            force_media_upload=newly_generated > 0,
+            force_media_upload=False,
+            changed_media=set(generated_files),
         )
     print("ALL CLASS 2 BUILD STEPS SUCCEEDED!")
 
