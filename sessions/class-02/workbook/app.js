@@ -80,6 +80,9 @@
   }
 
   const cardsById = Object.fromEntries(DATA.cards.map((c) => [c.id, c]));
+  state.masteredCards = Array.isArray(state.masteredCards)
+    ? state.masteredCards.filter((id) => Boolean(cardsById[id]))
+    : [];
   const cardsByCat = (key) => DATA.cards.filter((c) => c.cat_key === key);
   const catCount = (...keys) => keys.reduce((n, k) => n + cardsByCat(k).length, 0);
   const TOTAL_CARDS = DATA.cards.length;
@@ -852,7 +855,7 @@
       goal: "Pronounce femme (/fam/) & fils (/fis/) accurately and answer all family questions under 3.5 seconds.",
       chapter: "ch2",
       chapterLabel: "Open Chapter 2: Family & Status",
-      drill: "Shadow the 30 family & Q&A sentences, then nail all 4 Family Reflex prompts under the 3.5s timer.",
+      drill: `Shadow the ${catCount("02_Family_Members_Status", "03_Family_Questions_QA")} family & Q&A sentences, then nail all 4 Family Reflex prompts under the 3.5s timer.`,
       anki: `Review due cards + unlock 03_Family_Questions_QA + 04_Describing_People_Adjectives (${catCount("03_Family_Questions_QA", "04_Describing_People_Adjectives")} new cards).`,
       duolingo: "Whenever you see a family member on Duolingo, say it aloud WITH 'mon / ma / mes'!",
     },

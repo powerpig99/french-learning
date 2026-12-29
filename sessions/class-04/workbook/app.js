@@ -79,6 +79,9 @@
   }
 
   const cardsById = Object.fromEntries(DATA.cards.map((c) => [c.id, c]));
+  state.masteredCards = Array.isArray(state.masteredCards)
+    ? state.masteredCards.filter((id) => Boolean(cardsById[id]))
+    : [];
   const cardsByCat = (key) => DATA.cards.filter((c) => c.cat_key === key);
   const catCount = (...keys) => keys.reduce((n, k) => n + cardsByCat(k).length, 0);
   const TOTAL_CARDS = DATA.cards.length;
@@ -789,7 +792,7 @@
       goal: "Nail 'J'ai faim / J'ai soif', the 4 meals, flavor adjectives (sucré/salé/épicé/amer), and your personal Slide 10 answer.",
       chapter: "ch2",
       chapterLabel: "Open Chapter 2: Food, Drinks & Tastes",
-      drill: "Shadow all 30 food/drink/meal sentences and craft your real answer to Slide 10's Activité in the Meal & Taste Builder.",
+      drill: `Shadow all ${catCount("02_Food_Drinks_Vocab", "03_Meals_Tastes_Hunger")} food/drink/meal sentences and craft your real answer to Slide 10's Activité in the Meal & Taste Builder.`,
       anki: `Review due cards + unlock 03_Meals_Tastes_Hunger + 04_Shopping_Quantities_Prices (${catCount("03_Meals_Tastes_Hunger", "04_Shopping_Quantities_Prices")} new cards).`,
       duolingo: "Say 'J'ai faim / J'ai soif' aloud whenever you grab a snack or glass of water today!",
     },

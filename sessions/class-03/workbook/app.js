@@ -83,6 +83,9 @@
   }
 
   const cardsById = Object.fromEntries(DATA.cards.map((c) => [c.id, c]));
+  state.masteredCards = Array.isArray(state.masteredCards)
+    ? state.masteredCards.filter((id) => Boolean(cardsById[id]))
+    : [];
   const cardsByCat = (key) => DATA.cards.filter((c) => c.cat_key === key);
   const catCount = (...keys) => keys.reduce((n, k) => n + cardsByCat(k).length, 0);
   const TOTAL_CARDS = DATA.cards.length;
@@ -805,7 +808,7 @@
       goal: "Understand and speak both 12h conversational times (et quart / et demie / moins le quart / midi / minuit) and 24h official schedules.",
       chapter: "ch3",
       chapterLabel: "Open Chapter 3: Telling Time (12h & 24h)",
-      drill: "Shadow all 16 time sentences (watch neuf‿heures [v]!) and hit 90%+ on the Interactive Clock & Time Ear Trainer.",
+      drill: `Shadow all ${catCount("03_Telling_Time_12h_24h")} time sentences (watch neuf‿heures [v]!) and hit 90%+ on the Interactive Clock & Time Ear Trainer.`,
       anki: `Review due cards + unlock 03_Telling_Time_12h_24h + 04_Daily_Routine_Frequency (${catCount("03_Telling_Time_12h_24h", "04_Daily_Routine_Frequency")} new cards).`,
       duolingo: "Every time you glance at a clock today, say the time aloud in both 12h and 24h French!",
     },

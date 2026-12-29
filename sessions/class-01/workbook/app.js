@@ -65,6 +65,9 @@
   }
 
   const cardsById = Object.fromEntries(DATA.cards.map((c) => [c.id, c]));
+  state.masteredCards = Array.isArray(state.masteredCards)
+    ? state.masteredCards.filter((id) => Boolean(cardsById[id]))
+    : [];
   const cardsByCat = (key) => DATA.cards.filter((c) => c.cat_key === key);
   const catCount = (...keys) => keys.reduce((n, k) => n + cardsByCat(k).length, 0);
   const TOTAL_CARDS = DATA.cards.length;
@@ -719,7 +722,7 @@
       goal: "Stop switching back to English when greeted or when your tutor speaks fast.",
       chapter: "ch1",
       chapterLabel: "Open Chapter 1: Survival & Greetings",
-      drill: "Shadow the 30 survival & greeting phrases, then complete all 8 Situational Reflex prompts inside Chapter 1.",
+      drill: `Shadow the ${catCount("01_Survival_Phrases", "02_Greetings_Farewells")} survival & greeting phrases, then complete all 8 Situational Reflex prompts inside Chapter 1.`,
       anki: `Study tags Class01::01_Survival_Phrases + Class01::02_Greetings_Farewells (${catCount("01_Survival_Phrases", "02_Greetings_Farewells")} cards). Speak every sentence aloud!`,
       duolingo: "Read every Duolingo prompt aloud — focus on silent final letters (-s, -t, -e).",
     },

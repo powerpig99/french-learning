@@ -861,7 +861,8 @@
       function renderProgress(saved, prefix, totalChapters, totalCards, itemWord) {
         if (!saved) return;
         const ch = Array.isArray(saved.completedChapters) ? saved.completedChapters.length : 0;
-        const mastered = Array.isArray(saved.masteredCards) ? saved.masteredCards.length : 0;
+        const rawMastered = Array.isArray(saved.masteredCards) ? saved.masteredCards.length : 0;
+        const mastered = Math.min(rawMastered, totalCards);
         const pct = Math.min(100, Math.round((ch / totalChapters) * 100));
         document.getElementById(prefix + "ProgressText").textContent =
           ch + " / " + totalChapters + " chapters · " + mastered + " / " + totalCards + " " + (itemWord || "phrases") + " mastered";
