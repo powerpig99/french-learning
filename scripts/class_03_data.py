@@ -186,10 +186,10 @@ CARDS = [
     {
         "id": "c03_016", "cat_key": "02_Days_Months_Seasons_Dates", "register": "Neutral", "voice": "F",
         "french": "Les jours de la semaine sont lundi, mardi, mercredi, jeudi, vendredi, samedi et dimanche.",
-        "french_html": "<span class='hl'>lundi, mardi, mercredi, jeudi, vendredi, samedi et dimanche</span>.",
+        "french_html": "Les jours de la semaine sont <span class='hl'>lundi, mardi, mercredi, jeudi, vendredi, samedi et dimanche</span>.",
         "english": "The days of the week are Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and Sunday.",
-        "ipa": "/lœ̃.di maʁ.di mɛʁ.kʁə.di ʒø.di vɑ̃.dʁə.di sam.di e di.mɑ̃ʃ/",
-        "sound_cue": "luhn-DEE, mar-DEE, mehr-kruh-DEE, zhuh-DEE, vahn-druh-DEE, sahm-DEE ay dee-MAHNSH",
+        "ipa": "/le ʒuʁ də la sə.mɛn sɔ̃ lœ̃.di maʁ.di mɛʁ.kʁə.di ʒø.di vɑ̃.dʁə.di sam.di e di.mɑ̃ʃ/",
+        "sound_cue": "lay ZHOOR duh lah suh-MEN sohn luhn-DEE, mar-DEE, mehr-kruh-DEE, zhuh-DEE, vahn-druh-DEE, sahm-DEE ay dee-MAHNSH",
         "grammar_note": "Slide 10! Pas de majuscule en français (no capitals!), and ALL 7 days are masculine ('le lundi', 'le dimanche'). Notice 'samedi' drops its middle 'e' in speech (/sam.di/).",
         "speaking_cue": "Chant all 7 days in one steady rhythm ×3!"
     },
@@ -216,7 +216,7 @@ CARDS = [
     {
         "id": "c03_019", "cat_key": "02_Days_Months_Seasons_Dates", "register": "Spoken", "voice": "M",
         "french": "Nous sommes mardi. On est mardi.",
-        "french_html": "<span class='hl'>Nous sommes mardi.</span> / <span class='hl'>On est mardi.</span>",
+        "french_html": "<span class='hl'>Nous sommes mardi.</span> <span class='hl'>On est mardi.</span>",
         "english": "It's Tuesday. (formal/neutral & everyday spoken)",
         "ipa": "/nu sɔm maʁ.di ɔ̃.n‿ɛ maʁ.di/",
         "sound_cue": "noo som mar-DEE / ohn-neh mar-DEE · no 'le' before today's day!",
@@ -268,8 +268,8 @@ CARDS = [
         "french": "Janvier, février, mars, avril, mai et juin sont les six premiers mois.",
         "french_html": "<span class='hl'>Janvier, février, mars, avril, mai et juin</span> sont les six premiers mois.",
         "english": "January, February, March, April, May, and June are the first six months.",
-        "ipa": "/ʒɑ̃.vje fe.vʁi.je maʁs a.vʁil mɛ e ʒɥɛ̃/",
-        "sound_cue": "zhahn-VYAY, fay-vree-YAY, MARSS, ah-VREEL, MEH ay ZHWAN",
+        "ipa": "/ʒɑ̃.vje fe.vʁi.je maʁs a.vʁil mɛ e ʒɥɛ̃ sɔ̃ le si pʁə.mje mwa/",
+        "sound_cue": "zhahn-VYAY, fay-vree-YAY, MARSS, ah-VREEL, MEH ay ZHWAN sohn lay see pruh-MYAY mwah",
         "grammar_note": "Slide 10 first half of the year! Watch 'mars' (audible 's'), 'mai' (/mɛ/, like English 'meh'), and 'juin' (rounded /ʒɥɛ̃/).",
         "speaking_cue": "Say the first 6 months aloud cleanly without English accents."
     },
@@ -278,8 +278,8 @@ CARDS = [
         "french": "Juillet, août, septembre, octobre, novembre et décembre finissent l'année.",
         "french_html": "<span class='hl'>Juillet, août, septembre, octobre, novembre et décembre</span> finissent l'année.",
         "english": "July, August, September, October, November, and December finish the year.",
-        "ipa": "/ʒɥi.jɛ ut sɛp.tɑ̃bʁ ɔk.tɔbʁ nɔ.vɑ̃bʁ e de.sɑ̃bʁ/",
-        "sound_cue": "zhwee-YEH, OOT, sep-TAHNBR, ok-TOBR, noh-VAHNBR ay day-SAHNBR",
+        "ipa": "/ʒɥi.jɛ ut sɛp.tɑ̃bʁ ɔk.tɔbʁ nɔ.vɑ̃bʁ e de.sɑ̃bʁ fi.nis la.ne/",
+        "sound_cue": "zhwee-YEH, OOT, sep-TAHNBR, ok-TOBR, noh-VAHNBR ay day-SAHNBR fee-NEESS lah-NAY",
         "grammar_note": "Slide 10 second half of the year! HUGE pronunciation traps: 'juillet' (/ʒɥi.jɛ/, silent -t!) and 'août' (/ut/, ignore the 'a'!).",
         "speaking_cue": "Drill the tricky pair aloud ×3: juillet (zhwee-YEH), août (OOT)!"
     },
@@ -288,8 +288,8 @@ CARDS = [
         "french": "Les quatre saisons sont le printemps, l'été, l'automne et l'hiver.",
         "french_html": "Les quatre saisons sont <span class='hl'>le printemps, l'été, l'automne et l'hiver</span>.",
         "english": "The four seasons are spring, summer, autumn, and winter.",
-        "ipa": "/lə pʁɛ̃.tɑ̃ le.te lo.tɔn e li.vɛʁ/",
-        "sound_cue": "luh pran-TAHN, lay-TAY, loh-TON ay lee-VEHR · silent -ps in printemps, silent m in automne!",
+        "ipa": "/le katʁ sɛ.zɔ̃ sɔ̃ lə pʁɛ̃.tɑ̃ le.te lo.tɔn e li.vɛʁ/",
+        "sound_cue": "lay KAH-truh seh-ZOHN sohn luh pran-TAHN, lay-TAY, loh-TON ay lee-VEHR · silent -ps in printemps, silent m in automne!",
         "grammar_note": "Slide 10! ALL FOUR seasons are masculine! Three start with a vowel/mute 'h' (l'été, l'automne, l'hiver), and only 'le printemps' starts with a consonant.",
         "speaking_cue": "Lock in 'l'automne' = loh-TON (the 'm' is 100% silent!)."
     },
@@ -1498,10 +1498,10 @@ CARDS = [
     {
         "id": "c03_144", "cat_key": "10_French_Culture_Real_Life", "register": "Neutral", "voice": "M",
         "french": "En France, on déjeune entre midi et quatorze heures et on dîne à partir de dix-neuf heures trente.",
-        "french_html": "On déjeune <span class='hl'>entre midi et quatorze heures</span> et on dîne <span class='hl'>à partir de dix-neuf heures trente</span>.",
+        "french_html": "En France, on déjeune <span class='hl'>entre midi et quatorze heures</span> et on dîne <span class='hl'>à partir de dix-neuf heures trente</span>.",
         "english": "In France, people have lunch between 12 and 2 p.m. and dine starting at 7:30 p.m.",
-        "ipa": "/ɔ̃ de.ʒœn ɑ̃tʁ mi.di e ka.tɔʁ.z‿œʁ e ɔ̃ din a paʁ.tiʁ də diz.nœ.v‿œʁ tʁɑ̃t/",
-        "sound_cue": "ohn day-ZHUHN ahntr mee-DEE ay kah-tor-ZUHR ay ohn DEEN ah par-TEER duh deez-nuh-VUHR trahnt",
+        "ipa": "/ɑ̃ fʁɑ̃s ɔ̃ de.ʒœn ɑ̃tʁ mi.di e ka.tɔʁ.z‿œʁ e ɔ̃ din a paʁ.tiʁ də diz.nœ.v‿œʁ tʁɑ̃t/",
+        "sound_cue": "ahn FRAHNSS, ohn day-ZHUHN ahntr mee-DEE ay kah-tor-ZUHR ay ohn DEEN ah par-TEER duh deez-nuh-VUHR trahnt",
         "grammar_note": "Slide 24 'Les repas et les restaurants'! Many French kitchens close between 14 h and 19 h — 'à partir de' means 'starting from'.",
         "speaking_cue": "Useful phrase: 'à partir de dix-neuf heures trente / vingt heures'!"
     },

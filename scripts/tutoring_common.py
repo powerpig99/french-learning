@@ -10,6 +10,7 @@ import asyncio
 import base64
 import csv
 import json
+import re
 import subprocess
 import sys
 import time
@@ -19,6 +20,33 @@ from typing import Callable
 
 import edge_tts
 import genanki
+
+HTML_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def strip_html_tags(html_text: str) -> str:
+    return HTML_TAG_RE.sub("", html_text).strip()
+
+
+def validate_cards(
+    cards: list[dict],
+    categories: list[tuple[str, str, str]],
+    expected_count: int = 150,
+) -> None:
+    """Enforce structural and exact displayed-vs-spoken invariants across all session cards."""
+    card_ids = {c["id"] for c in cards}
+    assert len(card_ids) == len(cards) == expected_count, (
+        f"Duplicate or wrong card count: unique={len(card_ids)}, total={len(cards)}, expected={expected_count}"
+    )
+    cat_keys = {k for k, _, _ in categories}
+    for c in cards:
+        assert c["cat_key"] in cat_keys, f"Unknown category {c['cat_key']} on {c['id']}"
+        plain_html = strip_html_tags(c["french_html"])
+        plain_fr = c["french"].strip()
+        assert plain_html == plain_fr, (
+            f"Displayed FrenchHTML != spoken French on {c['id']}: "
+            f"french_html={plain_html!r} vs french={plain_fr!r}"
+        )
 
 VOICES = {
     "F": "fr-FR-DeniseNeural",
@@ -385,9 +413,35 @@ async def generate_all_audio(
     jobs: list[tuple[str, str, str, str]],
     audio_dir: Path,
     prepare_tts_fn: Callable[[str], str],
+    manifest_path: Path | None = None,
 ) -> tuple[int, int]:
-    """Synthesize missing MP3s into audio_dir; return (total_count, newly_generated_count)."""
+    """
+    Synthesize missing or spec-changed MP3s into audio_dir; return (total_count, newly_generated_count).
+    When manifest_path is given, tracks each clip's (tts_input, voice, rate) so any text/voice/patch edit
+    automatically invalidates and regenerates stale MP3s instead of reusing old audio.
+    """
     audio_dir.mkdir(parents=True, exist_ok=True)
+    prev_manifest: dict[str, dict[str, str]] = {}
+    if manifest_path and manifest_path.exists():
+        prev_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    next_manifest: dict[str, dict[str, str]] = {}
+    invalidated = 0
+    for fn, txt, vc, rt in jobs:
+        spec = {
+            "tts_input": prepare_tts_fn(txt),
+            "voice": VOICES[vc],
+            "rate": rt,
+        }
+        next_manifest[fn] = spec
+        out_path = audio_dir / fn
+        if fn in prev_manifest and prev_manifest[fn] != spec and out_path.exists():
+            out_path.unlink()
+            invalidated += 1
+
+    if invalidated:
+        print(f"  [audio] Invalidated {invalidated} stale MP3 file(s) due to text/voice/TTS changes.", flush=True)
+
     stats = {"total": len(jobs), "generated": 0, "skipped": 0, "failed": []}
     print(f"Generating {len(jobs)} France French neural MP3 files into {audio_dir}...", flush=True)
     t0 = time.time()
@@ -405,6 +459,12 @@ async def generate_all_audio(
     )
     if stats["failed"]:
         raise RuntimeError(f"{len(stats['failed'])} audio files failed: {stats['failed'][:5]}")
+    if manifest_path:
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_text(
+            json.dumps(next_manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
     return len(jobs), stats["generated"]
 
 

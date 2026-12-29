@@ -3064,7 +3064,7 @@ window.CLASS_01_DATA = {
       "id": "num_81",
       "word": "quatre-vingt-un",
       "formula": "4 × 20 + 1 (no 'et'!)",
-      "voice": "M",
+      "voice": "F",
       "band": "61-99",
       "audio": "audio/num_81.mp3"
     },

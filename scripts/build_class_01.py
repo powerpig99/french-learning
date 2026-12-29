@@ -33,6 +33,7 @@ from tutoring_common import (
     generate_all_audio,
     parse_build_args,
     sync_to_ankiconnect,
+    validate_cards,
 )
 
 SESSION_DIR = ROOT / "sessions" / "class-01"
@@ -220,8 +221,16 @@ def build_workbook_data_js(total_audio_count, resolved_situations, resolved_role
     print(f"Built workbook data: {data_js_path} ({data_js_path.stat().st_size / 1024:.1f} KB)")
 
 
+def validate_data():
+    validate_cards(CARDS, CATEGORIES)
+    card_ids = {c["id"] for c in CARDS}
+    for cid in EMMA_PASSAGE["sentences"]:
+        assert cid in card_ids, f"Missing Emma sentence ref {cid}"
+
+
 def main():
     args = parse_build_args("Class 1")
+    validate_data()
     if args.anki_only:
         sync_to_ankiconnect(
             cards=CARDS,
@@ -237,7 +246,10 @@ def main():
         return
 
     jobs, resolved_situations, resolved_roleplays, resolved_exercises = build_audio_plan()
-    total_audio, newly_generated = asyncio.run(generate_all_audio(jobs, AUDIO_DIR, prepare_tts_text))
+    manifest_path = ROOT / "scripts" / "audio_manifests" / f"{FILE_STEM}.json"
+    total_audio, newly_generated = asyncio.run(
+        generate_all_audio(jobs, AUDIO_DIR, prepare_tts_text, manifest_path=manifest_path)
+    )
     build_shared_anki_package(
         cards=CARDS,
         categories=CATEGORIES,

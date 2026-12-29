@@ -1627,7 +1627,9 @@ NUMBERS_0_99 = [
         "id": f"num_{n:02d}",
         "word": french_number_word(n),
         "formula": number_formula_hint(n),
-        "voice": "F" if n % 2 == 0 else "M",
+        # HenriNeural swallows the trailing '-un' on standalone "quatre-vingt-un" (sounding like 80);
+        # DeniseNeural pronounces "quatre-vingt-un" cleanly.
+        "voice": "F" if (n % 2 == 0 or n == 81) else "M",
         "band": "0-20" if n <= 20 else ("21-60" if n <= 60 else "61-99"),
     }
     for n in range(100)

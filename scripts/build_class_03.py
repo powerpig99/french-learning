@@ -38,6 +38,7 @@ from tutoring_common import (
     generate_all_audio,
     parse_build_args,
     sync_to_ankiconnect,
+    validate_cards,
 )
 
 SESSION_DIR = ROOT / "sessions" / "class-03"
@@ -72,11 +73,8 @@ def prepare_tts_text(text: str) -> str:
 
 
 def validate_data():
+    validate_cards(CARDS, CATEGORIES)
     card_ids = {c["id"] for c in CARDS}
-    assert len(card_ids) == len(CARDS) == 150, f"Duplicate or wrong card count: {len(card_ids)}"
-    cat_keys = {k for k, _, _ in CATEGORIES}
-    for c in CARDS:
-        assert c["cat_key"] in cat_keys, f"Unknown category {c['cat_key']} on {c['id']}"
     for cid in SOPHIE_PASSAGE["sentences"]:
         assert cid in card_ids, f"Missing Sophie sentence ref {cid}"
     for cid in ROUTINE_PASSAGE["sentences"]:
@@ -363,7 +361,10 @@ def main():
         resolved_exercises,
         resolved_grammar_drills,
     ) = build_audio_plan()
-    total_audio, newly_generated = asyncio.run(generate_all_audio(jobs, AUDIO_DIR, prepare_tts_text))
+    manifest_path = ROOT / "scripts" / "audio_manifests" / f"{FILE_STEM}.json"
+    total_audio, newly_generated = asyncio.run(
+        generate_all_audio(jobs, AUDIO_DIR, prepare_tts_text, manifest_path=manifest_path)
+    )
     build_shared_anki_package(
         cards=CARDS,
         categories=CATEGORIES,
