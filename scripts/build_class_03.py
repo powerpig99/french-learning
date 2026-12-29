@@ -105,7 +105,7 @@ def build_audio_plan():
             add_job(slow_fn, spoken, voice_code, SLOW_RATE)
         return norm_fn, slow_fn, clean
 
-    # 1. All 150 Anki / workbook sentences (normal + slow; honors per-card optional tts_text)
+    # 1. All Anki / workbook sentences (normal + slow; honors per-card optional tts_text)
     for c in CARDS:
         spoken = c.get("tts_text", c["french"])
         add_job(f"{c['id']}.mp3", spoken, c["voice"], "+0%")

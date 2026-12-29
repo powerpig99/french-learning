@@ -2,8 +2,8 @@ window.CLASS_04_DATA = {
   "meta": {
     "session": "Class 4",
     "date": "29/12",
-    "totalCards": 150,
-    "totalAudio": 520,
+    "totalCards": 112,
+    "totalAudio": 450,
     "voices": {
       "F": "Denise (fr-FR)",
       "M": "Henri (fr-FR)"
@@ -151,141 +151,6 @@ window.CLASS_04_DATA = {
       "french": "Ce week-end, je vais aller au restaurant avec mes parents !",
       "audioNormal": "audio/c04_006.mp3",
       "audioSlow": "audio/c04_006_slow.mp3"
-    },
-    {
-      "id": "c04_007",
-      "cat_key": "01_Class3_Recall_Warmup",
-      "register": "Neutral",
-      "voice": "M",
-      "french_html": "Nous <span class='hl'>allons à Paris</span> le week-end prochain, et vous <span class='hl'>allez souvent au restaurant</span> ?",
-      "english": "We're going to Paris next weekend, and do you often go to restaurants?",
-      "ipa": "/nu.z‿a.lɔ̃ a pa.ʁi lə wi.kɛnd pʁɔ.ʃɛ̃ e vu.z‿a.le su.vɑ̃ o ʁɛs.to.ʁɑ̃/",
-      "sound_cue": "noo-zah-LOHN ah pah-REE ... ay voo-zah-LAY soo-VAHN oh res-toh-RAHN ↗",
-      "grammar_note": "Combines Slide 2 Recall Ex. 1 #4 & #5 ('aller': nous allons, vous allez with mandatory [z] liaisons).",
-      "speaking_cue": "Keep both [z] liaisons crisp: noo-zah-LOHN, voo-zah-LAY!",
-      "french": "Nous allons à Paris le week-end prochain, et vous allez souvent au restaurant ?",
-      "audioNormal": "audio/c04_007.mp3",
-      "audioSlow": "audio/c04_007_slow.mp3"
-    },
-    {
-      "id": "c04_008",
-      "cat_key": "01_Class3_Recall_Warmup",
-      "register": "Neutral",
-      "voice": "M",
-      "french_html": "Elle <span class='hl'>va chez le dentiste</span> demain et ils <span class='hl'>vont au supermarché</span> le samedi.",
-      "english": "She's going to the dentist tomorrow and they go to the supermarket on Saturdays.",
-      "ipa": "/ɛl va ʃe lə dɑ̃.tist də.mɛ̃ e il vɔ̃ o sy.pɛʁ.maʁ.ʃe lə sam.di/",
-      "sound_cue": "el vah shay luh dahn-TEEST duh-MAN ay eel VOHN oh sü-pehr-mar-SHAY luh sahm-DEE",
-      "grammar_note": "Combines Slide 2 Recall Ex. 1 #3 & #6! 'chez' + person/profession ('chez le dentiste'), 'au' + masc. place ('au supermarché'), crisp [v] in 'ils vont'!",
-      "speaking_cue": "Never blur 'ils vont' (eel VOHN) with 'ils ont' (eel-ZOHN)!",
-      "french": "Elle va chez le dentiste demain et ils vont au supermarché le samedi.",
-      "audioNormal": "audio/c04_008.mp3",
-      "audioSlow": "audio/c04_008_slow.mp3"
-    },
-    {
-      "id": "c04_009",
-      "cat_key": "01_Class3_Recall_Warmup",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "Nous <span class='hl'>allons regarder</span> un film ce soir et elle <span class='hl'>va parler</span> français avec son professeur.",
-      "english": "We're going to watch a movie tonight and she's going to speak French with her teacher.",
-      "ipa": "/nu.z‿a.lɔ̃ ʁə.ɡaʁ.de œ̃ film sə swaʁ e ɛl va paʁ.le fʁɑ̃.sɛ a.vɛk sɔ̃ pʁɔ.fɛ.sœʁ/",
-      "sound_cue": "noo-zah-LOHN ruh-gar-DAY uhn feelm suh swahr ay el vah par-LAY frahn-SEH...",
-      "grammar_note": "Combines Slide 3 Recall Ex. 2 #1 & #2! Present 'regardons / parle' → futur proche 'allons regarder / va parler'.",
-      "speaking_cue": "Keep the second verb in the clean '-er' infinitive!",
-      "french": "Nous allons regarder un film ce soir et elle va parler français avec son professeur.",
-      "audioNormal": "audio/c04_009.mp3",
-      "audioSlow": "audio/c04_009_slow.mp3"
-    },
-    {
-      "id": "c04_010",
-      "cat_key": "01_Class3_Recall_Warmup",
-      "register": "Casual (tu)",
-      "voice": "M",
-      "french_html": "Tu <span class='hl'>vas prendre</span> le petit-déjeuner à huit heures et ils <span class='hl'>vont visiter</span> Lyon la semaine prochaine.",
-      "english": "You're going to have breakfast at eight o'clock and they're going to visit Lyon next week.",
-      "ipa": "/ty va pʁɑ̃dʁ lə pə.ti.de.ʒœ.ne a ɥi.t‿œʁ e il vɔ̃ vi.zi.te ljɔ̃ la sə.mɛn pʁɔ.ʃɛn/",
-      "sound_cue": "tü vah prahndr luh puh-tee-day-zhuh-NAY ah wee-TUHR ay eel vohn vee-zee-TAY LYOHN...",
-      "grammar_note": "Combines Slide 3 Recall Ex. 2 #3 & #4! Notice 'tu prends' switches back to infinitive 'prendre' after 'tu vas' — direct bridge to Class 4 Slide 17!",
-      "speaking_cue": "Drill 'tu vas prendre' (tü vah PRAHNDR) cleanly!",
-      "french": "Tu vas prendre le petit-déjeuner à huit heures et ils vont visiter Lyon la semaine prochaine.",
-      "audioNormal": "audio/c04_010.mp3",
-      "audioSlow": "audio/c04_010_slow.mp3"
-    },
-    {
-      "id": "c04_011",
-      "cat_key": "01_Class3_Recall_Warmup",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "J'habite <span class='hl'>en France, à Lyon</span>, mais mon ami va <span class='hl'>au Japon</span> cet hiver.",
-      "english": "I live in France, in Lyon, but my friend is going to Japan this winter.",
-      "ipa": "/ʒa.bit ɑ̃ fʁɑ̃s a ljɔ̃ mɛ mɔ̃.n‿a.mi va o ʒa.pɔ̃ sɛ.t‿i.vɛʁ/",
-      "sound_cue": "zhah-BEET ahn FRAHNS, ah LYOHN, meh mohn-nah-MEE vah oh zhah-POHN seh-tee-VEHR",
-      "grammar_note": "Combines Slide 4 Recall Ex. 3 #1 & #6! Feminine country 'en France', city 'à Lyon', masculine country 'au Japon', mute-h 'cet hiver'!",
-      "speaking_cue": "Notice 'cet hiver' (seh-tee-VEHR) — 'cet' before vowel/mute h!",
-      "french": "J'habite en France, à Lyon, mais mon ami va au Japon cet hiver.",
-      "audioNormal": "audio/c04_011.mp3",
-      "audioSlow": "audio/c04_011_slow.mp3"
-    },
-    {
-      "id": "c04_012",
-      "cat_key": "01_Class3_Recall_Warmup",
-      "register": "Neutral",
-      "voice": "M",
-      "french_html": "Nous allons <span class='hl'>à la banque</span>, puis <span class='hl'>au cinéma</span>, et elles habitent <span class='hl'>aux États-Unis</span>.",
-      "english": "We're going to the bank, then to the cinema, and they live in the United States.",
-      "ipa": "/nu.z‿a.lɔ̃ a la bɑ̃k pɥi o si.ne.ma e ɛl.z‿a.bit o.z‿e.ta.z‿y.ni/",
-      "sound_cue": "noo-zah-LOHN ah lah BAHNK, pwee oh see-nay-MAH, ay el-zah-BEET oh-zay-tah-zü-NEE",
-      "grammar_note": "Combines Slide 4 Recall Ex. 3 #3 & #4! 'à la' (fem.), 'au' (masc.), 'aux' (plural country with TWO [z] liaisons: aux‿États-Unis!).",
-      "speaking_cue": "Hit both [z] liaisons in 'aux États-Unis': oh-zay-tah-zü-NEE!",
-      "french": "Nous allons à la banque, puis au cinéma, et elles habitent aux États-Unis.",
-      "audioNormal": "audio/c04_012.mp3",
-      "audioSlow": "audio/c04_012_slow.mp3"
-    },
-    {
-      "id": "c04_013",
-      "cat_key": "01_Class3_Recall_Warmup",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "Il est <span class='hl'>seize heures quinze</span>, ou <span class='hl'>quatre heures et quart</span> de l'après-midi.",
-      "english": "It is 16:15, or quarter past four in the afternoon.",
-      "ipa": "/i.l‿ɛ sɛ.z‿œʁ kɛ̃z u ka.tʁ‿œʁ e kaʁ də la.pʁɛ.mi.di/",
-      "sound_cue": "eel eh seh-ZUHR KANZ, oo kah-TRUHR ay KAR duh lah-preh-mee-DEE",
-      "grammar_note": "Slide 5 Recall Ex. 4 (16 h 15)! Models BOTH official 24h ('seize heures quinze') and spoken 12h ('quatre heures et quart').",
-      "speaking_cue": "Practice switching smoothly between 24h and 12h equivalents!",
-      "french": "Il est seize heures quinze, ou quatre heures et quart de l'après-midi.",
-      "audioNormal": "audio/c04_013.mp3",
-      "audioSlow": "audio/c04_013_slow.mp3"
-    },
-    {
-      "id": "c04_014",
-      "cat_key": "01_Class3_Recall_Warmup",
-      "register": "Neutral",
-      "voice": "M",
-      "french_html": "Il est <span class='hl'>onze heures moins le quart</span>, et ce soir le dîner commence à <span class='hl'>dix-huit heures vingt</span>.",
-      "english": "It's quarter to eleven (10:45), and tonight dinner starts at 18:20.",
-      "ipa": "/i.l‿ɛ ɔ̃.z‿œʁ mwɛ̃ lə kaʁ e sə swaʁ lə di.ne kɔ.mɑ̃s a di.z‿ɥi.t‿œʁ vɛ̃/",
-      "sound_cue": "eel eh ohn-ZUHR mwan luh KAR ... ah dee-zwee-TUHR VAN",
-      "grammar_note": "Slide 5 Recall Ex. 4 (10 h 45 & 18 h 20)! Remember: 10 h 45 = 'onze heures moins le quart' (or 24h 'dix heures quarante-cinq')!",
-      "speaking_cue": "Keep 'onze' un-elided after 'à' ('à onze heures'), with [z] before 'heures'!",
-      "french": "Il est onze heures moins le quart, et ce soir le dîner commence à dix-huit heures vingt.",
-      "audioNormal": "audio/c04_014.mp3",
-      "audioSlow": "audio/c04_014_slow.mp3"
-    },
-    {
-      "id": "c04_015",
-      "cat_key": "01_Class3_Recall_Warmup",
-      "register": "Formal (vous)",
-      "voice": "F",
-      "french_html": "<span class='hl'>Qu'est-ce que vous allez faire</span> ce week-end ? Je vais me reposer et aller au marché.",
-      "english": "What are you going to do this weekend? I'm going to rest and go to the market.",
-      "ipa": "/kɛs.kə vu.z‿a.le fɛʁ sə wi.kɛnd ʒə vɛ mə ʁə.po.ze e a.le o maʁ.ʃe/",
-      "sound_cue": "kes-kuh voo-zah-LAY FEHR suh wee-KEND ↗ zhuh veh muh ruh-poh-ZAY ay ah-LAY oh mar-SHAY",
-      "grammar_note": "Slide 7 Recall Ex. 6 #4 (Expression orale)! Pairs futur proche ('allez faire' / 'vais me reposer') with Class 4's 'au marché'!",
-      "speaking_cue": "Answer Slide 7's 4 oral questions aloud right before your live Class 4!",
-      "french": "Qu'est-ce que vous allez faire ce week-end ? Je vais me reposer et aller au marché.",
-      "audioNormal": "audio/c04_015.mp3",
-      "audioSlow": "audio/c04_015_slow.mp3"
     },
     {
       "id": "c04_016",
@@ -603,21 +468,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_036_slow.mp3"
     },
     {
-      "id": "c04_037",
-      "cat_key": "03_Meals_Tastes_Hunger",
-      "register": "Neutral",
-      "voice": "M",
-      "french_html": "Vous avez faim ou vous avez soif ? Non, merci, je n'ai pas faim.",
-      "english": "Are you hungry or thirsty? No, thank you, I'm not hungry.",
-      "ipa": "/vu.z‿a.ve fɛ̃ u vu.z‿a.ve swaf nɔ̃ mɛʁ.si ʒə ne pa fɛ̃/",
-      "sound_cue": "voo-zah-VAY FAN oo voo-zah-VAY SWAHF ↗ nohn, mehr-SEE, zhuh nay pah FAN",
-      "grammar_note": "Slide 10! Notice there is NO article before 'faim' or 'soif' in affirmative OR negative ('je n'ai pas faim', never 'pas de faim')!",
-      "speaking_cue": "Keep 'vous‿avez' linked smoothly with [z]: voo-zah-VAY!",
-      "french": "Vous avez faim ou vous avez soif ? Non, merci, je n'ai pas faim.",
-      "audioNormal": "audio/c04_037.mp3",
-      "audioSlow": "audio/c04_037_slow.mp3"
-    },
-    {
       "id": "c04_038",
       "cat_key": "03_Meals_Tastes_Hunger",
       "register": "Neutral",
@@ -678,21 +528,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_041_slow.mp3"
     },
     {
-      "id": "c04_042",
-      "cat_key": "03_Meals_Tastes_Hunger",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "Ce café sans sucre, <span class='hl'>c'est un peu amer</span>.",
-      "english": "This coffee without sugar is a little bitter.",
-      "ipa": "/sə ka.fe sɑ̃ sykʁ sɛ.t‿œ̃ pø a.mɛʁ/",
-      "sound_cue": "suh kah-FAY sahn SÜKR, seh-tuhn puh ah-MEHR · 'sans' = without (no article!)",
-      "grammar_note": "Slide 10! Bonus practical nuance: 'sans' (without) drops the article too ('sans sucre', 'sans sel', 'sans lait')!",
-      "speaking_cue": "Handy café reflex: 'un café sans sucre' or 'un peu de sucre'!",
-      "french": "Ce café sans sucre, c'est un peu amer.",
-      "audioNormal": "audio/c04_042.mp3",
-      "audioSlow": "audio/c04_042_slow.mp3"
-    },
-    {
       "id": "c04_043",
       "cat_key": "03_Meals_Tastes_Hunger",
       "register": "Formal (vous)",
@@ -721,21 +556,6 @@ window.CLASS_04_DATA = {
       "french": "Au petit-déjeuner, je mange du pain avec du beurre et je bois un café.",
       "audioNormal": "audio/c04_044.mp3",
       "audioSlow": "audio/c04_044_slow.mp3"
-    },
-    {
-      "id": "c04_045",
-      "cat_key": "03_Meals_Tastes_Hunger",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "Au déjeuner, je mange <span class='hl'>du poulet avec des légumes</span> et <span class='hl'>un fruit</span> en dessert.",
-      "english": "For lunch, I eat chicken with vegetables and a piece of fruit for dessert.",
-      "ipa": "/o de.ʒœ.ne ʒə mɑ̃ʒ dy pu.lɛ a.vɛk de le.ɡym e œ̃ fʁɥi ɑ̃ de.sɛʁ/",
-      "sound_cue": "oh day-zhuh-NAY, zhuh mahnzh dü poo-LEH ah-VEK day lay-GÜM ay uhn FRWEE ahn day-SEHR",
-      "grammar_note": "Model reply #2 for Slide 10 Activité! Notice 'en dessert' (or 'comme dessert') = 'for dessert'.",
-      "speaking_cue": "Say both your breakfast and lunch answers smoothly in one breath!",
-      "french": "Au déjeuner, je mange du poulet avec des légumes et un fruit en dessert.",
-      "audioNormal": "audio/c04_045.mp3",
-      "audioSlow": "audio/c04_045_slow.mp3"
     },
     {
       "id": "c04_046",
@@ -933,36 +753,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_058_slow.mp3"
     },
     {
-      "id": "c04_059",
-      "cat_key": "04_Shopping_Quantities_Prices",
-      "register": "Neutral",
-      "voice": "M",
-      "french_html": "Un kilo de tomates, ça coûte <span class='hl'>trois euros cinquante</span>.",
-      "english": "A kilo of tomatoes costs three euros fifty.",
-      "ipa": "/œ̃ ki.lo də tɔ.mat sa kut tʁwa.z‿ø.ʁo sɛ̃.kɑ̃t/",
-      "sound_cue": "uhn kee-LOH duh toh-MAHT, sah koot trwah-zuh-ROH san-KAHNT · [z] liaison trois‿euros!",
-      "grammar_note": "Practical market price micro-gap! Say '[euros] euros [cents]' without saying 'centimes' — and link 2/3/6/10 with [z] ('trois‿euros')!",
-      "speaking_cue": "Hear how French drops 'centimes' in speech: 'trois euros cinquante'!",
-      "french": "Un kilo de tomates, ça coûte trois euros cinquante.",
-      "audioNormal": "audio/c04_059.mp3",
-      "audioSlow": "audio/c04_059_slow.mp3"
-    },
-    {
-      "id": "c04_060",
-      "cat_key": "04_Shopping_Quantities_Prices",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "Au supermarché, nous achetons <span class='hl'>beaucoup de légumes</span> et <span class='hl'>peu de viande</span>.",
-      "english": "At the supermarket, we buy lots of vegetables and little meat.",
-      "ipa": "/o sy.pɛʁ.maʁ.ʃe nu.z‿aʃ.tɔ̃ bo.ku də le.ɡym e pø də vjɑ̃d/",
-      "sound_cue": "oh sü-pehr-mar-SHAY, noo-zahsh-TOHN boh-KOO duh lay-GÜM ay puh duh VYAHND",
-      "grammar_note": "Slide 11! Both 'beaucoup de' (a lot of) and 'peu de' (little/not much) take bare 'de' — even before plural 'légumes'!",
-      "speaking_cue": "Notice 'peu de' (not much) vs 'un peu de' (a little bit of)!",
-      "french": "Au supermarché, nous achetons beaucoup de légumes et peu de viande.",
-      "audioNormal": "audio/c04_060.mp3",
-      "audioSlow": "audio/c04_060_slow.mp3"
-    },
-    {
       "id": "c04_061",
       "cat_key": "04_Shopping_Quantities_Prices",
       "register": "Neutral",
@@ -1006,21 +796,6 @@ window.CLASS_04_DATA = {
       "french": "Bonjour ! Vous avez réservé ? Oui, au nom de Martin.",
       "audioNormal": "audio/c04_063.mp3",
       "audioSlow": "audio/c04_063_slow.mp3"
-    },
-    {
-      "id": "c04_064",
-      "cat_key": "05_Ordering_Restaurant_Roleplay",
-      "register": "Formal (vous)",
-      "voice": "M",
-      "french_html": "<span class='hl'>La carte, s'il vous plaît.</span> <span class='hl'>Je voudrais un café et du pain.</span>",
-      "english": "The menu, please. I would like a coffee and some bread.",
-      "ipa": "/la kaʁt sil vu plɛ ʒə vu.dʁɛ œ̃ ka.fe e dy pɛ̃/",
-      "sound_cue": "lah KART, seel voo PLEH. zhuh voo-DREH uhn kah-FAY ay dü PAN",
-      "grammar_note": "Slide 12 (Le client)! 'La carte' = the full menu list (whereas 'le menu' = a fixed-price multi-course deal!).",
-      "speaking_cue": "Never confuse 'la carte' (menu) with 'l'addition' (bill)!",
-      "french": "La carte, s'il vous plaît. Je voudrais un café et du pain.",
-      "audioNormal": "audio/c04_064.mp3",
-      "audioSlow": "audio/c04_064_slow.mp3"
     },
     {
       "id": "c04_065",
@@ -1233,21 +1008,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_078_slow.mp3"
     },
     {
-      "id": "c04_079",
-      "cat_key": "05_Ordering_Restaurant_Roleplay",
-      "register": "Formal (vous)",
-      "voice": "F",
-      "french_html": "Comme entrée, je prends <span class='hl'>de la salade</span>, et comme dessert, <span class='hl'>un gâteau</span>.",
-      "english": "As a starter, I'll have salad, and for dessert, a cake.",
-      "ipa": "/kɔm ɑ̃.tʁe ʒə pʁɑ̃ də la sa.lad e kɔm de.sɛʁ œ̃ ɡa.to/",
-      "sound_cue": "kom ahn-TRAY, zhuh prahn duh lah sah-LAHD, ay kom day-SEHR, uhn gah-TOH",
-      "grammar_note": "Ordering full courses smoothly using 'Comme entrée… / Comme plat… / Comme dessert…' (no article after 'comme'!).",
-      "speaking_cue": "Use Chapter 4's Restaurant Order Builder to customize your 3-course order!",
-      "french": "Comme entrée, je prends de la salade, et comme dessert, un gâteau.",
-      "audioNormal": "audio/c04_079.mp3",
-      "audioSlow": "audio/c04_079_slow.mp3"
-    },
-    {
       "id": "c04_080",
       "cat_key": "06_Partitive_Articles_Negation",
       "register": "Neutral",
@@ -1291,21 +1051,6 @@ window.CLASS_04_DATA = {
       "french": "Elle boit de l'eau et du café, et elle ajoute de l'huile sur la salade.",
       "audioNormal": "audio/c04_082.mp3",
       "audioSlow": "audio/c04_082_slow.mp3"
-    },
-    {
-      "id": "c04_083",
-      "cat_key": "06_Partitive_Articles_Negation",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "Je mange <span class='hl'>de l'orange</span> au goûter et je bois <span class='hl'>de l'eau</span> fraîche.",
-      "english": "I eat some orange for my afternoon snack and I drink cool water.",
-      "ipa": "/ʒə mɑ̃ʒ də lɔ.ʁɑ̃ʒ o ɡu.te e ʒə bwa də lo fʁɛʃ/",
-      "sound_cue": "zhuh mahnzh duh loh-RAHNZH oh goo-TAY ay zhuh bwah duh LOH FRESH",
-      "grammar_note": "Slide 16 exact 'de l'' example ('de l'orange')! Use 'une orange' for one whole orange, 'de l'orange' for some orange (slices/flavor).",
-      "speaking_cue": "Contrast countable 'une orange' with partitive 'de l'orange'!",
-      "french": "Je mange de l'orange au goûter et je bois de l'eau fraîche.",
-      "audioNormal": "audio/c04_083.mp3",
-      "audioSlow": "audio/c04_083_slow.mp3"
     },
     {
       "id": "c04_084",
@@ -1353,21 +1098,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_086_slow.mp3"
     },
     {
-      "id": "c04_087",
-      "cat_key": "06_Partitive_Articles_Negation",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "Elle ne mange <span class='hl'>pas de viande</span> et elle ne boit <span class='hl'>pas de lait</span>.",
-      "english": "She doesn't eat meat and she doesn't drink milk.",
-      "ipa": "/ɛl nə mɑ̃ʒ pa də vjɑ̃d e ɛl nə bwa pa də lɛ/",
-      "sound_cue": "el nuh mahnzh pah duh VYAHND ay el nuh bwah pah duh LEH · both de la & du → pas de!",
-      "grammar_note": "Slide 16! Whether the noun is feminine ('de la viande') or masculine ('du lait'), negation ALWAYS gives 'pas de'!",
-      "speaking_cue": "Handy dietary reflex: « Je ne mange pas de viande / de poisson »!",
-      "french": "Elle ne mange pas de viande et elle ne boit pas de lait.",
-      "audioNormal": "audio/c04_087.mp3",
-      "audioSlow": "audio/c04_087_slow.mp3"
-    },
-    {
       "id": "c04_088",
       "cat_key": "06_Partitive_Articles_Negation",
       "register": "Neutral",
@@ -1413,21 +1143,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_090_slow.mp3"
     },
     {
-      "id": "c04_091",
-      "cat_key": "06_Partitive_Articles_Negation",
-      "register": "Casual (tu)",
-      "voice": "F",
-      "french_html": "Tu veux <span class='hl'>de la salade</span> avec ton poulet, ou <span class='hl'>du riz</span> ?",
-      "english": "Do you want some salad with your chicken, or some rice?",
-      "ipa": "/ty vø də la sa.lad a.vɛk tɔ̃ pu.lɛ u dy ʁi/",
-      "sound_cue": "tü vuh duh lah sah-LAHD ah-VEK tohn poo-LEH, oo dü REE ↗",
-      "grammar_note": "Slide 22 Part IV Ex. 1 #4! 'De la salade' (fem.) vs 'du riz' (masc.). Remember 'tu veux' is totally fine with friends/family!",
-      "speaking_cue": "Answer aloud: « Oui, je veux bien de la salade, merci ! »",
-      "french": "Tu veux de la salade avec ton poulet, ou du riz ?",
-      "audioNormal": "audio/c04_091.mp3",
-      "audioSlow": "audio/c04_091_slow.mp3"
-    },
-    {
       "id": "c04_092",
       "cat_key": "06_Partitive_Articles_Negation",
       "register": "Neutral",
@@ -1441,51 +1156,6 @@ window.CLASS_04_DATA = {
       "french": "Attention : avec « être », on garde l'article — ce n'est pas du beurre, c'est du fromage !",
       "audioNormal": "audio/c04_092.mp3",
       "audioSlow": "audio/c04_092_slow.mp3"
-    },
-    {
-      "id": "c04_093",
-      "cat_key": "06_Partitive_Articles_Negation",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "Il achète <span class='hl'>du poulet</span> à la boucherie et <span class='hl'>de la farine</span> au supermarché.",
-      "english": "He buys chicken at the butcher's and flour at the supermarket.",
-      "ipa": "/i.l‿a.ʃɛt dy pu.lɛ a la buʃ.ʁi e də la fa.ʁin o sy.pɛʁ.maʁ.ʃe/",
-      "sound_cue": "eel ah-SHET dü poo-LEH ah lah boosh-REE ay duh lah fah-REEN oh sü-pehr-mar-SHAY",
-      "grammar_note": "Slide 16! Contrasts masculine 'du poulet' and feminine 'de la farine' in an everyday shopping sentence.",
-      "speaking_cue": "Notice stem-changing 'acheter' → 'il achète' (grave accent è!).",
-      "french": "Il achète du poulet à la boucherie et de la farine au supermarché.",
-      "audioNormal": "audio/c04_093.mp3",
-      "audioSlow": "audio/c04_093_slow.mp3"
-    },
-    {
-      "id": "c04_094",
-      "cat_key": "06_Partitive_Articles_Negation",
-      "register": "Neutral",
-      "voice": "M",
-      "french_html": "Dans ce plat, il y a <span class='hl'>du poisson</span>, <span class='hl'>des légumes</span> et <span class='hl'>de l'huile</span> d'olive.",
-      "english": "In this dish, there is fish, vegetables, and olive oil.",
-      "ipa": "/dɑ̃ sə pla i.l‿j‿a dy pwa.sɔ̃ de le.ɡym e də lɥil dɔ.liv/",
-      "sound_cue": "dahn suh plah, eel yah dü pwah-SOHN, day lay-GÜM ay duh LWEEL doh-LEEV",
-      "grammar_note": "Chains three partitives in one real culinary sentence: masc. 'du', plural 'des', vowel/mute-h 'de l''!",
-      "speaking_cue": "Shadow the triple rhythm cleanly: du poisson, des légumes, de l'huile!",
-      "french": "Dans ce plat, il y a du poisson, des légumes et de l'huile d'olive.",
-      "audioNormal": "audio/c04_094.mp3",
-      "audioSlow": "audio/c04_094_slow.mp3"
-    },
-    {
-      "id": "c04_095",
-      "cat_key": "06_Partitive_Articles_Negation",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "Tu veux <span class='hl'>du sucre</span> ? Non, merci, je ne prends <span class='hl'>pas de sucre</span>.",
-      "english": "Do you want some sugar? No thanks, I don't take sugar.",
-      "ipa": "/ty vø dy sykʁ nɔ̃ mɛʁ.si ʒə nə pʁɑ̃ pa də sykʁ/",
-      "sound_cue": "tü vuh dü SÜKR ↗ nohn, mehr-SEE, zhuh nuh prahn pah duh SÜKR",
-      "grammar_note": "Instant everyday Q&A flip: 'du sucre' → 'pas de sucre'!",
-      "speaking_cue": "Practice flipping 'du/de la/des' → 'pas de' on the fly!",
-      "french": "Tu veux du sucre ? Non, merci, je ne prends pas de sucre.",
-      "audioNormal": "audio/c04_095.mp3",
-      "audioSlow": "audio/c04_095_slow.mp3"
     },
     {
       "id": "c04_096",
@@ -1578,21 +1248,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_101_slow.mp3"
     },
     {
-      "id": "c04_102",
-      "cat_key": "07_Verb_Prendre_Family",
-      "register": "Spoken",
-      "voice": "M",
-      "french_html": "On <span class='hl'>prend</span> une carafe d'eau et deux entrées à partager ?",
-      "english": "Shall we get a carafe of water and two starters to share?",
-      "ipa": "/ɔ̃ pʁɑ̃ yn ka.ʁaf do e dø.z‿ɑ̃.tʁe a paʁ.ta.ʒe/",
-      "sound_cue": "ohn PRAHN ün kah-RAHF DOH ay duh-zahn-TRAY ah par-tah-ZHAY ↗",
-      "grammar_note": "Natural spoken French uses 'On prend… ?' for 'Shall we order / get… ?' ('on' takes 3rd-person singular 'prend').",
-      "speaking_cue": "Link 'deux‿entrées' with [z]: duh-zahn-TRAY!",
-      "french": "On prend une carafe d'eau et deux entrées à partager ?",
-      "audioNormal": "audio/c04_102.mp3",
-      "audioSlow": "audio/c04_102_slow.mp3"
-    },
-    {
       "id": "c04_103",
       "cat_key": "07_Verb_Prendre_Family",
       "register": "Neutral",
@@ -1606,21 +1261,6 @@ window.CLASS_04_DATA = {
       "french": "Je ne prends pas d'entrée, je prends seulement un plat principal.",
       "audioNormal": "audio/c04_103.mp3",
       "audioSlow": "audio/c04_103_slow.mp3"
-    },
-    {
-      "id": "c04_104",
-      "cat_key": "07_Verb_Prendre_Family",
-      "register": "Neutral",
-      "voice": "M",
-      "french_html": "Chaque matin, je <span class='hl'>prends le métro</span> à huit heures et demie.",
-      "english": "Every morning, I take the metro at eight thirty.",
-      "ipa": "/ʃak ma.tɛ̃ ʒə pʁɑ̃ lə me.tʁo a ɥi.t‿œʁ e də.mi/",
-      "sound_cue": "shahk mah-TAN, zhuh prahn luh may-TROH ah wee-TUHR ay duh-MEE",
-      "grammar_note": "Reinforces 'prendre' + transport ('prendre le métro / le bus / le train') — links straight back to Emma's commute on Slide 6!",
-      "speaking_cue": "Contrast 'en métro' (by metro) with 'prendre LE métro' (take the metro)!",
-      "french": "Chaque matin, je prends le métro à huit heures et demie.",
-      "audioNormal": "audio/c04_104.mp3",
-      "audioSlow": "audio/c04_104_slow.mp3"
     },
     {
       "id": "c04_105",
@@ -1666,36 +1306,6 @@ window.CLASS_04_DATA = {
       "french": "Mes amis apprennent à cuisiner et ils comprennent déjà la recette.",
       "audioNormal": "audio/c04_107.mp3",
       "audioSlow": "audio/c04_107_slow.mp3"
-    },
-    {
-      "id": "c04_108",
-      "cat_key": "07_Verb_Prendre_Family",
-      "register": "Formal (vous)",
-      "voice": "M",
-      "french_html": "Vous <span class='hl'>prenez</span> le menu à vingt euros ou vous commandez à la carte ?",
-      "english": "Are you having the twenty-euro set menu or ordering à la carte?",
-      "ipa": "/vu pʁə.ne lə mə.ny a vɛ̃.t‿ø.ʁo u vu kɔ.mɑ̃.de a la kaʁt/",
-      "sound_cue": "voo pruh-NAY luh muh-NÜ ah van-tuh-ROH oo voo koh-mahn-DAY ah lah KART ↗",
-      "grammar_note": "Real French restaurant contrast! 'Le menu' = fixed-price combo (entrée + plat or plat + dessert), while 'à la carte' = picking dishes individually from 'la carte'!",
-      "speaking_cue": "Hear the [t] liaison in 'vingt‿euros': van-tuh-ROH!",
-      "french": "Vous prenez le menu à vingt euros ou vous commandez à la carte ?",
-      "audioNormal": "audio/c04_108.mp3",
-      "audioSlow": "audio/c04_108_slow.mp3"
-    },
-    {
-      "id": "c04_109",
-      "cat_key": "07_Verb_Prendre_Family",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "Ce week-end, nous allons <span class='hl'>prendre</span> un grand petit-déjeuner avec des croissants.",
-      "english": "This weekend, we're going to have a big breakfast with croissants.",
-      "ipa": "/sə wi.kɛnd nu.z‿a.lɔ̃ pʁɑ̃dʁ œ̃ ɡʁɑ̃ pə.ti.de.ʒœ.ne a.vɛk de kʁwa.sɑ̃/",
-      "sound_cue": "suh wee-KEND, noo-zah-LOHN prahndr uhn grahn puh-tee-day-zhuh-NAY ah-VEK day krwah-SAHN",
-      "grammar_note": "Combines Class 3 futur proche ('nous allons') + Class 4 infinitive 'prendre'!",
-      "speaking_cue": "Keep 'prendre' crisp at the end: PRAHNDR.",
-      "french": "Ce week-end, nous allons prendre un grand petit-déjeuner avec des croissants.",
-      "audioNormal": "audio/c04_109.mp3",
-      "audioSlow": "audio/c04_109_slow.mp3"
     },
     {
       "id": "c04_110",
@@ -1773,21 +1383,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_114_slow.mp3"
     },
     {
-      "id": "c04_115",
-      "cat_key": "08_Verb_Boire_Politeness",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "Je <span class='hl'>ne bois jamais</span> d'alcool la semaine, seulement de l'eau.",
-      "english": "I never drink alcohol on weekdays, only water.",
-      "ipa": "/ʒə nə bwa ʒa.mɛ dal.kɔl la sə.mɛn sœl.mɑ̃ də lo/",
-      "sound_cue": "zhuh nuh bwah zhah-MEH dahl-KOL lah suh-MEN, suhl-MAHN duh LOH",
-      "grammar_note": "Combines Class 3 'ne… jamais' (no 'pas'!) + Class 4 'boire' + negative 'd'' before vowel ('de l'alcool' → 'd'alcool')!",
-      "speaking_cue": "Notice 'alcool' has one clear /ɔ/ vowel: ahl-KOL.",
-      "french": "Je ne bois jamais d'alcool la semaine, seulement de l'eau.",
-      "audioNormal": "audio/c04_115.mp3",
-      "audioSlow": "audio/c04_115_slow.mp3"
-    },
-    {
       "id": "c04_116",
       "cat_key": "08_Verb_Boire_Politeness",
       "register": "Formal (vous)",
@@ -1848,21 +1443,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_119_slow.mp3"
     },
     {
-      "id": "c04_120",
-      "cat_key": "08_Verb_Boire_Politeness",
-      "register": "Formal (vous)",
-      "voice": "M",
-      "french_html": "<span class='hl'>Merci beaucoup</span> ! <span class='hl'>Excusez-moi</span>, je peux avoir un peu de pain ?",
-      "english": "Thank you very much! Excuse me, could I have a little bread?",
-      "ipa": "/mɛʁ.si bo.ku ɛk.sky.ze.mwa ʒə pø a.vwaʁ œ̃ pø də pɛ̃/",
-      "sound_cue": "mehr-SEE boh-KOO! ek-skü-zay-MWAH, zhuh puh ah-VWAHR uhn puh duh PAN ↗",
-      "grammar_note": "Slide 19 ('Autres formules utiles')! 'Je peux avoir… ?' is a great polite twin of 'Je voudrais…'!",
-      "speaking_cue": "Pair 'Excusez-moi' to get a waiter's attention politely (never snap fingers!).",
-      "french": "Merci beaucoup ! Excusez-moi, je peux avoir un peu de pain ?",
-      "audioNormal": "audio/c04_120.mp3",
-      "audioSlow": "audio/c04_120_slow.mp3"
-    },
-    {
       "id": "c04_121",
       "cat_key": "08_Verb_Boire_Politeness",
       "register": "Formal (vous)",
@@ -1876,51 +1456,6 @@ window.CLASS_04_DATA = {
       "french": "Pardon, où sont les toilettes, s'il vous plaît ?",
       "audioNormal": "audio/c04_121.mp3",
       "audioSlow": "audio/c04_121_slow.mp3"
-    },
-    {
-      "id": "c04_122",
-      "cat_key": "08_Verb_Boire_Politeness",
-      "register": "Formal (vous)",
-      "voice": "M",
-      "french_html": "Merci. <span class='hl'>Je voudrais une salade et du poulet.</span>",
-      "english": "Thank you. I would like a salad and some chicken.",
-      "ipa": "/mɛʁ.si ʒə vu.dʁɛ yn sa.lad e dy pu.lɛ/",
-      "sound_cue": "mehr-SEE. zhuh voo-DREH ün sah-LAHD ay dü poo-LEH",
-      "grammar_note": "Exact Slide 24 Part IV Ex. 3 (line 2 of the dialogue)! Pairs polite 'je voudrais' with countable 'une salade' and partitive 'du poulet'.",
-      "speaking_cue": "Deliver this line smoothly in Slide 24's dialogue drill!",
-      "french": "Merci. Je voudrais une salade et du poulet.",
-      "audioNormal": "audio/c04_122.mp3",
-      "audioSlow": "audio/c04_122_slow.mp3"
-    },
-    {
-      "id": "c04_123",
-      "cat_key": "08_Verb_Boire_Politeness",
-      "register": "Spoken",
-      "voice": "F",
-      "french_html": "Qu'est-ce qu'on <span class='hl'>boit</span> ce soir ? On <span class='hl'>boit</span> du vin rouge de Bourgogne !",
-      "english": "What are we drinking tonight? We're drinking Burgundy red wine!",
-      "ipa": "/kɛs.kɔ̃ bwa sə swaʁ ɔ̃ bwa dy vɛ̃ ʁuʒ də buʁ.ɡɔɲ/",
-      "sound_cue": "kes-kohn BWAH suh swahr ↗ ohn BWAH dü van ROOZH duh boor-GONY!",
-      "grammar_note": "Spoken 'on' + 'boit' (3rd-person singular) — links Slide 15 (Bourgogne) and Slide 18 (boire)!",
-      "speaking_cue": "Notice how snappy 'Qu'est-ce qu'on boit ?' sounds in real French!",
-      "french": "Qu'est-ce qu'on boit ce soir ? On boit du vin rouge de Bourgogne !",
-      "audioNormal": "audio/c04_123.mp3",
-      "audioSlow": "audio/c04_123_slow.mp3"
-    },
-    {
-      "id": "c04_124",
-      "cat_key": "08_Verb_Boire_Politeness",
-      "register": "Neutral",
-      "voice": "M",
-      "french_html": "Pour bien manger, nous <span class='hl'>buvons</span> beaucoup d'eau et nous <span class='hl'>prenons</span> notre temps.",
-      "english": "To eat well, we drink plenty of water and we take our time.",
-      "ipa": "/puʁ bjɛ̃ mɑ̃.ʒe nu by.vɔ̃ bo.ku do e nu pʁə.nɔ̃ nɔtʁ tɑ̃/",
-      "sound_cue": "poor byan mahn-ZHAY, noo bü-VOHN boh-KOO DOH ay noo pruh-NOHN notr TAHN",
-      "grammar_note": "Pairs BOTH Slide 17 & 18 'nous' forms ('nous buvons' + 'nous prenons') plus 'beaucoup d'eau'!",
-      "speaking_cue": "Keep 'buvons' (/by.vɔ̃/) and 'prenons' (/pʁə.nɔ̃/) sharp and effortless!",
-      "french": "Pour bien manger, nous buvons beaucoup d'eau et nous prenons notre temps.",
-      "audioNormal": "audio/c04_124.mp3",
-      "audioSlow": "audio/c04_124_slow.mp3"
     },
     {
       "id": "c04_125",
@@ -1983,21 +1518,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_128_slow.mp3"
     },
     {
-      "id": "c04_129",
-      "cat_key": "09_Il_Y_A_Existence_Fridge",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "<span class='hl'>Il n'y a pas de fromage</span> dans le frigo ; nous allons au marché.",
-      "english": "There is no cheese in the fridge; we're going to the market.",
-      "ipa": "/il nja pa də fʁɔ.maʒ dɑ̃ lə fʁi.ɡo nu.z‿a.lɔ̃ o maʁ.ʃe/",
-      "sound_cue": "eel nyah pah duh froh-MAHZH dahn luh free-GOH; noo-zah-LOHN oh mar-SHAY",
-      "grammar_note": "Exact Slide 22 Part IV Ex. 1 #5 trap! Because of 'pas', 'du fromage' flips to plain 'de fromage'!",
-      "speaking_cue": "Never slip back to 'pas du fromage' — always 'pas DE fromage'!",
-      "french": "Il n'y a pas de fromage dans le frigo ; nous allons au marché.",
-      "audioNormal": "audio/c04_129.mp3",
-      "audioSlow": "audio/c04_129_slow.mp3"
-    },
-    {
       "id": "c04_130",
       "cat_key": "09_Il_Y_A_Existence_Fridge",
       "register": "Spoken",
@@ -2028,21 +1548,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_131_slow.mp3"
     },
     {
-      "id": "c04_132",
-      "cat_key": "09_Il_Y_A_Existence_Fridge",
-      "register": "Formal (vous)",
-      "voice": "M",
-      "french_html": "Excusez-moi, <span class='hl'>il y a un plat végétarien</span> à la carte ?",
-      "english": "Excuse me, is there a vegetarian dish on the menu?",
-      "ipa": "/ɛk.sky.ze.mwa i.l‿j‿a œ̃ pla ve.ʒe.ta.ʁjɛ̃ a la kaʁt/",
-      "sound_cue": "ek-skü-zay-MWAH, eel yah uhn plah vay-zhay-tah-RYAN ah lah KART ↗",
-      "grammar_note": "Practical restaurant micro-gap using 'Il y a… ?' + 'à la carte'!",
-      "speaking_cue": "Swap 'végétarien' with 'du poisson' or 'de la viande' to ask about ingredients!",
-      "french": "Excusez-moi, il y a un plat végétarien à la carte ?",
-      "audioNormal": "audio/c04_132.mp3",
-      "audioSlow": "audio/c04_132_slow.mp3"
-    },
-    {
       "id": "c04_133",
       "cat_key": "09_Il_Y_A_Existence_Fridge",
       "register": "Neutral",
@@ -2058,21 +1563,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_133_slow.mp3"
     },
     {
-      "id": "c04_134",
-      "cat_key": "09_Il_Y_A_Existence_Fridge",
-      "register": "Neutral",
-      "voice": "M",
-      "french_html": "Dans notre ville, <span class='hl'>il y a un grand marché</span> tous les dimanches matin.",
-      "english": "In our town, there is a big market every Sunday morning.",
-      "ipa": "/dɑ̃ nɔtʁ vil i.l‿j‿a œ̃ ɡʁɑ̃ maʁ.ʃe tu le di.mɑ̃ʃ ma.tɛ̃/",
-      "sound_cue": "dahn notr VEEL, eel yah uhn grahn mar-SHAY too lay dee-MAHNSH mah-TAN",
-      "grammar_note": "Bridges Slide 20 ('Il y a') with Slide 21 (local weekend market) and Class 3 ('tous les dimanches')!",
-      "speaking_cue": "Remember silent '-s' in 'tous' before 'les': too lay dee-MAHNSH!",
-      "french": "Dans notre ville, il y a un grand marché tous les dimanches matin.",
-      "audioNormal": "audio/c04_134.mp3",
-      "audioSlow": "audio/c04_134_slow.mp3"
-    },
-    {
       "id": "c04_135",
       "cat_key": "09_Il_Y_A_Existence_Fridge",
       "register": "Neutral",
@@ -2086,21 +1576,6 @@ window.CLASS_04_DATA = {
       "french": "Qu'est-ce qu'il y a dans cette soupe ? Il y a des légumes et un peu de sel.",
       "audioNormal": "audio/c04_135.mp3",
       "audioSlow": "audio/c04_135_slow.mp3"
-    },
-    {
-      "id": "c04_136",
-      "cat_key": "09_Il_Y_A_Existence_Fridge",
-      "register": "Neutral",
-      "voice": "M",
-      "french_html": "<span class='hl'>Il n'y a pas d'huile</span> et <span class='hl'>il n'y a pas d'oranges</span> ; j'ajoute ça sur la liste.",
-      "english": "There is no oil and there are no oranges; I'm adding that to the list.",
-      "ipa": "/il nja pa dɥil e il nja pa dɔ.ʁɑ̃ʒ ʒa.ʒut sa syʁ la list/",
-      "sound_cue": "eel nyah pah DWEEL ay eel nyah pah doh-RAHNZH; zhah-ZHOOT sah sür lah LEEST",
-      "grammar_note": "Slide 20! Both singular vowel ('de l'huile') and plural vowel ('des oranges') flip to 'pas d'' after 'Il n'y a pas'!",
-      "speaking_cue": "Practice both elisions cleanly: pas d'eau, pas d'huile, pas d'œufs, pas d'oranges!",
-      "french": "Il n'y a pas d'huile et il n'y a pas d'oranges ; j'ajoute ça sur la liste.",
-      "audioNormal": "audio/c04_136.mp3",
-      "audioSlow": "audio/c04_136_slow.mp3"
     },
     {
       "id": "c04_137",
@@ -2208,21 +1683,6 @@ window.CLASS_04_DATA = {
       "audioSlow": "audio/c04_143_slow.mp3"
     },
     {
-      "id": "c04_144",
-      "cat_key": "10_French_Food_Culture",
-      "register": "Neutral",
-      "voice": "F",
-      "french_html": "En France, les repas sont très importants : <span class='hl'>c'est culturel</span> !",
-      "english": "In France, meals are very important: it's cultural!",
-      "ipa": "/ɑ̃ fʁɑ̃s le ʁə.pa sɔ̃ tʁɛ.z‿ɛ̃.pɔʁ.tɑ̃ sɛ kyl.ty.ʁɛl/",
-      "sound_cue": "ahn FRAHNS, lay ruh-PAH sohn treh-zan-por-TAHN: seh kül-tü-REL!",
-      "grammar_note": "Exact Slide 21 bullet #6! Eating together at a real table (not rushing at a desk) is a pillar of French daily life.",
-      "speaking_cue": "Hit the crisp [z] liaison in 'très‿importants': treh-zan-por-TAHN!",
-      "french": "En France, les repas sont très importants : c'est culturel !",
-      "audioNormal": "audio/c04_144.mp3",
-      "audioSlow": "audio/c04_144_slow.mp3"
-    },
-    {
       "id": "c04_145",
       "cat_key": "10_French_Food_Culture",
       "register": "Neutral",
@@ -2281,36 +1741,6 @@ window.CLASS_04_DATA = {
       "french": "Au café, on commande souvent un café pour un espresso, pas un grand café américain.",
       "audioNormal": "audio/c04_148.mp3",
       "audioSlow": "audio/c04_148_slow.mp3"
-    },
-    {
-      "id": "c04_149",
-      "cat_key": "10_French_Food_Culture",
-      "register": "Neutral",
-      "voice": "M",
-      "french_html": "En France, on mange <span class='hl'>le fromage avec du pain</span>, puis on prend <span class='hl'>un dessert</span> et un café.",
-      "english": "In France, people eat cheese with bread, then have a dessert and a coffee.",
-      "ipa": "/ɑ̃ fʁɑ̃s ɔ̃ mɑ̃ʒ lə fʁɔ.maʒ a.vɛk dy pɛ̃ pɥi ɔ̃ pʁɑ̃ œ̃ de.sɛʁ e œ̃ ka.fe/",
-      "sound_cue": "ahn FRAHNS, ohn mahnzh luh froh-MAHZH ah-VEK dü PAN, pwee ohn prahn uhn day-SEHR ay uhn kah-FAY",
-      "grammar_note": "Reinforces Slide 21 meal order + partitive 'du pain' + 'on prend'!",
-      "speaking_cue": "Notice 'puis' (/pɥi/, 'then') smoothly chains meal steps!",
-      "french": "En France, on mange le fromage avec du pain, puis on prend un dessert et un café.",
-      "audioNormal": "audio/c04_149.mp3",
-      "audioSlow": "audio/c04_149_slow.mp3"
-    },
-    {
-      "id": "c04_150",
-      "cat_key": "10_French_Food_Culture",
-      "register": "Formal (vous)",
-      "voice": "F",
-      "french_html": "Tout était délicieux, merci beaucoup ! <span class='hl'>Nous voudrions l'addition, s'il vous plaît !</span>",
-      "english": "Everything was delicious, thank you very much! We would like the bill, please!",
-      "ipa": "/tu.t‿e.tɛ de.li.sjø mɛʁ.si bo.ku nu vu.dʁi.jɔ̃ la.di.sjɔ̃ sil vu plɛ/",
-      "sound_cue": "too-tay-teh day-lee-SYUH, mehr-SEE boh-KOO! noo voo-dree-YOHN lah-dee-SYOHN, seel voo PLEH!",
-      "grammar_note": "Class 4 capstone! Combines complimenting the meal, politeness ('merci beaucoup', 'nous voudrions', 's'il vous plaît'), and asking for 'l'addition'!",
-      "speaking_cue": "Deliver this closing line with warm French restaurant confidence — Bravo !",
-      "french": "Tout était délicieux, merci beaucoup ! Nous voudrions l'addition, s'il vous plaît !",
-      "audioNormal": "audio/c04_150.mp3",
-      "audioSlow": "audio/c04_150_slow.mp3"
     }
   ],
   "emma": {
@@ -2689,8 +2119,8 @@ window.CLASS_04_DATA = {
       ],
       "tip": "Use 'Au petit-déjeuner…' and 'Au déjeuner…' with partitives ('du / de la / des')!",
       "promptAudio": "audio/sit4_05.mp3",
-      "idealAudio": "audio/c04_045.mp3",
-      "idealAudioSlow": "audio/c04_045_slow.mp3"
+      "idealAudio": "audio/sit_ideal_sit4_05.mp3",
+      "idealAudioSlow": "audio/sit_ideal_sit4_05_slow.mp3"
     },
     {
       "id": "sit4_06",
@@ -2821,8 +2251,8 @@ window.CLASS_04_DATA = {
       ],
       "tip": "In France you ask for 'l'addition, s'il vous plaît !' when you're ready — service is already included!",
       "promptAudio": "audio/sit4_13.mp3",
-      "idealAudio": "audio/c04_150.mp3",
-      "idealAudioSlow": "audio/c04_150_slow.mp3"
+      "idealAudio": "audio/sit_ideal_sit4_13.mp3",
+      "idealAudioSlow": "audio/sit_ideal_sit4_13_slow.mp3"
     },
     {
       "id": "sit4_14",
@@ -3696,8 +3126,8 @@ window.CLASS_04_DATA = {
           "full": "Merci. Je voudrais une salade et du poulet.",
           "explain": "Polite conditional 'Je voudrais' (never blunt 'Je veux')!",
           "audio_ref": "c04_122",
-          "audio": "audio/c04_122.mp3",
-          "audioSlow": "audio/c04_122_slow.mp3"
+          "audio": "audio/ex_p4_ex3_dialogue_02.mp3",
+          "audioSlow": "audio/ex_p4_ex3_dialogue_02_slow.mp3"
         },
         {
           "prompt": "Serveur : Et qu'est-ce que vous ____ comme boisson ?",

@@ -49,18 +49,23 @@ def strip_html_tags(html_text: str) -> str:
 def validate_cards(
     cards: list[dict],
     categories: list[tuple[str, str, str]],
-    expected_count: int = 150,
+    expected_count: int | None = None,
 ) -> None:
     """
     Enforce structural and displayed-vs-spoken invariants across all session cards.
-    Supports single-source authoring (Class 4+): when `french` is omitted or empty,
-    derives `c["french"] = strip_html_tags(c["french_html"])` in place; when both
-    fields are present, asserts strict parity.
+    Supports dynamic session sizing (as many cards as genuinely needed; pass expected_count
+    only when asserting a specific count) and single-source authoring (`french` auto-derived
+    from `french_html` when omitted, strict parity enforced when both are present).
     """
+    assert len(cards) > 0, "Session CARDS list cannot be empty"
     card_ids = {c["id"] for c in cards}
-    assert len(card_ids) == len(cards) == expected_count, (
-        f"Duplicate or wrong card count: unique={len(card_ids)}, total={len(cards)}, expected={expected_count}"
+    assert len(card_ids) == len(cards), (
+        f"Duplicate card IDs: unique={len(card_ids)}, total={len(cards)}"
     )
+    if expected_count is not None:
+        assert len(cards) == expected_count, (
+            f"Wrong card count: total={len(cards)}, expected={expected_count}"
+        )
     cat_keys = {k for k, _, _ in categories}
     for c in cards:
         assert c["cat_key"] in cat_keys, f"Unknown category {c['cat_key']} on {c['id']}"
@@ -811,27 +816,35 @@ def sync_to_ankiconnect(
         added = sum(1 for r in results if r is not None)
         assert added == len(to_add), f"Expected to add {len(to_add)} notes, got {added}: {results}"
 
+    active_ids = {rec["id"] for rec in records}
+    obsolete_nids = [nid for cid, (nid, _) in existing_by_id.items() if cid not in active_ids]
+    deleted = 0
+    if obsolete_nids:
+        ankiconnect_invoke("deleteNotes", timeout=60.0, notes=obsolete_nids)
+        deleted = len(obsolete_nids)
+
     final_ids = ankiconnect_invoke("findNotes", query=f'deck:"{deck_name}"') or []
     assert len(final_ids) == len(cards), (
         f"Expected {len(cards)} notes in '{deck_name}', found {len(final_ids)}"
     )
 
     ankiweb_ok = False
-    if sync_ankiweb and (added > 0 or updated > 0 or uploaded > 0):
+    if sync_ankiweb and (added > 0 or updated > 0 or deleted > 0 or uploaded > 0):
         ankiconnect_invoke("sync", timeout=180.0)
         ankiweb_ok = True
 
     summary = {
         "added": added,
         "updated": updated,
+        "deleted": deleted,
         "unchanged": skipped,
         "media_stored": uploaded,
         "live_total": len(final_ids),
         "ankiweb_synced": ankiweb_ok,
     }
     print(
-        f"AnkiConnect synced '{deck_name}': added={added}, updated={updated}, unchanged={skipped}, "
-        f"media_stored={uploaded}, live_total={len(final_ids)}, ankiweb_synced={ankiweb_ok}",
+        f"AnkiConnect synced '{deck_name}': added={added}, updated={updated}, deleted={deleted}, "
+        f"unchanged={skipped}, media_stored={uploaded}, live_total={len(final_ids)}, ankiweb_synced={ankiweb_ok}",
         flush=True,
     )
     return summary

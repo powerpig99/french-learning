@@ -1,8 +1,8 @@
-# Class 1 Anki Deck — Real Sentence Mastery (150 Notes + Native Audio)
+# Class 1 Anki Deck — Real Sentence Mastery (106 Notes + Native Audio)
 
 ## Files in This Folder
 
-- **`class-01-french-mastery.apkg`** — Ready-to-import Anki package containing **150 real France French sentences** and **300 embedded neural audio files** (`fr-FR-DeniseNeural` & `fr-FR-HenriNeural` at both **Natural** speed and **Slow 0.75×** speed).
+- **`class-01-french-mastery.apkg`** — Ready-to-import Anki package containing **106 real France French sentences** and **212 embedded neural audio files** (`fr-FR-DeniseNeural` & `fr-FR-HenriNeural` at both **Natural** speed and **Slow 0.75×** speed).
 - **`class-01-french-mastery.tsv`** — UTF-8 tab-separated backup of every note, field, and tag.
 
 ## How to Import into Anki
@@ -11,7 +11,7 @@
 2. Double-click `class-01-french-mastery.apkg` (or choose **`File → Import...`**).
 3. Click **Import** — Anki automatically creates the deck:
    `French Tutoring::Class 01 — Real Sentence Mastery`
-   with all 300 audio clips embedded (works 100% offline!).
+   with all 212 audio clips embedded (works 100% offline!).
 
 ## Card Design (Optimized for Speaking & Listening Reflexes)
 
@@ -21,7 +21,7 @@
 
 ## Recommended Settings for Your 7-Day Sprint (~2 hrs/day)
 
-- **New cards/day:** `30` (unlocks all 150 cards across Days 1–5, leaving Days 6–7 for 100% review consolidation!)
+- **New cards/day:** `22` (unlocks all 106 cards across Days 1–5, leaving Days 6–7 for 100% review consolidation!)
 - **Maximum reviews/day:** `9999` (never cap reviews)
 - **FSRS:** Turn **ON** in Deck Options (`Enable FSRS` → Desired Retention `0.90`) for the cleanest spaced repetition scheduling.
 - **How to study each card:**
@@ -31,17 +31,17 @@
 
 ## Tag Structure (Study Topic-by-Topic if Desired!)
 
-All 150 cards are tagged cleanly under `Class01::...` so you can create Filtered Decks or follow the 7-day plan in order:
+All 106 cards are tagged cleanly under `Class01::...` so you can create Filtered Decks or follow the 7-day plan in order:
 
 | Tag | Cards | Focus |
 |---|---|---|
-| `Class01::01_Survival_Phrases` | 12 | Staying 100% in French when lost or needing slow speech |
-| `Class01::02_Greetings_Farewells` | 18 | Bonjour/Bonsoir/Salut, farewells, politeness |
-| `Class01::03_Self_Introduction` | 16 | 7 bio templates, Emma's lines, country prepositions (`de/du/d'/des`) |
-| `Class01::04_Nationalities_Professions_Gender` | 22 | All 8 tutor nationalities + professions & Masc/Fem endings |
-| `Class01::05_Numbers_in_Context` | 20 | Real spoken ages, times, addresses & prices (0–99) |
-| `Class01::06_Questions_QA_Reflexes` | 14 | Rising-intonation spoken questions (`vous` & `tu`) + Bilan |
-| `Class01::07_Grammar_Etre_Avoir` | 14 | Full *être* vs. *avoir* conjugations (`j'ai 30 ans`, `ils ont` vs. `ils sont`) |
-| `Class01::08_Grammar_ER_Verbs` | 14 | Full `-er` conjugations, silent `-ent`, `nous voyageons` |
-| `Class01::09_Grammar_Negation` | 10 | `ne...pas` & `n'...pas` elision before vowels/mute `h` |
-| `Class01::10_Culture_Etiquette` | 10 | `tu/vous`, `la bise`, `bon appétit`, `santé`, France–China chat |
+| `Class01::01_Survival_Phrases` | 8 | Staying 100% in French when lost or needing slow speech |
+| `Class01::02_Greetings_Farewells` | 14 | Bonjour/Bonsoir/Salut, farewells, politeness |
+| `Class01::03_Self_Introduction` | 11 | 7 bio templates, Emma's lines, country prepositions (`de/du/d'/des`) |
+| `Class01::04_Nationalities_Professions_Gender` | 16 | All 8 tutor nationalities + professions & Masc/Fem endings |
+| `Class01::05_Numbers_in_Context` | 13 | Real spoken ages, addresses & prices (0–99 milestones) |
+| `Class01::06_Questions_QA_Reflexes` | 10 | Rising-intonation spoken questions (`vous` & `tu`) + Bilan |
+| `Class01::07_Grammar_Etre_Avoir` | 10 | Full *être* vs. *avoir* conjugations (`j'ai 30 ans`, `ils ont` vs. `ils sont`) |
+| `Class01::08_Grammar_ER_Verbs` | 9 | Full `-er` conjugations, silent `-ent`, `nous voyageons` |
+| `Class01::09_Grammar_Negation` | 6 | `ne...pas` & `n'...pas` elision before vowels/mute `h` |
+| `Class01::10_Culture_Etiquette` | 9 | `tu/vous`, `la bise`, `bon appétit`, `santé`, France–China chat |

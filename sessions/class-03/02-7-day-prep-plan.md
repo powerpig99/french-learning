@@ -9,7 +9,7 @@
 
 | Block | Time | Tool | How to Do It (Speaking-First!) |
 |---|---|---|---|
-| **1. Anki Spaced Repetition** | 30–40 min | Anki (`class-03-french-mastery.apkg`) | **Keep Class 1 & Class 2 reviews green (~10–15 min)** + add **30 new Class 3 cards/day** on Days 1–5 so all 150 notes are active before Day 6! Speak every French sentence OUT LOUD, exaggerating time liaisons (`neuf‿heures` *nuh-VUHR*, `deux‿heures`, `nous‿allons`). |
+| **1. Anki Spaced Repetition** | 30–40 min | Anki (`class-03-french-mastery.apkg`) | **Keep Class 1 & Class 2 reviews green (~10–15 min)** + add **22 new Class 3 cards/day** on Days 1–5 so all 110 notes are active before Day 6! Speak every French sentence OUT LOUD, exaggerating time liaisons (`neuf‿heures` *nuh-VUHR*, `deux‿heures`, `nous‿allons`). |
 | **2. Interactive Web Workbook** | 40–50 min | `sessions/class-03/workbook/index.html` | Follow the day's assigned chapter in the left sidebar (`Today's Plan (Day 1–7)` → Chapters 1–7): active audio shadowing, Clock & Time Ear Trainer, Birthday & Routine Builders, Dentist Mini-Dialogue, and Self-Grading Exercises. |
 | **3. Out-Loud Speaking Sprint** | 15–20 min | Workbook Role-Plays + Self-Talk | Narrate your real daily routine and your real plans for tonight & this weekend (`futur proche`) aloud *without peeking*. Record a 60s phone voice memo on Days 3 and 6! |
 | **4. Duolingo Overflow** | 20–30+ min | Duolingo App | Extra reinforcement once Class 3 targets are green. Every time you glance at your watch/phone today, say the time aloud in French (both 12h and 24h)! |
@@ -24,16 +24,16 @@
   - Ace all 8 Class 2 recall exercises (Slides 2–9), shadow **Sophie's passage** ×5, and check the True/False traps (`drôle` = funny, 1 brother / 2 sisters).
   - Drill the **Pronunciation Trap Soundboard** (`mars`, `août`, `automne`, `neuf‿heures`, `ils vont` vs `ils ont`).
   - Use the **Birthday & Date Builder** (Slide 11 Activité) to say today's date + your birthday + two family birthdays aloud (`le premier`!).
-- **Anki:** Keep Class 1 & 2 reviews green + unlock `Class03::01_Class2_Recall_Warmup` + `02_Days_Months_Seasons_Dates` (30 new cards).
+- **Anki:** Keep Class 1 & 2 reviews green + unlock `Class03::01_Class2_Recall_Warmup` + `02_Days_Months_Seasons_Dates` (21 new cards).
 - **Milestone:** Zero errors on Class 2 recall and effortless spoken dates & birthdays without capitalizing days/months in writing.
 
 ### Day 2 — Telling Time by Ear (12h Speech & 24h Official Schedules)
 - **Study Guide:** Read Section **2** (`L'heure`, `et quart / et demie / moins le quart`, `midi / minuit`, 24h schedules, `du matin / de l'après-midi / du soir`).
 - **Workbook:** Complete **Chapter 3 — Telling Time (12h & 24h)**:
-  - Shadow all 16 time & schedule sentences (pay special attention to `une heure`, `neuf‿heures` `[v]`, `à onze heures` no elision).
+  - Shadow all 14 time & schedule sentences (pay special attention to `une heure`, `neuf‿heures` `[v]`, `à onze heures` no elision).
   - Train on the **Interactive Clock & Time Ear Trainer** until you hit **90%+** across both 12h conversational and 24h official times!
   - Nail the **Time Reflex Drill** under the 3.5s timer.
-- **Anki:** Review due cards + unlock `03_Telling_Time_12h_24h` + first 14 of `04_Daily_Routine_Frequency` (30 new cards).
+- **Anki:** Review due cards + unlock `03_Telling_Time_12h_24h` + `04_Daily_Routine_Frequency` (28 new cards).
 - **Milestone:** Read any clock face or train schedule aloud in French immediately without counting from one!
 
 ### Day 3 — Daily Routine, Frequency & Dentist Appointment Dialogue
@@ -42,30 +42,30 @@
   - Shadow Slide 15's **Daily Routine Passage** ×5.
   - Build and memorize your real schedule in the **Daily Routine Builder** — then recite your full 7-sentence routine aloud without reading!
   - Practice Slide 17's **Dentist Appointment Mini-Dialogue** with transcripts hidden.
-- **Anki:** Review due cards + unlock remaining `04_Daily_Routine_Frequency` + `05_Schedule_QA_Appointments` + `06_Aller_Futur_Proche` (30 new cards).
+- **Anki:** Review due cards + unlock `05_Schedule_QA_Appointments` + `06_Aller_Futur_Proche` (22 new cards).
 - **Milestone:** Narrate your full weekday and weekend routine aloud and schedule an appointment over the phone in French.
 
 ### Day 4 — `Aller`, `Futur Proche` & Places/Countries (`au / en / aux`)
 - **Study Guide:** Read Sections **4.1–4.3** (`aller` by heart, `aller + infinitive`, negation `ne vais pas`, `au / à la / à l' / aux`, `en / au / aux` countries, `venir de / d' / du / des`).
 - **Workbook:** Complete **Chapter 5 — `Aller`, `Futur Proche` & Places/Countries**:
-  - Shadow all 32 sentences (listen to crisp `[v]` in `ils vont` vs `[z]` in `nous‿allons / vous‿allez`).
+  - Shadow all 22 sentences (listen to crisp `[v]` in `ils vont` vs `[z]` in `nous‿allons / vous‿allez`).
   - Complete the self-grading **Aller & Futur Proche Drill** and **Places & Countries Drill**.
   - Say aloud 5 real things you are going to do tonight/this weekend (`Ce soir, je vais…`) and 2 things you are NOT going to do (`Je ne vais pas…`).
-- **Anki:** Review due cards + unlock `07_Places_Countries_Prepositions` + `08_Reflexive_Verbs_Pronominaux` (31 new cards).
+- **Anki:** Review due cards + unlock `07_Places_Countries_Prepositions` + `08_Reflexive_Verbs_Pronominaux` (20 new cards).
 - **Milestone:** Switch smoothly between `au travail`, `à la gare`, `à l'université`, `en France`, `au Japon`, `aux États-Unis`, and `du Canada`!
 
 ### Day 5 — Reflexive Verbs & Time Prepositions (`au printemps`, `le lundi` vs `lundi`)
 - **Study Guide:** Read Sections **4.4–4.5** (`se lever`, `m'/t'/s'`, `je ne me lève pas tôt`, time prepositions `à / le / en / au printemps / de… à… / tous les jours`).
 - **Workbook:** Complete **Chapter 6 — Reflexive Verbs & Time Prepositions**:
-  - Shadow all 30 reflexive & time-preposition sentences.
+  - Shadow all 17 reflexive & time-preposition sentences.
   - Complete both written drills + build a 10+ streak on the **Rapid-Fire Class 3 Grammar Reflex Drill** across all 4 tabs!
-- **Anki:** Unlock final tags: `09_Time_Prepositions_Habits` + `10_French_Culture_Real_Life` (all 150 active!).
+- **Anki:** Unlock final tags: `09_Time_Prepositions_Habits` + `10_French_Culture_Real_Life` (19 new cards — all 110 active!).
 - **Milestone:** Never say *~~en printemps~~*, *~~je me ne lève pas~~*, *~~je vais à le cinéma~~*, or *~~je ne regarde pas jamais~~*!
 
 ### Day 6 — French Culture & All 4 Immersion Role-Plays
 - **Anki:** Zero new cards — complete **100% of due reviews** (Classes 1, 2 & 3) and shadow any *Again/Hard* card aloud twice.
 - **Workbook:** Open **Chapter 7 — French Culture & Class 4 Dress Rehearsal**:
-  - Read the **French Culture** breakdown (`35h`, `5 semaines de congés payés`, Sunday closures, `12h–14h` lunch, `l'apéro`, `métro, boulot, dodo`, `11 jours fériés`) and shadow all 14 culture/conversation sentences.
+  - Read the **French Culture** breakdown (`35h`, `5 semaines de congés payés`, Sunday closures, `12h–14h` lunch, `l'apéro`, `métro, boulot, dodo`, `11 jours fériés`) and shadow all 11 culture/conversation sentences.
   - Complete all **4 Interactive Role-Plays** (Dentist Appointment, Class 4 Tutor Warm-Up, Weekend Plans & L'Apéro, French Hours & Trains) with **Hide Text: ON**!
   - Record a 60s phone voice memo covering your routine + your weekend plans (`futur proche`).
 - **Milestone:** Hold a live 3-minute French conversation about schedules, appointments, weekend plans, and French daily life!

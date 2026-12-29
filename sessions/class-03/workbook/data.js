@@ -2,8 +2,8 @@ window.CLASS_03_DATA = {
   "meta": {
     "session": "Class 3",
     "date": "27/12",
-    "totalCards": 150,
-    "totalAudio": 540,
+    "totalCards": 110,
+    "totalAudio": 460,
     "voices": {
       "F": "Denise (fr-FR)",
       "M": "Henri (fr-FR)"
@@ -198,81 +198,6 @@ window.CLASS_03_DATA = {
       "audioSlow": "audio/c03_009_slow.mp3"
     },
     {
-      "id": "c03_010",
-      "cat_key": "01_Class2_Recall_Warmup",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Elle a une amie italienne et ils ont une voiture.",
-      "french_html": "Elle a <span class='hl'>une amie</span> italienne et ils ont <span class='hl'>une voiture</span>.",
-      "english": "She has an Italian female friend and they have a car.",
-      "ipa": "/ɛ.l‿a yn a.mi i.ta.ljɛn e il.z‿ɔ̃ yn vwa.tyʁ/",
-      "sound_cue": "el ah ün ah-MEE ee-tah-LYEN ay eel-ZOHN ün vwah-TÜR",
-      "grammar_note": "Combines Slide 2 Recall Ex. 1 #5 & #6! Both 'amie' and 'voiture' are feminine singular → 'une'.",
-      "speaking_cue": "Notice feminine 'italienne' (/i.ta.ljɛn/) vs masculine 'italien' (/i.ta.ljɛ̃/).",
-      "audioNormal": "audio/c03_010.mp3",
-      "audioSlow": "audio/c03_010_slow.mp3"
-    },
-    {
-      "id": "c03_011",
-      "cat_key": "01_Class2_Recall_Warmup",
-      "register": "Neutral",
-      "voice": "F",
-      "french": "Elle déteste l'hiver, mais ils adorent les voyages.",
-      "french_html": "Elle déteste <span class='hl'>l'hiver</span>, mais ils adorent <span class='hl'>les voyages</span>.",
-      "english": "She hates winter, but they love traveling.",
-      "ipa": "/ɛl de.tɛst li.vɛʁ mɛ il.z‿a.dɔʁ le vwa.jaʒ/",
-      "sound_cue": "el day-TEST lee-VEHR, meh eel-zah-DOR lay vwah-YAZH · audible -r in hiver!",
-      "grammar_note": "Combines Slide 3 Recall Ex. 2 #5 & #6! Mute 'h' in 'hiver' triggers 'l'hiver', and final '-r' IS pronounced (/i.vɛʁ/).",
-      "speaking_cue": "Keep the [z] liaison crisp in 'ils‿adorent'!",
-      "audioNormal": "audio/c03_011.mp3",
-      "audioSlow": "audio/c03_011_slow.mp3"
-    },
-    {
-      "id": "c03_012",
-      "cat_key": "01_Class2_Recall_Warmup",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Mon amie s'appelle Julie ; elle n'a pas d'amie à Londres.",
-      "french_html": "<span class='hl'>Mon amie</span> s'appelle Julie ; elle <span class='hl'>n'a pas d'amie</span> à Londres.",
-      "english": "My (female) friend's name is Julie; she doesn't have a female friend in London.",
-      "ipa": "/mɔ̃.n‿a.mi sa.pɛl ʒy.li ɛl na pa da.mi a lɔ̃dʁ/",
-      "sound_cue": "mohn-nah-MEE sah-PEL zhü-LEE; el nah pah dah-MEE ah LOHNDR",
-      "grammar_note": "Combines Slide 5 Ex. 4 #7 ('Mon amie', vowel-feminine rule!) and Slide 6 Ex. 5 #3 ('une amie → pas d'amie').",
-      "speaking_cue": "Never say 'ma amie' — always 'mon‿amie'!",
-      "audioNormal": "audio/c03_012.mp3",
-      "audioSlow": "audio/c03_012_slow.mp3"
-    },
-    {
-      "id": "c03_013",
-      "cat_key": "01_Class2_Recall_Warmup",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Il n'a pas de téléphone et tu n'as pas de sœurs.",
-      "french_html": "Il <span class='hl'>n'a pas de</span> téléphone et tu <span class='hl'>n'as pas de</span> sœurs.",
-      "english": "He doesn't have a phone and you don't have any sisters.",
-      "ipa": "/il na pa də te.le.fɔn e ty na pa də sœʁ/",
-      "sound_cue": "eel nah pah duh tay-lay-FON ay tü nah pah duh SUHR",
-      "grammar_note": "Slide 6 Recall Ex. 5 #1 & #2! Both 'un téléphone' and 'des sœurs' turn into 'pas de' after negation.",
-      "speaking_cue": "Say both negatives briskly without slipping back to 'un' or 'des'.",
-      "audioNormal": "audio/c03_013.mp3",
-      "audioSlow": "audio/c03_013_slow.mp3"
-    },
-    {
-      "id": "c03_014",
-      "cat_key": "01_Class2_Recall_Warmup",
-      "register": "Neutral",
-      "voice": "F",
-      "french": "Le frère de ma mère, c'est mon oncle, et son fils est mon cousin.",
-      "french_html": "Le frère de ma mère, c'est <span class='hl'>mon oncle</span>, et son <span class='hl'>fils</span> est <span class='hl'>mon cousin</span>.",
-      "english": "My mother's brother is my uncle, and his son is my cousin.",
-      "ipa": "/lə fʁɛʁ də ma mɛʁ sɛ mɔ̃.n‿ɔ̃kl e sɔ̃ fis ɛ mɔ̃ ku.zɛ̃/",
-      "sound_cue": "luh frehr duh mah mehr, seh mohn-NOHNKL, ay sohn FEES eh mohn koo-ZAN",
-      "grammar_note": "Combines Slide 8 Recall Ex. 7 #3 & #4! Remember 'fils' = /fis/ (FEES) and 'mon‿oncle' has an [n] liaison.",
-      "speaking_cue": "Keep 'fils' crisp as FEES and 'cousin' nasal as koo-ZAN.",
-      "audioNormal": "audio/c03_014.mp3",
-      "audioSlow": "audio/c03_014_slow.mp3"
-    },
-    {
       "id": "c03_015",
       "cat_key": "01_Class2_Recall_Warmup",
       "register": "Neutral",
@@ -393,21 +318,6 @@ window.CLASS_03_DATA = {
       "audioSlow": "audio/c03_022_slow.mp3"
     },
     {
-      "id": "c03_023",
-      "cat_key": "02_Days_Months_Seasons_Dates",
-      "register": "Casual (tu)",
-      "voice": "M",
-      "french": "Quelle est ta date d'anniversaire ? C'est le trois avril.",
-      "french_html": "<span class='hl'>Quelle est ta date d'anniversaire ?</span> C'est <span class='hl'>le trois avril</span>.",
-      "english": "What is your birthday date? It's April 3rd.",
-      "ipa": "/kɛ.l‿ɛ ta dat da.ni.vɛʁ.sɛʁ sɛ lə tʁwa a.vʁil/",
-      "sound_cue": "kel eh tah daht dah-nee-vehr-SEHR ↗ seh luh trwah ah-VREEL",
-      "grammar_note": "Matches Slide 11 Activité ('date d'anniversaire')! Notice no liaison between date numbers and months in casual speech ('le trois avril' /tʁwa a.vʁil/).",
-      "speaking_cue": "Say the birthdays of two people in your family aloud!",
-      "audioNormal": "audio/c03_023.mp3",
-      "audioSlow": "audio/c03_023_slow.mp3"
-    },
-    {
       "id": "c03_024",
       "cat_key": "02_Days_Months_Seasons_Dates",
       "register": "Neutral",
@@ -451,51 +361,6 @@ window.CLASS_03_DATA = {
       "speaking_cue": "Lock in 'l'automne' = loh-TON (the 'm' is 100% silent!).",
       "audioNormal": "audio/c03_026.mp3",
       "audioSlow": "audio/c03_026_slow.mp3"
-    },
-    {
-      "id": "c03_027",
-      "cat_key": "02_Days_Months_Seasons_Dates",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "J'adore le printemps et l'été, mais je n'aime pas du tout l'hiver.",
-      "french_html": "J'adore <span class='hl'>le printemps</span> et <span class='hl'>l'été</span>, mais je n'aime pas du tout <span class='hl'>l'hiver</span>.",
-      "english": "I love spring and summer, but I don't like winter at all.",
-      "ipa": "/ʒa.dɔʁ lə pʁɛ̃.tɑ̃ e le.te mɛ ʒə nɛm pa dy tu li.vɛʁ/",
-      "sound_cue": "zhah-DOR luh pran-TAHN ay lay-TAY, meh zhuh nem pah dü TOO lee-VEHR",
-      "grammar_note": "Blends Class 2 tastes (definite articles after adorer/aimer) with Class 3 seasons!",
-      "speaking_cue": "Say which season you love and which season you dislike!",
-      "audioNormal": "audio/c03_027.mp3",
-      "audioSlow": "audio/c03_027_slow.mp3"
-    },
-    {
-      "id": "c03_028",
-      "cat_key": "02_Days_Months_Seasons_Dates",
-      "register": "Neutral",
-      "voice": "F",
-      "french": "L'anniversaire de ma mère est le premier mai.",
-      "french_html": "L'anniversaire de ma mère est <span class='hl'>le premier mai</span>.",
-      "english": "My mother's birthday is May 1st.",
-      "ipa": "/la.ni.vɛʁ.sɛʁ də ma mɛʁ ɛ lə pʁə.mje mɛ/",
-      "sound_cue": "lah-nee-vehr-SEHR duh mah mehr eh luh pruh-MYAY MEH",
-      "grammar_note": "Practices Slide 11 Activité ('anniversaire de votre famille') + the 'le premier' rule + Slide 24 public holiday (le 1er mai)!",
-      "speaking_cue": "Swap 'ma mère' & 'le premier mai' for a real relative's birthday!",
-      "audioNormal": "audio/c03_028.mp3",
-      "audioSlow": "audio/c03_028_slow.mp3"
-    },
-    {
-      "id": "c03_029",
-      "cat_key": "02_Days_Months_Seasons_Dates",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "En août, il fait très chaud, et en février, il fait froid.",
-      "french_html": "<span class='hl'>En août</span>, il fait très chaud, et <span class='hl'>en février</span>, il fait froid.",
-      "english": "In August it's very hot, and in February it's cold.",
-      "ipa": "/ɑ̃.n‿ut il fɛ tʁɛ ʃo e ɑ̃ fe.vʁi.je il fɛ fʁwa/",
-      "sound_cue": "ahn-NOOT, eel feh treh SHOH, ay ahn fay-vree-YAY, eel feh FRWAH",
-      "grammar_note": "Practices 'en + month' (Slide 22) with 'août' (/ut/) and 'février' (/fe.vʁi.je/). Notice liaison 'en‿août' (/ɑ̃.n‿ut/)!",
-      "speaking_cue": "Shadow 'en‿août' cleanly as 'ahn-NOOT'.",
-      "audioNormal": "audio/c03_029.mp3",
-      "audioSlow": "audio/c03_029_slow.mp3"
     },
     {
       "id": "c03_030",
@@ -648,21 +513,6 @@ window.CLASS_03_DATA = {
       "audioSlow": "audio/c03_039_slow.mp3"
     },
     {
-      "id": "c03_040",
-      "cat_key": "03_Telling_Time_12h_24h",
-      "register": "Spoken",
-      "voice": "M",
-      "french": "Il est deux heures moins le quart.",
-      "french_html": "Il est <span class='hl'>deux heures moins le quart</span>.",
-      "english": "It is quarter to two (1:45 / 13:45, spoken 12h).",
-      "ipa": "/i.l‿ɛ dø.z‿œʁ mwɛ̃ lə kaʁ/",
-      "sound_cue": "eel eh duh-ZUHR mwan luh KAR · 12h spoken clock!",
-      "grammar_note": "Exact Slide 13 spoken 12h example! In everyday French speech, 1:45 and 13:45 are both naturally said as 'deux heures moins le quart'.",
-      "speaking_cue": "Contrast immediately with the 24h train version on the next card!",
-      "audioNormal": "audio/c03_040.mp3",
-      "audioSlow": "audio/c03_040_slow.mp3"
-    },
-    {
       "id": "c03_041",
       "cat_key": "03_Telling_Time_12h_24h",
       "register": "Formal (24h)",
@@ -736,21 +586,6 @@ window.CLASS_03_DATA = {
       "speaking_cue": "Say 'à onze‿heures et quart' cleanly: ah ohn-ZUHR ay KAR.",
       "audioNormal": "audio/c03_045.mp3",
       "audioSlow": "audio/c03_045_slow.mp3"
-    },
-    {
-      "id": "c03_046",
-      "cat_key": "03_Telling_Time_12h_24h",
-      "register": "Formal (24h)",
-      "voice": "M",
-      "french": "Le film commence à vingt heures trente et finit à vingt-deux heures quinze.",
-      "french_html": "Le film commence à <span class='hl'>vingt heures trente</span> et finit à <span class='hl'>vingt-deux heures quinze</span>.",
-      "english": "The movie starts at 20:30 and ends at 22:15.",
-      "ipa": "/lə film kɔ.mɑ̃s a vɛ̃.t‿œʁ tʁɑ̃t e fi.ni a vɛ̃t.dø.z‿œʁ kɛ̃z/",
-      "sound_cue": "luh film koh-MAHNS ah van-tuhr TRAHNT ay fee-NEE ah vant-duh-zuhr KANZ",
-      "grammar_note": "Essential 24h cinema/event fluency! Liaison [t] in 'vingt‿heures' (/vɛ̃.t‿œʁ/) and [z] in 'vingt-deux‿heures'.",
-      "speaking_cue": "Convert aloud to 12h speech: « huit heures et demie » & « dix heures et quart du soir »!",
-      "audioNormal": "audio/c03_046.mp3",
-      "audioSlow": "audio/c03_046_slow.mp3"
     },
     {
       "id": "c03_047",
@@ -963,36 +798,6 @@ window.CLASS_03_DATA = {
       "audioSlow": "audio/c03_060_slow.mp3"
     },
     {
-      "id": "c03_061",
-      "cat_key": "04_Daily_Routine_Frequency",
-      "register": "Neutral",
-      "voice": "F",
-      "french": "Aujourd'hui, je rentre tôt, mais demain je travaille tard.",
-      "french_html": "<span class='hl'>Aujourd'hui</span>, je rentre <span class='hl'>tôt</span>, mais <span class='hl'>demain</span> je travaille <span class='hl'>tard</span>.",
-      "english": "Today I'm coming home early, but tomorrow I'm working late.",
-      "ipa": "/o.ʒuʁ.dɥi ʒə ʁɑ̃tʁ to mɛ də.mɛ̃ ʒə tʁa.vaj taʁ/",
-      "sound_cue": "oh-zhoor-DWEE, zhuh rahntr TOH, meh duh-MAN zhuh trah-vy TAR",
-      "grammar_note": "Combines Slide 14 time markers ('aujourd'hui', 'demain') with 'tôt ≠ tard'. Present tense works naturally for confirmed near-future schedules too!",
-      "speaking_cue": "Say aloud cleanly with sharp contrast on 'tôt' vs 'tard'.",
-      "audioNormal": "audio/c03_061.mp3",
-      "audioSlow": "audio/c03_061_slow.mp3"
-    },
-    {
-      "id": "c03_062",
-      "cat_key": "04_Daily_Routine_Frequency",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Nous prenons le petit-déjeuner ensemble le week-end.",
-      "french_html": "<span class='hl'>Nous prenons le petit-déjeuner</span> ensemble <span class='hl'>le week-end</span>.",
-      "english": "We have breakfast together on weekends.",
-      "ipa": "/nu pʁə.nɔ̃ lə pə.ti.de.ʒœ.ne ɑ̃.sɑ̃bl lə wi.kɛnd/",
-      "sound_cue": "noo pruh-NOHN luh puh-tee-day-zhuh-NAY ahn-SAHNBL luh wee-KEND",
-      "grammar_note": "Micro-gap check on 'prendre': je prends / tu prends / il prend / nous prenons / vous prenez / ils prennent! Notice 'le week-end' = every weekend (habit).",
-      "speaking_cue": "Drill 'je prends / nous prenons / vous prenez' aloud!",
-      "audioNormal": "audio/c03_062.mp3",
-      "audioSlow": "audio/c03_062_slow.mp3"
-    },
-    {
       "id": "c03_063",
       "cat_key": "05_Schedule_QA_Appointments",
       "register": "Formal (vous)",
@@ -1021,21 +826,6 @@ window.CLASS_03_DATA = {
       "speaking_cue": "Say aloud which days YOU work: « Je travaille du lundi au vendredi. »",
       "audioNormal": "audio/c03_064.mp3",
       "audioSlow": "audio/c03_064_slow.mp3"
-    },
-    {
-      "id": "c03_065",
-      "cat_key": "05_Schedule_QA_Appointments",
-      "register": "Formal (vous)",
-      "voice": "F",
-      "french": "Vous déjeunez à quelle heure ?",
-      "french_html": "<span class='hl'>Vous déjeunez à quelle heure ?</span>",
-      "english": "What time do you have lunch?",
-      "ipa": "/vu de.ʒœ.ne a kɛl œʁ/",
-      "sound_cue": "voo day-zhuh-NAY ah kel UHR ↗",
-      "grammar_note": "Exact Slide 16 question #3! Spoken French loves placing 'à quelle heure' right at the end with rising intonation.",
-      "speaking_cue": "Reply aloud: « Je déjeune à midi / à midi et demi / à treize heures. »",
-      "audioNormal": "audio/c03_065.mp3",
-      "audioSlow": "audio/c03_065_slow.mp3"
     },
     {
       "id": "c03_066",
@@ -1248,21 +1038,6 @@ window.CLASS_03_DATA = {
       "audioSlow": "audio/c03_079_slow.mp3"
     },
     {
-      "id": "c03_080",
-      "cat_key": "06_Aller_Futur_Proche",
-      "register": "Formal (vous)",
-      "voice": "M",
-      "french": "Vous allez au restaurant ce soir ?",
-      "french_html": "<span class='hl'>Vous allez</span> au restaurant ce soir ?",
-      "english": "Are you going to the restaurant tonight?",
-      "ipa": "/vu.z‿a.le o ʁɛs.tɔ.ʁɑ̃ sə swaʁ/",
-      "sound_cue": "voo-zah-LAY oh res-toh-RAHN suh SWAHR ↗ · [z] liaison vous‿allez!",
-      "grammar_note": "Practices 'vous‿allez' + 'au restaurant' ('à + le restaurant') with rising spoken intonation.",
-      "speaking_cue": "Answer aloud: « Oui, nous allons au restaurant ! » or « Non, je dîne à la maison. »",
-      "audioNormal": "audio/c03_080.mp3",
-      "audioSlow": "audio/c03_080_slow.mp3"
-    },
-    {
       "id": "c03_081",
       "cat_key": "06_Aller_Futur_Proche",
       "register": "Neutral",
@@ -1338,21 +1113,6 @@ window.CLASS_03_DATA = {
       "audioSlow": "audio/c03_085_slow.mp3"
     },
     {
-      "id": "c03_086",
-      "cat_key": "06_Aller_Futur_Proche",
-      "register": "Spoken",
-      "voice": "M",
-      "french": "On va regarder un film français ce soir.",
-      "french_html": "<span class='hl'>On va regarder</span> un film français <span class='hl'>ce soir</span>.",
-      "english": "We're going to watch a French movie tonight.",
-      "ipa": "/ɔ̃ va ʁə.ɡaʁ.de œ̃ film fʁɑ̃.sɛ sə swaʁ/",
-      "sound_cue": "ohn vah ruh-gar-DAY uhn film frahn-SEH suh SWAHR",
-      "grammar_note": "Natural spoken 'on va + infinitive' + Slide 19 time marker 'ce soir'.",
-      "speaking_cue": "Shadow the crisp rhythm of 'On va regarder...'.",
-      "audioNormal": "audio/c03_086.mp3",
-      "audioSlow": "audio/c03_086_slow.mp3"
-    },
-    {
       "id": "c03_087",
       "cat_key": "06_Aller_Futur_Proche",
       "register": "Neutral",
@@ -1366,51 +1126,6 @@ window.CLASS_03_DATA = {
       "speaking_cue": "Notice 'bientôt' sits naturally right between 'vont' and 'arriver'!",
       "audioNormal": "audio/c03_087.mp3",
       "audioSlow": "audio/c03_087_slow.mp3"
-    },
-    {
-      "id": "c03_088",
-      "cat_key": "06_Aller_Futur_Proche",
-      "register": "Formal (vous)",
-      "voice": "M",
-      "french": "Vous allez étudier le français la semaine prochaine ?",
-      "french_html": "<span class='hl'>Vous allez étudier</span> le français <span class='hl'>la semaine prochaine</span> ?",
-      "english": "Are you going to study French next week?",
-      "ipa": "/vu.z‿a.le e.ty.dje lə fʁɑ̃.sɛ la sə.mɛn pʁɔ.ʃɛn/",
-      "sound_cue": "voo-zah-LAY ay-tü-DYAY luh frahn-SEH lah suh-MEN proh-SHEN ↗",
-      "grammar_note": "Practices 'vous‿allez' + infinitive + Slide 19 marker 'la semaine prochaine' (feminine 'la semaine' → 'prochaine' with audible [n]!).",
-      "speaking_cue": "Answer enthusiastically: « Oui, je vais étudier le français tous les jours ! »",
-      "audioNormal": "audio/c03_088.mp3",
-      "audioSlow": "audio/c03_088_slow.mp3"
-    },
-    {
-      "id": "c03_089",
-      "cat_key": "06_Aller_Futur_Proche",
-      "register": "Neutral",
-      "voice": "F",
-      "french": "Nous n'allons pas dîner tard ce soir.",
-      "french_html": "Nous <span class='hl'>n'allons pas dîner</span> tard ce soir.",
-      "english": "We are not going to have dinner late tonight.",
-      "ipa": "/nu na.lɔ̃ pa di.ne taʁ sə swaʁ/",
-      "sound_cue": "noo nah-LOHN pah dee-NAY tar suh SWAHR · vowel → n'allons pas!",
-      "grammar_note": "Watch elision in negative 'aller': 'nous allons' → 'nous n'allons pas', 'vous allez' → 'vous n'allez pas'!",
-      "speaking_cue": "Contrast positive 'nous‿allons' [z] vs negative 'nous n'allons pas' [n]!",
-      "audioNormal": "audio/c03_089.mp3",
-      "audioSlow": "audio/c03_089_slow.mp3"
-    },
-    {
-      "id": "c03_090",
-      "cat_key": "06_Aller_Futur_Proche",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Elle ne va pas sortir demain, elle va rester à la maison.",
-      "french_html": "Elle <span class='hl'>ne va pas sortir</span> demain, elle <span class='hl'>va rester</span> à la maison.",
-      "english": "She's not going to go out tomorrow, she's going to stay home.",
-      "ipa": "/ɛl nə va pa sɔʁ.tiʁ də.mɛ̃ ɛl va ʁɛs.te a la mɛ.zɔ̃/",
-      "sound_cue": "el nuh vah pah sor-TEER duh-MAN, el vah res-TAY ah lah meh-ZOHN",
-      "grammar_note": "Contrasts negative futur proche ('ne va pas sortir') with affirmative futur proche ('va rester') in one natural sentence!",
-      "speaking_cue": "Build your own negative + positive contrast for this weekend!",
-      "audioNormal": "audio/c03_090.mp3",
-      "audioSlow": "audio/c03_090_slow.mp3"
     },
     {
       "id": "c03_091",
@@ -1456,21 +1171,6 @@ window.CLASS_03_DATA = {
       "speaking_cue": "Hear smooth 'à l'école' (ah lay-KOL) and 'à l'université'!",
       "audioNormal": "audio/c03_093.mp3",
       "audioSlow": "audio/c03_093_slow.mp3"
-    },
-    {
-      "id": "c03_094",
-      "cat_key": "07_Places_Countries_Prepositions",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Je travaille à la maison le vendredi.",
-      "french_html": "Je travaille <span class='hl'>à la maison</span> le vendredi.",
-      "english": "I work from home on Fridays.",
-      "ipa": "/ʒə tʁa.vaj a la mɛ.zɔ̃ lə vɑ̃.dʁə.di/",
-      "sound_cue": "zhuh trah-VY ah lah meh-ZOHN luh vahn-druh-DEE",
-      "grammar_note": "Combines Slide 20 'à la maison' (at home) with Slide 22 'le vendredi' (every Friday).",
-      "speaking_cue": "Notice 'à la maison' works for BOTH 'at home' AND 'to home' ('rentrer à la maison')!",
-      "audioNormal": "audio/c03_094.mp3",
-      "audioSlow": "audio/c03_094_slow.mp3"
     },
     {
       "id": "c03_095",
@@ -1593,66 +1293,6 @@ window.CLASS_03_DATA = {
       "audioSlow": "audio/c03_102_slow.mp3"
     },
     {
-      "id": "c03_103",
-      "cat_key": "07_Places_Countries_Prepositions",
-      "register": "Neutral",
-      "voice": "F",
-      "french": "Les étudiants sortent de l'université à dix-sept heures.",
-      "french_html": "Les étudiants sortent <span class='hl'>de l'université</span> à dix-sept heures.",
-      "english": "The students leave the university at 5 p.m.",
-      "ipa": "/le.z‿e.ty.djɑ̃ sɔʁt də ly.ni.vɛʁ.si.te a di.sɛ.t‿œʁ/",
-      "sound_cue": "lay-zay-tü-DYAHN sort duh lü-nee-vehr-see-TAY ah dee-seh-TUHR",
-      "grammar_note": "Vowel-start places pair 'à l'' ↔ 'de l'' ('à l'université ↔ de l'université', 'à l'école ↔ de l'école').",
-      "speaking_cue": "Shadow cleanly with silent '-ent' on 'sortent' (/sɔʁt/).",
-      "audioNormal": "audio/c03_103.mp3",
-      "audioSlow": "audio/c03_103_slow.mp3"
-    },
-    {
-      "id": "c03_104",
-      "cat_key": "07_Places_Countries_Prepositions",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Je viens de Chine et j'habite en Finlande.",
-      "french_html": "Je viens <span class='hl'>de Chine</span> et j'habite <span class='hl'>en Finlande</span>.",
-      "english": "I come from China and I live in Finland.",
-      "ipa": "/ʒə vjɛ̃ də ʃin e ʒa.bit ɑ̃ fɛ̃.lɑ̃d/",
-      "sound_cue": "zhuh vyan duh SHEEN ay zhah-BEET ahn fan-LAHND",
-      "grammar_note": "Both 'la Chine' and 'la Finlande' end in '-e' (feminine!) → 'en Chine / de Chine', 'en Finlande / de Finlande'!",
-      "speaking_cue": "Customize aloud with your real origin and residence!",
-      "audioNormal": "audio/c03_104.mp3",
-      "audioSlow": "audio/c03_104_slow.mp3"
-    },
-    {
-      "id": "c03_105",
-      "cat_key": "07_Places_Countries_Prepositions",
-      "register": "Formal (vous)",
-      "voice": "F",
-      "french": "Vous allez au Japon ou aux États-Unis cet automne ?",
-      "french_html": "Vous allez <span class='hl'>au Japon</span> ou <span class='hl'>aux États-Unis</span> cet automne ?",
-      "english": "Are you going to Japan or to the United States this autumn?",
-      "ipa": "/vu.z‿a.le o ʒa.pɔ̃ u o.z‿e.ta.z‿y.ni sɛ.t‿o.tɔn/",
-      "sound_cue": "voo-zah-LAY oh zhah-POHN oo oh-zay-tah-zü-NEE seh-toh-TON ↗",
-      "grammar_note": "Triple check: 'au' (masc. country) vs 'aux' (plural country) + silent 'm' in 'automne' (/o.tɔn/)!",
-      "speaking_cue": "Link 'cet‿automne' smoothly as 'seh-toh-TON'.",
-      "audioNormal": "audio/c03_105.mp3",
-      "audioSlow": "audio/c03_105_slow.mp3"
-    },
-    {
-      "id": "c03_106",
-      "cat_key": "07_Places_Countries_Prepositions",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "On va au cinéma, au café ou au restaurant après le travail ?",
-      "french_html": "On va <span class='hl'>au cinéma</span>, <span class='hl'>au café</span> ou <span class='hl'>au restaurant</span> après le travail ?",
-      "english": "Are we going to the cinema, the café, or the restaurant after work?",
-      "ipa": "/ɔ̃ va o si.ne.ma o ka.fe u o ʁɛs.tɔ.ʁɑ̃ a.pʁɛ lə tʁa.vaj/",
-      "sound_cue": "ohn vah oh see-nay-MAH, oh kah-FAY oo oh res-toh-RAHN ah-preh luh trah-VY ↗",
-      "grammar_note": "Notice you repeat 'au' before each place in French — and all three ('cinéma', 'café', 'restaurant') are masculine!",
-      "speaking_cue": "Ask this naturally to invite a French friend out after work!",
-      "audioNormal": "audio/c03_106.mp3",
-      "audioSlow": "audio/c03_106_slow.mp3"
-    },
-    {
       "id": "c03_107",
       "cat_key": "08_Reflexive_Verbs_Pronominaux",
       "register": "Casual (tu)",
@@ -1743,36 +1383,6 @@ window.CLASS_03_DATA = {
       "audioSlow": "audio/c03_112_slow.mp3"
     },
     {
-      "id": "c03_113",
-      "cat_key": "08_Reflexive_Verbs_Pronominaux",
-      "register": "Casual (tu)",
-      "voice": "F",
-      "french": "Tu t'appelles comment ? Moi, je m'appelle Camille.",
-      "french_html": "<span class='hl'>Tu t'appelles</span> comment ? Moi, <span class='hl'>je m'appelle</span> Camille.",
-      "english": "What's your name? Me, my name is Camille.",
-      "ipa": "/ty ta.pɛl kɔ.mɑ̃ mwa ʒə ma.pɛl ka.mij/",
-      "sound_cue": "tü tah-PEL koh-MAHN ↗ mwah, zhuh mah-PEL kah-MEEY · vowel → m', t', s'!",
-      "grammar_note": "Slide 21 elision rule! Before a vowel or mute 'h', 'me / te / se' ALWAYS elide to 'm' / t' / s'' ('je m'appelle', 'tu t'appelles', 'il s'appelle').",
-      "speaking_cue": "Notice why 'Je m'appelle' has an apostrophe — it was a reflexive verb all along!",
-      "audioNormal": "audio/c03_113.mp3",
-      "audioSlow": "audio/c03_113_slow.mp3"
-    },
-    {
-      "id": "c03_114",
-      "cat_key": "08_Reflexive_Verbs_Pronominaux",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Je me couche vers vingt-trois heures en semaine.",
-      "french_html": "<span class='hl'>Je me couche</span> vers vingt-trois heures en semaine.",
-      "english": "I go to bed around 11 p.m. on weekdays.",
-      "ipa": "/ʒə mə kuʃ vɛʁ vɛ̃t.tʁwa.z‿œʁ ɑ̃ sə.mɛn/",
-      "sound_cue": "zhuh muh KOOSH vehr vant-trwah-ZUHR ahn suh-MEN · vers = around!",
-      "grammar_note": "Slide 21 'Autres verbes' ('se coucher') + super handy time preposition 'vers' (around/about, also on Slides 23–24: 'vers 19 h').",
-      "speaking_cue": "Use 'vers + [heure]' when your routine isn't exact to the minute!",
-      "audioNormal": "audio/c03_114.mp3",
-      "audioSlow": "audio/c03_114_slow.mp3"
-    },
-    {
       "id": "c03_115",
       "cat_key": "08_Reflexive_Verbs_Pronominaux",
       "register": "Neutral",
@@ -1786,36 +1396,6 @@ window.CLASS_03_DATA = {
       "speaking_cue": "Great answer to 'Qu'est-ce que vous faites le dimanche ?'!",
       "audioNormal": "audio/c03_115.mp3",
       "audioSlow": "audio/c03_115_slow.mp3"
-    },
-    {
-      "id": "c03_116",
-      "cat_key": "08_Reflexive_Verbs_Pronominaux",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Nous nous reposons le dimanche parce que nous travaillons beaucoup.",
-      "french_html": "<span class='hl'>Nous nous reposons</span> le dimanche parce que nous travaillons beaucoup.",
-      "english": "We rest on Sundays because we work a lot.",
-      "ipa": "/nu nu ʁə.po.zɔ̃ lə di.mɑ̃ʃ paʁs.kə nu tʁa.va.jɔ̃ bo.ku/",
-      "sound_cue": "noo noo ruh-poh-ZOHN luh dee-MAHNSH parss-kuh noo trah-vy-YOHN boh-KOO",
-      "grammar_note": "Practices double 'nous nous reposons' + everyday connector 'parce que' (because).",
-      "speaking_cue": "Say 'nous nous reposons' without swallowing the second 'nous'!",
-      "audioNormal": "audio/c03_116.mp3",
-      "audioSlow": "audio/c03_116_slow.mp3"
-    },
-    {
-      "id": "c03_117",
-      "cat_key": "08_Reflexive_Verbs_Pronominaux",
-      "register": "Casual (tu)",
-      "voice": "F",
-      "french": "Tu ne te couches pas tard ce soir ?",
-      "french_html": "Tu <span class='hl'>ne te couches pas</span> tard ce soir ?",
-      "english": "Aren't you going to bed late tonight?",
-      "ipa": "/ty nə tə kuʃ pa taʁ sə swaʁ/",
-      "sound_cue": "tü nuh tuh koosh pah TAR suh SWAHR ↗",
-      "grammar_note": "Negative reflexive with 'tu': 'ne' BEFORE 'te', 'pas' AFTER 'couches'!",
-      "speaking_cue": "Answer aloud: « Non, je me couche tôt ce soir ! »",
-      "audioNormal": "audio/c03_117.mp3",
-      "audioSlow": "audio/c03_117_slow.mp3"
     },
     {
       "id": "c03_118",
@@ -1848,36 +1428,6 @@ window.CLASS_03_DATA = {
       "audioSlow": "audio/c03_119_slow.mp3"
     },
     {
-      "id": "c03_120",
-      "cat_key": "08_Reflexive_Verbs_Pronominaux",
-      "register": "Spoken",
-      "voice": "M",
-      "french": "Ce week-end, nous allons nous reposer et ne pas nous lever tôt.",
-      "french_html": "Ce week-end, <span class='hl'>nous allons nous reposer</span> et ne pas <span class='hl'>nous lever</span> tôt.",
-      "english": "This weekend, we're going to rest and not get up early.",
-      "ipa": "/sə wi.kɛnd nu.z‿a.lɔ̃ nu ʁə.po.ze e nə pa nu lə.ve to/",
-      "sound_cue": "suh wee-KEND, noo-zah-LOHN noo ruh-poh-ZAY ay nuh pah noo luh-VAY TOH",
-      "grammar_note": "Shows futur proche + reflexive with 'nous': 'nous allons NOUS reposer'!",
-      "speaking_cue": "Everyday 'on' version: « Ce week-end, on va se reposer ! »",
-      "audioNormal": "audio/c03_120.mp3",
-      "audioSlow": "audio/c03_120_slow.mp3"
-    },
-    {
-      "id": "c03_121",
-      "cat_key": "08_Reflexive_Verbs_Pronominaux",
-      "register": "Neutral",
-      "voice": "F",
-      "french": "Ils ne s'appellent pas Marc et Paul, ils s'appellent Thomas et Lucas.",
-      "french_html": "Ils <span class='hl'>ne s'appellent pas</span> Marc et Paul, ils <span class='hl'>s'appellent</span> Thomas et Lucas.",
-      "english": "Their names aren't Marc and Paul, their names are Thomas and Lucas.",
-      "ipa": "/il nə sa.pɛl pa maʁk e pɔl il sa.pɛl tɔ.ma e ly.ka/",
-      "sound_cue": "eel nuh sah-PEL pah mark ay pol, eel sah-PEL toh-MAH ay lü-KAH",
-      "grammar_note": "Negative elided reflexive: 'ne' sits right before 's'appellent' ('ne s'appellent pas'). Remember silent '-s' in both 'Thomas' and 'Lucas'!",
-      "speaking_cue": "Notice 'ne' stays full 'ne' before consonant 's''!",
-      "audioNormal": "audio/c03_121.mp3",
-      "audioSlow": "audio/c03_121_slow.mp3"
-    },
-    {
       "id": "c03_122",
       "cat_key": "09_Time_Prepositions_Habits",
       "register": "Neutral",
@@ -1891,36 +1441,6 @@ window.CLASS_03_DATA = {
       "speaking_cue": "Repeat the pair aloud: 'le lundi' (every Monday) ≠ 'lundi' (this Monday)!",
       "audioNormal": "audio/c03_122.mp3",
       "audioSlow": "audio/c03_122_slow.mp3"
-    },
-    {
-      "id": "c03_123",
-      "cat_key": "09_Time_Prepositions_Habits",
-      "register": "Neutral",
-      "voice": "F",
-      "french": "Le mardi soir, j'ai mon cours de français à dix-huit heures.",
-      "french_html": "<span class='hl'>Le mardi soir</span>, j'ai mon cours de français <span class='hl'>à dix-huit heures</span>.",
-      "english": "On Tuesday evenings (every Tuesday), I have my French class at 6 p.m.",
-      "ipa": "/lə maʁ.di swaʁ ʒe mɔ̃ kuʁ də fʁɑ̃.sɛ a di.z‿ɥi.t‿œʁ/",
-      "sound_cue": "luh mar-DEE swahr, zhay mohn koor duh frahn-SEH ah dee-zwee-TUHR",
-      "grammar_note": "Combines Slide 22 'le + day' (habit) + 'à + heure' ('à dix-huit heures').",
-      "speaking_cue": "Swap the day and hour for YOUR real French tutoring slot!",
-      "audioNormal": "audio/c03_123.mp3",
-      "audioSlow": "audio/c03_123_slow.mp3"
-    },
-    {
-      "id": "c03_124",
-      "cat_key": "09_Time_Prepositions_Habits",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Samedi, nous allons dîner chez des amis.",
-      "french_html": "<span class='hl'>Samedi</span>, nous allons dîner chez des amis.",
-      "english": "This Saturday, we are going to have dinner at friends' place.",
-      "ipa": "/sam.di nu.z‿a.lɔ̃ di.ne ʃe de.z‿a.mi/",
-      "sound_cue": "sahm-DEE, noo-zah-LOHN dee-NAY shay day-zah-MEE · bare 'Samedi' = one time!",
-      "grammar_note": "Bare 'Samedi' (no 'le') = THIS coming Saturday (one time), paired naturally with futur proche 'nous allons dîner'!",
-      "speaking_cue": "Say one real thing you're doing this Saturday: « Samedi, je vais... »",
-      "audioNormal": "audio/c03_124.mp3",
-      "audioSlow": "audio/c03_124_slow.mp3"
     },
     {
       "id": "c03_125",
@@ -1968,21 +1488,6 @@ window.CLASS_03_DATA = {
       "audioSlow": "audio/c03_127_slow.mp3"
     },
     {
-      "id": "c03_128",
-      "cat_key": "09_Time_Prepositions_Habits",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "En été, nous allons souvent en Espagne ou en Italie.",
-      "french_html": "<span class='hl'>En été</span>, nous allons souvent <span class='hl'>en Espagne</span> ou <span class='hl'>en Italie</span>.",
-      "english": "In summer, we often go to Spain or Italy.",
-      "ipa": "/ɑ̃.n‿e.te nu.z‿a.lɔ̃ su.vɑ̃ ɑ̃.n‿ɛs.paɲ u ɑ̃.n‿i.ta.li/",
-      "sound_cue": "ahn-nay-TAY, noo-zah-LOHN soo-VAHN ahn-nes-PANY oo ahn-nee-tah-LEE",
-      "grammar_note": "Smooth [n] liaisons across BOTH seasons ('en‿été') and countries ('en‿Espagne', 'en‿Italie')!",
-      "speaking_cue": "Say 'en‿été' cleanly as 'ahn-nay-TAY'.",
-      "audioNormal": "audio/c03_128.mp3",
-      "audioSlow": "audio/c03_128_slow.mp3"
-    },
-    {
       "id": "c03_129",
       "cat_key": "09_Time_Prepositions_Habits",
       "register": "Neutral",
@@ -1998,21 +1503,6 @@ window.CLASS_03_DATA = {
       "audioSlow": "audio/c03_129_slow.mp3"
     },
     {
-      "id": "c03_130",
-      "cat_key": "09_Time_Prepositions_Habits",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Le matin, je prends toujours du thé, mais ce matin, je prends un café.",
-      "french_html": "<span class='hl'>Le matin</span>, je prends toujours du thé, mais <span class='hl'>ce matin</span>, je prends un café.",
-      "english": "In the morning I always have tea, but this morning I'm having a coffee.",
-      "ipa": "/lə ma.tɛ̃ ʒə pʁɑ̃ tu.ʒuʁ dy te mɛ sə ma.tɛ̃ ʒə pʁɑ̃ œ̃ ka.fe/",
-      "sound_cue": "luh mah-TAN (habit) vs suh mah-TAN (this morning!)",
-      "grammar_note": "Mirrors 'le soir' vs 'ce soir' for mornings: 'le matin' (habit) vs 'ce matin' (this morning, one time).",
-      "speaking_cue": "Hear the clean shift from 'le' to 'ce'.",
-      "audioNormal": "audio/c03_130.mp3",
-      "audioSlow": "audio/c03_130_slow.mp3"
-    },
-    {
       "id": "c03_131",
       "cat_key": "09_Time_Prepositions_Habits",
       "register": "Neutral",
@@ -2026,21 +1516,6 @@ window.CLASS_03_DATA = {
       "speaking_cue": "State your real work or study hours with 'de ... à ...'!",
       "audioNormal": "audio/c03_131.mp3",
       "audioSlow": "audio/c03_131_slow.mp3"
-    },
-    {
-      "id": "c03_132",
-      "cat_key": "09_Time_Prepositions_Habits",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "La banque est ouverte de neuf heures à seize heures trente.",
-      "french_html": "La banque est ouverte <span class='hl'>de neuf heures à seize heures trente</span>.",
-      "english": "The bank is open from 9:00 to 16:30.",
-      "ipa": "/la bɑ̃k ɛ u.vɛʁt də nœ.v‿œʁ a sɛ.z‿œʁ tʁɑ̃t/",
-      "sound_cue": "lah bahnk eh oo-VEHRT duh nuh-VUHR ah seh-ZUHR trahnt",
-      "grammar_note": "Uses 'de ... à ...' for real opening hours! Notice feminine 'ouverte' (/u.vɛʁt/, open) agrees with 'la banque'.",
-      "speaking_cue": "Contrast 'ouvert / ouverte' (open) vs 'fermé / fermée' (closed).",
-      "audioNormal": "audio/c03_132.mp3",
-      "audioSlow": "audio/c03_132_slow.mp3"
     },
     {
       "id": "c03_133",
@@ -2071,36 +1546,6 @@ window.CLASS_03_DATA = {
       "speaking_cue": "Remember the symmetry: 'le lundi' (sing.) = 'tous les lundis' (pl.)!",
       "audioNormal": "audio/c03_134.mp3",
       "audioSlow": "audio/c03_134_slow.mp3"
-    },
-    {
-      "id": "c03_135",
-      "cat_key": "09_Time_Prepositions_Habits",
-      "register": "Neutral",
-      "voice": "F",
-      "french": "Mon cours commence à huit heures et finit à midi.",
-      "french_html": "Mon cours commence <span class='hl'>à huit heures</span> et finit <span class='hl'>à midi</span>.",
-      "english": "My class starts at eight o'clock and ends at noon.",
-      "ipa": "/mɔ̃ kuʁ kɔ.mɑ̃s a ɥi.t‿œʁ e fi.ni a mi.di/",
-      "sound_cue": "mohn koor koh-MAHNS ah wee-TUHR ay fee-NEE ah mee-DEE",
-      "grammar_note": "Exact Slide 22 'à + heure' examples ('à huit heures', 'à midi') in a full sentence.",
-      "speaking_cue": "Keep 'à' before BOTH clock times.",
-      "audioNormal": "audio/c03_135.mp3",
-      "audioSlow": "audio/c03_135_slow.mp3"
-    },
-    {
-      "id": "c03_136",
-      "cat_key": "09_Time_Prepositions_Habits",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "En hiver, il fait nuit très tôt, et en automne, il pleut souvent.",
-      "french_html": "<span class='hl'>En hiver</span>, il fait nuit très tôt, et <span class='hl'>en automne</span>, il pleut souvent.",
-      "english": "In winter it gets dark very early, and in autumn it often rains.",
-      "ipa": "/ɑ̃.n‿i.vɛʁ il fɛ nɥi tʁɛ to e ɑ̃.n‿o.tɔn il plø su.vɑ̃/",
-      "sound_cue": "ahn-nee-VEHR, eel feh nwee treh TOH, ay ahn-noh-TON, eel pluh soo-VAHN",
-      "grammar_note": "Reinforces both 'en‿hiver' (/ɑ̃.n‿i.vɛʁ/) and 'en‿automne' (/ɑ̃.n‿o.tɔn/, silent 'm'!) with useful weather phrases ('il fait nuit', 'il pleut').",
-      "speaking_cue": "Check your ear: no 'm' sound in 'automne'!",
-      "audioNormal": "audio/c03_136.mp3",
-      "audioSlow": "audio/c03_136_slow.mp3"
     },
     {
       "id": "c03_137",
@@ -2146,21 +1591,6 @@ window.CLASS_03_DATA = {
       "speaking_cue": "Say 'cinq semaines de congés payés' smoothly aloud!",
       "audioNormal": "audio/c03_139.mp3",
       "audioSlow": "audio/c03_139_slow.mp3"
-    },
-    {
-      "id": "c03_140",
-      "cat_key": "10_French_Culture_Real_Life",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Les magasins ouvrent entre neuf heures et dix heures et ferment vers dix-neuf heures.",
-      "french_html": "<span class='hl'>Les magasins ouvrent</span> entre neuf heures et dix heures et <span class='hl'>ferment vers dix-neuf heures</span>.",
-      "english": "Shops open between 9 and 10 a.m. and close around 7 p.m.",
-      "ipa": "/le ma.ɡa.zɛ̃ uvʁ ɑ̃tʁ nœ.v‿œʁ e di.z‿œʁ e fɛʁm vɛʁ diz.nœ.v‿œʁ/",
-      "sound_cue": "lay mah-gah-ZAN OOVR ahntr nuh-VUHR ay dee-ZUHR ay FEHRM vehr deez-nuh-VUHR",
-      "grammar_note": "Slide 23 'Les magasins'! Notice silent '-ent' on BOTH 'ouvrent' (/uvʁ/) and 'ferment' (/fɛʁm/), plus [v] liaison in 'dix-neuf‿heures'!",
-      "speaking_cue": "Listen closely to 'dix-neuf‿heures': deez-nuh-VUHR!",
-      "audioNormal": "audio/c03_140.mp3",
-      "audioSlow": "audio/c03_140_slow.mp3"
     },
     {
       "id": "c03_141",
@@ -2238,21 +1668,6 @@ window.CLASS_03_DATA = {
       "audioSlow": "audio/c03_145_slow.mp3"
     },
     {
-      "id": "c03_146",
-      "cat_key": "10_French_Culture_Real_Life",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Pour l'apéro, on prend une boisson et de petites choses à grignoter.",
-      "french_html": "Pour l'apéro, on prend <span class='hl'>une boisson</span> et de petites choses <span class='hl'>à grignoter</span>.",
-      "english": "For apéro, you have a drink and little things to nibble on.",
-      "ipa": "/puʁ la.pe.ʁo ɔ̃ pʁɑ̃ yn bwa.sɔ̃ e də pə.tit ʃoz a ɡʁi.ɲɔ.te/",
-      "sound_cue": "poor lah-pay-ROH, ohn prahn ün bwah-SOHN ay duh puh-teet SHOHZ ah gree-nyoh-TAY",
-      "grammar_note": "Slide 24 exact phrasing! 'Grignoter' (/ɡʁi.ɲɔ.te/) = to nibble/snack (notice 'gn' = /ɲ/ like 'espagnol').",
-      "speaking_cue": "Shadow 'grignoter' cleanly: gree-nyoh-TAY!",
-      "audioNormal": "audio/c03_146.mp3",
-      "audioSlow": "audio/c03_146_slow.mp3"
-    },
-    {
       "id": "c03_147",
       "cat_key": "10_French_Culture_Real_Life",
       "register": "Spoken",
@@ -2296,21 +1711,6 @@ window.CLASS_03_DATA = {
       "speaking_cue": "Shadow all four iconic French dates in one smooth flow!",
       "audioNormal": "audio/c03_149.mp3",
       "audioSlow": "audio/c03_149_slow.mp3"
-    },
-    {
-      "id": "c03_150",
-      "cat_key": "10_French_Culture_Real_Life",
-      "register": "Neutral",
-      "voice": "M",
-      "french": "Le quatorze juillet, c'est la fête nationale en France, et ce week-end nous allons prendre l'apéro !",
-      "french_html": "<span class='hl'>Le quatorze juillet</span>, c'est <span class='hl'>la fête nationale</span> en France, et ce week-end <span class='hl'>nous allons prendre l'apéro</span> !",
-      "english": "July 14th is France's national holiday, and this weekend we're going to have apéro!",
-      "ipa": "/lə ka.tɔʁz ʒɥi.jɛ sɛ la fɛt na.sjɔ.nal ɑ̃ fʁɑ̃s e sə wi.kɛnd nu.z‿a.lɔ̃ pʁɑ̃dʁ la.pe.ʁo/",
-      "sound_cue": "luh kah-torz zhwee-YEH, seh lah fet nah-syoh-NAHL ahn FRAHNS...",
-      "grammar_note": "Class 3 capstone! Combines dates, French culture ('la fête nationale', 'l'apéro'), 'en France', and futur proche ('nous allons prendre')!",
-      "speaking_cue": "Read aloud with celebratory French intonation — Bravo !",
-      "audioNormal": "audio/c03_150.mp3",
-      "audioSlow": "audio/c03_150_slow.mp3"
     }
   ],
   "sophie": {

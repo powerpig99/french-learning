@@ -1,6 +1,6 @@
 """
 Class 2 French Learning Dataset (Cours de français 2 — 22 Slides)
-150 real-sentence Anki notes + Lucas & Catherine audio studios, Singular-vs-Plural ear trainer,
+95 real-sentence Anki notes + Lucas & Catherine audio studios, Singular-vs-Plural ear trainer,
 Slide 5 recall numbers audio, 12 situational reflex drills, 4 multi-turn role-plays,
 all Recall (Ex. 1–6) & Part III (Ex. 1–3) + Trap quizzes, and 16-question Class 3 Mock Test.
 """
@@ -24,7 +24,7 @@ CATEGORIES = [
 
 CARDS = [
     # =========================================================================
-    # 01_Class1_Recall_Warmup (15) — Slides 2–7 (incl. Lucas text c02_001..006)
+    # 01_Class1_Recall_Warmup (8) — Slides 2–7 (incl. Lucas text c02_001..006)
     # =========================================================================
     {
         "id": "c02_001", "cat_key": "01_Class1_Recall_Warmup", "register": "Neutral", "voice": "M",
@@ -87,46 +87,6 @@ CARDS = [
         "speaking_cue": "Personalize it aloud: « J'aimerais apprendre le français ! »"
     },
     {
-        "id": "c02_007", "cat_key": "01_Class1_Recall_Warmup", "register": "Neutral", "voice": "F",
-        "french": "Marc a trente-cinq ans.",
-        "french_html": "Marc <span class='hl'>a</span> trente-cinq ans.",
-        "english": "Marc is thirty-five years old.",
-        "ipa": "/maʁk a tʁɑ̃t.sɛ̃.k‿ɑ̃/",
-        "sound_cue": "mark ah trahnt-san-KAHN · AVOIR for age!",
-        "grammar_note": "Slide 2 Recall Ex. 1 #1! Age ALWAYS uses 'avoir' (Marc = il → a).",
-        "speaking_cue": "Check your reflex: age → a, NEVER est!"
-    },
-    {
-        "id": "c02_008", "cat_key": "01_Class1_Recall_Warmup", "register": "Formal (vous)", "voice": "F",
-        "french": "Vous êtes italien ?",
-        "french_html": "<span class='hl'>Vous êtes</span> italien ?",
-        "english": "Are you Italian?",
-        "ipa": "/vu.z‿ɛt i.ta.ljɛ̃/",
-        "sound_cue": "voo-ZET ee-tah-LYAN ↗ · mandatory [z] liaison!",
-        "grammar_note": "Slide 2 Recall Ex. 1 #2! Nationality uses 'être' (vous → êtes) with rising intonation.",
-        "speaking_cue": "Link 'vous‿êtes' smoothly as 'voo-ZET'."
-    },
-    {
-        "id": "c02_009", "cat_key": "01_Class1_Recall_Warmup", "register": "Neutral", "voice": "F",
-        "french": "Elles sont médecins.",
-        "french_html": "<span class='hl'>Elles sont</span> médecins.",
-        "english": "They (female) are doctors.",
-        "ipa": "/ɛl sɔ̃ med.sɛ̃/",
-        "sound_cue": "el SOHN med-SAN · crisp [s] in sont, silent -s in médecins",
-        "grammar_note": "Slide 2 Recall Ex. 1 #4! Profession → 'être' (elles sont). 'Médecin' keeps the same gender form and adds silent '-s' in plural.",
-        "speaking_cue": "Hear the crisp [s] in 'elles sont' (not [z]!)."
-    },
-    {
-        "id": "c02_010", "cat_key": "01_Class1_Recall_Warmup", "register": "Casual (tu)", "voice": "M",
-        "french": "Tu es de Berlin ?",
-        "french_html": "<span class='hl'>Tu es</span> de Berlin ?",
-        "english": "Are you from Berlin?",
-        "ipa": "/ty ɛ də bɛʁ.lɛ̃/",
-        "sound_cue": "tü eh duh behr-LAN ↗ · nasal -in in Berlin!",
-        "grammar_note": "Slide 2 Recall Ex. 1 #5! Origin with 'être de + city'. Notice French pronounces 'Berlin' with a nasal vowel (/bɛʁ.lɛ̃/).",
-        "speaking_cue": "Ask aloud with rising pitch on 'Berlin'."
-    },
-    {
         "id": "c02_011", "cat_key": "01_Class1_Recall_Warmup", "register": "Neutral", "voice": "M",
         "french": "Je suis fatigué, mais je ne suis pas malade.",
         "french_html": "<span class='hl'>Je suis fatigué</span>, mais je <span class='hl'>ne suis pas</span> malade.",
@@ -146,39 +106,9 @@ CARDS = [
         "grammar_note": "Slide 3 Recall Ex. 2 #3! Regular '-er' verb (je + -e). Notice two smooth liaisons: 'dans‿un‿hôpital'!",
         "speaking_cue": "Say 'dans‿un‿hôpital' smoothly in one flow."
     },
-    {
-        "id": "c02_013", "cat_key": "01_Class1_Recall_Warmup", "register": "Neutral", "voice": "F",
-        "french": "Elles étudient l'italien et vous parlez trois langues.",
-        "french_html": "Elles <span class='hl'>étudient</span> l'italien et vous <span class='hl'>parlez</span> trois langues.",
-        "english": "They study Italian and you speak three languages.",
-        "ipa": "/ɛl.z‿e.ty.di li.ta.ljɛ̃ e vu paʁ.le tʁwa lɑ̃ɡ/",
-        "sound_cue": "el-zay-tü-DEE lee-tah-LYAN ay voo par-LAY trwah LAHNG · silent -ent!",
-        "grammar_note": "Combines Slide 3 Recall Ex. 2 #2 & #5! Liaison 'elles‿étudient' [z], and '-ent' is 100% silent (/e.ty.di/).",
-        "speaking_cue": "Never pronounce '-ent' on 'étudient'!"
-    },
-    {
-        "id": "c02_014", "cat_key": "01_Class1_Recall_Warmup", "register": "Neutral", "voice": "F",
-        "french": "Nous n'habitons pas à Paris et nous ne travaillons pas ici.",
-        "french_html": "Nous <span class='hl'>n'habitons pas</span> à Paris et nous <span class='hl'>ne travaillons pas</span> ici.",
-        "english": "We don't live in Paris and we don't work here.",
-        "ipa": "/nu na.bi.tɔ̃ pa a pa.ʁi e nu nə tʁa.va.jɔ̃ pa i.si/",
-        "sound_cue": "noo nah-bee-TOHN pah ah pah-REE ay noo nuh trah-vy-YOHN pah ee-SEE",
-        "grammar_note": "Slide 4 Recall Ex. 3 #3 & #5! Mute 'h' in 'habiter' triggers 'n'habitons pas', while consonant 't' in 'travailler' keeps 'ne travaillons pas'.",
-        "speaking_cue": "Contrast 'n'habitons' (elided) vs 'ne travaillons' (full 'ne')."
-    },
-    {
-        "id": "c02_015", "cat_key": "01_Class1_Recall_Warmup", "register": "Neutral", "voice": "M",
-        "french": "Il n'est pas professeur, il est étudiant.",
-        "french_html": "<span class='hl'>Il n'est pas professeur</span>, il est étudiant.",
-        "english": "He is not a teacher, he is a student.",
-        "ipa": "/il nɛ pa pʁɔ.fɛ.sœʁ i.l‿ɛ e.ty.djɑ̃/",
-        "sound_cue": "eel neh pah proh-feh-SUHR, eel eh ay-tü-DYAHN",
-        "grammar_note": "Slide 6 Recall Ex. 5 #3! Clean negative word order: Subject + n' + verb + pas + profession.",
-        "speaking_cue": "Say aloud cleanly without pausing around 'n'est pas'."
-    },
 
     # =========================================================================
-    # 02_Family_Members_Status (18) — Slides 9–10
+    # 02_Family_Members_Status (13) — Slides 9–10
     # =========================================================================
     {
         "id": "c02_016", "cat_key": "02_Family_Members_Status", "register": "Neutral", "voice": "F",
@@ -209,26 +139,6 @@ CARDS = [
         "sound_cue": "noo-zah-VOHN duh-zahn-FAHN: uhn FEES ay ün FEEY · fils = [fis]!",
         "grammar_note": "GOLD SLIDE 10 WARNING! In 'fils' (son), the 'l' is SILENT and the 's' IS pronounced (/fis/, 'FEES'). In 'fille' (daughter/girl), '-ille' is /ij/ ('FEEY')!",
         "speaking_cue": "Drill the pair aloud ×3: un fils (FEES) / une fille (FEEY)!"
-    },
-    {
-        "id": "c02_019", "cat_key": "02_Family_Members_Status", "register": "Neutral", "voice": "M",
-        "french": "Mon fils a dix ans et ma fille a sept ans.",
-        "french_html": "<span class='hl'>Mon fils</span> a dix ans et <span class='hl'>ma fille</span> a sept ans.",
-        "english": "My son is ten years old and my daughter is seven years old.",
-        "ipa": "/mɔ̃ fis a di.z‿ɑ̃ e ma fij a sɛ.t‿ɑ̃/",
-        "sound_cue": "mohn FEES ah dee-ZAHN ay mah FEEY ah seh-TAHN",
-        "grammar_note": "Combines the tricky pronunciation of 'fils' (/fis/) and 'fille' (/fij/) with Class 1 age liaisons ('dix‿ans' [z], 'sept‿ans' [t]).",
-        "speaking_cue": "Keep 'fils' crisp with audible [s] and 'fille' soft with [j]."
-    },
-    {
-        "id": "c02_020", "cat_key": "02_Family_Members_Status", "register": "Neutral", "voice": "F",
-        "french": "L'enfant joue avec les autres enfants.",
-        "french_html": "<span class='hl'>L'enfant</span> joue avec <span class='hl'>les autres enfants</span>.",
-        "english": "The child is playing with the other children.",
-        "ipa": "/lɑ̃.fɑ̃ ʒu a.vɛk le.z‿otʁ.z‿ɑ̃.fɑ̃/",
-        "sound_cue": "lahn-FAHN zhoo ah-vek lay-zotr-zahn-FAHN",
-        "grammar_note": "Slide 9: 'l'enfant' (elision before vowel 'e'; can be masculine 'un enfant' or feminine 'une enfant') → plural 'les enfants' (/le.z‿ɑ̃.fɑ̃/).",
-        "speaking_cue": "Hear the clear difference between 'l'enfant' (sing.) and 'les‿enfants' (pl.)."
     },
     {
         "id": "c02_021", "cat_key": "02_Family_Members_Status", "register": "Neutral", "voice": "M",
@@ -271,16 +181,6 @@ CARDS = [
         "speaking_cue": "Keep 'grand' silent-d in both 'grand-père' and 'grand-mère'."
     },
     {
-        "id": "c02_025", "cat_key": "02_Family_Members_Status", "register": "Neutral", "voice": "F",
-        "french": "J'adore mes grands-parents, ils sont très gentils.",
-        "french_html": "J'adore <span class='hl'>mes grands-parents</span>, ils sont très gentils.",
-        "english": "I love my grandparents, they are very kind.",
-        "ipa": "/ʒa.dɔʁ me ɡʁɑ̃.pa.ʁɑ̃ il sɔ̃ tʁɛ ʒɑ̃.ti/",
-        "sound_cue": "zhah-DOR may grahn-pah-RAHN, eel sohn treh zhahn-TEE",
-        "grammar_note": "Slide 9 plural: 'les grands-parents' (both halves take silent '-s'!). Notice 'gentils' keeps the silent '-ls' (/ʒɑ̃.ti/).",
-        "speaking_cue": "Say aloud warmly — great sentence for describing your extended family."
-    },
-    {
         "id": "c02_026", "cat_key": "02_Family_Members_Status", "register": "Neutral", "voice": "M",
         "french": "Mon oncle et ma tante habitent à Marseille.",
         "french_html": "<span class='hl'>Mon oncle</span> et <span class='hl'>ma tante</span> habitent à Marseille.",
@@ -321,16 +221,6 @@ CARDS = [
         "speaking_cue": "Pair ÊTRE for status + AVOIR for children smoothly!"
     },
     {
-        "id": "c02_030", "cat_key": "02_Family_Members_Status", "register": "Neutral", "voice": "F",
-        "french": "Ma sœur est mariée, elle habite à Lyon.",
-        "french_html": "Ma sœur est <span class='hl'>mariée</span>, elle habite à Lyon.",
-        "english": "My sister is married, she lives in Lyon.",
-        "ipa": "/ma sœʁ ɛ ma.ʁje ɛ.l‿a.bit a ljɔ̃/",
-        "sound_cue": "mah suhr eh mah-RYAY, el ah-BEET ah LYOHN",
-        "grammar_note": "Feminine spelling adds '-e' ('mariée'), pronounced identically to masculine 'marié' (/ma.ʁje/).",
-        "speaking_cue": "Remember the extra '-e' in writing when talking about a woman."
-    },
-    {
         "id": "c02_031", "cat_key": "02_Family_Members_Status", "register": "Neutral", "voice": "M",
         "french": "Mon frère est célibataire, il n'est pas marié.",
         "french_html": "Mon frère est <span class='hl'>célibataire</span>, il n'est pas marié.",
@@ -350,19 +240,9 @@ CARDS = [
         "grammar_note": "Slide 9! 'Divorcé / divorcée' (same sound /di.vɔʁ.se/) and 'en couple' (invariable: 'Je suis en couple').",
         "speaking_cue": "Notice 'en couple' sounds like 'ahn KOOPL' (not English 'kuh-pul')."
     },
-    {
-        "id": "c02_033", "cat_key": "02_Family_Members_Status", "register": "Neutral", "voice": "F",
-        "french": "Ma cousine est divorcée et elle a une petite fille.",
-        "french_html": "Ma cousine est <span class='hl'>divorcée</span> et elle a une petite fille.",
-        "english": "My female cousin is divorced and she has a little daughter.",
-        "ipa": "/ma ku.zin ɛ di.vɔʁ.se e ɛ.l‿a yn pə.tit fij/",
-        "sound_cue": "mah koo-ZEEN eh dee-vor-SAY ay el ah ün puh-teet FEEY",
-        "grammar_note": "Reinforces feminine 'divorcée' + 'petite' placed BEFORE 'fille' ('une petite fille' = a little girl/daughter; 'petit/grand' normally come before nouns!).",
-        "speaking_cue": "Hear the clean 't' in feminine 'petite' (puh-TEET)."
-    },
 
     # =========================================================================
-    # 03_Family_Questions_QA (12) — Slide 10
+    # 03_Family_Questions_QA (9) — Slide 10
     # =========================================================================
     {
         "id": "c02_034", "cat_key": "03_Family_Questions_QA", "register": "Formal (vous)", "voice": "F",
@@ -373,16 +253,6 @@ CARDS = [
         "sound_cue": "voo-zah-VAY day frehr ay SUHR ↗ · liaison vous‿avez",
         "grammar_note": "Exact Slide 10 question #1! Notice 'des frères et sœurs' (you only need 'des' once before the pair).",
         "speaking_cue": "Answer aloud immediately about your own family!"
-    },
-    {
-        "id": "c02_035", "cat_key": "03_Family_Questions_QA", "register": "Casual (tu)", "voice": "M",
-        "french": "Tu as des frères et sœurs ?",
-        "french_html": "<span class='hl'>Tu as des frères et sœurs ?</span>",
-        "english": "Do you have siblings? (casual)",
-        "ipa": "/ty a de fʁɛʁ e sœʁ/",
-        "sound_cue": "tü ah day frehr ay SUHR ↗",
-        "grammar_note": "Casual 'tu' version of Slide 10's question — super common in everyday conversation with friends.",
-        "speaking_cue": "Ask this back to your conversation partner with rising pitch!"
     },
     {
         "id": "c02_036", "cat_key": "03_Family_Questions_QA", "register": "Neutral", "voice": "M",
@@ -403,16 +273,6 @@ CARDS = [
         "sound_cue": "voo-zah-VAY kohn-BYAN dahn-FAHN ↗ · combien de/d'!",
         "grammar_note": "Exact Slide 10 question #2! 'Combien de / d'' ('how many') is ALWAYS followed by bare 'de/d'' (never 'des'!), with rising spoken intonation.",
         "speaking_cue": "Answer aloud: « J'ai [nombre] enfant(s) » or « Je n'ai pas d'enfants. »"
-    },
-    {
-        "id": "c02_038", "cat_key": "03_Family_Questions_QA", "register": "Casual (tu)", "voice": "M",
-        "french": "Tu as combien de cousins ?",
-        "french_html": "<span class='hl'>Tu as combien de</span> cousins ?",
-        "english": "How many cousins do you have?",
-        "ipa": "/ty a kɔ̃.bjɛ̃ də ku.zɛ̃/",
-        "sound_cue": "tü ah kohn-BYAN duh koo-ZAN ↗",
-        "grammar_note": "Reinforces the 'combien de + plural noun' template! Swap 'cousins' for 'frères', 'sœurs', 'amis', etc.",
-        "speaking_cue": "Practice swapping the noun: combien de frères / combien d'amis ?"
     },
     {
         "id": "c02_039", "cat_key": "03_Family_Questions_QA", "register": "Formal (vous)", "voice": "F",
@@ -474,19 +334,9 @@ CARDS = [
         "grammar_note": "Bridge to Slide 11! 'Il est comment ?' / 'Elle est comment ?' is how you ask 'What is he/she like?' (appearance or personality).",
         "speaking_cue": "Reply with 2 adjectives: « Mon père est grand et très gentil. »"
     },
-    {
-        "id": "c02_045", "cat_key": "03_Family_Questions_QA", "register": "Formal (vous)", "voice": "F",
-        "french": "Vous avez une grande famille ?",
-        "french_html": "Vous avez <span class='hl'>une grande famille</span> ?",
-        "english": "Do you have a big family?",
-        "ipa": "/vu.z‿a.ve yn ɡʁɑ̃d fa.mij/",
-        "sound_cue": "voo-zah-VAY ün grahnd fah-MEEY ↗ · grande before famille!",
-        "grammar_note": "Notice 'grand/grande' and 'petit/petite' go BEFORE the noun ('une grande famille', 'une petite famille')!",
-        "speaking_cue": "Reply aloud: « Oui, j'ai une grande famille ! » / « Non, j'ai une petite famille. »"
-    },
 
     # =========================================================================
-    # 04_Describing_People_Adjectives (16) — Slide 11 (Catherine c02_046..048)
+    # 04_Describing_People_Adjectives (9) — Slide 11 (Catherine c02_046..048)
     # =========================================================================
     {
         "id": "c02_046", "cat_key": "04_Describing_People_Adjectives", "register": "Neutral", "voice": "F",
@@ -549,16 +399,6 @@ CARDS = [
         "speaking_cue": "Compare: gentil (zhahn-TEE) vs gentille (zhahn-TEEY)!"
     },
     {
-        "id": "c02_052", "cat_key": "04_Describing_People_Adjectives", "register": "Neutral", "voice": "F",
-        "french": "Mon cousin est jeune, il a vingt ans.",
-        "french_html": "Mon cousin est <span class='hl'>jeune</span>, il a vingt ans.",
-        "english": "My cousin is young, he is twenty years old.",
-        "ipa": "/mɔ̃ ku.zɛ̃ ɛ ʒœn i.l‿a vɛ̃.t‿ɑ̃/",
-        "sound_cue": "mohn koo-ZAN eh ZHUHN, eel ah van-TAHN",
-        "grammar_note": "Slide 11 opposite pair: 'jeune' ↔ 'âgé(e)'. Since 'jeune' already ends in '-e', it is IDENTICAL for masculine and feminine!",
-        "speaking_cue": "Notice 'jeune' (/ʒœn/) uses the same rounded vowel as 'sœur' (/sœʁ/)."
-    },
-    {
         "id": "c02_053", "cat_key": "04_Describing_People_Adjectives", "register": "Neutral", "voice": "M",
         "french": "Ma cousine est jeune et un peu timide.",
         "french_html": "Ma cousine est <span class='hl'>jeune</span> et un peu <span class='hl'>timide</span>.",
@@ -588,80 +428,10 @@ CARDS = [
         "grammar_note": "Feminine 'âgée' adds silent '-e' (sounds identical to masculine 'âgé'). Bonus liaison: 'très‿active'!",
         "speaking_cue": "Practice describing an older relative warmly."
     },
-    {
-        "id": "c02_056", "cat_key": "04_Describing_People_Adjectives", "register": "Neutral", "voice": "M",
-        "french": "Mon père est très sérieux au travail.",
-        "french_html": "Mon père est <span class='hl'>très sérieux</span> au travail.",
-        "english": "My father is very serious at work.",
-        "ipa": "/mɔ̃ pɛʁ ɛ tʁɛ se.ʁjø o tʁa.vaj/",
-        "sound_cue": "mohn pehr eh treh say-RYUH oh trah-VY",
-        "grammar_note": "Slide 11 exact 'très' example ('très sérieux')! Remember: 'très' ('very') NEVER changes for gender or plural.",
-        "speaking_cue": "Use 'très' before any adjective to add natural emphasis."
-    },
-    {
-        "id": "c02_057", "cat_key": "04_Describing_People_Adjectives", "register": "Neutral", "voice": "F",
-        "french": "Mon amie Léa est très sérieuse et très timide.",
-        "french_html": "<span class='hl'>Mon amie</span> Léa est <span class='hl'>très sérieuse</span> et <span class='hl'>très timide</span>.",
-        "english": "My (female) friend Léa is very serious and very shy.",
-        "ipa": "/mɔ̃.n‿a.mi le.a ɛ tʁɛ se.ʁjøz e tʁɛ ti.mid/",
-        "sound_cue": "mohn-nah-MEE lay-AH eh treh say-RYUHZ ay treh tee-MEED",
-        "grammar_note": "Preview of Slide 17 Rule 2! Even though 'amie' is feminine (so 'sérieuse' is feminine!), we say 'mon amie' because 'amie' starts with a vowel!",
-        "speaking_cue": "Notice: 'mon amie' (masc. form for smooth sound) + 'sérieuse' (fem. adj.!)."
-    },
-    {
-        "id": "c02_058", "cat_key": "04_Describing_People_Adjectives", "register": "Neutral", "voice": "M",
-        "french": "Mon mari est très grand et un peu timide.",
-        "french_html": "Mon mari est <span class='hl'>très grand</span> et un peu <span class='hl'>timide</span>.",
-        "english": "My husband is very tall and a little shy.",
-        "ipa": "/mɔ̃ ma.ʁi ɛ tʁɛ ɡʁɑ̃ e œ̃ pø ti.mid/",
-        "sound_cue": "mohn mah-REE eh treh GRAHN ay uhn puh tee-MEED",
-        "grammar_note": "Exact Slide 11 'très grand' example paired with 'un peu timide'.",
-        "speaking_cue": "Practice combining two adjectives with 'et' or 'mais'."
-    },
-    {
-        "id": "c02_059", "cat_key": "04_Describing_People_Adjectives", "register": "Neutral", "voice": "F",
-        "french": "Ma tante est petite, mais elle parle beaucoup !",
-        "french_html": "Ma tante est <span class='hl'>petite</span>, mais elle parle beaucoup !",
-        "english": "My aunt is short, but she talks a lot!",
-        "ipa": "/ma tɑ̃t ɛ pə.tit mɛ ɛl paʁl bo.ku/",
-        "sound_cue": "mah tahnt eh puh-TEET, meh el parl boh-KOO",
-        "grammar_note": "Combines Slide 11 adjective 'petite' with Class 1 '-er' verb 'parler' and Class 2 adverb 'beaucoup'.",
-        "speaking_cue": "Natural conversational description with personality!"
-    },
-    {
-        "id": "c02_060", "cat_key": "04_Describing_People_Adjectives", "register": "Neutral", "voice": "M",
-        "french": "Mes enfants sont jeunes et très gentils.",
-        "french_html": "Mes enfants sont <span class='hl'>jeunes</span> et <span class='hl'>très gentils</span>.",
-        "english": "My children are young and very kind.",
-        "ipa": "/me.z‿ɑ̃.fɑ̃ sɔ̃ ʒœn e tʁɛ ʒɑ̃.ti/",
-        "sound_cue": "may-zahn-FAHN sohn ZHUHN ay treh zhahn-TEE · silent -s in plurals!",
-        "grammar_note": "Plural agreement (Slide 15): 'jeunes' (+s) and 'gentils' (+s, still pronounced /ʒɑ̃.ti/!). Mixed group takes masculine plural.",
-        "speaking_cue": "Hear the [z] liaison in 'mes‿enfants' (may-zahn-FAHN)."
-    },
-    {
-        "id": "c02_061", "cat_key": "04_Describing_People_Adjectives", "register": "Neutral", "voice": "F",
-        "french": "Mes deux filles sont petites, mais elles sont très sérieuses.",
-        "french_html": "Mes deux filles sont <span class='hl'>petites</span>, mais elles sont <span class='hl'>très sérieuses</span>.",
-        "english": "My two daughters are small, but they are very serious.",
-        "ipa": "/me dø fij sɔ̃ pə.tit mɛ ɛl sɔ̃ tʁɛ se.ʁjøz/",
-        "sound_cue": "may duh FEEY sohn puh-TEET, meh el sohn treh say-RYUHZ",
-        "grammar_note": "Feminine plural agreement: 'petite → petites', 'sérieuse → sérieuses' (silent '-s', same sound as fem. singular!).",
-        "speaking_cue": "Keep the audible fem. consonants ('t' in petites, 'z' in sérieuses)."
-    },
 
     # =========================================================================
-    # 05_Likes_Dislikes_Intensity (18) — Slide 12
+    # 05_Likes_Dislikes_Intensity (13) — Slide 12
     # =========================================================================
-    {
-        "id": "c02_062", "cat_key": "05_Likes_Dislikes_Intensity", "register": "Neutral", "voice": "M",
-        "french": "J'aime le café.",
-        "french_html": "<span class='hl'>J'aime le café.</span>",
-        "english": "I like coffee.",
-        "ipa": "/ʒɛm lə ka.fe/",
-        "sound_cue": "zhem luh kah-FAY · ALWAYS 'le' for general likes!",
-        "grammar_note": "Exact Slide 12 & Slide 14 anchor sentence! After 'aimer/adorer/détester', French ALWAYS requires 'le/la/l'/les' (never bare 'J'aime café').",
-        "speaking_cue": "Say aloud ×2: J'aime LE café!"
-    },
     {
         "id": "c02_063", "cat_key": "05_Likes_Dislikes_Intensity", "register": "Neutral", "voice": "F",
         "french": "J'aime beaucoup le café le matin.",
@@ -753,16 +523,6 @@ CARDS = [
         "speaking_cue": "Make sure you drop the final '-t': shoh-koh-LAH!"
     },
     {
-        "id": "c02_072", "cat_key": "05_Likes_Dislikes_Intensity", "register": "Neutral", "voice": "F",
-        "french": "J'adore les voyages et les films français.",
-        "french_html": "J'adore <span class='hl'>les voyages</span> et <span class='hl'>les films</span> français.",
-        "english": "I love travel (trips) and French movies.",
-        "ipa": "/ʒa.dɔʁ le vwa.jaʒ e le film fʁɑ̃.sɛ/",
-        "sound_cue": "zhah-DOR lay vwah-YAZH ay lay FILM frahn-SEH",
-        "grammar_note": "Slide 12 plural vocab items: 'les voyages' (trips/travel) & 'les films' (movies). Notice silent '-s' on both!",
-        "speaking_cue": "Say aloud: 'les voyages et les films'!"
-    },
-    {
         "id": "c02_073", "cat_key": "05_Likes_Dislikes_Intensity", "register": "Casual (tu)", "voice": "F",
         "french": "Quelles sont trois choses que tu aimes et une chose que tu détestes ?",
         "french_html": "<span class='hl'>Quelles sont trois choses que tu aimes</span> et <span class='hl'>une chose que tu détestes</span> ?",
@@ -781,26 +541,6 @@ CARDS = [
         "sound_cue": "zhah-DOR lah mü-ZEEK, zhem boh-KOO lay vwah-YAZH ay lah kwee-ZEEN, meh zhuh day-TEST luh FRWAH",
         "grammar_note": "Model spoken answer to Slide 12's Activité! Uses 3 different intensity expressions + definite articles before every noun.",
         "speaking_cue": "Shadow once, then swap in YOUR 3 real likes and 1 dislike!"
-    },
-    {
-        "id": "c02_075", "cat_key": "05_Likes_Dislikes_Intensity", "register": "Formal (vous)", "voice": "F",
-        "french": "Vous aimez le cinéma ou le sport ?",
-        "french_html": "<span class='hl'>Vous aimez</span> le cinéma ou le sport ?",
-        "english": "Do you like cinema or sports?",
-        "ipa": "/vu.z‿e.me lə si.ne.ma u lə spɔʁ/",
-        "sound_cue": "voo-zay-MAY luh see-nay-MAH oo luh SPOR ↗ · liaison vous‿aimez!",
-        "grammar_note": "Great rising-intonation question to ask your tutor! Mandatory [z] liaison in 'vous‿aimez'.",
-        "speaking_cue": "Reply aloud with 'beaucoup', 'un peu', or 'pas du tout'!"
-    },
-    {
-        "id": "c02_076", "cat_key": "05_Likes_Dislikes_Intensity", "register": "Casual (tu)", "voice": "M",
-        "french": "Tu détestes les lundis aussi ?",
-        "french_html": "<span class='hl'>Tu détestes</span> les lundis aussi ?",
-        "english": "Do you hate Mondays too?",
-        "ipa": "/ty de.tɛst le lœ̃.di o.si/",
-        "sound_cue": "tü day-TEST lay luhn-DEE oh-SEE ↗ · silent -s in détestes",
-        "grammar_note": "Regular '-er' verb 'détester' with 'tu' (-es is silent!). 'Aussi' = 'also / too'.",
-        "speaking_cue": "Reply aloud: « Oui, moi aussi ! » or « Non, ça va ! »"
     },
     {
         "id": "c02_077", "cat_key": "05_Likes_Dislikes_Intensity", "register": "Neutral", "voice": "F",
@@ -822,19 +562,9 @@ CARDS = [
         "grammar_note": "'Aimer / adorer / détester' can also be followed by an INFINITIVE verb (-er): 'J'adore voyager', 'Je déteste travailler le lundi'!",
         "speaking_cue": "Use this pattern to express activities you love!"
     },
-    {
-        "id": "c02_079", "cat_key": "05_Likes_Dislikes_Intensity", "register": "Neutral", "voice": "F",
-        "french": "Elles n'aiment pas beaucoup le chocolat, elles préfèrent le thé.",
-        "french_html": "Elles <span class='hl'>n'aiment pas beaucoup</span> le chocolat, elles préfèrent le thé.",
-        "english": "They don't like chocolate much, they prefer tea.",
-        "ipa": "/ɛl nɛm pa bo.ku lə ʃɔ.kɔ.la ɛl pʁe.fɛʁ lə te/",
-        "sound_cue": "el nem pah boh-KOO luh shoh-koh-LAH, el pray-FEHR luh TAY",
-        "grammar_note": "Combines plural silent '-ent' ('elles n'aiment pas', 'elles préfèrent') with 'pas beaucoup' ('not much').",
-        "speaking_cue": "Listen closely: 'elles n'aiment' = /ɛl nɛm/ (no [z] liaison because 'n'' sits between!)."
-    },
 
     # =========================================================================
-    # 06_Articles_Indefinite_Definite (15) — Slides 13–14 & Part III Ex. 1
+    # 06_Articles_Indefinite_Definite (9) — Slides 13–14 & Part III Ex. 1
     # =========================================================================
     {
         "id": "c02_080", "cat_key": "06_Articles_Indefinite_Definite", "register": "Neutral", "voice": "M",
@@ -845,16 +575,6 @@ CARDS = [
         "sound_cue": "eel ah ün FEEY · feminine 'une'!",
         "grammar_note": "Exact Part III Ex. 1 #1 (Slide 19)! 'Fille' is feminine singular → indefinite article 'une'.",
         "speaking_cue": "Always learn every French noun WITH its gender article ('une fille')."
-    },
-    {
-        "id": "c02_081", "cat_key": "06_Articles_Indefinite_Definite", "register": "Neutral", "voice": "F",
-        "french": "J'ai des cousins.",
-        "french_html": "J'ai <span class='hl'>des</span> cousins.",
-        "english": "I have (some) cousins.",
-        "ipa": "/ʒe de ku.zɛ̃/",
-        "sound_cue": "zhay day koo-ZAN · NEVER drop 'des' in French plural!",
-        "grammar_note": "Exact Part III Ex. 1 #2 (Slide 19)! English says 'I have cousins' with no article, but French ALWAYS requires 'des'!",
-        "speaking_cue": "Never say 'J'ai cousins' — always 'J'ai DES cousins'!"
     },
     {
         "id": "c02_082", "cat_key": "06_Articles_Indefinite_Definite", "register": "Neutral", "voice": "F",
@@ -875,36 +595,6 @@ CARDS = [
         "sound_cue": "noo-zah-VOHN day-zah-MEE · double [z] liaison: nous‿avons & des‿amis!",
         "grammar_note": "Exact Part III Ex. 1 #4 (Slide 19)! Plural indefinite 'des' + mandatory [z] liaison before vowel 'amis' (/de.z‿a.mi/).",
         "speaking_cue": "Link smoothly: 'day-zah-MEE'!"
-    },
-    {
-        "id": "c02_084", "cat_key": "06_Articles_Indefinite_Definite", "register": "Casual (tu)", "voice": "F",
-        "french": "Tu as une tante à Lyon ?",
-        "french_html": "Tu as <span class='hl'>une</span> tante à Lyon ?",
-        "english": "Do you have an aunt in Lyon?",
-        "ipa": "/ty a yn tɑ̃t a ljɔ̃/",
-        "sound_cue": "tü ah ün TAHNT ah LYOHN ↗",
-        "grammar_note": "Exact Part III Ex. 1 #5 (Slide 19)! 'Tante' is feminine singular → 'une'.",
-        "speaking_cue": "Ask aloud with crisp rising intonation on 'Lyon'."
-    },
-    {
-        "id": "c02_085", "cat_key": "06_Articles_Indefinite_Definite", "register": "Neutral", "voice": "M",
-        "french": "J'ai des frères et des sœurs.",
-        "french_html": "J'ai <span class='hl'>des</span> frères et <span class='hl'>des</span> sœurs.",
-        "english": "I have brothers and sisters.",
-        "ipa": "/ʒe de fʁɛʁ e de sœʁ/",
-        "sound_cue": "zhay day FREHR ay day SUHR · Slide 13 mandatory 'des' rule!",
-        "grammar_note": "Exact Slide 13 warning: English omits the article ('I have brothers'), while French ALWAYS inserts 'des' before indefinite plurals!",
-        "speaking_cue": "Say aloud ×2: 'J'ai DES frères'!"
-    },
-    {
-        "id": "c02_086", "cat_key": "06_Articles_Indefinite_Definite", "register": "Neutral", "voice": "F",
-        "french": "Voici un ami de Paris et une amie de Lyon.",
-        "french_html": "Voici <span class='hl'>un</span> ami de Paris et <span class='hl'>une</span> amie de Lyon.",
-        "english": "Here is a (male) friend from Paris and a (female) friend from Lyon.",
-        "ipa": "/vwa.si œ̃.n‿a.mi də pa.ʁi e yn a.mi də ljɔ̃/",
-        "sound_cue": "vwah-SEE uhn-nah-MEE duh pah-REE ay ün ah-MEE duh LYOHN",
-        "grammar_note": "Exact Slide 13 examples ('un ami', 'une amie')! Notice 'un' keeps a nasal vowel + [n] liaison, while 'une' has clear rounded /y/ + [n].",
-        "speaking_cue": "Hear the clean contrast: 'un‿ami' vs 'une amie'."
     },
     {
         "id": "c02_087", "cat_key": "06_Articles_Indefinite_Definite", "register": "Neutral", "voice": "F",
@@ -966,29 +656,9 @@ CARDS = [
         "grammar_note": "Classic Slide 14 contrast: first mention (unspecified) → 'un film'; specific movie now known → 'le film'!",
         "speaking_cue": "Compare 'un' (any one) vs 'le' (this specific one)."
     },
-    {
-        "id": "c02_093", "cat_key": "06_Articles_Indefinite_Definite", "register": "Neutral", "voice": "M",
-        "french": "L'hôtel est grand, mais c'est un petit café.",
-        "french_html": "<span class='hl'>L'</span>hôtel est grand, mais c'est <span class='hl'>un</span> petit café.",
-        "english": "The hotel is big, but it's a small café.",
-        "ipa": "/lo.tɛl ɛ ɡʁɑ̃ mɛ sɛ œ̃ pə.ti ka.fe/",
-        "sound_cue": "loh-TEL eh GRAHN, meh seh uhn puh-tee kah-FAY",
-        "grammar_note": "Shows mute 'h' elision ('l'hôtel') contrasted with indefinite 'un' + adjective before noun ('un petit café').",
-        "speaking_cue": "Never pronounce the 'h' in 'hôtel'!"
-    },
-    {
-        "id": "c02_094", "cat_key": "06_Articles_Indefinite_Definite", "register": "Neutral", "voice": "F",
-        "french": "Il y a des enfants dans le parc.",
-        "french_html": "Il y a <span class='hl'>des</span> enfants dans <span class='hl'>le</span> parc.",
-        "english": "There are (some) children in the park.",
-        "ipa": "/il j‿a de.z‿ɑ̃.fɑ̃ dɑ̃ lə paʁk/",
-        "sound_cue": "eel yah day-zahn-FAHN dahn luh PARK · liaison des‿enfants!",
-        "grammar_note": "Slide 13 example 'des enfants' (/de.z‿ɑ̃.fɑ̃/) paired with 'il y a' ('there is/are') and specific 'le parc'.",
-        "speaking_cue": "Hear the clean [z] liaison: 'day-zahn-FAHN'."
-    },
 
     # =========================================================================
-    # 07_Plurals_Agreement (14) — Slide 15
+    # 07_Plurals_Agreement (8) — Slide 15
     # =========================================================================
     {
         "id": "c02_095", "cat_key": "07_Plurals_Agreement", "register": "Neutral", "voice": "M",
@@ -1041,16 +711,6 @@ CARDS = [
         "speaking_cue": "Say aloud ×3: un animal (ah-nee-MAHL) → des animaux (ah-nee-MOH)!"
     },
     {
-        "id": "c02_100", "cat_key": "07_Plurals_Agreement", "register": "Neutral", "voice": "F",
-        "french": "Il y a des animaux dans le jardin.",
-        "french_html": "Il y a <span class='hl'>des animaux</span> dans le jardin.",
-        "english": "There are animals in the garden.",
-        "ipa": "/il j‿a de.z‿a.ni.mo dɑ̃ lə ʒaʁ.dɛ̃/",
-        "sound_cue": "eel yah day-zah-nee-MOH dahn luh zhar-DAN · liaison des‿animaux!",
-        "grammar_note": "Exact Slide 15 plural ('des animaux') with mandatory [z] liaison ('des‿animaux'). (Same rule for 'un hôpital → des hôpitaux'!)",
-        "speaking_cue": "Bonus link with Slide 3: un hôpital → des hôpitaux!"
-    },
-    {
         "id": "c02_101", "cat_key": "07_Plurals_Agreement", "register": "Neutral", "voice": "F",
         "french": "Ma sœur est grande. Mes frères sont grands.",
         "french_html": "Ma sœur est <span class='hl'>grande</span>. Mes frères sont <span class='hl'>grands</span>.",
@@ -1080,59 +740,9 @@ CARDS = [
         "grammar_note": "Micro-gap! Adjectives already ending in '-x' ('sérieux') stay 'sérieux' in masculine plural (no extra -s!), while fem. plural is 'sérieuses'.",
         "speaking_cue": "Hear the clean [z] in 'sérieuses' vs silent '-x' in 'sérieux'."
     },
-    {
-        "id": "c02_104", "cat_key": "07_Plurals_Agreement", "register": "Neutral", "voice": "M",
-        "french": "Ils sont grands, jeunes et un peu timides.",
-        "french_html": "Ils sont <span class='hl'>grands</span>, <span class='hl'>jeunes</span> et un peu <span class='hl'>timides</span>.",
-        "english": "They are tall, young, and a little shy.",
-        "ipa": "/il sɔ̃ ɡʁɑ̃ ʒœn e œ̃ pø ti.mid/",
-        "sound_cue": "eel sohn GRAHN, ZHUHN ay uhn puh tee-MEED",
-        "grammar_note": "Shows plural '-s' added to all 3 adjectives ('grands', 'jeunes', 'timides') — every final '-s' is silent!",
-        "speaking_cue": "Say aloud smoothly — zero '-s' sounds at the ends!"
-    },
-    {
-        "id": "c02_105", "cat_key": "07_Plurals_Agreement", "register": "Neutral", "voice": "F",
-        "french": "Mes grands-parents sont âgés et très gentils.",
-        "french_html": "<span class='hl'>Mes grands-parents</span> sont <span class='hl'>âgés</span> et <span class='hl'>très gentils</span>.",
-        "english": "My grandparents are elderly and very kind.",
-        "ipa": "/me ɡʁɑ̃.pa.ʁɑ̃ sɔ̃ a.ʒe e tʁɛ ʒɑ̃.ti/",
-        "sound_cue": "may grahn-pah-RAHN sohn ah-ZHAY ay treh zhahn-TEE",
-        "grammar_note": "Mixed-gender plural ('grand-père' + 'grand-mère') always uses masculine plural agreement ('âgés', 'gentils').",
-        "speaking_cue": "Remember: even 1 man + 10 women takes masculine plural in French grammar."
-    },
-    {
-        "id": "c02_106", "cat_key": "07_Plurals_Agreement", "register": "Neutral", "voice": "M",
-        "french": "J'ai un ami français et des amis finlandais.",
-        "french_html": "J'ai <span class='hl'>un ami</span> français et <span class='hl'>des amis</span> finlandais.",
-        "english": "I have a French friend and Finnish friends.",
-        "ipa": "/ʒe œ̃.n‿a.mi fʁɑ̃.sɛ e de.z‿a.mi fɛ̃.lɑ̃.dɛ/",
-        "sound_cue": "uhn-nah-MEE [n] vs day-zah-MEE [z] · liaison screams plural!",
-        "grammar_note": "Ear-training gold! Before a vowel, singular 'un‿ami' links with [n], while plural 'des‿amis' links with [z]!",
-        "speaking_cue": "Listen for [n] vs [z]: uhn-nah-MEE vs day-zah-MEE!"
-    },
-    {
-        "id": "c02_107", "cat_key": "07_Plurals_Agreement", "register": "Neutral", "voice": "F",
-        "french": "Les petits enfants adorent les animaux et les bateaux.",
-        "french_html": "<span class='hl'>Les petits enfants</span> adorent <span class='hl'>les animaux</span> et <span class='hl'>les bateaux</span>.",
-        "english": "Young children love animals and boats.",
-        "ipa": "/le pə.ti.z‿ɑ̃.fɑ̃ a.dɔʁ le.z‿a.ni.mo e le ba.to/",
-        "sound_cue": "lay puh-tee-zahn-FAHN ah-DOR lay-zah-nee-MOH ay lay bah-TOH",
-        "grammar_note": "Packs all 3 Slide 15 plural types in one sentence: standard '-s' ('enfants' + liaison 'petits‿enfants'!), '-al → -aux' ('animaux'), and '-eau → -eaux' ('bateaux')!",
-        "speaking_cue": "Note: 'les petits-enfants' (hyphenated) means 'grandchildren'; 'les petits enfants' means 'little children'."
-    },
-    {
-        "id": "c02_108", "cat_key": "07_Plurals_Agreement", "register": "Neutral", "voice": "M",
-        "french": "Ces films sont très bons et mes amis adorent le cinéma.",
-        "french_html": "Ces <span class='hl'>films</span> sont très bons et <span class='hl'>mes amis</span> adorent le cinéma.",
-        "english": "These movies are very good and my friends love cinema.",
-        "ipa": "/se film sɔ̃ tʁɛ bɔ̃ e me.z‿a.mi a.dɔʁ lə si.ne.ma/",
-        "sound_cue": "say FILM sohn treh BOHN ay may-zah-MEE ah-DOR luh see-nay-MAH",
-        "grammar_note": "Notice mandatory [z] liaison in 'mes‿amis' (/me.z‿a.mi/) and silent '-ent' on 'adorent' (/a.dɔʁ/).",
-        "speaking_cue": "Keep 'adorent' identical in sound to 'adore'!"
-    },
 
     # =========================================================================
-    # 08_Possessive_Adjectives (16) — Slides 16–17 & Part III Ex. 2
+    # 08_Possessive_Adjectives (12) — Slides 16–17 & Part III Ex. 2
     # =========================================================================
     {
         "id": "c02_109", "cat_key": "08_Possessive_Adjectives", "register": "Neutral", "voice": "M",
@@ -1205,26 +815,6 @@ CARDS = [
         "speaking_cue": "Drill this mental flip ×3: her brother = SON frère; his sister = SA sœur!"
     },
     {
-        "id": "c02_116", "cat_key": "08_Possessive_Adjectives", "register": "Neutral", "voice": "M",
-        "french": "Sophie aime beaucoup son mari et son fils.",
-        "french_html": "Sophie aime beaucoup <span class='hl'>son mari</span> et <span class='hl'>son fils</span>.",
-        "english": "Sophie loves her husband and her son very much.",
-        "ipa": "/sɔ.fi ɛm bo.ku sɔ̃ ma.ʁi e sɔ̃ fis/",
-        "sound_cue": "soh-FEE em boh-KOO sohn mah-REE ay sohn FEES",
-        "grammar_note": "Reinforces Slide 17 Rule 1! Sophie is female, yet both 'mari' and 'fils' are masculine → 'son mari', 'son fils'!",
-        "speaking_cue": "Never use 'sa' before a masculine noun just because the owner is a woman!"
-    },
-    {
-        "id": "c02_117", "cat_key": "08_Possessive_Adjectives", "register": "Neutral", "voice": "M",
-        "french": "Lucas habite avec sa femme et sa fille à Lyon.",
-        "french_html": "Lucas habite avec <span class='hl'>sa femme</span> et <span class='hl'>sa fille</span> à Lyon.",
-        "english": "Lucas lives with his wife and his daughter in Lyon.",
-        "ipa": "/ly.ka a.bit a.vɛk sa fam e sa fij a ljɔ̃/",
-        "sound_cue": "lü-KAH ah-BEET ah-vek sah FAHM ay sah FEEY ah LYOHN",
-        "grammar_note": "Reinforces Slide 17 Rule 1! Lucas is male, yet both 'femme' and 'fille' are feminine → 'sa femme', 'sa fille'!",
-        "speaking_cue": "Hear both traps cleanly: 'sa femme' (sah FAHM) & 'sa fille' (sah FEEY)!"
-    },
-    {
         "id": "c02_118", "cat_key": "08_Possessive_Adjectives", "register": "Neutral", "voice": "F",
         "french": "Voici mon amie française : on ne dit jamais « ma amie » !",
         "french_html": "Voici <span class='hl'>mon amie</span> française : on ne dit jamais « ma amie » !",
@@ -1243,16 +833,6 @@ CARDS = [
         "sound_cue": "tohn-nay-KOL eh preh duh tohn-nah-DRES ↗ · liaison [n] on both!",
         "grammar_note": "Exact Slide 17 Rule 2 examples ('ton école', 'adresse')! Both 'une école' and 'une adresse' are FEMININE, yet take 'ton' because they start with vowels!",
         "speaking_cue": "Link cleanly: tohn-nay-KOL, tohn-nah-DRES!"
-    },
-    {
-        "id": "c02_120", "cat_key": "08_Possessive_Adjectives", "register": "Neutral", "voice": "F",
-        "french": "Je ne connais pas son adresse, mais j'ai son numéro.",
-        "french_html": "Je ne connais pas <span class='hl'>son adresse</span>, mais j'ai <span class='hl'>son numéro</span>.",
-        "english": "I don't know his/her address, but I have his/her number.",
-        "ipa": "/ʒə nə kɔ.nɛ pa sɔ̃.n‿a.dʁɛs mɛ ʒe sɔ̃ ny.me.ʁo/",
-        "sound_cue": "zhuh nuh koh-neh pah sohn-nah-DRES, meh zhay sohn nü-may-ROH",
-        "grammar_note": "Exact Slide 17 Rule 2 example ('son adresse')! Feminine 'adresse' starts with vowel 'a' → 'son adresse' (/sɔ̃.n‿a.dʁɛs/).",
-        "speaking_cue": "Never say 'sa adresse' — always 'son‿adresse'!"
     },
     {
         "id": "c02_121", "cat_key": "08_Possessive_Adjectives", "register": "Neutral", "voice": "M",
@@ -1284,19 +864,9 @@ CARDS = [
         "grammar_note": "Slide 16 'ils/elles' plural: 'leurs' (+s) before plural nouns, creating a smooth [z] liaison before vowels ('leurs‿enfants', 'leurs‿amis').",
         "speaking_cue": "Contrast 'leur enfant' (1 child) vs 'leurs‿enfants' (2+ children)!"
     },
-    {
-        "id": "c02_124", "cat_key": "08_Possessive_Adjectives", "register": "Casual (tu)", "voice": "F",
-        "french": "Tes grands-parents habitent en France ou en Chine ?",
-        "french_html": "<span class='hl'>Tes</span> grands-parents habitent en France ou en Chine ?",
-        "english": "Do your grandparents live in France or in China?",
-        "ipa": "/te ɡʁɑ̃.pa.ʁɑ̃ a.bit ɑ̃ fʁɑ̃s u ɑ̃ ʃin/",
-        "sound_cue": "tay grahn-pah-RAHN ah-BEET ahn FRAHNS oo ahn SHEEN ↗",
-        "grammar_note": "Slide 16 'tu' plural ('tes') combined with Class 1 country prepositions ('en France', 'en Chine').",
-        "speaking_cue": "Answer aloud: « Mes grands-parents habitent en ... »"
-    },
 
     # =========================================================================
-    # 09_Negation_Pas_De_vs_Le (14) — Slide 18 & Part III Ex. 3
+    # 09_Negation_Pas_De_vs_Le (8) — Slide 18 & Part III Ex. 3
     # =========================================================================
     {
         "id": "c02_125", "cat_key": "09_Negation_Pas_De_vs_Le", "register": "Neutral", "voice": "M",
@@ -1329,16 +899,6 @@ CARDS = [
         "speaking_cue": "Notice 'voiture' (vwah-TÜR) has the tight rounded French 'u' (/y/)."
     },
     {
-        "id": "c02_128", "cat_key": "09_Negation_Pas_De_vs_Le", "register": "Neutral", "voice": "F",
-        "french": "Elle a des frères → Elle n'a pas de frères.",
-        "french_html": "Elle a <span class='hl'>des</span> frères → Elle n'a <span class='hl'>pas de</span> frères.",
-        "english": "She has brothers → She doesn't have brothers.",
-        "ipa": "/ɛ.l‿a de fʁɛʁ ɛl na pa də fʁɛʁ/",
-        "sound_cue": "el ah day FREHR → el nah pah duh FREHR",
-        "grammar_note": "Exact Part III Ex. 3 #2 (Slide 21)! Both 'pas de frères' and 'pas de frère' sound identical and are valid in modern French.",
-        "speaking_cue": "Never say 'pas des frères' — always 'pas DE frères'!"
-    },
-    {
         "id": "c02_129", "cat_key": "09_Negation_Pas_De_vs_Le", "register": "Neutral", "voice": "M",
         "french": "J'aime le café → Je n'aime pas le café.",
         "french_html": "J'aime <span class='hl'>le</span> café → Je n'aime <span class='hl'>pas le</span> café.",
@@ -1349,16 +909,6 @@ CARDS = [
         "speaking_cue": "Drill the golden pair: Je n'ai PAS DE voiture vs Je n'aime PAS LE café!"
     },
     {
-        "id": "c02_130", "cat_key": "09_Negation_Pas_De_vs_Le", "register": "Neutral", "voice": "F",
-        "french": "Je n'ai pas de sœur, j'ai seulement un frère.",
-        "french_html": "Je n'ai <span class='hl'>pas de</span> sœur, j'ai seulement un frère.",
-        "english": "I don't have a sister, I only have a brother.",
-        "ipa": "/ʒə ne pa də sœʁ ʒe sœl.mɑ̃ œ̃ fʁɛʁ/",
-        "sound_cue": "zhuh nay pah duh SUHR, zhay suhl-MAHN uhn FREHR",
-        "grammar_note": "Natural real-life negative sentence ('pas de sœur') paired with useful word 'seulement' ('only').",
-        "speaking_cue": "Remember: 'une sœur' → 'pas de sœur'!"
-    },
-    {
         "id": "c02_131", "cat_key": "09_Negation_Pas_De_vs_Le", "register": "Neutral", "voice": "M",
         "french": "Il n'a pas d'amis à Berlin, mais il a des amis à Paris.",
         "french_html": "Il n'a <span class='hl'>pas d'</span>amis à Berlin, mais il a <span class='hl'>des</span> amis à Paris.",
@@ -1367,26 +917,6 @@ CARDS = [
         "sound_cue": "eel nah pah dah-MEE ah behr-LAN, meh eel ah day-zah-MEE ah pah-REE",
         "grammar_note": "Contrasts negative 'pas d'amis' (vowel → d') right next to positive 'des‿amis' ([z] liaison)!",
         "speaking_cue": "Hear 'pah dah-MEE' vs 'day-zah-MEE'."
-    },
-    {
-        "id": "c02_132", "cat_key": "09_Negation_Pas_De_vs_Le", "register": "Formal (vous)", "voice": "F",
-        "french": "Vous n'avez pas d'animal à la maison ?",
-        "french_html": "Vous n'avez <span class='hl'>pas d'</span>animal à la maison ?",
-        "english": "You don't have a pet (animal) at home?",
-        "ipa": "/vu na.ve pa da.ni.mal a la mɛ.zɔ̃/",
-        "sound_cue": "voo nah-VAY pah dah-nee-MAHL ah lah meh-ZOHN ↗",
-        "grammar_note": "Combines 'un animal' (Slide 15) + vowel negation 'pas d'animal' (Slide 18) + 'à la maison' (at home)!",
-        "speaking_cue": "Reply aloud: « Oui, j'ai un animal » or « Non, je n'ai pas d'animal. »"
-    },
-    {
-        "id": "c02_133", "cat_key": "09_Negation_Pas_De_vs_Le", "register": "Neutral", "voice": "F",
-        "french": "Je n'aime pas le thé, j'adore le café !",
-        "french_html": "Je n'aime <span class='hl'>pas le</span> thé, j'adore <span class='hl'>le</span> café !",
-        "english": "I don't like tea, I love coffee!",
-        "ipa": "/ʒə nɛm pa lə te ʒa.dɔʁ lə ka.fe/",
-        "sound_cue": "zhuh nem pah luh TAY, zhah-DOR luh kah-FAY!",
-        "grammar_note": "Reinforces Slide 18's Attention rule: 'le thé' stays 'le thé' after 'ne...pas' because it's a definite article!",
-        "speaking_cue": "Flip it if you prefer tea: « Je n'aime pas le café, j'adore le thé ! »"
     },
     {
         "id": "c02_134", "cat_key": "09_Negation_Pas_De_vs_Le", "register": "Neutral", "voice": "M",
@@ -1409,16 +939,6 @@ CARDS = [
         "speaking_cue": "Always check the verb: 'avoir' → pas de; 'aimer' → pas le/la/les!"
     },
     {
-        "id": "c02_136", "cat_key": "09_Negation_Pas_De_vs_Le", "register": "Neutral", "voice": "M",
-        "french": "Je n'ai pas de cousins en France.",
-        "french_html": "Je n'ai <span class='hl'>pas de</span> cousins en France.",
-        "english": "I don't have cousins in France.",
-        "ipa": "/ʒə ne pa də ku.zɛ̃ ɑ̃ fʁɑ̃s/",
-        "sound_cue": "zhuh nay pah duh koo-ZAN ahn FRAHNS",
-        "grammar_note": "Turns 'J'ai des cousins' (Part III Ex. 1 #2) into clean negative 'Je n'ai pas de cousins'!",
-        "speaking_cue": "Check: 'des cousins' → 'pas de cousins'."
-    },
-    {
         "id": "c02_137", "cat_key": "09_Negation_Pas_De_vs_Le", "register": "Neutral", "voice": "F",
         "french": "Ce n'est pas un problème !",
         "french_html": "<span class='hl'>Ce n'est pas un</span> problème !",
@@ -1428,19 +948,9 @@ CARDS = [
         "grammar_note": "PRACTICAL MICRO-GAP! After the verb ÊTRE ('c'est → ce n'est pas'), 'un/une/des' NEVER change to 'de'! ('Ce n'est pas UN problème', 'Ce n'est pas UNE voiture'.)",
         "speaking_cue": "Use 'Ce n'est pas un problème !' anytime in class!"
     },
-    {
-        "id": "c02_138", "cat_key": "09_Negation_Pas_De_vs_Le", "register": "Neutral", "voice": "M",
-        "french": "Nous n'avons pas d'hôtel, nous habitons chez mon oncle.",
-        "french_html": "Nous n'avons <span class='hl'>pas d'</span>hôtel, nous habitons chez mon oncle.",
-        "english": "We don't have a hotel, we are staying at my uncle's place.",
-        "ipa": "/nu na.vɔ̃ pa do.tɛl nu.z‿a.bi.tɔ̃ ʃe mɔ̃.n‿ɔ̃kl/",
-        "sound_cue": "noo nah-VOHN pah doh-TEL, noo-zah-bee-TOHN shay mohn-NOHNKL",
-        "grammar_note": "Mute 'h' in 'hôtel' (Slide 14) triggers 'pas d'hôtel' (Slide 18)! Also reuses 'chez' ('at someone's home') from Class 1!",
-        "speaking_cue": "Hear both clean links: 'pas d'hôtel' & 'chez mon‿oncle'."
-    },
 
     # =========================================================================
-    # 10_Conversations_Real_Life (12) — Real-Life Synthesis for Class 3
+    # 10_Conversations_Real_Life (6) — Real-Life Synthesis for Class 3
     # =========================================================================
     {
         "id": "c02_139", "cat_key": "10_Conversations_Real_Life", "register": "Neutral", "voice": "M",
@@ -1453,26 +963,6 @@ CARDS = [
         "speaking_cue": "Adapt the details to your real family and speak it aloud!"
     },
     {
-        "id": "c02_140", "cat_key": "10_Conversations_Real_Life", "register": "Neutral", "voice": "F",
-        "french": "Mon frère a trente-deux ans, il est ingénieur et il est marié.",
-        "french_html": "<span class='hl'>Mon frère</span> a trente-deux ans, il est ingénieur et il est <span class='hl'>marié</span>.",
-        "english": "My brother is thirty-two years old, he is an engineer, and he is married.",
-        "ipa": "/mɔ̃ fʁɛʁ a tʁɑ̃t.dø.z‿ɑ̃ i.l‿ɛ ɛ̃.ʒe.njœʁ e i.l‿ɛ ma.ʁje/",
-        "sound_cue": "mohn frehr ah trahnt-duh-ZAHN, eel eh an-zhay-NYUHR ay eel eh mah-RYAY",
-        "grammar_note": "Natural 3-fact portrait of a family member: age (AVOIR) + profession (ÊTRE, no article) + status (ÊTRE).",
-        "speaking_cue": "Build a 3-fact sentence about one of your relatives aloud!"
-    },
-    {
-        "id": "c02_141", "cat_key": "10_Conversations_Real_Life", "register": "Neutral", "voice": "M",
-        "french": "Ma mère est très gentille, elle adore la cuisine et les voyages.",
-        "french_html": "<span class='hl'>Ma mère</span> est <span class='hl'>très gentille</span>, elle adore <span class='hl'>la cuisine</span> et <span class='hl'>les voyages</span>.",
-        "english": "My mother is very kind, she loves cooking and travel.",
-        "ipa": "/ma mɛʁ ɛ tʁɛ ʒɑ̃.tij ɛ.l‿a.dɔʁ la kɥi.zin e le vwa.jaʒ/",
-        "sound_cue": "mah mehr eh treh zhahn-TEEY, el ah-DOR lah kwee-ZEEN ay lay vwah-YAZH",
-        "grammar_note": "Links Slide 11 personality description with Slide 12 likes ('adorer' + definite articles) seamlessly!",
-        "speaking_cue": "Shadow the smooth transition from 'gentille' to 'elle adore'."
-    },
-    {
         "id": "c02_142", "cat_key": "10_Conversations_Real_Life", "register": "Casual (tu)", "voice": "F",
         "french": "Et toi, tu aimes le cinéma ? On regarde un film ce soir ?",
         "french_html": "Et toi, <span class='hl'>tu aimes le cinéma</span> ? On regarde <span class='hl'>un film</span> ce soir ?",
@@ -1481,16 +971,6 @@ CARDS = [
         "sound_cue": "ay TWAH, tü em luh see-nay-MAH ↗ ohn ruh-GARD uhn FILM suh SWAHR ↗",
         "grammar_note": "Super natural French invitation! Contrasts general 'le cinéma' with specific/indefinite 'un film', using spoken 'on' for 'we/shall we'.",
         "speaking_cue": "Reply aloud: « Oui, j'adore le cinéma ! »"
-    },
-    {
-        "id": "c02_143", "cat_key": "10_Conversations_Real_Life", "register": "Neutral", "voice": "M",
-        "french": "Le matin, j'aime beaucoup le café, mais le soir, je préfère le thé.",
-        "french_html": "Le matin, <span class='hl'>j'aime beaucoup le café</span>, mais le soir, je préfère <span class='hl'>le thé</span>.",
-        "english": "In the morning I really like coffee, but in the evening I prefer tea.",
-        "ipa": "/lə ma.tɛ̃ ʒɛm bo.ku lə ka.fe mɛ lə swaʁ ʒə pʁe.fɛʁ lə te/",
-        "sound_cue": "luh mah-TAN, zhem boh-KOO luh kah-FAY, meh luh SWAHR, zhuh pray-FEHR luh TAY",
-        "grammar_note": "Notice 'le matin' ('in the morning') and 'le soir' ('in the evening') use 'le' for habitual routines — just like 'les lundis'!",
-        "speaking_cue": "Smooth, idiomatic everyday French rhythm!"
     },
     {
         "id": "c02_144", "cat_key": "10_Conversations_Real_Life", "register": "Formal (vous)", "voice": "F",
@@ -1513,16 +993,6 @@ CARDS = [
         "speaking_cue": "Say aloud smoothly without pausing at 'pas de'."
     },
     {
-        "id": "c02_146", "cat_key": "10_Conversations_Real_Life", "register": "Spoken", "voice": "F",
-        "french": "J'adore le sport, surtout la course, mais je n'aime pas du tout le football.",
-        "french_html": "<span class='hl'>J'adore</span> le sport, surtout la course, mais je <span class='hl'>n'aime pas du tout</span> le football.",
-        "english": "I love sports, especially running, but I don't like football at all.",
-        "ipa": "/ʒa.dɔʁ lə spɔʁ syʁ.tu la kuʁs mɛ ʒə nɛm pa dy tu lə fut.bɔl/",
-        "sound_cue": "zhah-DOR luh SPOR, sür-TOO lah KOORS, meh zhuh nem pah dü TOO luh foot-BOL",
-        "grammar_note": "Shows how to contrast a strong like ('j'adore') with a strong dislike ('je n'aime pas du tout') using definite articles throughout.",
-        "speaking_cue": "Swap 'la course' for your own favorite sport or hobby!"
-    },
-    {
         "id": "c02_147", "cat_key": "10_Conversations_Real_Life", "register": "Neutral", "voice": "M",
         "french": "Mon oncle est médecin, sa femme est professeure et leurs enfants sont étudiants.",
         "french_html": "<span class='hl'>Mon oncle</span> est médecin, <span class='hl'>sa femme</span> est professeure et <span class='hl'>leurs enfants</span> sont étudiants.",
@@ -1531,26 +1001,6 @@ CARDS = [
         "sound_cue": "mohn-NOHNKL eh med-SAN, sah FAHM eh proh-feh-SUHR ay luhr-zahn-FAHN sohn ay-tü-DYAHN",
         "grammar_note": "Mastery review sentence! Packs 'mon‿oncle', 'sa femme' (/fam/), 'leurs‿enfants' ([z] liaison), and 3 Class 1+2 professions!",
         "speaking_cue": "Nail all 3 possessives and liaisons in one smooth breath!"
-    },
-    {
-        "id": "c02_148", "cat_key": "10_Conversations_Real_Life", "register": "Casual (tu)", "voice": "F",
-        "french": "Ton amie Catherine est très gentille ! Elle vient d'où ?",
-        "french_html": "<span class='hl'>Ton amie</span> Catherine est <span class='hl'>très gentille</span> ! Elle vient d'où ?",
-        "english": "Your friend Catherine is very kind! Where is she from?",
-        "ipa": "/tɔ̃.n‿a.mi ka.tʁin ɛ tʁɛ ʒɑ̃.tij ɛl vjɛ̃ du/",
-        "sound_cue": "tohn-nah-MEE kah-TREEN eh treh zhahn-TEEY! el vyan DOO ↗",
-        "grammar_note": "Double check of Slide 17 Rule 2 ('ton amie', NEVER 'ta amie') + feminine 'gentille' (/ʒɑ̃.tij/) + Class 1 Q&A ('Elle vient d'où ?')!",
-        "speaking_cue": "Reply aloud: « Elle vient de Lyon ! »"
-    },
-    {
-        "id": "c02_149", "cat_key": "10_Conversations_Real_Life", "register": "Formal (vous)", "voice": "M",
-        "french": "Et vous, vous avez des frères et sœurs ? Vous aimez voyager ?",
-        "french_html": "Et vous, <span class='hl'>vous avez des frères et sœurs</span> ? <span class='hl'>Vous aimez voyager</span> ?",
-        "english": "And you, do you have siblings? Do you like to travel?",
-        "ipa": "/e vu vu.z‿a.ve de fʁɛʁ e sœʁ vu.z‿e.me vwa.ja.ʒe/",
-        "sound_cue": "ay VOO, voo-zah-VAY day frehr ay SUHR ↗ voo-zay-MAY vwah-yah-ZHAY ↗",
-        "grammar_note": "Perfect Class 3 conversation-keeper! Bounce questions back to your tutor to stay actively leading the French dialogue.",
-        "speaking_cue": "Keep both [z] liaisons crisp: vous‿avez, vous‿aimez!"
     },
     {
         "id": "c02_150", "cat_key": "10_Conversations_Real_Life", "register": "Neutral", "voice": "F",
@@ -1564,7 +1014,7 @@ CARDS = [
     },
 ]
 
-assert len(CARDS) == 150, f"Expected 150 cards, got {len(CARDS)}"
+assert len(CARDS) > 0, "CARDS cannot be empty"
 
 # =========================================================================
 # Audio Studios: Lucas Passage (Slide 7) & Catherine Model (Slide 11)

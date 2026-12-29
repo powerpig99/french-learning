@@ -84,6 +84,9 @@
 
   const cardsById = Object.fromEntries(DATA.cards.map((c) => [c.id, c]));
   const cardsByCat = (key) => DATA.cards.filter((c) => c.cat_key === key);
+  const catCount = (...keys) => keys.reduce((n, k) => n + cardsByCat(k).length, 0);
+  const TOTAL_CARDS = DATA.cards.length;
+  const DAILY_NEW = Math.ceil(TOTAL_CARDS / 5);
 
   function esc(str) {
     return String(str ?? "")
@@ -793,7 +796,7 @@
       chapter: "ch1",
       chapterLabel: "Open Chapter 1: Class 2 Recall → then Chapter 2",
       drill: "Complete Recall Ex. 1–7 + Sophie True/False, then build today's date & family birthdays in Chapter 2.",
-      anki: "Keep Class 1 & 2 due reviews green + unlock Class03::01_Class2_Recall_Warmup + 02_Days_Months_Seasons_Dates (30 new cards).",
+      anki: `Keep Class 1 & 2 due reviews green + unlock Class03::01_Class2_Recall_Warmup + 02_Days_Months_Seasons_Dates (${catCount("01_Class2_Recall_Warmup", "02_Days_Months_Seasons_Dates")} new cards).`,
       duolingo: "Say every Duolingo date, day, and season aloud without capitalizing days or months!",
     },
     {
@@ -803,7 +806,7 @@
       chapter: "ch3",
       chapterLabel: "Open Chapter 3: Telling Time (12h & 24h)",
       drill: "Shadow all 16 time sentences (watch neuf‿heures [v]!) and hit 90%+ on the Interactive Clock & Time Ear Trainer.",
-      anki: "Review due cards + unlock 03_Telling_Time_12h_24h + first 14 of 04_Daily_Routine_Frequency (30 new cards).",
+      anki: `Review due cards + unlock 03_Telling_Time_12h_24h + 04_Daily_Routine_Frequency (${catCount("03_Telling_Time_12h_24h", "04_Daily_Routine_Frequency")} new cards).`,
       duolingo: "Every time you glance at a clock today, say the time aloud in both 12h and 24h French!",
     },
     {
@@ -813,7 +816,7 @@
       chapter: "ch4",
       chapterLabel: "Open Chapter 4: Routine & Schedules",
       drill: "Shadow Slide 15's routine passage ×5, craft your real schedule in the Routine Builder, and rehearse Slide 17's Dentist Dialogue.",
-      anki: "Review due cards + unlock remaining 04_Daily_Routine + 05_Schedule_QA_Appointments + 06_Aller_Futur_Proche (30 new cards).",
+      anki: `Review due cards + unlock 05_Schedule_QA_Appointments + 06_Aller_Futur_Proche (${catCount("05_Schedule_QA_Appointments", "06_Aller_Futur_Proche")} new cards).`,
       duolingo: "Narrate each morning/evening action you actually do in French ('Je prends le petit-déjeuner…')!",
     },
     {
@@ -823,7 +826,7 @@
       chapter: "ch5",
       chapterLabel: "Open Chapter 5: Aller, Future & Places",
       drill: "Complete the Aller & Futur Proche Drill and Places & Countries Drill, then speak 5 real weekend plans aloud.",
-      anki: "Review due cards + unlock 07_Places_Countries_Prepositions + 08_Reflexive_Verbs_Pronominaux (31 new cards).",
+      anki: `Review due cards + unlock 07_Places_Countries_Prepositions + 08_Reflexive_Verbs_Pronominaux (${catCount("07_Places_Countries_Prepositions", "08_Reflexive_Verbs_Pronominaux")} new cards).`,
       duolingo: "Whenever you see a city or country, practice BOTH going there (au/en/aux) AND coming from there (du/de/des)!",
     },
     {
@@ -833,7 +836,7 @@
       chapter: "ch6",
       chapterLabel: "Open Chapter 6: Reflexives & Time Prep.",
       drill: "Complete both Chapter 6 written drills + build a 10+ streak on the Rapid-Fire Grammar Reflex Drill across all 4 tabs!",
-      anki: "Unlock final tags: 09_Time_Prepositions_Habits + 10_French_Culture_Real_Life (all 150 active!).",
+      anki: `Unlock final tags: 09_Time_Prepositions_Habits + 10_French_Culture_Real_Life (${catCount("09_Time_Prepositions_Habits", "10_French_Culture_Real_Life")} new cards — all ${TOTAL_CARDS} active!).`,
       duolingo: "Try transforming positive reflexive sentences aloud into negative ones ('ne' before pronoun!).",
     },
     {
@@ -932,9 +935,9 @@
       </details>
 
       <details class="clean-details">
-        <summary>🗂️ Anki Setup Reminder (150 Sentences · 300 Embedded Audio Clips)</summary>
+        <summary>🗂️ Anki Setup Reminder (${TOTAL_CARDS} Sentences · ${TOTAL_CARDS * 2} Embedded Audio Clips)</summary>
         <p style="margin:0; font-size:14px; color:var(--ink-muted);">
-          Import <a href="../anki/class-03-french-mastery.apkg" download style="color:var(--accent); font-weight:600;"><code>class-03-french-mastery.apkg</code></a> — it nests cleanly under <code>French Tutoring::Class 03</code> right alongside Classes 1 &amp; 2! Set <strong>30 new cards/day</strong> with <strong>FSRS</strong> (0.90 retention).
+          Import <a href="../anki/class-03-french-mastery.apkg" download style="color:var(--accent); font-weight:600;"><code>class-03-french-mastery.apkg</code></a> — it nests cleanly under <code>French Tutoring::Class 03</code> right alongside Classes 1 &amp; 2! Set <strong>${DAILY_NEW} new cards/day</strong> with <strong>FSRS</strong> (0.90 retention).
         </p>
       </details>
     `;
@@ -1016,12 +1019,12 @@
         <div id="ch1SophieStudio"></div>
         <div id="ch1SophieTF" class="panel"></div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: All 15 Class 2 Recall Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: All ${catCount("01_Class2_Recall_Warmup")} Class 2 Recall Sentences</summary>
           <div id="ch1Phrases"></div>
         </details>
       </div>
 
-      ${chapterFooterHtml("ch1", "Class03::01_Class2_Recall_Warmup (15 cards)", "ch2", "2. Days, Months & Dates")}
+      ${chapterFooterHtml("ch1", `Class03::01_Class2_Recall_Warmup (${catCount("01_Class2_Recall_Warmup")} cards)`, "ch2", "2. Days, Months & Dates")}
     `;
 
     mountExercise(document.getElementById("ch1Ex1"), "recall_ex1");
@@ -1034,7 +1037,7 @@
     mountPassageStudio(document.getElementById("ch1SophieStudio"), DATA.sophie);
     mountTrueFalse(document.getElementById("ch1SophieTF"), DATA.sophie.questions, "True or False? (Slide 9 — Sophie)");
     mountPhraseList(document.getElementById("ch1Phrases"), cardsByCat("01_Class2_Recall_Warmup"), {
-      title: "Class 2 Recall & Sophie Sentences (15)",
+      title: `Class 2 Recall & Sophie Sentences (${catCount("01_Class2_Recall_Warmup")})`,
     });
     bindChapterFooter(root);
   }
@@ -1149,7 +1152,7 @@
 
       <div class="step-section">
         <div class="step-header">
-          <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">15 Calendar, Season &amp; Date Sentences</h3></div>
+          <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">${catCount("02_Days_Months_Seasons_Dates")} Calendar, Season &amp; Date Sentences</h3></div>
         </div>
         <div id="ch2Phrases"></div>
       </div>
@@ -1166,12 +1169,12 @@
         <div id="ch2Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch2", "Class03::02_Days_Months_Seasons_Dates (15 cards)", "ch3", "3. Telling Time (12h & 24h)")}
+      ${chapterFooterHtml("ch2", `Class03::02_Days_Months_Seasons_Dates (${catCount("02_Days_Months_Seasons_Dates")} cards)`, "ch3", "3. Telling Time (12h & 24h)")}
     `;
 
     mountPronTraps(document.getElementById("ch2Traps"));
     mountPhraseList(document.getElementById("ch2Phrases"), cardsByCat("02_Days_Months_Seasons_Dates"), {
-      title: "Jours, mois, saisons & dates (15)",
+      title: `Jours, mois, saisons & dates (${catCount("02_Days_Months_Seasons_Dates")})`,
     });
     mountDateBuilder(document.getElementById("ch2DateBuilder"));
     mountSituationDrill(
@@ -1336,19 +1339,19 @@
 
       <div class="step-section">
         <div class="step-header">
-          <div><div class="step-kicker">Step 3 · Listen, Shadow &amp; React</div><h3 class="step-title">16 Time Sentences &amp; 3.5s Time Reflexes</h3></div>
+          <div><div class="step-kicker">Step 3 · Listen, Shadow &amp; React</div><h3 class="step-title">${catCount("03_Telling_Time_12h_24h")} Time Sentences &amp; 3.5s Time Reflexes</h3></div>
         </div>
         <div id="ch3Phrases"></div>
         <div id="ch3Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch3", "Class03::03_Telling_Time_12h_24h (16 cards)", "ch4", "4. Routine & Schedules")}
+      ${chapterFooterHtml("ch3", `Class03::03_Telling_Time_12h_24h (${catCount("03_Telling_Time_12h_24h")} cards)`, "ch4", "4. Routine & Schedules")}
     `;
 
     mountTimeEarTrainer(document.getElementById("ch3TimeEar"));
     mountTimeTable(document.getElementById("ch3TimeTable"));
     mountPhraseList(document.getElementById("ch3Phrases"), cardsByCat("03_Telling_Time_12h_24h"), {
-      title: "L'heure : 12 h & 24 h (16)",
+      title: `L'heure : 12 h & 24 h (${catCount("03_Telling_Time_12h_24h")})`,
     });
     mountSituationDrill(
       document.getElementById("ch3Situations"),
@@ -1548,32 +1551,32 @@
         <div class="step-header">
           <div>
             <div class="step-kicker">Step 3 · Slide 17 Mini-Dialogue &amp; Phrases</div>
-            <h3 class="step-title">Dentist Appointment Audio Studio &amp; 28 Routine/Schedule Phrases</h3>
+            <h3 class="step-title">Dentist Appointment Audio Studio &amp; ${catCount("04_Daily_Routine_Frequency", "05_Schedule_QA_Appointments")} Routine/Schedule Phrases</h3>
           </div>
         </div>
         <div class="panel" id="ch4DentistStudio"></div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 16 Daily Routine &amp; Frequency Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("04_Daily_Routine_Frequency")} Daily Routine &amp; Frequency Sentences</summary>
           <div id="ch4RoutinePhrases"></div>
         </details>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 12 Schedule Q&amp;A &amp; Appointment Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("05_Schedule_QA_Appointments")} Schedule Q&amp;A &amp; Appointment Sentences</summary>
           <div id="ch4SchedPhrases"></div>
         </details>
         <div id="ch4Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch4", "Class03::04_Daily_Routine_Frequency + 05_Schedule_QA_Appointments (28 cards)", "ch5", "5. Aller, Future & Places")}
+      ${chapterFooterHtml("ch4", `Class03::04_Daily_Routine_Frequency + 05_Schedule_QA_Appointments (${catCount("04_Daily_Routine_Frequency", "05_Schedule_QA_Appointments")} cards)`, "ch5", "5. Aller, Future & Places")}
     `;
 
     mountPassageStudio(document.getElementById("ch4RoutineStudio"), DATA.routinePassage);
     mountRoutineBuilder(document.getElementById("ch4RoutineBuilder"));
     mountDentistStudio(document.getElementById("ch4DentistStudio"));
     mountPhraseList(document.getElementById("ch4RoutinePhrases"), cardsByCat("04_Daily_Routine_Frequency"), {
-      title: "La routine & la fréquence (16)",
+      title: `La routine & la fréquence (${catCount("04_Daily_Routine_Frequency")})`,
     });
     mountPhraseList(document.getElementById("ch4SchedPhrases"), cardsByCat("05_Schedule_QA_Appointments"), {
-      title: "Emploi du temps & rendez-vous (12)",
+      title: `Emploi du temps & rendez-vous (${catCount("05_Schedule_QA_Appointments")})`,
     });
     mountSituationDrill(
       document.getElementById("ch4Situations"),
@@ -1733,7 +1736,7 @@
           </div>
         </div>
         <details class="clean-details" style="margin-top:14px;">
-          <summary>🎧 Listen &amp; Shadow: 16 <code>Aller</code> &amp; <code>Futur Proche</code> Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("06_Aller_Futur_Proche")} <code>Aller</code> &amp; <code>Futur Proche</code> Sentences</summary>
           <div id="ch5AllerPhrases"></div>
         </details>
         <div id="ch5ExAller"></div>
@@ -1758,21 +1761,21 @@
           </table>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 16 Places, Cities &amp; Countries Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("07_Places_Countries_Prepositions")} Places, Cities &amp; Countries Sentences</summary>
           <div id="ch5PlacesPhrases"></div>
         </details>
         <div id="ch5ExPlaces"></div>
       </div>
 
-      ${chapterFooterHtml("ch5", "Class03::06_Aller_Futur_Proche + 07_Places_Countries_Prepositions (32 cards)", "ch6", "6. Reflexives & Time Prep.")}
+      ${chapterFooterHtml("ch5", `Class03::06_Aller_Futur_Proche + 07_Places_Countries_Prepositions (${catCount("06_Aller_Futur_Proche", "07_Places_Countries_Prepositions")} cards)`, "ch6", "6. Reflexives & Time Prep.")}
     `;
 
     mountPhraseList(document.getElementById("ch5AllerPhrases"), cardsByCat("06_Aller_Futur_Proche"), {
-      title: "Le verbe aller & le futur proche (16)",
+      title: `Le verbe aller & le futur proche (${catCount("06_Aller_Futur_Proche")})`,
     });
     mountExercise(document.getElementById("ch5ExAller"), "c3_aller_fp");
     mountPhraseList(document.getElementById("ch5PlacesPhrases"), cardsByCat("07_Places_Countries_Prepositions"), {
-      title: "À + article, villes, pays & venir de (16)",
+      title: `À + article, villes, pays & venir de (${catCount("07_Places_Countries_Prepositions")})`,
     });
     mountExercise(document.getElementById("ch5ExPlaces"), "c3_places_countries");
     bindChapterFooter(root);
@@ -1810,7 +1813,7 @@
           </div>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 15 Reflexive Verb Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("08_Reflexive_Verbs_Pronominaux")} Reflexive Verb Sentences</summary>
           <div id="ch6ReflPhrases"></div>
         </details>
         <div id="ch6ExRefl"></div>
@@ -1835,7 +1838,7 @@
           </table>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 15 Time Preposition Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("09_Time_Prepositions_Habits")} Time Preposition Sentences</summary>
           <div id="ch6TimePhrases"></div>
         </details>
         <div id="ch6ExTraps"></div>
@@ -1843,15 +1846,15 @@
         <div id="ch6Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch6", "Class03::08_Reflexive_Verbs_Pronominaux + 09_Time_Prepositions_Habits (30 cards)", "ch7", "7. Culture & Dress Rehearsal")}
+      ${chapterFooterHtml("ch6", `Class03::08_Reflexive_Verbs_Pronominaux + 09_Time_Prepositions_Habits (${catCount("08_Reflexive_Verbs_Pronominaux", "09_Time_Prepositions_Habits")} cards)`, "ch7", "7. Culture & Dress Rehearsal")}
     `;
 
     mountPhraseList(document.getElementById("ch6ReflPhrases"), cardsByCat("08_Reflexive_Verbs_Pronominaux"), {
-      title: "Les verbes pronominaux (15)",
+      title: `Les verbes pronominaux (${catCount("08_Reflexive_Verbs_Pronominaux")})`,
     });
     mountExercise(document.getElementById("ch6ExRefl"), "c3_reflexives");
     mountPhraseList(document.getElementById("ch6TimePhrases"), cardsByCat("09_Time_Prepositions_Habits"), {
-      title: "Les prépositions de temps (15)",
+      title: `Les prépositions de temps (${catCount("09_Time_Prepositions_Habits")})`,
     });
     mountExercise(document.getElementById("ch6ExTraps"), "c3_time_traps");
     mountGrammarReflexDrill(document.getElementById("ch6ReflexDrill"));
@@ -1994,7 +1997,7 @@
           </div>
         </div>
         <details class="clean-details" style="margin-top:14px;">
-          <summary>🎧 Listen &amp; Shadow: 14 French Culture &amp; Daily Life Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("10_French_Culture_Real_Life")} French Culture &amp; Daily Life Sentences</summary>
           <div id="ch7Phrases"></div>
         </details>
       </div>
@@ -2020,11 +2023,11 @@
         <div id="ch7Mock" class="panel"></div>
       </div>
 
-      ${chapterFooterHtml("ch7", "All 150 Class 3 cards reviewed (0 new cards on Days 6–7!)", "plan", "Back to Today's Plan")}
+      ${chapterFooterHtml("ch7", `All ${TOTAL_CARDS} Class 3 cards reviewed (0 new cards on Days 6–7!)`, "plan", "Back to Today's Plan")}
     `;
 
     mountPhraseList(document.getElementById("ch7Phrases"), cardsByCat("10_French_Culture_Real_Life"), {
-      title: "Culture française & vie quotidienne (14)",
+      title: `Culture française & vie quotidienne (${catCount("10_French_Culture_Real_Life")})`,
     });
     mountRoleplay(document.getElementById("ch7Roleplays"), ["rp3_dentist", "rp3_tutor", "rp3_weekend", "rp3_schedule"]);
     mountMockTest(document.getElementById("ch7Mock"));
@@ -2143,7 +2146,7 @@
   }
 
   // =========================================================================
-  // REFERENCE VIEW: ALL 150 SEARCHABLE PHRASES
+  // REFERENCE VIEW: ALL SEARCHABLE PHRASES
   // =========================================================================
   function renderIndex(root) {
     let q = "";
@@ -2151,13 +2154,13 @@
 
     root.innerHTML = `
       <div class="chapter-eyebrow">Quick Reference · Companion to Class 3 Anki Deck</div>
-      <h2 class="chapter-title">All 150 Class 3 Phrases</h2>
+      <h2 class="chapter-title">All ${TOTAL_CARDS} Class 3 Phrases</h2>
       <p class="chapter-lead">Search or filter across every sentence in Class 3 without leaving your linear study flow.</p>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 14px;">
         <input id="idxSearch" name="idxSearch" class="text-input" type="search" placeholder="Search French, English, IPA, or note..." style="flex:1 1 240px;" />
         <select id="idxCat" name="idxCat" class="select-input">
-          <option value="ALL">All 10 Modules (150)</option>
+          <option value="ALL">All ${DATA.categories.length} Modules (${TOTAL_CARDS})</option>
           ${DATA.categories.map((c) => `<option value="${c.key}">${esc(c.title)}</option>`).join("")}
         </select>
       </div>
@@ -2277,6 +2280,8 @@
   });
 
   // Boot!
+  const sbAll = document.getElementById("sbAllPhrasesLabel");
+  if (sbAll) sbAll.textContent = `All ${TOTAL_CARDS} Phrases`;
   syncUtilButtons();
   navigate(state.activeView || "plan");
 })();

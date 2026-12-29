@@ -36,47 +36,47 @@ french-learning/
     │   ├── 00-original-notes-transcription.md # Exact transcription of all 6 handwritten pages
     │   ├── 01-study-guide.md                  # Full study guide with IPA, liaison cues & micro-gaps filled
     │   ├── 02-7-day-prep-plan.md              # 7-day prep roadmap (~2 hrs/day + Duolingo)
-    │   ├── workbook/                          # Interactive Guided Web Workbook + 500 neural MP3s
-    │   └── anki/                              # Ready-to-import .apkg (150 notes + 300 audio) & .tsv
+    │   ├── workbook/                          # Interactive Guided Web Workbook + 420 neural MP3s
+    │   └── anki/                              # Ready-to-import .apkg (106 notes + 212 audio) & .tsv
     ├── class-02/                              # Cours 2 — Class 2 (Recall, Family, Descriptions, Tastes, Articles, Plurals, Possessives & pas de)
     │   ├── 00-original-notes-transcription.md # Faithful transcription of all 22 slides
     │   ├── 01-study-guide.md                  # Full study guide with IPA, ear traps & complete answer keys
     │   ├── 02-7-day-prep-plan.md              # 7-day Class 2 → Class 3 prep plan
-    │   ├── workbook/                          # Interactive Guided Web Workbook + 493 neural MP3s
-    │   └── anki/                              # Ready-to-import .apkg (150 notes + 300 audio) & .tsv
+    │   ├── workbook/                          # Interactive Guided Web Workbook + 396 neural MP3s
+    │   └── anki/                              # Ready-to-import .apkg (95 notes + 190 audio) & .tsv
     ├── class-03/                              # Cours 3 — Class 3 (Dates, 12h/24h Time, Daily Routine, Aller & Futur Proche, Places/Countries, Reflexives & Culture)
     │   ├── 00-original-notes-transcription.md # Faithful transcription of all 25 slides
     │   ├── 01-study-guide.md                  # Full study guide with IPA, ear traps & complete answer keys
     │   ├── 02-7-day-prep-plan.md              # 7-day Class 3 → Class 4 prep plan
-    │   ├── workbook/                          # Interactive Guided Web Workbook + 540 neural MP3s
-    │   └── anki/                              # Ready-to-import .apkg (150 notes + 300 audio) & .tsv
+    │   ├── workbook/                          # Interactive Guided Web Workbook + 460 neural MP3s
+    │   └── anki/                              # Ready-to-import .apkg (110 notes + 220 audio) & .tsv
     └── class-04/                              # Cours 4 — Class 4 (Food & Drinks, Quantities + de, Restaurant Ordering, Partitives, Prendre, Boire, Il y a & Culture)
         ├── 00-original-notes-transcription.md # Faithful transcription of all 25 slides
         ├── 01-study-guide.md                  # Full study guide with IPA, ear traps & complete answer keys
         ├── 02-7-day-prep-plan.md              # 7-day Class 4 pre-session & mastery prep plan
-        ├── workbook/                          # Interactive Guided Web Workbook + 520 neural MP3s
-        └── anki/                              # Ready-to-import .apkg (150 notes + 300 audio) & .tsv
+        ├── workbook/                          # Interactive Guided Web Workbook + 450 neural MP3s
+        └── anki/                              # Ready-to-import .apkg (112 notes + 224 audio) & .tsv
 ```
 
 ## Quick Start (Classes 1–4)
 
 1. **Open the Interactive Web Workbooks:**
    Visit **[powerpig99.github.io/french-learning](https://powerpig99.github.io/french-learning/)** online, or preview locally over HTTP with `uv run --directory media-track fr-pipe serve --open` (`http://127.0.0.1:8766/index.html` — avoids macOS Safari `file://` sandbox restrictions and also exposes private local Episode Workbooks).
-   - **Class 1 (`sessions/class-01/workbook/`):** Survival phrases, greetings, self-introduction, numbers 0–99 ear trainer, spoken Q&A, `être`/`avoir`/`-er`/`ne…pas`, French etiquette, and 500 exact-text neural MP3s.
-   - **Class 2 (`sessions/class-02/workbook/`):** Class 1 recall exercises (Slides 2–8 + Lucas audio studio), family & relationship status (`femme` / `fils` trap soundboard), Catherine model & 2-person family builder, likes/dislikes & intensity builder, singular-vs-plural audio ear trainer, articles, possessives (`mon amie`), `pas de` vs. `pas le`, rapid-fire grammar reflex drill, 4 immersion role-plays, and 493 exact-text neural MP3s.
-   - **Class 3 (`sessions/class-03/workbook/`):** Class 2 recall exercises (Slides 2–9 + Sophie audio studio), days/months/seasons/dates (`le premier`, `mars`, `août`, Birthday Builder), 12h & 24h Clock Ear Trainer, daily routine studio + Routine Builder + Dentist appointment dialogue, `aller` & `futur proche`, places/countries (`au / en / aux / du / des`), reflexive verbs, time prepositions (`au printemps`, `le lundi` vs `lundi`), rapid-fire grammar reflex drill, French culture (`35h`, `l'apéro`, `métro, boulot, dodo`, 11 public holidays), 4 immersion role-plays, and 540 exact-text neural MP3s.
-   - **Class 4 (`sessions/class-04/workbook/`):** Class 3 recall exercises (Slides 2–7 + Emma audio studio), food/drinks/meals & tastes (`un œuf` vs `des œufs`, `du bœuf` vs `des bœufs`, Meal & Taste Builder), shopping & quantities (`toujours de / d'`, Quantity & Price Ear Trainer), restaurant Client/Serveur dialogue studio + *bœuf bourguignon* + Bistro Order Builder, partitives (`du / de la / de l' / des` → `pas de`) & invariable `Il y a`, `prendre` & `boire` + polite `je voudrais`, Part IV exercises, rapid-fire grammar reflex drill, French dining culture (`baguette`, free `carafe d'eau`, course order, `service compris`, local markets), 4 immersion role-plays, and 520 exact-text neural MP3s.
+   - **Class 1 (`sessions/class-01/workbook/`):** Survival phrases, greetings, self-introduction, numbers 0–99 ear trainer, spoken Q&A, `être`/`avoir`/`-er`/`ne…pas`, French etiquette, and 420 exact-text neural MP3s.
+   - **Class 2 (`sessions/class-02/workbook/`):** Class 1 recall exercises (Slides 2–8 + Lucas audio studio), family & relationship status (`femme` / `fils` trap soundboard), Catherine model & 2-person family builder, likes/dislikes & intensity builder, singular-vs-plural audio ear trainer, articles, possessives (`mon amie`), `pas de` vs. `pas le`, rapid-fire grammar reflex drill, 4 immersion role-plays, and 396 exact-text neural MP3s.
+   - **Class 3 (`sessions/class-03/workbook/`):** Class 2 recall exercises (Slides 2–9 + Sophie audio studio), days/months/seasons/dates (`le premier`, `mars`, `août`, Birthday Builder), 12h & 24h Clock Ear Trainer, daily routine studio + Routine Builder + Dentist appointment dialogue, `aller` & `futur proche`, places/countries (`au / en / aux / du / des`), reflexive verbs, time prepositions (`au printemps`, `le lundi` vs `lundi`), rapid-fire grammar reflex drill, French culture (`35h`, `l'apéro`, `métro, boulot, dodo`, 11 public holidays), 4 immersion role-plays, and 460 exact-text neural MP3s.
+   - **Class 4 (`sessions/class-04/workbook/`):** Class 3 recall exercises (Slides 2–7 + Emma audio studio), food/drinks/meals & tastes (`un œuf` vs `des œufs`, `du bœuf` vs `des bœufs`, Meal & Taste Builder), shopping & quantities (`toujours de / d'`, Quantity & Price Ear Trainer), restaurant Client/Serveur dialogue studio + *bœuf bourguignon* + Bistro Order Builder, partitives (`du / de la / de l' / des` → `pas de`) & invariable `Il y a`, `prendre` & `boire` + polite `je voudrais`, Part IV exercises, rapid-fire grammar reflex drill, French dining culture (`baguette`, free `carafe d'eau`, course order, `service compris`, local markets), 4 immersion role-plays, and 450 exact-text neural MP3s.
    - **Media Immersion Notes (`media-notes/lupin-s01e01/`–`lupin-s04e08/`):** 25 copyright-safe public full-episode study guides spanning the complete *Lupin* Seasons 1–4 arc (`S01E01`–`S04E08`) — 1,500 unique everyday expressions, 175 spoken-French grammar & reduction pillars, 360 cultural/slang breakdowns, ear checks, speaking reflexes, full English translations, and 5,670 exact-text France French neural MP3s.
    - Drill scores and mastery progress save automatically in browser `localStorage`.
 
 2. **Sync or Import the Anki Decks:**
    - **Automatic AnkiConnect + AnkiWeb sync (default when building):** Run `uv run --with edge-tts --with genanki python3 scripts/build_class_0X.py` (or `--anki-only` for instant push without rebuilding audio) — powered by `scripts/tutoring_common.py` (auto-launches Anki Desktop quietly on macOS, pushes deck/media/notes idempotently without touching scheduling, and triggers AnkiWeb sync; pass `--no-anki-sync` to skip).
    - **Offline `.apkg` Downloads:**
-     - Class 1: [`sessions/class-01/anki/class-01-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-01/anki/class-01-french-mastery.apkg) (150 notes + 300 audio clips)
-     - Class 2: [`sessions/class-02/anki/class-02-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-02/anki/class-02-french-mastery.apkg) (150 notes + 300 audio clips; nests cleanly under `French Tutoring::Class 02`)
-     - Class 3: [`sessions/class-03/anki/class-03-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-03/anki/class-03-french-mastery.apkg) (150 notes + 300 audio clips; nests cleanly under `French Tutoring::Class 03`)
-     - Class 4: [`sessions/class-04/anki/class-04-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-04/anki/class-04-french-mastery.apkg) (150 notes + 300 audio clips; nests cleanly under `French Tutoring::Class 04`)
-   - See `README-anki.md` inside each session's `anki/` folder for recommended FSRS (0.90) and 30 new cards/day settings.
+     - Class 1: [`sessions/class-01/anki/class-01-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-01/anki/class-01-french-mastery.apkg) (106 notes + 212 audio clips)
+     - Class 2: [`sessions/class-02/anki/class-02-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-02/anki/class-02-french-mastery.apkg) (95 notes + 190 audio clips; nests cleanly under `French Tutoring::Class 02`)
+     - Class 3: [`sessions/class-03/anki/class-03-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-03/anki/class-03-french-mastery.apkg) (110 notes + 220 audio clips; nests cleanly under `French Tutoring::Class 03`)
+     - Class 4: [`sessions/class-04/anki/class-04-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-04/anki/class-04-french-mastery.apkg) (112 notes + 224 audio clips; nests cleanly under `French Tutoring::Class 04`)
+   - See `README-anki.md` inside each session's `anki/` folder for recommended FSRS (0.90) and session-sized daily new-card settings.
 
 3. **Follow the 7-Day Prep Plans:**
    - Open `02-7-day-prep-plan.md` (or the built-in `Today's Plan (Day 1–7)` launcher inside each workbook).

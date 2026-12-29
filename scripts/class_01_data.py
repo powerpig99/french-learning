@@ -1,6 +1,6 @@
 """
 Class 1 French Learning Dataset (17/12 — First Session)
-150 real-sentence Anki notes + workbook dialogues, situational drills, numbers 0-99, and quizzes.
+106 real-sentence Anki notes + workbook dialogues, situational drills, numbers 0-99, and quizzes.
 """
 
 CATEGORIES = [
@@ -22,7 +22,7 @@ CATEGORIES = [
 
 CARDS = [
     # =========================================================================
-    # 01_Survival_Phrases (12)
+    # 01_Survival_Phrases (8)
     # =========================================================================
     {
         "id": "c01_001", "cat_key": "01_Survival_Phrases", "register": "Neutral", "voice": "M",
@@ -45,16 +45,6 @@ CARDS = [
         "speaking_cue": "Use this instead of saying 'What does that mean?' in English."
     },
     {
-        "id": "c01_003", "cat_key": "01_Survival_Phrases", "register": "Formal (vous)", "voice": "F",
-        "french": "Répétez, s'il vous plaît.",
-        "french_html": "<span class='hl'>Répétez, s'il vous plaît.</span>",
-        "english": "Repeat, please.",
-        "ipa": "/ʁe.pe.te sil vu plɛ/",
-        "sound_cue": "ray-pay-TAY, seel voo PLEH · silent -t in plaît",
-        "grammar_note": "Exact Page 1 survival phrase. Uses the polite 'vous' command form (-ez) paired with 's'il vous plaît' (abbreviated 'svp').",
-        "speaking_cue": "Say aloud with polite rising warmth on 's'il vous plaît'."
-    },
-    {
         "id": "c01_004", "cat_key": "01_Survival_Phrases", "register": "Formal (vous)", "voice": "M",
         "french": "Vous pouvez répéter, s'il vous plaît ?",
         "french_html": "<span class='hl'>Vous pouvez répéter</span>, s'il vous plaît ?",
@@ -75,16 +65,6 @@ CARDS = [
         "speaking_cue": "Imagine your tutor speaks fast — fire this off cleanly."
     },
     {
-        "id": "c01_006", "cat_key": "01_Survival_Phrases", "register": "Formal (vous)", "voice": "F",
-        "french": "Vous pouvez parler plus lentement, s'il vous plaît ?",
-        "french_html": "Vous pouvez <span class='hl'>parler plus lentement</span>, s'il vous plaît ?",
-        "english": "Can you speak more slowly, please?",
-        "ipa": "/vu pu.ve paʁ.le ply lɑ̃t.mɑ̃ sil vu plɛ/",
-        "sound_cue": "voo poo-vay par-lay plü lahnt-MAHN, seel voo PLEH ↗",
-        "grammar_note": "Pairs 'parler' (Page 3 -er verb) in its infinitive form after 'vous pouvez'.",
-        "speaking_cue": "Shadow the natural rhythm in one smooth breath."
-    },
-    {
         "id": "c01_007", "cat_key": "01_Survival_Phrases", "register": "Neutral", "voice": "F",
         "french": "Comment dit-on « hello » en français ?",
         "french_html": "<span class='hl'>Comment dit-on</span> « hello » <span class='hl'>en français</span> ?",
@@ -95,16 +75,6 @@ CARDS = [
         "speaking_cue": "Swap 'hello' with any English word and ask aloud!"
     },
     {
-        "id": "c01_008", "cat_key": "01_Survival_Phrases", "register": "Neutral", "voice": "M",
-        "french": "Comment dit-on « coffee » en français ?",
-        "french_html": "<span class='hl'>Comment dit-on</span> « coffee » <span class='hl'>en français</span> ?",
-        "english": "How do you say 'coffee' in French?",
-        "ipa": "/kɔ.mɑ̃ di.t‿ɔ̃ kɔ.fi ɑ̃ fʁɑ̃.sɛ/",
-        "sound_cue": "koh-mahn dee-TOHN … ahn frahn-SEH",
-        "grammar_note": "Practicing the template with a second anchor word builds instant automaticity. (Answer: 'le café' — from Ex. 2!)",
-        "speaking_cue": "Ask it aloud, then answer yourself: « On dit 'le café' ! »"
-    },
-    {
         "id": "c01_009", "cat_key": "01_Survival_Phrases", "register": "Neutral", "voice": "F",
         "french": "Comment ça s'écrit ?",
         "french_html": "<span class='hl'>Comment ça s'écrit</span> ?",
@@ -113,16 +83,6 @@ CARDS = [
         "sound_cue": "koh-mahn sah say-KREE ↗ · silent -t at the end of comment & écrit",
         "grammar_note": "Exact Page 1 survival phrase. Literally 'How does that write itself?' ('s'écrit' = elision of 'se + écrit').",
         "speaking_cue": "Use whenever you hear a new French word and want to see its silent letters."
-    },
-    {
-        "id": "c01_010", "cat_key": "01_Survival_Phrases", "register": "Formal (vous)", "voice": "M",
-        "french": "Pardon, comment ça s'écrit, « Bordeaux » ?",
-        "french_html": "Pardon, <span class='hl'>comment ça s'écrit</span>, « Bordeaux » ?",
-        "english": "Sorry, how do you spell 'Bordeaux'?",
-        "ipa": "/paʁ.dɔ̃ kɔ.mɑ̃ sa se.kʁi bɔʁ.do/",
-        "sound_cue": "par-DOHN, koh-mahn sah say-KREE, bor-DOH ↗",
-        "grammar_note": "In real conversation, you put 'comment ça s'écrit' first and tag the word right after with a brief comma pause.",
-        "speaking_cue": "Try asking the spelling of 'Marseille' or 'tunisien' aloud!"
     },
     {
         "id": "c01_011", "cat_key": "01_Survival_Phrases", "register": "Formal (vous)", "voice": "F",
@@ -146,7 +106,7 @@ CARDS = [
     },
 
     # =========================================================================
-    # 02_Greetings_Farewells (18)
+    # 02_Greetings_Farewells (14)
     # =========================================================================
     {
         "id": "c01_013", "cat_key": "02_Greetings_Farewells", "register": "Formal (vous)", "voice": "F",
@@ -229,16 +189,6 @@ CARDS = [
         "speaking_cue": "Say this every time you leave a French shop or café in the daytime."
     },
     {
-        "id": "c01_021", "cat_key": "02_Greetings_Farewells", "register": "Formal (vous)", "voice": "M",
-        "french": "Au revoir ! Bonne soirée !",
-        "french_html": "<span class='hl'>Au revoir ! Bonne soirée !</span>",
-        "english": "Goodbye! Have a good evening!",
-        "ipa": "/o ʁə.vwaʁ bɔn swa.ʁe/",
-        "sound_cue": "oh ruh-VWAHR! bun swah-RAY!",
-        "grammar_note": "Use 'Bonne soirée !' when parting ways in the late afternoon or evening (e.g., leaving work at 18h or ending an evening lesson).",
-        "speaking_cue": "Trigger reflex: Leaving work or finishing Class 2 in the evening!"
-    },
-    {
         "id": "c01_022", "cat_key": "02_Greetings_Farewells", "register": "Neutral", "voice": "F",
         "french": "Merci beaucoup, à bientôt !",
         "french_html": "Merci beaucoup, <span class='hl'>à bientôt</span> !",
@@ -257,16 +207,6 @@ CARDS = [
         "sound_cue": "ah duh-MAN! bun swah-RAY!",
         "grammar_note": "Natural farewell when leaving colleagues at the end of the workday ('je quitte le travail' — Page 1 activity).",
         "speaking_cue": "Trigger reflex: Tutor announces 'Je quitte le travail' → fire this back!"
-    },
-    {
-        "id": "c01_024", "cat_key": "02_Greetings_Farewells", "register": "Casual (tu)", "voice": "F",
-        "french": "Salut, à demain !",
-        "french_html": "<span class='hl'>Salut, à demain !</span>",
-        "english": "Bye, see you tomorrow!",
-        "ipa": "/sa.ly a də.mɛ̃/",
-        "sound_cue": "sah-LÜ, ah duh-MAN!",
-        "grammar_note": "Demonstrates 'Salut' used as a casual goodbye between friends or close teammates.",
-        "speaking_cue": "Keep the French 'u' tight in 'Salut'."
     },
     {
         "id": "c01_025", "cat_key": "02_Greetings_Farewells", "register": "Formal (vous)", "voice": "M",
@@ -299,16 +239,6 @@ CARDS = [
         "speaking_cue": "Keep the voice rising cleanly on 'anglais'."
     },
     {
-        "id": "c01_028", "cat_key": "02_Greetings_Farewells", "register": "Neutral", "voice": "F",
-        "french": "Pardon, je ne comprends pas.",
-        "french_html": "<span class='hl'>Pardon</span>, je ne comprends pas.",
-        "english": "Sorry / Pardon me, I don't understand.",
-        "ipa": "/paʁ.dɔ̃ ʒə nə kɔ̃.pʁɑ̃ pa/",
-        "sound_cue": "par-DOHN, zhuh nuh kohn-prahn PAH",
-        "grammar_note": "'Pardon' works for apologizing lightly (bumping someone, walking past) or politely signaling you didn't catch what was said.",
-        "speaking_cue": "Notice the nasal '-on' at the end of 'Pardon' (no hard English 'n')."
-    },
-    {
         "id": "c01_029", "cat_key": "02_Greetings_Farewells", "register": "Formal (vous)", "voice": "M",
         "french": "Enchanté de vous rencontrer !",
         "french_html": "<span class='hl'>Enchanté</span> de vous rencontrer !",
@@ -318,19 +248,9 @@ CARDS = [
         "grammar_note": "'Enchanté' alone works too! In writing, a male speaker writes 'Enchanté' and a female speaker writes 'Enchantée' (exact same pronunciation).",
         "speaking_cue": "Say aloud while imagining shaking hands at a first meeting."
     },
-    {
-        "id": "c01_030", "cat_key": "02_Greetings_Farewells", "register": "Formal (vous)", "voice": "F",
-        "french": "Enchantée ! Je m'appelle Emma.",
-        "french_html": "<span class='hl'>Enchantée !</span> Je m'appelle Emma.",
-        "english": "Nice to meet you! My name is Emma. (female speaker)",
-        "ipa": "/ɑ̃.ʃɑ̃.te ʒə ma.pɛl ɛ.ma/",
-        "sound_cue": "ahn-shahn-TAY! zhuh mah-PEL eh-MAH",
-        "grammar_note": "Notice the extra '-e' on 'Enchantée' because Emma is female — sounds identical to 'Enchanté'.",
-        "speaking_cue": "Swap 'Emma' for your own name and say it aloud!"
-    },
 
     # =========================================================================
-    # 03_Self_Introduction (16)
+    # 03_Self_Introduction (11)
     # =========================================================================
     {
         "id": "c01_031", "cat_key": "03_Self_Introduction", "register": "Neutral", "voice": "F",
@@ -403,16 +323,6 @@ CARDS = [
         "speaking_cue": "Notice how clean 'de + feminine country' is!"
     },
     {
-        "id": "c01_038", "cat_key": "03_Self_Introduction", "register": "Neutral", "voice": "F",
-        "french": "Je viens de France, mais j'habite à Londres.",
-        "french_html": "Je viens <span class='hl'>de</span> France, mais j'habite <span class='hl'>à</span> Londres.",
-        "english": "I come from France, but I live in London.",
-        "ipa": "/ʒə vjɛ̃ də fʁɑ̃s mɛ ʒa.bit a lɔ̃dʁ/",
-        "sound_cue": "zhuh vyan duh FRAHNS, meh zhah-BEET ah LOHND-ruh",
-        "grammar_note": "'La France' is feminine → 'de France'. 'Londres' is a city → 'à Londres' (also in Ex. 2!).",
-        "speaking_cue": "Watch the nasal 'on' in 'Londres' (LOHND-ruh)."
-    },
-    {
         "id": "c01_039", "cat_key": "03_Self_Introduction", "register": "Neutral", "voice": "M",
         "french": "Je viens de Finlande, j'habite à Helsinki.",
         "french_html": "Je viens <span class='hl'>de</span> Finlande, j'habite <span class='hl'>à</span> Helsinki.",
@@ -421,16 +331,6 @@ CARDS = [
         "sound_cue": "zhuh vyan duh fan-LAHND, zhah-BEET ah el-san-KEE",
         "grammar_note": "'La Finlande' is feminine (-e) → 'de Finlande'. Connects directly to 'finlandais/finlandaise' on Page 2!",
         "speaking_cue": "Say aloud cleanly with both nasal vowels in 'Finlande'."
-    },
-    {
-        "id": "c01_040", "cat_key": "03_Self_Introduction", "register": "Neutral", "voice": "F",
-        "french": "Je viens de Tunisie, mais j'habite à Lyon.",
-        "french_html": "Je viens <span class='hl'>de</span> Tunisie, mais j'habite <span class='hl'>à</span> Lyon.",
-        "english": "I come from Tunisia, but I live in Lyon.",
-        "ipa": "/ʒə vjɛ̃ də ty.ni.zi mɛ ʒa.bit a ljɔ̃/",
-        "sound_cue": "zhuh vyan duh tü-nee-ZEE, meh zhah-BEET ah LYOHN",
-        "grammar_note": "'La Tunisie' is feminine (-e) → 'de Tunisie'. Matches 'tunisien/tunisienne' from Page 2.",
-        "speaking_cue": "Focus on the tight French 'u' in 'Tunisie'."
     },
     {
         "id": "c01_041", "cat_key": "03_Self_Introduction", "register": "Neutral", "voice": "M",
@@ -453,26 +353,6 @@ CARDS = [
         "speaking_cue": "Notice '-ll-' in 'travaille' sounds like 'y' (trah-VY), never 'l'!"
     },
     {
-        "id": "c01_043", "cat_key": "03_Self_Introduction", "register": "Neutral", "voice": "M",
-        "french": "Je viens d'Espagne, de Madrid.",
-        "french_html": "Je viens <span class='hl'>d'</span>Espagne, de Madrid.",
-        "english": "I come from Spain, from Madrid.",
-        "ipa": "/ʒə vjɛ̃ dɛs.paɲ də ma.dʁid/",
-        "sound_cue": "zhuh vyan des-PAHNY, duh mah-DREED",
-        "grammar_note": "'L'Espagne' starts with a vowel → 'd'Espagne'. Notice French 'gn' sounds like 'ny' in 'canyon' (/ɲ/).",
-        "speaking_cue": "Practice the 'gn' sound: Espagne / espagnol."
-    },
-    {
-        "id": "c01_044", "cat_key": "03_Self_Introduction", "register": "Neutral", "voice": "F",
-        "french": "Je viens d'Inde et je parle anglais.",
-        "french_html": "Je viens <span class='hl'>d'</span>Inde et je parle anglais.",
-        "english": "I come from India and I speak English.",
-        "ipa": "/ʒə vjɛ̃ dɛ̃d e ʒə paʁl ɑ̃.ɡlɛ/",
-        "sound_cue": "zhuh vyan DAND ay zhuh parl ahn-GLEH",
-        "grammar_note": "'L'Inde' starts with a vowel → 'd'Inde'. Matches 'indien/indienne' from Page 2.",
-        "speaking_cue": "Say aloud smoothly without pausing at 'd'Inde'."
-    },
-    {
         "id": "c01_045", "cat_key": "03_Self_Introduction", "register": "Neutral", "voice": "M",
         "french": "Je viens des États-Unis.",
         "french_html": "Je viens <span class='hl'>des</span> États-Unis.",
@@ -482,19 +362,9 @@ CARDS = [
         "grammar_note": "Micro-gap: Plural countries use 'des' (de + les). Hear BOTH [z] liaisons: des‿États‿Unis!",
         "speaking_cue": "Slow down and nail both [z] links: day-zay-tah-zü-NEE."
     },
-    {
-        "id": "c01_046", "cat_key": "03_Self_Introduction", "register": "Neutral", "voice": "M",
-        "french": "J'habite à Marseille et j'étudie le français.",
-        "french_html": "<span class='hl'>J'habite à</span> Marseille et <span class='hl'>j'étudie</span> le français.",
-        "english": "I live in Marseille and I study French.",
-        "ipa": "/ʒa.bit a maʁ.sɛj e ʒe.ty.di lə fʁɑ̃.sɛ/",
-        "sound_cue": "zhah-BEET ah mar-SAY ay zhay-tü-DEE luh frahn-SEH",
-        "grammar_note": "Notice two elisions: 'j'habite' (mute h) and 'j'étudie' (vowel é). Unlike 'parler', 'étudier' keeps the article 'le' (j'étudie LE français — Ex. 2!).",
-        "speaking_cue": "Contrast: 'Je parle français' (no le) vs 'J'étudie le français' (with le)!"
-    },
 
     # =========================================================================
-    # 04_Nationalities_Professions_Gender (22)
+    # 04_Nationalities_Professions_Gender (16)
     # =========================================================================
     {
         "id": "c01_047", "cat_key": "04_Nationalities_Professions_Gender", "register": "Neutral", "voice": "F",
@@ -517,16 +387,6 @@ CARDS = [
         "speaking_cue": "Notice how silent '-s' in 'chinois' contrasts with '-z' in 'française'."
     },
     {
-        "id": "c01_049", "cat_key": "04_Nationalities_Professions_Gender", "register": "Neutral", "voice": "F",
-        "french": "Elle est chinoise et elle habite à Paris.",
-        "french_html": "Elle est <span class='hl'>chinoise</span> et elle habite à Paris.",
-        "english": "She is Chinese and she lives in Paris.",
-        "ipa": "/ɛ.l‿ɛ ʃi.nwaz e ɛ.l‿a.bit a pa.ʁi/",
-        "sound_cue": "el eh shee-NWAHZ ay el ah-BEET ah pah-REE",
-        "grammar_note": "Adding '-e' turns silent '-s' into a voiced 'z' sound: chinois (shee-NWAH) → chinoise (shee-NWAHZ).",
-        "speaking_cue": "Say both forms aloud back-to-back: chinois / chinoise."
-    },
-    {
         "id": "c01_050", "cat_key": "04_Nationalities_Professions_Gender", "register": "Neutral", "voice": "M",
         "french": "Il est finlandais et il parle anglais.",
         "french_html": "Il est <span class='hl'>finlandais</span> et il parle anglais.",
@@ -537,26 +397,6 @@ CARDS = [
         "speaking_cue": "Keep the final '-s' silent on both 'finlandais' and 'anglais'."
     },
     {
-        "id": "c01_051", "cat_key": "04_Nationalities_Professions_Gender", "register": "Neutral", "voice": "F",
-        "french": "Elle est finlandaise et elle étudie le français.",
-        "french_html": "Elle est <span class='hl'>finlandaise</span> et elle étudie le français.",
-        "english": "She is Finnish and she studies French.",
-        "ipa": "/ɛ.l‿ɛ fɛ̃.lɑ̃.dɛz e ɛ.l‿e.ty.di lə fʁɑ̃.sɛ/",
-        "sound_cue": "el eh fan-lahn-DEZ ay el ay-tü-DEE luh frahn-SEH",
-        "grammar_note": "Feminine '-aise' awakens the '-s' as a [z] sound: finlandais → finlandaise.",
-        "speaking_cue": "Say aloud ×2: finlandais (DEH) → finlandaise (DEZ)."
-    },
-    {
-        "id": "c01_052", "cat_key": "04_Nationalities_Professions_Gender", "register": "Neutral", "voice": "M",
-        "french": "Il est tunisien, il travaille à Lyon.",
-        "french_html": "Il est <span class='hl'>tunisien</span>, il travaille à Lyon.",
-        "english": "He is Tunisian, he works in Lyon.",
-        "ipa": "/i.l‿ɛ ty.ni.zjɛ̃ il tʁa.vaj a ljɔ̃/",
-        "sound_cue": "eel eh tü-nee-ZYAN, eel trah-VY ah LYOHN",
-        "grammar_note": "Page 2 nationality pair #4 & Page 4 '-ien → -ienne' rule! Masculine '-ien' ends in nasal /jɛ̃/ (-yan).",
-        "speaking_cue": "Notice 's' between two vowels in 'tunisien' sounds like 'z'."
-    },
-    {
         "id": "c01_053", "cat_key": "04_Nationalities_Professions_Gender", "register": "Neutral", "voice": "F",
         "french": "Elle est tunisienne, elle est journaliste.",
         "french_html": "Elle est <span class='hl'>tunisienne</span>, elle est journaliste.",
@@ -565,16 +405,6 @@ CARDS = [
         "sound_cue": "el eh tü-nee-ZYEN, el eh zhoor-nah-LEEST",
         "grammar_note": "'-ien' doubles the 'n' and adds '-e' → '-ienne' (/jɛn/), dropping the nasalization for a crisp '-yen'!",
         "speaking_cue": "Contrast: tunisien (ZYAN) → tunisienne (ZYEN)."
-    },
-    {
-        "id": "c01_054", "cat_key": "04_Nationalities_Professions_Gender", "register": "Neutral", "voice": "M",
-        "french": "Il est libanais et il parle français.",
-        "french_html": "Il est <span class='hl'>libanais</span> et il parle français.",
-        "english": "He is Lebanese and he speaks French.",
-        "ipa": "/i.l‿ɛ li.ba.nɛ e il paʁl fʁɑ̃.sɛ/",
-        "sound_cue": "eel eh lee-bah-NEH ay eel parl frahn-SEH",
-        "grammar_note": "Page 2 nationality pair #5 (masc.): Follows the exact same '-ais' pattern as 'français' and 'finlandais'.",
-        "speaking_cue": "Say aloud smoothly."
     },
     {
         "id": "c01_055", "cat_key": "04_Nationalities_Professions_Gender", "register": "Neutral", "voice": "F",
@@ -617,16 +447,6 @@ CARDS = [
         "speaking_cue": "Focus on the soft 'gn' (/ɲ/) sound in both words."
     },
     {
-        "id": "c01_059", "cat_key": "04_Nationalities_Professions_Gender", "register": "Neutral", "voice": "M",
-        "french": "Il est indien et il travaille à Londres.",
-        "french_html": "Il est <span class='hl'>indien</span> et il travaille à Londres.",
-        "english": "He is Indian and he works in London.",
-        "ipa": "/i.l‿ɛ ɛ̃.djɛ̃ e il tʁa.vaj a lɔ̃dʁ/",
-        "sound_cue": "eel eh an-DYAN ay eel trah-VY ah LOHND-ruh",
-        "grammar_note": "Page 2 nationality pair #8 (masc.): '-ien' group alongside 'italien' and 'tunisien'.",
-        "speaking_cue": "Notice TWO nasal vowels in 'indien': an-DYAN."
-    },
-    {
         "id": "c01_060", "cat_key": "04_Nationalities_Professions_Gender", "register": "Neutral", "voice": "F",
         "french": "Elle est indienne et elle est médecin.",
         "french_html": "Elle est <span class='hl'>indienne</span> et elle est <span class='hl'>médecin</span>.",
@@ -645,16 +465,6 @@ CARDS = [
         "sound_cue": "eel eh ay-tü-DYAHN ah pah-REE · silent final -t",
         "grammar_note": "Page 4 regular '+e' profession example: masculine 'étudiant' has a silent '-t'.",
         "speaking_cue": "Contrast right away with feminine 'étudiante' (ay-tü-DYAHNT)."
-    },
-    {
-        "id": "c01_062", "cat_key": "04_Nationalities_Professions_Gender", "register": "Neutral", "voice": "F",
-        "french": "Elle est étudiante à Bordeaux.",
-        "french_html": "Elle est <span class='hl'>étudiante</span> à Bordeaux.",
-        "english": "She is a student in Bordeaux.",
-        "ipa": "/ɛ.l‿ɛ e.ty.djɑ̃t a bɔʁ.do/",
-        "sound_cue": "el eh ay-tü-DYAHNT ah bor-DOH · audible -t!",
-        "grammar_note": "Adding '-e' makes the final '-t' clearly audible: étudiant (DYAHN) → étudiante (DYAHNT).",
-        "speaking_cue": "Pronounce the crisp '-t' at the end of 'étudiante'!"
     },
     {
         "id": "c01_063", "cat_key": "04_Nationalities_Professions_Gender", "register": "Neutral", "voice": "F",
@@ -718,7 +528,7 @@ CARDS = [
     },
 
     # =========================================================================
-    # 05_Numbers_in_Context (20)
+    # 05_Numbers_in_Context (13)
     # =========================================================================
     {
         "id": "c01_069", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "F",
@@ -751,16 +561,6 @@ CARDS = [
         "speaking_cue": "Lock in the '-ze' rhythm for 11 and 12."
     },
     {
-        "id": "c01_072", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "M",
-        "french": "Il est treize heures quatorze.",
-        "french_html": "Il est <span class='hl'>treize</span> heures <span class='hl'>quatorze</span>.",
-        "english": "It is 1:14 PM (lit. 13 hours 14).",
-        "ipa": "/i.l‿ɛ tʁɛ.z‿œʁ ka.tɔʁz/",
-        "sound_cue": "eel eh treh-ZUHR kah-TORZ",
-        "grammar_note": "France uses the 24-hour clock everywhere (train schedules, meetings, tutor appointments — like '18h' on Page 1!). Drills 13 (treize) & 14 (quatorze).",
-        "speaking_cue": "Say aloud ×2: treize (13) vs trois (3), quatorze (14) vs quatre (4)."
-    },
-    {
         "id": "c01_073", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "F",
         "french": "J'habite au quinze, rue Victor Hugo.",
         "french_html": "J'habite au <span class='hl'>quinze</span>, rue Victor Hugo.",
@@ -769,16 +569,6 @@ CARDS = [
         "sound_cue": "zhah-BEET oh KANZ, rü veek-tor ü-GOH",
         "grammar_note": "Real-world French street address format: 'au + number, rue ...'. Drills 15 (quinze — sounds like 'KANZ', never 'kwinz'!).",
         "speaking_cue": "Say your own street number aloud after 'J'habite au ...'"
-    },
-    {
-        "id": "c01_074", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "F",
-        "french": "Elle a seize ans, elle est étudiante.",
-        "french_html": "Elle a <span class='hl'>seize</span> ans, elle est étudiante.",
-        "english": "She is sixteen years old, she is a student.",
-        "ipa": "/ɛ.l‿a sɛ.z‿ɑ̃ ɛ.l‿ɛ e.ty.djɑ̃t/",
-        "sound_cue": "el ah seh-ZAHN, el eh ay-tü-DYAHNT",
-        "grammar_note": "Drills 16 (seize) + contrasts AVOIR for age ('elle a seize ans') with ÊTRE for status ('elle est étudiante')!",
-        "speaking_cue": "Distinguish 'six' (SEES) from 'seize' (SEZ) aloud!"
     },
     {
         "id": "c01_075", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "M",
@@ -801,16 +591,6 @@ CARDS = [
         "speaking_cue": "Say aloud ×2: vingt (VAN) vs vingt-et-un (van-tay-UHN)."
     },
     {
-        "id": "c01_077", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "M",
-        "french": "Il a vingt-deux ans et elle a vingt-trois ans.",
-        "french_html": "Il a <span class='hl'>vingt-deux</span> ans et elle a <span class='hl'>vingt-trois</span> ans.",
-        "english": "He is twenty-two years old and she is twenty-three years old.",
-        "ipa": "/i.l‿a vɛ̃t.dø.z‿ɑ̃ e ɛ.l‿a vɛ̃t.tʁwa.z‿ɑ̃/",
-        "sound_cue": "eel ah vant-duh-ZAHN ay el ah vant-trwah-ZAHN",
-        "grammar_note": "Exact Page 2 rule examples ('vingt-deux ; vingt-trois') placed in real age sentences! Hear the audible 't' in 'vingt-' and the [z] liaison before 'ans'!",
-        "speaking_cue": "Practice both liaisons smoothly: deux‿ans, trois‿ans."
-    },
-    {
         "id": "c01_078", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "M",
         "french": "J'ai trente ans.",
         "french_html": "<span class='hl'>J'ai trente ans.</span>",
@@ -819,26 +599,6 @@ CARDS = [
         "sound_cue": "zhay trahn-TAHN · smooth link trente‿ans",
         "grammar_note": "Exact Page 3 'Erreur classique' correction! NEVER 'je suis 30 ans' — always AVOIR: 'J'ai trente ans.'",
         "speaking_cue": "Say aloud ×3 so 'j'ai ... ans' is permanently automatic!"
-    },
-    {
-        "id": "c01_079", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "F",
-        "french": "Elle a trente-et-un ans.",
-        "french_html": "Elle a <span class='hl'>trente-et-un</span> ans.",
-        "english": "She is thirty-one years old.",
-        "ipa": "/ɛ.l‿a tʁɑ̃.t‿e œ̃.n‿ɑ̃/",
-        "sound_cue": "el ah trahn-tay-uh-NAHN",
-        "grammar_note": "Reinforces the '-et-un' rule on 31 (same for 41 quarante-et-un, 51 cinquante-et-un, 61 soixante-et-un).",
-        "speaking_cue": "Now try saying 41 and 51 aloud using the exact same pattern!"
-    },
-    {
-        "id": "c01_080", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "M",
-        "french": "Nous avons quarante ans.",
-        "french_html": "Nous avons <span class='hl'>quarante</span> ans.",
-        "english": "We are forty years old.",
-        "ipa": "/nu.z‿a.vɔ̃ ka.ʁɑ̃.t‿ɑ̃/",
-        "sound_cue": "noo-zah-vohn kah-rahn-TAHN · liaison nous‿avons",
-        "grammar_note": "Exact sentence from Part IV Ex. 1 ('nous ____ quarante ans')! Drills 40 (quarante) + 'nous avons' liaison.",
-        "speaking_cue": "Notice 'qu-' in 'quarante' sounds like hard 'k' (kah-RAHNT), never 'kw'!"
     },
     {
         "id": "c01_081", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "F",
@@ -851,16 +611,6 @@ CARDS = [
         "speaking_cue": "Say aloud cleanly without rushing the two nasal vowels."
     },
     {
-        "id": "c01_082", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "F",
-        "french": "Elle a soixante ans et elle voyage beaucoup.",
-        "french_html": "Elle a <span class='hl'>soixante</span> ans et elle voyage beaucoup.",
-        "english": "She is sixty years old and she travels a lot.",
-        "ipa": "/ɛ.l‿a swa.sɑ̃.t‿ɑ̃ e ɛl vwa.jaʒ bo.ku/",
-        "sound_cue": "el ah swah-sahn-TAHN ay el vwah-YAZH boh-KOO",
-        "grammar_note": "Drills 60 (soixante — note 'x' sounds like 'ss', NOT 'ks'!) + Page 3 verb 'voyager'!",
-        "speaking_cue": "Listen carefully: 'soixante' = swah-SAHNT (never 'swa-kzant')."
-    },
-    {
         "id": "c01_083", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "M",
         "french": "Il a soixante-dix ans.",
         "french_html": "Il a <span class='hl'>soixante-dix</span> ans.",
@@ -869,16 +619,6 @@ CARDS = [
         "sound_cue": "eel ah swah-sahnt-dee-ZAHN · dix‿ans = [z]",
         "grammar_note": "Page 2 Curiosité! 70 = 60 + 10 (soixante-dix). Train your ear to WAIT one beat after hearing 'soixante' before deciding if it's 60s or 70s!",
         "speaking_cue": "Say 60 (soixante) vs 70 (soixante-dix) back to back."
-    },
-    {
-        "id": "c01_084", "cat_key": "05_Numbers_in_Context", "register": "Neutral", "voice": "F",
-        "french": "J'habite au soixante-douze, avenue de la République.",
-        "french_html": "J'habite au <span class='hl'>soixante-douze</span>, avenue de la République.",
-        "english": "I live at 72 Avenue de la République.",
-        "ipa": "/ʒa.bit o swa.sɑ̃t.duz av.ny də la ʁe.py.blik/",
-        "sound_cue": "zhah-BEET oh swah-sahnt-DOOZ, ahv-nü duh lah ray-pü-BLEEK",
-        "grammar_note": "Micro-gap 70–79: 72 = 60 + 12 (soixante-douze). Notice 71 is 'soixante-et-onze' (keeps 'et'), while 72–79 use simple hyphens.",
-        "speaking_cue": "Decode fast by ear: soixante + douze = 72!"
     },
     {
         "id": "c01_085", "cat_key": "05_Numbers_in_Context", "register": "Formal (vous)", "voice": "M",
@@ -922,7 +662,7 @@ CARDS = [
     },
 
     # =========================================================================
-    # 06_Questions_QA_Reflexes (14)
+    # 06_Questions_QA_Reflexes (10)
     # =========================================================================
     {
         "id": "c01_089", "cat_key": "06_Questions_QA_Reflexes", "register": "Formal (vous)", "voice": "F",
@@ -955,16 +695,6 @@ CARDS = [
         "speaking_cue": "Answer aloud immediately with your age: « J'ai ... ans. »"
     },
     {
-        "id": "c01_092", "cat_key": "06_Questions_QA_Reflexes", "register": "Casual (tu)", "voice": "M",
-        "french": "Tu as quel âge ?",
-        "french_html": "<span class='hl'>Tu as quel âge ?</span>",
-        "english": "How old are you? (casual)",
-        "ipa": "/ty a kɛ.l‿aʒ/",
-        "sound_cue": "tü ah keh-LAHZH ↗ · fast speech often sounds like 't'as quel âge ?'",
-        "grammar_note": "Casual 'tu' version. Listening tip: in rapid informal speech, native speakers often merge 'tu as' into 't'as' (/ta/)!",
-        "speaking_cue": "Ask this with rising tone on 'âge'."
-    },
-    {
         "id": "c01_093", "cat_key": "06_Questions_QA_Reflexes", "register": "Formal (vous)", "voice": "F",
         "french": "Vous habitez où ?",
         "french_html": "<span class='hl'>Vous habitez où ?</span>",
@@ -973,36 +703,6 @@ CARDS = [
         "sound_cue": "voo-zah-bee-TAY OO ↗ · liaison vous‿habitez (mute h!)",
         "grammar_note": "Exact Page 3 spoken question! Because the 'h' in 'habiter' is silent, 'vous' links straight into 'a' with a [z] sound.",
         "speaking_cue": "Reply aloud: « J'habite à ... Et vous ? »"
-    },
-    {
-        "id": "c01_094", "cat_key": "06_Questions_QA_Reflexes", "register": "Casual (tu)", "voice": "M",
-        "french": "Tu habites où ?",
-        "french_html": "<span class='hl'>Tu habites où ?</span>",
-        "english": "Where do you live? (casual)",
-        "ipa": "/ty a.bit u/",
-        "sound_cue": "tü ah-BEET OO ↗ · silent -s in habites",
-        "grammar_note": "Casual 'tu' version. Notice 'tu' NEVER elides in writing ('tu habites', never 't'habites' in standard spelling).",
-        "speaking_cue": "Say aloud ×2 with crisp rising pitch on 'où'."
-    },
-    {
-        "id": "c01_095", "cat_key": "06_Questions_QA_Reflexes", "register": "Formal (vous)", "voice": "F",
-        "french": "Vous parlez anglais ?",
-        "french_html": "<span class='hl'>Vous parlez anglais ?</span>",
-        "english": "Do you speak English? (formal)",
-        "ipa": "/vu paʁ.le ɑ̃.ɡlɛ/",
-        "sound_cue": "voo par-LAY ahn-GLEH ↗",
-        "grammar_note": "Exact Page 3 yes/no spoken question! No extra word like 'do' needed — just raise your intonation at the end of a normal statement!",
-        "speaking_cue": "Reply both ways: « Oui, je parle anglais. » / « Non, je ne parle pas anglais. »"
-    },
-    {
-        "id": "c01_096", "cat_key": "06_Questions_QA_Reflexes", "register": "Casual (tu)", "voice": "M",
-        "french": "Tu parles français ?",
-        "french_html": "<span class='hl'>Tu parles français ?</span>",
-        "english": "Do you speak French? (casual)",
-        "ipa": "/ty paʁl fʁɑ̃.sɛ/",
-        "sound_cue": "tü parl frahn-SEH ↗",
-        "grammar_note": "Simple rising-intonation yes/no question using '-er' verb 'parler' with 'tu'.",
-        "speaking_cue": "Reply aloud: « Oui, je parle un peu français ! »"
     },
     {
         "id": "c01_097", "cat_key": "06_Questions_QA_Reflexes", "register": "Formal (vous)", "voice": "F",
@@ -1066,18 +766,8 @@ CARDS = [
     },
 
     # =========================================================================
-    # 07_Grammar_Etre_Avoir (14)
+    # 07_Grammar_Etre_Avoir (10)
     # =========================================================================
-    {
-        "id": "c01_103", "cat_key": "07_Grammar_Etre_Avoir", "register": "Neutral", "voice": "M",
-        "french": "Je suis banquier à Paris.",
-        "french_html": "<span class='hl'>Je suis</span> banquier à Paris.",
-        "english": "I am a banker in Paris.",
-        "ipa": "/ʒə sɥi bɑ̃.kje a pa.ʁi/",
-        "sound_cue": "zhuh swee bahn-KYAY ah pah-REE",
-        "grammar_note": "Part IV Ex. 1 #1! ÊTRE (je suis) is used for professions, nationalities, and descriptions. Never add 'un/une' before a standalone profession.",
-        "speaking_cue": "Say aloud ×2: profession → ÊTRE."
-    },
     {
         "id": "c01_104", "cat_key": "07_Grammar_Etre_Avoir", "register": "Casual (tu)", "voice": "F",
         "french": "Tu es étudiant ou journaliste ?",
@@ -1139,36 +829,6 @@ CARDS = [
         "speaking_cue": "Hear the sharp [s] in 'elles sont' (contrasts with [z] in 'elles ont')."
     },
     {
-        "id": "c01_110", "cat_key": "07_Grammar_Etre_Avoir", "register": "Neutral", "voice": "M",
-        "french": "J'ai vingt-cinq ans.",
-        "french_html": "<span class='hl'>J'ai</span> vingt-cinq ans.",
-        "english": "I am twenty-five years old.",
-        "ipa": "/ʒe vɛ̃t.sɛ̃.k‿ɑ̃/",
-        "sound_cue": "zhay vant-san-KAHN · AVOIR for age!",
-        "grammar_note": "AVOIR with 'je' → 'j'ai' (elision). Use AVOIR for age and possession — never ÊTRE for age!",
-        "speaking_cue": "Practice 'J'ai [age] ans' until it feels automatic."
-    },
-    {
-        "id": "c01_111", "cat_key": "07_Grammar_Etre_Avoir", "register": "Casual (tu)", "voice": "F",
-        "french": "Tu as quel âge ? — J'ai trente ans.",
-        "french_html": "<span class='hl'>Tu as</span> quel âge ? — <span class='hl'>J'ai</span> trente ans.",
-        "english": "How old are you? — I am thirty years old.",
-        "ipa": "/ty a kɛ.l‿aʒ ʒe tʁɑ̃.t‿ɑ̃/",
-        "sound_cue": "tü ah keh-LAHZH? — zhay trahn-TAHN",
-        "grammar_note": "AVOIR with 'tu' → 'tu as' (silent -s, sounds identical to 'il/elle a').",
-        "speaking_cue": "Speak both the question and answer aloud cleanly."
-    },
-    {
-        "id": "c01_112", "cat_key": "07_Grammar_Etre_Avoir", "register": "Neutral", "voice": "F",
-        "french": "Elle a vingt ans.",
-        "french_html": "<span class='hl'>Elle a</span> vingt ans.",
-        "english": "She is twenty years old.",
-        "ipa": "/ɛ.l‿a vɛ̃.t‿ɑ̃/",
-        "sound_cue": "el AH van-TAHN · liaison vingt‿ans",
-        "grammar_note": "Exact Part IV Ex. 1 #2! Age → AVOIR ('elle a'). Notice the 't' of 'vingt' links forward into 'ans' (van-TAHN).",
-        "speaking_cue": "Say aloud ×2: elle a vingt‿ans."
-    },
-    {
         "id": "c01_113", "cat_key": "07_Grammar_Etre_Avoir", "register": "Spoken", "voice": "M",
         "french": "On a cours de français aujourd'hui.",
         "french_html": "<span class='hl'>On a</span> cours de français aujourd'hui.",
@@ -1210,18 +870,8 @@ CARDS = [
     },
 
     # =========================================================================
-    # 08_Grammar_ER_Verbs (14)
+    # 08_Grammar_ER_Verbs (9)
     # =========================================================================
-    {
-        "id": "c01_117", "cat_key": "08_Grammar_ER_Verbs", "register": "Neutral", "voice": "M",
-        "french": "Je parle anglais et français.",
-        "french_html": "Je <span class='hl'>parle</span> anglais et français.",
-        "english": "I speak English and French.",
-        "ipa": "/ʒə paʁl ɑ̃.ɡlɛ e fʁɑ̃.sɛ/",
-        "sound_cue": "zhuh PARL ahn-GLEH ay frahn-SEH · silent final -e",
-        "grammar_note": "Part IV Ex. 2 #1! Regular '-er' verb stem (parl-) + '-e' for 'je'. Remember: ~80% of French verbs follow this exact pattern!",
-        "speaking_cue": "Keep 'parle' crisp and one syllable: PARL."
-    },
     {
         "id": "c01_118", "cat_key": "08_Grammar_ER_Verbs", "register": "Casual (tu)", "voice": "F",
         "french": "Tu parles très bien français !",
@@ -1233,16 +883,6 @@ CARDS = [
         "speaking_cue": "Imagine your tutor saying this to you in Class 2!"
     },
     {
-        "id": "c01_119", "cat_key": "08_Grammar_ER_Verbs", "register": "Neutral", "voice": "M",
-        "french": "Il parle chinois et un peu anglais.",
-        "french_html": "Il <span class='hl'>parle</span> chinois et un peu anglais.",
-        "english": "He speaks Chinese and a little English.",
-        "ipa": "/il paʁl ʃi.nwa e œ̃ pø ɑ̃.ɡlɛ/",
-        "sound_cue": "eel PARL shee-NWAH ay uhn puh ahn-GLEH",
-        "grammar_note": "Regular '-er' ending for 'il / elle / on' is '-e' (silent).",
-        "speaking_cue": "Say aloud smoothly in one rhythm."
-    },
-    {
         "id": "c01_120", "cat_key": "08_Grammar_ER_Verbs", "register": "Neutral", "voice": "F",
         "french": "Nous parlons français en classe.",
         "french_html": "Nous <span class='hl'>parlons</span> français en classe.",
@@ -1251,16 +891,6 @@ CARDS = [
         "sound_cue": "noo par-LOHN frahn-SEH ahn KLAHS · silent -s in parlons",
         "grammar_note": "Regular '-er' ending for 'nous' is '-ons' (pronounced nasal /ɔ̃/, final -s silent).",
         "speaking_cue": "Say aloud ×2 — great motto for Class 2!"
-    },
-    {
-        "id": "c01_121", "cat_key": "08_Grammar_ER_Verbs", "register": "Formal (vous)", "voice": "M",
-        "french": "Vous parlez espagnol ?",
-        "french_html": "Vous <span class='hl'>parlez</span> espagnol ?",
-        "english": "Do you speak Spanish?",
-        "ipa": "/vu paʁ.le ɛs.pa.ɲɔl/",
-        "sound_cue": "voo par-LAY es-pah-NYOL ↗ · '-ez' sounds like 'ay'",
-        "grammar_note": "Regular '-er' ending for 'vous' is '-ez' (pronounced /e/, like 'ay' — final 'z' is silent!).",
-        "speaking_cue": "Reply negatively aloud: « Non, je ne parle pas espagnol. »"
     },
     {
         "id": "c01_122", "cat_key": "08_Grammar_ER_Verbs", "register": "Neutral", "voice": "F",
@@ -1281,26 +911,6 @@ CARDS = [
         "sound_cue": "el trah-VY ah LOHND-ruh",
         "grammar_note": "Exact Part IV Ex. 2 #2! Verb 'travailler' (to work) → stem 'travaill-' + '-e'.",
         "speaking_cue": "Say aloud ×2, keeping '-aille' like English 'eye' (trah-VY)."
-    },
-    {
-        "id": "c01_124", "cat_key": "08_Grammar_ER_Verbs", "register": "Formal (vous)", "voice": "M",
-        "french": "Je travaille à Paris, et vous ?",
-        "french_html": "Je <span class='hl'>travaille</span> à Paris, et vous ?",
-        "english": "I work in Paris, and you?",
-        "ipa": "/ʒə tʁa.vaj a pa.ʁi e vu/",
-        "sound_cue": "zhuh trah-VY ah pah-REE, ay VOO ↗",
-        "grammar_note": "Combines 'travailler' with the conversation-sustaining bounce-back 'et vous ?'.",
-        "speaking_cue": "Replace 'Paris' with your own city and say aloud!"
-    },
-    {
-        "id": "c01_125", "cat_key": "08_Grammar_ER_Verbs", "register": "Formal (vous)", "voice": "F",
-        "french": "Vous étudiez le français.",
-        "french_html": "Vous <span class='hl'>étudiez</span> le français.",
-        "english": "You study French.",
-        "ipa": "/vu.z‿e.ty.dje lə fʁɑ̃.sɛ/",
-        "sound_cue": "voo-zay-tü-DYAY luh frahn-SEH · liaison vous‿étudiez!",
-        "grammar_note": "Exact Part IV Ex. 2 #4! Verb 'étudier' (to study) → stem 'étudi-' + '-ez'. Notice the [z] liaison before the vowel 'é'.",
-        "speaking_cue": "Turn it into a question by raising your pitch at the end!"
     },
     {
         "id": "c01_126", "cat_key": "08_Grammar_ER_Verbs", "register": "Neutral", "voice": "M",
@@ -1354,7 +964,7 @@ CARDS = [
     },
 
     # =========================================================================
-    # 09_Grammar_Negation (10)
+    # 09_Grammar_Negation (6)
     # =========================================================================
     {
         "id": "c01_131", "cat_key": "09_Grammar_Negation", "register": "Neutral", "voice": "M",
@@ -1387,16 +997,6 @@ CARDS = [
         "speaking_cue": "Pronounce 'n'habite' as 'nah-BEET'."
     },
     {
-        "id": "c01_134", "cat_key": "09_Grammar_Negation", "register": "Neutral", "voice": "M",
-        "french": "Nous ne sommes pas français.",
-        "french_html": "Nous <span class='hl'>ne</span> sommes <span class='hl'>pas</span> français.",
-        "english": "We are not French.",
-        "ipa": "/nu nə sɔm pa fʁɑ̃.sɛ/",
-        "sound_cue": "noo nuh sum pah frahn-SEH",
-        "grammar_note": "Exact Part IV Ex. 3 #3! 'sommes' starts with a consonant, so keep full 'ne' (no apostrophe).",
-        "speaking_cue": "Say aloud ×2 cleanly."
-    },
-    {
         "id": "c01_135", "cat_key": "09_Grammar_Negation", "register": "Neutral", "voice": "F",
         "french": "Je n'ai pas trente ans, j'ai vingt-huit ans.",
         "french_html": "<span class='hl'>Je n'ai pas</span> trente ans, j'ai vingt-huit ans.",
@@ -1405,16 +1005,6 @@ CARDS = [
         "sound_cue": "zhuh nay pah trahn-TAHN, zhay van-twee-TAHN",
         "grammar_note": "TRICKY DETAIL: Positive is 'J'ai', but in negative 'je' comes back in full because 'n'' now stands between 'je' and 'ai' → 'Je n'ai pas'!",
         "speaking_cue": "Contrast aloud: 'J'ai' (zhay) vs 'Je n'ai pas' (zhuh nay pah)."
-    },
-    {
-        "id": "c01_136", "cat_key": "09_Grammar_Negation", "register": "Neutral", "voice": "M",
-        "french": "Il ne travaille pas aujourd'hui.",
-        "french_html": "Il <span class='hl'>ne</span> travaille <span class='hl'>pas</span> aujourd'hui.",
-        "english": "He is not working today.",
-        "ipa": "/il nə tʁa.vaj pa o.ʒuʁ.dɥi/",
-        "sound_cue": "eel nuh trah-VY pah oh-zhoor-DWEE",
-        "grammar_note": "French present tense covers BOTH 'he doesn't work' and 'he isn't working' — no '-ing' verb needed!",
-        "speaking_cue": "Say aloud smoothly."
     },
     {
         "id": "c01_137", "cat_key": "09_Grammar_Negation", "register": "Casual (tu)", "voice": "F",
@@ -1427,16 +1017,6 @@ CARDS = [
         "speaking_cue": "Answer aloud: « Si, j'aime le café ! » or « Non, je n'aime pas le café. »"
     },
     {
-        "id": "c01_138", "cat_key": "09_Grammar_Negation", "register": "Neutral", "voice": "M",
-        "french": "Je n'étudie pas l'allemand, j'étudie le français.",
-        "french_html": "Je <span class='hl'>n'</span>étudie <span class='hl'>pas</span> l'allemand, j'étudie le français.",
-        "english": "I'm not studying German, I'm studying French.",
-        "ipa": "/ʒə ne.ty.di pa lal.mɑ̃ ʒe.ty.di lə fʁɑ̃.sɛ/",
-        "sound_cue": "zhuh nay-tü-DEE pah lahl-MAHN, zhay-tü-DEE luh frahn-SEH",
-        "grammar_note": "Notice 'je' returns before 'n'étudie', and 'le + allemand' elides to 'l'allemand'.",
-        "speaking_cue": "Contrast 'je n'étudie pas' with 'j'étudie' aloud!"
-    },
-    {
         "id": "c01_139", "cat_key": "09_Grammar_Negation", "register": "Neutral", "voice": "F",
         "french": "Ils ne voyagent pas beaucoup.",
         "french_html": "Ils <span class='hl'>ne</span> voyagent <span class='hl'>pas</span> beaucoup.",
@@ -1446,19 +1026,9 @@ CARDS = [
         "grammar_note": "Combines silent '-ent' on 'voyagent' with 'ne ... pas' around the verb.",
         "speaking_cue": "Keep 'voyagent' crisp (vwah-YAZH), never pronounce '-ent'."
     },
-    {
-        "id": "c01_140", "cat_key": "09_Grammar_Negation", "register": "Formal (vous)", "voice": "M",
-        "french": "Vous n'habitez pas à Paris ?",
-        "french_html": "Vous <span class='hl'>n'</span>habitez <span class='hl'>pas</span> à Paris ?",
-        "english": "You don't live in Paris?",
-        "ipa": "/vu na.bi.te pa a pa.ʁi/",
-        "sound_cue": "voo nah-bee-TAY pah ah pah-REE ↗",
-        "grammar_note": "Notice 'vous' does NOT link with [z] here because 'n'' sits between 'vous' and 'habitez'!",
-        "speaking_cue": "Say aloud with surprised rising intonation at 'Paris'."
-    },
 
     # =========================================================================
-    # 10_Culture_Etiquette (10)
+    # 10_Culture_Etiquette (9)
     # =========================================================================
     {
         "id": "c01_141", "cat_key": "10_Culture_Etiquette", "register": "Spoken", "voice": "F",
@@ -1499,16 +1069,6 @@ CARDS = [
         "sound_cue": "ahn-trah-MEE oo ahn fah-MEEY, ohn feh lah BEEZ",
         "grammar_note": "Exact Page 4 cultural rule! 'Faire la bise' = light cheek-to-cheek air kisses. Notice '-ille' in 'famille' sounds like 'eey' (fah-MEEY).",
         "speaking_cue": "Use this phrase when explaining French greetings!"
-    },
-    {
-        "id": "c01_145", "cat_key": "10_Culture_Etiquette", "register": "Neutral", "voice": "F",
-        "french": "En France, on fait deux, trois ou quatre bises selon la région.",
-        "french_html": "En France, on fait <span class='hl'>deux, trois ou quatre bises</span> selon la région.",
-        "english": "In France, people do two, three, or four cheek kisses depending on the region.",
-        "ipa": "/ɑ̃ fʁɑ̃s ɔ̃ fɛ dø tʁwa u katʁ biz sə.lɔ̃ la ʁe.ʒjɔ̃/",
-        "sound_cue": "ahn FRAHNS, ohn feh duh, trwah oo katr BEEZ suh-lohn lah ray-ZHYOHN",
-        "grammar_note": "Exact Page 4 detail ('2 / 3 / 4 selon région')! Paris & Bordeaux generally do 2; southern/eastern regions often do 3 or 4.",
-        "speaking_cue": "Great sentence combining numbers (2, 3, 4) with French culture!"
     },
     {
         "id": "c01_146", "cat_key": "10_Culture_Etiquette", "register": "Formal (vous)", "voice": "M",
@@ -1562,7 +1122,7 @@ CARDS = [
     },
 ]
 
-assert len(CARDS) == 150, f"Expected 150 cards, got {len(CARDS)}"
+assert len(CARDS) > 0, "CARDS cannot be empty"
 
 # =========================================================================
 # Workbook-Specific Content: Emma Passage, Numbers 0-99, Situational Drills,

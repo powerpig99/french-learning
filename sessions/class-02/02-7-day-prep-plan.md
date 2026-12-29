@@ -9,7 +9,7 @@
 
 | Block | Time | Tool | How to Do It (Speaking-First!) |
 |---|---|---|---|
-| **1. Anki Spaced Repetition** | 30–40 min | Anki (`class-02-french-mastery.apkg`) | **Keep Class 1 reviews green (~10 min)** + add **30 new Class 2 cards/day** on Days 1–5 so all 150 notes are unlocked before Day 6! Always say every French sentence OUT LOUD mimicking liaisons (`des‿enfants`, `mon‿amie`). |
+| **1. Anki Spaced Repetition** | 30–40 min | Anki (`class-02-french-mastery.apkg`) | **Keep Class 1 reviews green (~10 min)** + add **19 new Class 2 cards/day** on Days 1–5 so all 95 notes are unlocked before Day 6! Always say every French sentence OUT LOUD mimicking liaisons (`des‿enfants`, `mon‿amie`). |
 | **2. Interactive Web Workbook** | 40–50 min | `sessions/class-02/workbook/index.html` | Follow the day's assigned chapter in the left sidebar (`Today's Plan (Day 1–7)` → Chapters 1–7): active audio shadowing, Singular-vs-Plural Ear Trainer, Family & Tastes Builders, and Self-Grading Exercises. |
 | **3. Out-Loud Speaking Sprint** | 15–20 min | Workbook Role-Plays + Self-Talk | Deliver your 2-person family description and "3 likes + 1 dislike" aloud *without peeking at text*. Record a 60s phone voice memo on Days 3 and 6! |
 | **4. Duolingo Overflow** | 20–30+ min | Duolingo App | Great extra volume once daily Class 2 targets are green. Whenever Duolingo shows a noun, mentally check its article (`un/une` vs `le/la`) and possessive (`mon/ma/mes`) aloud! |
@@ -24,7 +24,7 @@
   - Complete all 6 interactive Class 1 recall exercises (Slides 2–7: `être/avoir`, `-er` verbs, negation, numbers, word order, Lucas True/False).
   - Shadow **Lucas's passage** ×5 (Slow ×2 → Natural ×3), paying attention to *vingt-neuf ans* and *j'aimerais apprendre cette langue*.
   - Deliver **Exercice 7** (your 5-sentence personal introduction) aloud in one smooth take.
-- **Anki:** Review Class 1 due cards + unlock `Class02::01_Class1_Recall_Warmup` + `02_Family_Members_Status` (first 15) (~30 new cards).
+- **Anki:** Review Class 1 due cards + unlock `Class02::01_Class1_Recall_Warmup` + `02_Family_Members_Status` (21 new cards).
 - **Milestone:** Zero errors on all Class 1 recall drills and smooth spoken delivery of Lucas's bio and your own.
 
 ### Day 2 — Family Tree, Relationship Status & Family Q&A Reflexes
@@ -32,7 +32,7 @@
 - **Workbook:** Open **Chapter 2 — Family & Relationship Status**:
   - Shadow all family member & status sentences (listen carefully to `fils` *FEES* vs. `fille` *FEEY*, and `femme` *FAHM*).
   - Run the **Family Q&A Reflex Drill** under the 3.5s timer until *"Vous avez des frères et sœurs ?"*, *"Vous avez combien d'enfants ?"*, and *"Vous êtes marié(e) ?"* trigger instant French answers.
-- **Anki:** Review due cards + unlock remaining `02_Family_Members_Status` + `03_Family_Questions_QA` + first 15 of `04_Describing_People_Adjectives` (~30 new cards).
+- **Anki:** Review due cards + unlock `03_Family_Questions_QA` + `04_Describing_People_Adjectives` (18 new cards).
 - **Milestone:** Instant, confident answers to every family & relationship question without translating from English.
 
 ### Day 3 — Describing People & Your 2-Person Family Script
@@ -40,16 +40,16 @@
 - **Workbook:** Open **Chapter 3 — Describing People**:
   - Shadow **Catherine's Model Passage** ×5 (Slide 11).
   - Use the **Family Member Description Builder** to generate and practice describing **two real people in your family** (Slide 11 Activité). Recite both descriptions aloud without reading!
-- **Anki:** Review due cards + unlock `04_Describing_People_Adjectives` + `05_Likes_Dislikes_Intensity` (~30 new cards).
+- **Anki:** Review due cards + unlock `05_Likes_Dislikes_Intensity` + `06_Articles_Indefinite_Definite` (22 new cards).
 - **Milestone:** Describe two family members aloud smoothly (name, age with `avoir`, 2–3 agreed adjectives with `être` and `très`).
 
 ### Day 4 — Tastes, Intensity & Your "3 Likes + 1 Dislike" Sprint
 - **Study Guide:** Read Section **3** (`aimer / adorer / détester`, `beaucoup / un peu / pas du tout`, definite articles `le/la/les` for general tastes).
 - **Workbook:** Open **Chapter 4 — Tastes & Intensity**:
-  - Shadow all 18 taste & intensity phrases.
+  - Shadow all 13 taste & intensity phrases.
   - Build and speak aloud your answer to Slide 12's Activité (*« Quelles sont trois choses que tu aimes et une chose que tu détestes ? »*) using the **Tastes & Intensity Builder**.
   - Run the **Tastes Reflex Drill** aloud under the 3.5s timer.
-- **Anki:** Review due cards + unlock `06_Articles_Indefinite_Definite` + `07_Plurals_Agreement` (~29 new cards).
+- **Anki:** Review due cards + unlock `07_Plurals_Agreement` + `08_Possessive_Adjectives` (20 new cards).
 - **Milestone:** React naturally to hobbies, food, and Mondays using `j'adore`, `j'aime beaucoup`, `j'aime un peu`, `je n'aime pas du tout`, and `je déteste` — always with `le / la / l' / les`!
 
 ### Day 5 — Articles, Plurals by Ear & Possessives + `pas de`
@@ -57,7 +57,7 @@
 - **Workbook:** Complete **Chapter 5 (Articles & Plurals)** and **Chapter 6 (Possessives & `pas de`)**:
   - Train your ear on the **Singular vs. Plural Audio Ear Trainer** until you hit 90%+ (`le` vs `les`, `un‿ami` vs `des‿amis`, `un animal` vs `des animaux`).
   - Complete **Part III Ex. 1, Ex. 2, Ex. 3** + the **10-Item Class 2 Trap Drill** (`mon amie`, `ton école`, `pas d'enfants`, `je n'aime pas le café`).
-- **Anki:** Unlock final tags: `Class02::08_Possessive_Adjectives` + `09_Negation_Pas_De_vs_Le` + `10_Conversations_Real_Life` (all 150 active!).
+- **Anki:** Unlock final tags: `Class02::09_Negation_Pas_De_vs_Le` + `10_Conversations_Real_Life` (14 new cards — all 95 active!).
 - **Milestone:** Never say *~~ma amie~~*, *~~J'ai frères~~*, *~~Je n'ai pas un frère~~*, or *~~Je n'aime pas de café~~*!
 
 ### Day 6 — Full Conversations & Immersion Role-Plays

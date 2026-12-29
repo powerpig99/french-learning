@@ -3,7 +3,7 @@
 Builds all Class 4 deliverables:
 1. Native Metropolitan France French neural MP3 audio (fr-FR-DeniseNeural & fr-FR-HenriNeural)
    at both Natural speed and Slow (0.75x / -25%) speed using edge-tts.
-   Enforces exact-text audio bindings across all 150 cards (single-source french_html),
+   Enforces exact-text audio bindings across all session cards (single-source french_html),
    Emma & Restaurant studios, Quantity & Price Ear Trainer, Pronunciation Trap Soundboard,
    16 situational reflex drills, 4 multi-turn role-plays, 8 self-grading exercises, and
    24 rapid-fire grammar reflex items.
@@ -112,7 +112,7 @@ def build_audio_plan():
             add_job(slow_fn, spoken, voice_code, SLOW_RATE)
         return norm_fn, slow_fn, clean
 
-    # 1. All 150 Anki / workbook sentences (normal + slow; honors per-card optional tts_text)
+    # 1. All Anki / workbook sentences (normal + slow; honors per-card optional tts_text)
     for c in CARDS:
         spoken = c.get("tts_text", c["french"])
         add_job(f"{c['id']}.mp3", spoken, c["voice"], "+0%")

@@ -66,6 +66,9 @@
 
   const cardsById = Object.fromEntries(DATA.cards.map((c) => [c.id, c]));
   const cardsByCat = (key) => DATA.cards.filter((c) => c.cat_key === key);
+  const catCount = (...keys) => keys.reduce((n, k) => n + cardsByCat(k).length, 0);
+  const TOTAL_CARDS = DATA.cards.length;
+  const DAILY_NEW = Math.ceil(TOTAL_CARDS / 5);
 
   function esc(str) {
     return String(str ?? "")
@@ -717,7 +720,7 @@
       chapter: "ch1",
       chapterLabel: "Open Chapter 1: Survival & Greetings",
       drill: "Shadow the 30 survival & greeting phrases, then complete all 8 Situational Reflex prompts inside Chapter 1.",
-      anki: "Study tags Class01::01_Survival_Phrases + Class01::02_Greetings_Farewells (30 cards). Speak every sentence aloud!",
+      anki: `Study tags Class01::01_Survival_Phrases + Class01::02_Greetings_Farewells (${catCount("01_Survival_Phrases", "02_Greetings_Farewells")} cards). Speak every sentence aloud!`,
       duolingo: "Read every Duolingo prompt aloud — focus on silent final letters (-s, -t, -e).",
     },
     {
@@ -727,7 +730,7 @@
       chapter: "ch2",
       chapterLabel: "Open Chapter 2: Self-Intro & Countries",
       drill: "Shadow Emma's read-aloud passage ×5, review de/d'/du/des for countries, and craft + recite YOUR Personal Bio.",
-      anki: "Review Day 1 due cards + unlock Class01::03_Self_Introduction + first 14 of 04_Nationalities_Professions_Gender (~30 new cards).",
+      anki: `Review Day 1 due cards + unlock Class01::03_Self_Introduction + 04_Nationalities_Professions_Gender (${catCount("03_Self_Introduction", "04_Nationalities_Professions_Gender")} cards).`,
       duolingo: "Say every nationality or country sentence aloud twice (masc. vs fem.).",
     },
     {
@@ -737,7 +740,7 @@
       chapter: "ch3",
       chapterLabel: "Open Chapter 3: Numbers (0–99)",
       drill: "Run the Ear-Training Number Drill inside Chapter 3: hit 100% on 0–20, 90%+ on 21–60, and 85%+ on 60–99 Hard Mode.",
-      anki: "Review due cards + unlock Class01::05_Numbers_in_Context + remaining 04_Nationalities (~28 new cards).",
+      anki: `Review due cards + unlock Class01::05_Numbers_in_Context + 06_Questions_QA_Reflexes (${catCount("05_Numbers_in_Context", "06_Questions_QA_Reflexes")} cards).`,
       duolingo: "Any time you see a number today (clock, prices), say it aloud in French!",
     },
     {
@@ -747,7 +750,7 @@
       chapter: "ch4",
       chapterLabel: "Open Chapter 4: Spoken Questions → then Chapter 5",
       drill: "Do the Rapid Audio Q&A Reversal in Chapter 4, then Part IV Ex. 1 & 2 + Conjugation Drill in Chapter 5.",
-      anki: "Review due cards + unlock Class01::07_Grammar_Etre_Avoir + Class01::08_Grammar_ER_Verbs (28 new cards).",
+      anki: `Review due cards + unlock Class01::07_Grammar_Etre_Avoir + Class01::08_Grammar_ER_Verbs (${catCount("07_Grammar_Etre_Avoir", "08_Grammar_ER_Verbs")} cards).`,
       duolingo: "Watch out for 'ils ont' [z] vs 'ils sont' [s] and silent '-ent' on plural verbs.",
     },
     {
@@ -757,7 +760,7 @@
       chapter: "ch5",
       chapterLabel: "Open Chapter 5: Grammar & Part IV",
       drill: "Complete Part IV Ex. 3 (Negation) + the 10-item Expanded Micro-Gaps Drill inside Chapter 5.",
-      anki: "Unlock final tags: Class01::06_Questions + 09_Negation + 10_Culture (34 new cards — all 150 active!).",
+      anki: `Unlock final tags: Class01::09_Grammar_Negation + 10_Culture_Etiquette (${catCount("09_Grammar_Negation", "10_Culture_Etiquette")} new cards — all ${TOTAL_CARDS} active!).`,
       duolingo: "Try mentally negating affirmative Duolingo sentences with 'ne/n'...pas'!",
     },
     {
@@ -855,9 +858,9 @@
       </details>
 
       <details class="clean-details">
-        <summary>🗂️ Anki Setup Reminder (150 Sentences · 300 Embedded Audio Clips)</summary>
+        <summary>🗂️ Anki Setup Reminder (${TOTAL_CARDS} Sentences · ${TOTAL_CARDS * 2} Embedded Audio Clips)</summary>
         <p style="margin:0; font-size:14px; color:var(--ink-muted);">
-          Import <a href="../anki/class-01-french-mastery.apkg" download style="color:var(--accent); font-weight:600;"><code>class-01-french-mastery.apkg</code></a> into Anki Desktop/Mobile. Set <strong>30 new cards/day</strong> and enable <strong>FSRS</strong> (0.90 retention). Every card auto-plays Natural speed on the front and 0.75× Slow on the back.
+          Import <a href="../anki/class-01-french-mastery.apkg" download style="color:var(--accent); font-weight:600;"><code>class-01-french-mastery.apkg</code></a> into Anki Desktop/Mobile. Set <strong>${DAILY_NEW} new cards/day</strong> and enable <strong>FSRS</strong> (0.90 retention). Every card auto-plays Natural speed on the front and 0.75× Slow on the back.
         </p>
       </details>
     `;
@@ -959,11 +962,11 @@
         <div id="ch1Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch1", "Class01::01_Survival_Phrases + 02_Greetings_Farewells (30 cards)", "ch2", "2. Self-Intro & Countries")}
+      ${chapterFooterHtml("ch1", `Class01::01_Survival_Phrases + 02_Greetings_Farewells (${catCount("01_Survival_Phrases", "02_Greetings_Farewells")} cards)`, "ch2", "2. Self-Intro & Countries")}
     `;
 
-    mountPhraseList(document.getElementById("ch1Survival"), cardsByCat("01_Survival_Phrases"), { title: "Phrases de survie (12)" });
-    mountPhraseList(document.getElementById("ch1Greetings"), cardsByCat("02_Greetings_Farewells"), { title: "Saluer & Politesse (18)" });
+    mountPhraseList(document.getElementById("ch1Survival"), cardsByCat("01_Survival_Phrases"), { title: `Phrases de survie (${catCount("01_Survival_Phrases")})` });
+    mountPhraseList(document.getElementById("ch1Greetings"), cardsByCat("02_Greetings_Farewells"), { title: `Saluer & Politesse (${catCount("02_Greetings_Farewells")})` });
     mountSituationDrill(
       document.getElementById("ch1Situations"),
       DATA.situations.filter((s) => ["Greetings", "Farewells", "Survival"].includes(s.category))
@@ -1039,7 +1042,7 @@
         <div class="panel" id="ch2BioBox"></div>
       </div>
 
-      ${chapterFooterHtml("ch2", "Class01::03_Self_Introduction (16 cards)", "ch3", "3. Numbers (0–99)")}
+      ${chapterFooterHtml("ch2", `Class01::03_Self_Introduction (${catCount("03_Self_Introduction")} cards)`, "ch3", "3. Numbers (0–99)")}
     `;
 
     // Emma studio
@@ -1069,7 +1072,7 @@
     });
 
     mountPhraseList(document.getElementById("ch2Phrases"), cardsByCat("03_Self_Introduction"), {
-      title: "Self-Introduction & Country Prepositions (16)",
+      title: `Self-Introduction & Country Prepositions (${catCount("03_Self_Introduction")})`,
     });
 
     // Bio Builder
@@ -1250,7 +1253,7 @@
         <div id="ch3Drill" class="panel"></div>
       </div>
 
-      ${chapterFooterHtml("ch3", "Class01::05_Numbers_in_Context (20 cards)", "ch4", "4. Spoken Questions (Q&A)")}
+      ${chapterFooterHtml("ch3", `Class01::05_Numbers_in_Context (${catCount("05_Numbers_in_Context")} cards)`, "ch4", "4. Spoken Questions (Q&A)")}
     `;
 
     // Clickable 0-99 grid
@@ -1271,7 +1274,7 @@
     });
 
     mountPhraseList(document.getElementById("ch3Phrases"), cardsByCat("05_Numbers_in_Context"), {
-      title: "Numbers in Real Spoken Context (20)",
+      title: `Numbers in Real Spoken Context (${catCount("05_Numbers_in_Context")})`,
     });
 
     // Ear-training drill
@@ -1427,7 +1430,7 @@
 
       <div class="step-section">
         <div class="step-header">
-          <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">All 14 Q&amp;A Sentences (Including Page 6 Bilan)</h3></div>
+          <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">All ${catCount("06_Questions_QA_Reflexes")} Q&amp;A Sentences (Including Page 6 Bilan)</h3></div>
         </div>
         <div id="ch4Phrases"></div>
       </div>
@@ -1443,11 +1446,11 @@
         <div id="ch4QaDrill" class="panel"></div>
       </div>
 
-      ${chapterFooterHtml("ch4", "Class01::06_Questions_QA_Reflexes (14 cards)", "ch5", "5. Grammar & Part IV")}
+      ${chapterFooterHtml("ch4", `Class01::06_Questions_QA_Reflexes (${catCount("06_Questions_QA_Reflexes")} cards)`, "ch5", "5. Grammar & Part IV")}
     `;
 
     mountPhraseList(document.getElementById("ch4Phrases"), cardsByCat("06_Questions_QA_Reflexes"), {
-      title: "Spoken Questions & Q&A Reflexes (14)",
+      title: `Spoken Questions & Q&A Reflexes (${catCount("06_Questions_QA_Reflexes")})`,
     });
 
     // Audio-only Q&A drill
@@ -1543,7 +1546,7 @@
           </div>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 14 <em>être / avoir</em> Real Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("07_Grammar_Etre_Avoir")} <em>être / avoir</em> Real Sentences</summary>
           <div id="ch5EtrePhrases"></div>
         </details>
         <div id="ch5Ex1"></div>
@@ -1572,7 +1575,7 @@
           </div>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 14 Regular <code>-er</code> Verb Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("08_Grammar_ER_Verbs")} Regular <code>-er</code> Verb Sentences</summary>
           <div id="ch5ErPhrases"></div>
         </details>
         <div id="ch5Ex2"></div>
@@ -1594,7 +1597,7 @@
           </ul>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 10 Negation Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("09_Grammar_Negation")} Negation Sentences</summary>
           <div id="ch5NegPhrases"></div>
         </details>
         <div id="ch5Ex3"></div>
@@ -1618,27 +1621,27 @@
           </table>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 22 Nationality &amp; Profession Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("04_Nationalities_Professions_Gender")} Nationality &amp; Profession Sentences</summary>
           <div id="ch5GenderPhrases"></div>
         </details>
         <div id="ch5ExExpanded"></div>
       </div>
 
-      ${chapterFooterHtml("ch5", "Class01::04, 07, 08, 09 (60 cards across Days 4–5)", "ch6", "6. Culture & Conversations")}
+      ${chapterFooterHtml("ch5", `Class01::04, 07, 08, 09 (${catCount("04_Nationalities_Professions_Gender", "07_Grammar_Etre_Avoir", "08_Grammar_ER_Verbs", "09_Grammar_Negation")} cards across Days 4–5)`, "ch6", "6. Culture & Conversations")}
     `;
 
-    mountPhraseList(document.getElementById("ch5EtrePhrases"), cardsByCat("07_Grammar_Etre_Avoir"), { title: "Être & Avoir (14)" });
+    mountPhraseList(document.getElementById("ch5EtrePhrases"), cardsByCat("07_Grammar_Etre_Avoir"), { title: `Être & Avoir (${catCount("07_Grammar_Etre_Avoir")})` });
     mountExercise(document.getElementById("ch5Ex1"), "part4_ex1");
 
-    mountPhraseList(document.getElementById("ch5ErPhrases"), cardsByCat("08_Grammar_ER_Verbs"), { title: "Verbes en -er (14)" });
+    mountPhraseList(document.getElementById("ch5ErPhrases"), cardsByCat("08_Grammar_ER_Verbs"), { title: `Verbes en -er (${catCount("08_Grammar_ER_Verbs")})` });
     mountExercise(document.getElementById("ch5Ex2"), "part4_ex2");
     mountConjDrill(document.getElementById("ch5ConjDrill"));
 
-    mountPhraseList(document.getElementById("ch5NegPhrases"), cardsByCat("09_Grammar_Negation"), { title: "La négation (10)" });
+    mountPhraseList(document.getElementById("ch5NegPhrases"), cardsByCat("09_Grammar_Negation"), { title: `La négation (${catCount("09_Grammar_Negation")})` });
     mountExercise(document.getElementById("ch5Ex3"), "part4_ex3");
 
     mountPhraseList(document.getElementById("ch5GenderPhrases"), cardsByCat("04_Nationalities_Professions_Gender"), {
-      title: "Nationalities & Professions (22)",
+      title: `Nationalities & Professions (${catCount("04_Nationalities_Professions_Gender")})`,
     });
     mountExercise(document.getElementById("ch5ExExpanded"), "expanded_gaps");
 
@@ -1774,7 +1777,7 @@
 
       <div class="step-section">
         <div class="step-header">
-          <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">10 Culture &amp; Etiquette Sentences</h3></div>
+          <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">${catCount("10_Culture_Etiquette")} Culture &amp; Etiquette Sentences</h3></div>
         </div>
         <div id="ch6Phrases"></div>
       </div>
@@ -1791,11 +1794,11 @@
         <div id="ch6Roleplays" style="margin-top:16px;"></div>
       </div>
 
-      ${chapterFooterHtml("ch6", "Class01::10_Culture_Etiquette (10 cards)", "ch7", "7. Class 2 Dress Rehearsal")}
+      ${chapterFooterHtml("ch6", `Class01::10_Culture_Etiquette (${catCount("10_Culture_Etiquette")} cards)`, "ch7", "7. Class 2 Dress Rehearsal")}
     `;
 
     mountPhraseList(document.getElementById("ch6Phrases"), cardsByCat("10_Culture_Etiquette"), {
-      title: "Culture, Etiquette & China Discussion (10)",
+      title: `Culture, Etiquette & China Discussion (${catCount("10_Culture_Etiquette")})`,
     });
     mountSituationDrill(
       document.getElementById("ch6Situations"),
@@ -1835,7 +1838,7 @@
         <div id="ch7Mock" class="panel"></div>
       </div>
 
-      ${chapterFooterHtml("ch7", "All 150 cards reviewed (0 new cards on Days 6–7!)", "plan", "Back to Today's Plan")}
+      ${chapterFooterHtml("ch7", `All ${TOTAL_CARDS} cards reviewed (0 new cards on Days 6–7!)`, "plan", "Back to Today's Plan")}
     `;
 
     mountRoleplay(document.getElementById("ch7Roleplay"), ["rp_class2"]);
@@ -1955,7 +1958,7 @@
   }
 
   // =========================================================================
-  // REFERENCE VIEW: FULL PHRASE INDEX (ALL 150 SEARCHABLE IN COMPACT ROWS)
+  // REFERENCE VIEW: FULL PHRASE INDEX (DYNAMICALLY SIZED)
   // =========================================================================
   function renderIndex(root) {
     let q = "";
@@ -1963,13 +1966,13 @@
 
     root.innerHTML = `
       <div class="chapter-eyebrow">Quick Reference · Companion to Anki Deck</div>
-      <h2 class="chapter-title">All 150 Class 1 Phrases</h2>
+      <h2 class="chapter-title">All ${TOTAL_CARDS} Class 1 Phrases</h2>
       <p class="chapter-lead">Search or filter across every real sentence in Class 1 without leaving your linear study flow.</p>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 14px;">
         <input id="idxSearch" name="idxSearch" class="text-input" type="search" placeholder="Search French, English, IPA, or note..." style="flex:1 1 240px;" />
         <select id="idxCat" name="idxCat" class="select-input">
-          <option value="ALL">All 10 Modules (150)</option>
+          <option value="ALL">All ${DATA.categories.length} Modules (${TOTAL_CARDS})</option>
           ${DATA.categories.map((c) => `<option value="${c.key}">${esc(c.title)}</option>`).join("")}
         </select>
       </div>
@@ -2090,6 +2093,8 @@
   });
 
   // Boot!
+  const sbAll = document.getElementById("sbAllPhrasesLabel");
+  if (sbAll) sbAll.textContent = `All ${TOTAL_CARDS} Phrases`;
   syncUtilButtons();
   navigate(state.activeView || "plan");
 })();

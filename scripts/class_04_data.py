@@ -1,6 +1,6 @@
 """
 Class 4 French Learning Dataset (Cours de français 4 — 25 Slides)
-150 real-sentence Anki notes (single-source `french_html`; plain `french` auto-derived by
+112 real-sentence Anki notes (single-source `french_html`; plain `french` auto-derived by
 tutoring_common.validate_cards()) + Emma (Slide 6) & Restaurant Role-Play (Slide 14) audio studios,
 12-clip Quantity & Price Ear Trainer, 4 Pronunciation Trap Soundboard pairs (œuf/œufs, bœuf/bœufs,
 prend/prennent, boit/boivent), 16 situational reflex drills (incl. Slide 7 oral recall), 4 multi-turn
@@ -29,7 +29,7 @@ CATEGORIES = [
 
 CARDS = [
     # =========================================================================
-    # 01_Class3_Recall_Warmup (15) — Slides 2–7 (incl. Emma passage c04_001..006)
+    # 01_Class3_Recall_Warmup (6) — Slides 2–7 (incl. Emma passage c04_001..006)
     # =========================================================================
     {
         "id": "c04_001", "cat_key": "01_Class3_Recall_Warmup", "register": "Casual (tu)", "voice": "F",
@@ -84,87 +84,6 @@ CARDS = [
         "sound_cue": "suh wee-KEND, zhuh veh ah-LAY oh res-toh-RAHN ah-VEK may pah-RAHN",
         "grammar_note": "Slide 6 (Emma text, sentence 6). True/False #5 = True! Also models futur proche with 'aller' twice ('je vais aller') and bridges straight into Class 4's restaurant topic!",
         "speaking_cue": "Notice 'je vais aller' is 100% natural French for 'I'm going to go'!"
-    },
-    {
-        "id": "c04_007", "cat_key": "01_Class3_Recall_Warmup", "register": "Neutral", "voice": "M",
-        "french_html": "Nous <span class='hl'>allons à Paris</span> le week-end prochain, et vous <span class='hl'>allez souvent au restaurant</span> ?",
-        "english": "We're going to Paris next weekend, and do you often go to restaurants?",
-        "ipa": "/nu.z‿a.lɔ̃ a pa.ʁi lə wi.kɛnd pʁɔ.ʃɛ̃ e vu.z‿a.le su.vɑ̃ o ʁɛs.to.ʁɑ̃/",
-        "sound_cue": "noo-zah-LOHN ah pah-REE ... ay voo-zah-LAY soo-VAHN oh res-toh-RAHN ↗",
-        "grammar_note": "Combines Slide 2 Recall Ex. 1 #4 & #5 ('aller': nous allons, vous allez with mandatory [z] liaisons).",
-        "speaking_cue": "Keep both [z] liaisons crisp: noo-zah-LOHN, voo-zah-LAY!"
-    },
-    {
-        "id": "c04_008", "cat_key": "01_Class3_Recall_Warmup", "register": "Neutral", "voice": "M",
-        "french_html": "Elle <span class='hl'>va chez le dentiste</span> demain et ils <span class='hl'>vont au supermarché</span> le samedi.",
-        "english": "She's going to the dentist tomorrow and they go to the supermarket on Saturdays.",
-        "ipa": "/ɛl va ʃe lə dɑ̃.tist də.mɛ̃ e il vɔ̃ o sy.pɛʁ.maʁ.ʃe lə sam.di/",
-        "sound_cue": "el vah shay luh dahn-TEEST duh-MAN ay eel VOHN oh sü-pehr-mar-SHAY luh sahm-DEE",
-        "grammar_note": "Combines Slide 2 Recall Ex. 1 #3 & #6! 'chez' + person/profession ('chez le dentiste'), 'au' + masc. place ('au supermarché'), crisp [v] in 'ils vont'!",
-        "speaking_cue": "Never blur 'ils vont' (eel VOHN) with 'ils ont' (eel-ZOHN)!"
-    },
-    {
-        "id": "c04_009", "cat_key": "01_Class3_Recall_Warmup", "register": "Neutral", "voice": "F",
-        "french_html": "Nous <span class='hl'>allons regarder</span> un film ce soir et elle <span class='hl'>va parler</span> français avec son professeur.",
-        "english": "We're going to watch a movie tonight and she's going to speak French with her teacher.",
-        "ipa": "/nu.z‿a.lɔ̃ ʁə.ɡaʁ.de œ̃ film sə swaʁ e ɛl va paʁ.le fʁɑ̃.sɛ a.vɛk sɔ̃ pʁɔ.fɛ.sœʁ/",
-        "sound_cue": "noo-zah-LOHN ruh-gar-DAY uhn feelm suh swahr ay el vah par-LAY frahn-SEH...",
-        "grammar_note": "Combines Slide 3 Recall Ex. 2 #1 & #2! Present 'regardons / parle' → futur proche 'allons regarder / va parler'.",
-        "speaking_cue": "Keep the second verb in the clean '-er' infinitive!"
-    },
-    {
-        "id": "c04_010", "cat_key": "01_Class3_Recall_Warmup", "register": "Casual (tu)", "voice": "M",
-        "french_html": "Tu <span class='hl'>vas prendre</span> le petit-déjeuner à huit heures et ils <span class='hl'>vont visiter</span> Lyon la semaine prochaine.",
-        "english": "You're going to have breakfast at eight o'clock and they're going to visit Lyon next week.",
-        "ipa": "/ty va pʁɑ̃dʁ lə pə.ti.de.ʒœ.ne a ɥi.t‿œʁ e il vɔ̃ vi.zi.te ljɔ̃ la sə.mɛn pʁɔ.ʃɛn/",
-        "sound_cue": "tü vah prahndr luh puh-tee-day-zhuh-NAY ah wee-TUHR ay eel vohn vee-zee-TAY LYOHN...",
-        "grammar_note": "Combines Slide 3 Recall Ex. 2 #3 & #4! Notice 'tu prends' switches back to infinitive 'prendre' after 'tu vas' — direct bridge to Class 4 Slide 17!",
-        "speaking_cue": "Drill 'tu vas prendre' (tü vah PRAHNDR) cleanly!"
-    },
-    {
-        "id": "c04_011", "cat_key": "01_Class3_Recall_Warmup", "register": "Neutral", "voice": "F",
-        "french_html": "J'habite <span class='hl'>en France, à Lyon</span>, mais mon ami va <span class='hl'>au Japon</span> cet hiver.",
-        "english": "I live in France, in Lyon, but my friend is going to Japan this winter.",
-        "ipa": "/ʒa.bit ɑ̃ fʁɑ̃s a ljɔ̃ mɛ mɔ̃.n‿a.mi va o ʒa.pɔ̃ sɛ.t‿i.vɛʁ/",
-        "sound_cue": "zhah-BEET ahn FRAHNS, ah LYOHN, meh mohn-nah-MEE vah oh zhah-POHN seh-tee-VEHR",
-        "grammar_note": "Combines Slide 4 Recall Ex. 3 #1 & #6! Feminine country 'en France', city 'à Lyon', masculine country 'au Japon', mute-h 'cet hiver'!",
-        "speaking_cue": "Notice 'cet hiver' (seh-tee-VEHR) — 'cet' before vowel/mute h!"
-    },
-    {
-        "id": "c04_012", "cat_key": "01_Class3_Recall_Warmup", "register": "Neutral", "voice": "M",
-        "french_html": "Nous allons <span class='hl'>à la banque</span>, puis <span class='hl'>au cinéma</span>, et elles habitent <span class='hl'>aux États-Unis</span>.",
-        "english": "We're going to the bank, then to the cinema, and they live in the United States.",
-        "ipa": "/nu.z‿a.lɔ̃ a la bɑ̃k pɥi o si.ne.ma e ɛl.z‿a.bit o.z‿e.ta.z‿y.ni/",
-        "sound_cue": "noo-zah-LOHN ah lah BAHNK, pwee oh see-nay-MAH, ay el-zah-BEET oh-zay-tah-zü-NEE",
-        "grammar_note": "Combines Slide 4 Recall Ex. 3 #3 & #4! 'à la' (fem.), 'au' (masc.), 'aux' (plural country with TWO [z] liaisons: aux‿États-Unis!).",
-        "speaking_cue": "Hit both [z] liaisons in 'aux États-Unis': oh-zay-tah-zü-NEE!"
-    },
-    {
-        "id": "c04_013", "cat_key": "01_Class3_Recall_Warmup", "register": "Neutral", "voice": "F",
-        "french_html": "Il est <span class='hl'>seize heures quinze</span>, ou <span class='hl'>quatre heures et quart</span> de l'après-midi.",
-        "english": "It is 16:15, or quarter past four in the afternoon.",
-        "ipa": "/i.l‿ɛ sɛ.z‿œʁ kɛ̃z u ka.tʁ‿œʁ e kaʁ də la.pʁɛ.mi.di/",
-        "sound_cue": "eel eh seh-ZUHR KANZ, oo kah-TRUHR ay KAR duh lah-preh-mee-DEE",
-        "grammar_note": "Slide 5 Recall Ex. 4 (16 h 15)! Models BOTH official 24h ('seize heures quinze') and spoken 12h ('quatre heures et quart').",
-        "speaking_cue": "Practice switching smoothly between 24h and 12h equivalents!"
-    },
-    {
-        "id": "c04_014", "cat_key": "01_Class3_Recall_Warmup", "register": "Neutral", "voice": "M",
-        "french_html": "Il est <span class='hl'>onze heures moins le quart</span>, et ce soir le dîner commence à <span class='hl'>dix-huit heures vingt</span>.",
-        "english": "It's quarter to eleven (10:45), and tonight dinner starts at 18:20.",
-        "ipa": "/i.l‿ɛ ɔ̃.z‿œʁ mwɛ̃ lə kaʁ e sə swaʁ lə di.ne kɔ.mɑ̃s a di.z‿ɥi.t‿œʁ vɛ̃/",
-        "sound_cue": "eel eh ohn-ZUHR mwan luh KAR ... ah dee-zwee-TUHR VAN",
-        "grammar_note": "Slide 5 Recall Ex. 4 (10 h 45 & 18 h 20)! Remember: 10 h 45 = 'onze heures moins le quart' (or 24h 'dix heures quarante-cinq')!",
-        "speaking_cue": "Keep 'onze' un-elided after 'à' ('à onze heures'), with [z] before 'heures'!"
-    },
-    {
-        "id": "c04_015", "cat_key": "01_Class3_Recall_Warmup", "register": "Formal (vous)", "voice": "F",
-        "french_html": "<span class='hl'>Qu'est-ce que vous allez faire</span> ce week-end ? Je vais me reposer et aller au marché.",
-        "english": "What are you going to do this weekend? I'm going to rest and go to the market.",
-        "ipa": "/kɛs.kə vu.z‿a.le fɛʁ sə wi.kɛnd ʒə vɛ mə ʁə.po.ze e a.le o maʁ.ʃe/",
-        "sound_cue": "kes-kuh voo-zah-LAY FEHR suh wee-KEND ↗ zhuh veh muh ruh-poh-ZAY ay ah-LAY oh mar-SHAY",
-        "grammar_note": "Slide 7 Recall Ex. 6 #4 (Expression orale)! Pairs futur proche ('allez faire' / 'vais me reposer') with Class 4's 'au marché'!",
-        "speaking_cue": "Answer Slide 7's 4 oral questions aloud right before your live Class 4!"
     },
 
     # =========================================================================
@@ -316,7 +235,7 @@ CARDS = [
     },
 
     # =========================================================================
-    # 03_Meals_Tastes_Hunger (14) — Slide 10 (Les 4 repas, faim/soif & goûts)
+    # 03_Meals_Tastes_Hunger (11) — Slide 10 (Les 4 repas, faim/soif & goûts)
     # =========================================================================
     {
         "id": "c04_032", "cat_key": "03_Meals_Tastes_Hunger", "register": "Neutral", "voice": "F",
@@ -364,15 +283,6 @@ CARDS = [
         "speaking_cue": "Say 'J'ai faim et j'ai soif' back-to-back cleanly!"
     },
     {
-        "id": "c04_037", "cat_key": "03_Meals_Tastes_Hunger", "register": "Neutral", "voice": "M",
-        "french_html": "Vous avez faim ou vous avez soif ? Non, merci, je n'ai pas faim.",
-        "english": "Are you hungry or thirsty? No, thank you, I'm not hungry.",
-        "ipa": "/vu.z‿a.ve fɛ̃ u vu.z‿a.ve swaf nɔ̃ mɛʁ.si ʒə ne pa fɛ̃/",
-        "sound_cue": "voo-zah-VAY FAN oo voo-zah-VAY SWAHF ↗ nohn, mehr-SEE, zhuh nay pah FAN",
-        "grammar_note": "Slide 10! Notice there is NO article before 'faim' or 'soif' in affirmative OR negative ('je n'ai pas faim', never 'pas de faim')!",
-        "speaking_cue": "Keep 'vous‿avez' linked smoothly with [z]: voo-zah-VAY!"
-    },
-    {
         "id": "c04_038", "cat_key": "03_Meals_Tastes_Hunger", "register": "Neutral", "voice": "F",
         "french_html": "Mmm, <span class='hl'>c'est délicieux</span> ! Ce plat est <span class='hl'>très bon</span> !",
         "english": "Mmm, it's delicious! This dish is very good!",
@@ -409,15 +319,6 @@ CARDS = [
         "speaking_cue": "Contrast all four flavors aloud: sucré, salé, épicé, amer!"
     },
     {
-        "id": "c04_042", "cat_key": "03_Meals_Tastes_Hunger", "register": "Neutral", "voice": "F",
-        "french_html": "Ce café sans sucre, <span class='hl'>c'est un peu amer</span>.",
-        "english": "This coffee without sugar is a little bitter.",
-        "ipa": "/sə ka.fe sɑ̃ sykʁ sɛ.t‿œ̃ pø a.mɛʁ/",
-        "sound_cue": "suh kah-FAY sahn SÜKR, seh-tuhn puh ah-MEHR · 'sans' = without (no article!)",
-        "grammar_note": "Slide 10! Bonus practical nuance: 'sans' (without) drops the article too ('sans sucre', 'sans sel', 'sans lait')!",
-        "speaking_cue": "Handy café reflex: 'un café sans sucre' or 'un peu de sucre'!"
-    },
-    {
         "id": "c04_043", "cat_key": "03_Meals_Tastes_Hunger", "register": "Formal (vous)", "voice": "F",
         "french_html": "<span class='hl'>Qu'est-ce que vous mangez au petit-déjeuner et au déjeuner ?</span>",
         "english": "What do you eat for breakfast and for lunch?",
@@ -435,18 +336,9 @@ CARDS = [
         "grammar_note": "Model reply #1 for Slide 10 Activité (also previews Slide 22 Part IV Ex. 1 #1: 'du pain avec du beurre'!).",
         "speaking_cue": "Swap in your real breakfast foods using Chapter 2's Meal Builder!"
     },
-    {
-        "id": "c04_045", "cat_key": "03_Meals_Tastes_Hunger", "register": "Neutral", "voice": "F",
-        "french_html": "Au déjeuner, je mange <span class='hl'>du poulet avec des légumes</span> et <span class='hl'>un fruit</span> en dessert.",
-        "english": "For lunch, I eat chicken with vegetables and a piece of fruit for dessert.",
-        "ipa": "/o de.ʒœ.ne ʒə mɑ̃ʒ dy pu.lɛ a.vɛk de le.ɡym e œ̃ fʁɥi ɑ̃ de.sɛʁ/",
-        "sound_cue": "oh day-zhuh-NAY, zhuh mahnzh dü poo-LEH ah-VEK day lay-GÜM ay uhn FRWEE ahn day-SEHR",
-        "grammar_note": "Model reply #2 for Slide 10 Activité! Notice 'en dessert' (or 'comme dessert') = 'for dessert'.",
-        "speaking_cue": "Say both your breakfast and lunch answers smoothly in one breath!"
-    },
 
     # =========================================================================
-    # 04_Shopping_Quantities_Prices (16) — Slide 11 (Faire les courses)
+    # 04_Shopping_Quantities_Prices (14) — Slide 11 (Faire les courses)
     # =========================================================================
     {
         "id": "c04_046", "cat_key": "04_Shopping_Quantities_Prices", "register": "Neutral", "voice": "F",
@@ -566,24 +458,6 @@ CARDS = [
         "speaking_cue": "Know all 3 registers: C'est combien ? / Ça coûte combien ? / Combien est-ce que cela coûte ?"
     },
     {
-        "id": "c04_059", "cat_key": "04_Shopping_Quantities_Prices", "register": "Neutral", "voice": "M",
-        "french_html": "Un kilo de tomates, ça coûte <span class='hl'>trois euros cinquante</span>.",
-        "english": "A kilo of tomatoes costs three euros fifty.",
-        "ipa": "/œ̃ ki.lo də tɔ.mat sa kut tʁwa.z‿ø.ʁo sɛ̃.kɑ̃t/",
-        "sound_cue": "uhn kee-LOH duh toh-MAHT, sah koot trwah-zuh-ROH san-KAHNT · [z] liaison trois‿euros!",
-        "grammar_note": "Practical market price micro-gap! Say '[euros] euros [cents]' without saying 'centimes' — and link 2/3/6/10 with [z] ('trois‿euros')!",
-        "speaking_cue": "Hear how French drops 'centimes' in speech: 'trois euros cinquante'!"
-    },
-    {
-        "id": "c04_060", "cat_key": "04_Shopping_Quantities_Prices", "register": "Neutral", "voice": "F",
-        "french_html": "Au supermarché, nous achetons <span class='hl'>beaucoup de légumes</span> et <span class='hl'>peu de viande</span>.",
-        "english": "At the supermarket, we buy lots of vegetables and little meat.",
-        "ipa": "/o sy.pɛʁ.maʁ.ʃe nu.z‿aʃ.tɔ̃ bo.ku də le.ɡym e pø də vjɑ̃d/",
-        "sound_cue": "oh sü-pehr-mar-SHAY, noo-zahsh-TOHN boh-KOO duh lay-GÜM ay puh duh VYAHND",
-        "grammar_note": "Slide 11! Both 'beaucoup de' (a lot of) and 'peu de' (little/not much) take bare 'de' — even before plural 'légumes'!",
-        "speaking_cue": "Notice 'peu de' (not much) vs 'un peu de' (a little bit of)!"
-    },
-    {
         "id": "c04_061", "cat_key": "04_Shopping_Quantities_Prices", "register": "Neutral", "voice": "M",
         "french_html": "Ça fait <span class='hl'>douze euros vingt</span>. Vous payez par carte ou en espèces ?",
         "english": "That comes to twelve euros twenty. Are you paying by card or in cash?",
@@ -594,7 +468,7 @@ CARDS = [
     },
 
     # =========================================================================
-    # 05_Ordering_Restaurant_Roleplay (18) — Slides 12–15 (incl. Slide 14 full role-play c04_070..076)
+    # 05_Ordering_Restaurant_Roleplay (16) — Slides 12–15 (incl. Slide 14 full role-play c04_070..076)
     # =========================================================================
     {
         "id": "c04_062", "cat_key": "05_Ordering_Restaurant_Roleplay", "register": "Formal (vous)", "voice": "M",
@@ -613,15 +487,6 @@ CARDS = [
         "sound_cue": "bohn-ZHOOR! voo-zah-VAY ray-zehr-VAY ↗ wee, oh nohn duh mar-TAN",
         "grammar_note": "Slide 13 (Le serveur)! The very first question you hear walking into a French restaurant. Handy answer: 'Oui, au nom de [nom]' or 'Non, je n'ai pas réservé.'",
         "speaking_cue": "Practice replying with YOUR real last name: « Oui, au nom de… »!"
-    },
-    {
-        "id": "c04_064", "cat_key": "05_Ordering_Restaurant_Roleplay", "register": "Formal (vous)", "voice": "M",
-        "french_html": "<span class='hl'>La carte, s'il vous plaît.</span> <span class='hl'>Je voudrais un café et du pain.</span>",
-        "english": "The menu, please. I would like a coffee and some bread.",
-        "ipa": "/la kaʁt sil vu plɛ ʒə vu.dʁɛ œ̃ ka.fe e dy pɛ̃/",
-        "sound_cue": "lah KART, seel voo PLEH. zhuh voo-DREH uhn kah-FAY ay dü PAN",
-        "grammar_note": "Slide 12 (Le client)! 'La carte' = the full menu list (whereas 'le menu' = a fixed-price multi-course deal!).",
-        "speaking_cue": "Never confuse 'la carte' (menu) with 'l'addition' (bill)!"
     },
     {
         "id": "c04_065", "cat_key": "05_Ordering_Restaurant_Roleplay", "register": "Formal (vous)", "voice": "F",
@@ -750,18 +615,9 @@ CARDS = [
         "grammar_note": "Pronunciation micro-gap from Slide 15! Singular 'le/du bœuf' = /bœf/, plural 'les/des bœufs' = /bø/ — identical sound shift to 'un œuf / des œufs'!",
         "speaking_cue": "Drill both iconic pairs: un œuf / des œufs · du bœuf / des bœufs!"
     },
-    {
-        "id": "c04_079", "cat_key": "05_Ordering_Restaurant_Roleplay", "register": "Formal (vous)", "voice": "F",
-        "french_html": "Comme entrée, je prends <span class='hl'>de la salade</span>, et comme dessert, <span class='hl'>un gâteau</span>.",
-        "english": "As a starter, I'll have salad, and for dessert, a cake.",
-        "ipa": "/kɔm ɑ̃.tʁe ʒə pʁɑ̃ də la sa.lad e kɔm de.sɛʁ œ̃ ɡa.to/",
-        "sound_cue": "kom ahn-TRAY, zhuh prahn duh lah sah-LAHD, ay kom day-SEHR, uhn gah-TOH",
-        "grammar_note": "Ordering full courses smoothly using 'Comme entrée… / Comme plat… / Comme dessert…' (no article after 'comme'!).",
-        "speaking_cue": "Use Chapter 4's Restaurant Order Builder to customize your 3-course order!"
-    },
 
     # =========================================================================
-    # 06_Partitive_Articles_Negation (16) — Slide 16 & Slide 22 (Partitifs)
+    # 06_Partitive_Articles_Negation (10) — Slide 16 & Slide 22 (Partitifs)
     # =========================================================================
     {
         "id": "c04_080", "cat_key": "06_Partitive_Articles_Negation", "register": "Neutral", "voice": "M",
@@ -791,15 +647,6 @@ CARDS = [
         "speaking_cue": "Run 'de l'eau' (duh LOH) and 'de l'huile' (duh LWEEL) as one smooth unit!"
     },
     {
-        "id": "c04_083", "cat_key": "06_Partitive_Articles_Negation", "register": "Neutral", "voice": "F",
-        "french_html": "Je mange <span class='hl'>de l'orange</span> au goûter et je bois <span class='hl'>de l'eau</span> fraîche.",
-        "english": "I eat some orange for my afternoon snack and I drink cool water.",
-        "ipa": "/ʒə mɑ̃ʒ də lɔ.ʁɑ̃ʒ o ɡu.te e ʒə bwa də lo fʁɛʃ/",
-        "sound_cue": "zhuh mahnzh duh loh-RAHNZH oh goo-TAY ay zhuh bwah duh LOH FRESH",
-        "grammar_note": "Slide 16 exact 'de l'' example ('de l'orange')! Use 'une orange' for one whole orange, 'de l'orange' for some orange (slices/flavor).",
-        "speaking_cue": "Contrast countable 'une orange' with partitive 'de l'orange'!"
-    },
-    {
         "id": "c04_084", "cat_key": "06_Partitive_Articles_Negation", "register": "Neutral", "voice": "M",
         "french_html": "Nous achetons <span class='hl'>des légumes</span> et <span class='hl'>des fruits</span>, et ils mangent <span class='hl'>des pâtes</span> ce soir.",
         "english": "We buy vegetables and fruit, and they're eating pasta tonight.",
@@ -825,15 +672,6 @@ CARDS = [
         "sound_cue": "zhuh bwah duh LOH, meh zhuh nuh bwah pah DOH gah-ZUHZ · de l' → pas d'!",
         "grammar_note": "Exact Slide 16 negation example! Before vowel 'eau', 'de l'eau' collapses to 'pas d'eau' (NEVER 'pas de l'eau')!",
         "speaking_cue": "Drill aloud: « Je bois de l'eau → Je ne bois pas d'eau »!"
-    },
-    {
-        "id": "c04_087", "cat_key": "06_Partitive_Articles_Negation", "register": "Neutral", "voice": "F",
-        "french_html": "Elle ne mange <span class='hl'>pas de viande</span> et elle ne boit <span class='hl'>pas de lait</span>.",
-        "english": "She doesn't eat meat and she doesn't drink milk.",
-        "ipa": "/ɛl nə mɑ̃ʒ pa də vjɑ̃d e ɛl nə bwa pa də lɛ/",
-        "sound_cue": "el nuh mahnzh pah duh VYAHND ay el nuh bwah pah duh LEH · both de la & du → pas de!",
-        "grammar_note": "Slide 16! Whether the noun is feminine ('de la viande') or masculine ('du lait'), negation ALWAYS gives 'pas de'!",
-        "speaking_cue": "Handy dietary reflex: « Je ne mange pas de viande / de poisson »!"
     },
     {
         "id": "c04_088", "cat_key": "06_Partitive_Articles_Negation", "register": "Neutral", "voice": "M",
@@ -863,15 +701,6 @@ CARDS = [
         "speaking_cue": "Hear both negatives side by side: 'pas LE café' vs 'jamais DE café'!"
     },
     {
-        "id": "c04_091", "cat_key": "06_Partitive_Articles_Negation", "register": "Casual (tu)", "voice": "F",
-        "french_html": "Tu veux <span class='hl'>de la salade</span> avec ton poulet, ou <span class='hl'>du riz</span> ?",
-        "english": "Do you want some salad with your chicken, or some rice?",
-        "ipa": "/ty vø də la sa.lad a.vɛk tɔ̃ pu.lɛ u dy ʁi/",
-        "sound_cue": "tü vuh duh lah sah-LAHD ah-VEK tohn poo-LEH, oo dü REE ↗",
-        "grammar_note": "Slide 22 Part IV Ex. 1 #4! 'De la salade' (fem.) vs 'du riz' (masc.). Remember 'tu veux' is totally fine with friends/family!",
-        "speaking_cue": "Answer aloud: « Oui, je veux bien de la salade, merci ! »"
-    },
-    {
         "id": "c04_092", "cat_key": "06_Partitive_Articles_Negation", "register": "Neutral", "voice": "M",
         "french_html": "Attention : avec « être », on garde l'article — <span class='hl'>ce n'est pas du beurre</span>, c'est du fromage !",
         "english": "Watch out: with 'être', you keep the article — that's not butter, it's cheese!",
@@ -880,36 +709,9 @@ CARDS = [
         "grammar_note": "High-value exception micro-gap! After negated 'être' ('Ce n'est pas…'), partitives & indefinite articles do NOT change to 'de' ('Ce n'est pas du beurre', 'Ce n'est pas de l'eau')!",
         "speaking_cue": "Remember the one exception to 'pas de': 'Ce n'est pas DU…'!"
     },
-    {
-        "id": "c04_093", "cat_key": "06_Partitive_Articles_Negation", "register": "Neutral", "voice": "F",
-        "french_html": "Il achète <span class='hl'>du poulet</span> à la boucherie et <span class='hl'>de la farine</span> au supermarché.",
-        "english": "He buys chicken at the butcher's and flour at the supermarket.",
-        "ipa": "/i.l‿a.ʃɛt dy pu.lɛ a la buʃ.ʁi e də la fa.ʁin o sy.pɛʁ.maʁ.ʃe/",
-        "sound_cue": "eel ah-SHET dü poo-LEH ah lah boosh-REE ay duh lah fah-REEN oh sü-pehr-mar-SHAY",
-        "grammar_note": "Slide 16! Contrasts masculine 'du poulet' and feminine 'de la farine' in an everyday shopping sentence.",
-        "speaking_cue": "Notice stem-changing 'acheter' → 'il achète' (grave accent è!)."
-    },
-    {
-        "id": "c04_094", "cat_key": "06_Partitive_Articles_Negation", "register": "Neutral", "voice": "M",
-        "french_html": "Dans ce plat, il y a <span class='hl'>du poisson</span>, <span class='hl'>des légumes</span> et <span class='hl'>de l'huile</span> d'olive.",
-        "english": "In this dish, there is fish, vegetables, and olive oil.",
-        "ipa": "/dɑ̃ sə pla i.l‿j‿a dy pwa.sɔ̃ de le.ɡym e də lɥil dɔ.liv/",
-        "sound_cue": "dahn suh plah, eel yah dü pwah-SOHN, day lay-GÜM ay duh LWEEL doh-LEEV",
-        "grammar_note": "Chains three partitives in one real culinary sentence: masc. 'du', plural 'des', vowel/mute-h 'de l''!",
-        "speaking_cue": "Shadow the triple rhythm cleanly: du poisson, des légumes, de l'huile!"
-    },
-    {
-        "id": "c04_095", "cat_key": "06_Partitive_Articles_Negation", "register": "Neutral", "voice": "F",
-        "french_html": "Tu veux <span class='hl'>du sucre</span> ? Non, merci, je ne prends <span class='hl'>pas de sucre</span>.",
-        "english": "Do you want some sugar? No thanks, I don't take sugar.",
-        "ipa": "/ty vø dy sykʁ nɔ̃ mɛʁ.si ʒə nə pʁɑ̃ pa də sykʁ/",
-        "sound_cue": "tü vuh dü SÜKR ↗ nohn, mehr-SEE, zhuh nuh prahn pah duh SÜKR",
-        "grammar_note": "Instant everyday Q&A flip: 'du sucre' → 'pas de sucre'!",
-        "speaking_cue": "Practice flipping 'du/de la/des' → 'pas de' on the fly!"
-    },
 
     # =========================================================================
-    # 07_Verb_Prendre_Family (14) — Slide 17 & Slide 23 (prendre + apprendre/comprendre)
+    # 07_Verb_Prendre_Family (10) — Slide 17 & Slide 23 (prendre + apprendre/comprendre)
     # =========================================================================
     {
         "id": "c04_096", "cat_key": "07_Verb_Prendre_Family", "register": "Neutral", "voice": "M",
@@ -966,15 +768,6 @@ CARDS = [
         "speaking_cue": "Drill aloud ×3: il prend (eel PRAHN) vs ils prennent (eel PREN)!"
     },
     {
-        "id": "c04_102", "cat_key": "07_Verb_Prendre_Family", "register": "Spoken", "voice": "M",
-        "french_html": "On <span class='hl'>prend</span> une carafe d'eau et deux entrées à partager ?",
-        "english": "Shall we get a carafe of water and two starters to share?",
-        "ipa": "/ɔ̃ pʁɑ̃ yn ka.ʁaf do e dø.z‿ɑ̃.tʁe a paʁ.ta.ʒe/",
-        "sound_cue": "ohn PRAHN ün kah-RAHF DOH ay duh-zahn-TRAY ah par-tah-ZHAY ↗",
-        "grammar_note": "Natural spoken French uses 'On prend… ?' for 'Shall we order / get… ?' ('on' takes 3rd-person singular 'prend').",
-        "speaking_cue": "Link 'deux‿entrées' with [z]: duh-zahn-TRAY!"
-    },
-    {
         "id": "c04_103", "cat_key": "07_Verb_Prendre_Family", "register": "Neutral", "voice": "F",
         "french_html": "Je <span class='hl'>ne prends pas</span> d'entrée, je prends seulement un plat principal.",
         "english": "I'm not having a starter, I'm only having a main course.",
@@ -982,15 +775,6 @@ CARDS = [
         "sound_cue": "zhuh nuh prahn pah dahn-TRAY, zhuh prahn suhl-MAHN uhn plah pran-see-PAHL",
         "grammar_note": "Combines negative 'prendre' with 'pas d'' ('une entrée' → 'pas d'entrée')! Very useful if you aren't super hungry at a French bistro.",
         "speaking_cue": "Say 'Je ne prends pas d'entrée' smoothly as one reflex!"
-    },
-    {
-        "id": "c04_104", "cat_key": "07_Verb_Prendre_Family", "register": "Neutral", "voice": "M",
-        "french_html": "Chaque matin, je <span class='hl'>prends le métro</span> à huit heures et demie.",
-        "english": "Every morning, I take the metro at eight thirty.",
-        "ipa": "/ʃak ma.tɛ̃ ʒə pʁɑ̃ lə me.tʁo a ɥi.t‿œʁ e də.mi/",
-        "sound_cue": "shahk mah-TAN, zhuh prahn luh may-TROH ah wee-TUHR ay duh-MEE",
-        "grammar_note": "Reinforces 'prendre' + transport ('prendre le métro / le bus / le train') — links straight back to Emma's commute on Slide 6!",
-        "speaking_cue": "Contrast 'en métro' (by metro) with 'prendre LE métro' (take the metro)!"
     },
     {
         "id": "c04_105", "cat_key": "07_Verb_Prendre_Family", "register": "Neutral", "voice": "F",
@@ -1019,27 +803,9 @@ CARDS = [
         "grammar_note": "Same double-'n' stem in 3rd-person plural for the whole family: prennent, apprennent, comprennent (/pʁɛn/)!",
         "speaking_cue": "Say all three plurals aloud: ils prennent · ils apprennent · ils comprennent!"
     },
-    {
-        "id": "c04_108", "cat_key": "07_Verb_Prendre_Family", "register": "Formal (vous)", "voice": "M",
-        "french_html": "Vous <span class='hl'>prenez</span> le menu à vingt euros ou vous commandez à la carte ?",
-        "english": "Are you having the twenty-euro set menu or ordering à la carte?",
-        "ipa": "/vu pʁə.ne lə mə.ny a vɛ̃.t‿ø.ʁo u vu kɔ.mɑ̃.de a la kaʁt/",
-        "sound_cue": "voo pruh-NAY luh muh-NÜ ah van-tuh-ROH oo voo koh-mahn-DAY ah lah KART ↗",
-        "grammar_note": "Real French restaurant contrast! 'Le menu' = fixed-price combo (entrée + plat or plat + dessert), while 'à la carte' = picking dishes individually from 'la carte'!",
-        "speaking_cue": "Hear the [t] liaison in 'vingt‿euros': van-tuh-ROH!"
-    },
-    {
-        "id": "c04_109", "cat_key": "07_Verb_Prendre_Family", "register": "Neutral", "voice": "F",
-        "french_html": "Ce week-end, nous allons <span class='hl'>prendre</span> un grand petit-déjeuner avec des croissants.",
-        "english": "This weekend, we're going to have a big breakfast with croissants.",
-        "ipa": "/sə wi.kɛnd nu.z‿a.lɔ̃ pʁɑ̃dʁ œ̃ ɡʁɑ̃ pə.ti.de.ʒœ.ne a.vɛk de kʁwa.sɑ̃/",
-        "sound_cue": "suh wee-KEND, noo-zah-LOHN prahndr uhn grahn puh-tee-day-zhuh-NAY ah-VEK day krwah-SAHN",
-        "grammar_note": "Combines Class 3 futur proche ('nous allons') + Class 4 infinitive 'prendre'!",
-        "speaking_cue": "Keep 'prendre' crisp at the end: PRAHNDR."
-    },
 
     # =========================================================================
-    # 08_Verb_Boire_Politeness (15) — Slides 18–19 & Slide 23 (boire & je voudrais)
+    # 08_Verb_Boire_Politeness (10) — Slides 18–19 & Slide 23 (boire & je voudrais)
     # =========================================================================
     {
         "id": "c04_110", "cat_key": "08_Verb_Boire_Politeness", "register": "Neutral", "voice": "M",
@@ -1087,15 +853,6 @@ CARDS = [
         "speaking_cue": "Drill aloud ×3: il boit (eel BWAH) vs ils boivent (eel BWAHV)!"
     },
     {
-        "id": "c04_115", "cat_key": "08_Verb_Boire_Politeness", "register": "Neutral", "voice": "F",
-        "french_html": "Je <span class='hl'>ne bois jamais</span> d'alcool la semaine, seulement de l'eau.",
-        "english": "I never drink alcohol on weekdays, only water.",
-        "ipa": "/ʒə nə bwa ʒa.mɛ dal.kɔl la sə.mɛn sœl.mɑ̃ də lo/",
-        "sound_cue": "zhuh nuh bwah zhah-MEH dahl-KOL lah suh-MEN, suhl-MAHN duh LOH",
-        "grammar_note": "Combines Class 3 'ne… jamais' (no 'pas'!) + Class 4 'boire' + negative 'd'' before vowel ('de l'alcool' → 'd'alcool')!",
-        "speaking_cue": "Notice 'alcool' has one clear /ɔ/ vowel: ahl-KOL."
-    },
-    {
         "id": "c04_116", "cat_key": "08_Verb_Boire_Politeness", "register": "Formal (vous)", "voice": "M",
         "french_html": "<span class='hl'>Je voudrais</span> un croissant, <span class='hl'>s'il vous plaît</span>.",
         "english": "I would like a croissant, please.",
@@ -1132,15 +889,6 @@ CARDS = [
         "speaking_cue": "Whenever you hear 'I want' in English for an order, translate as 'Je voudrais'!"
     },
     {
-        "id": "c04_120", "cat_key": "08_Verb_Boire_Politeness", "register": "Formal (vous)", "voice": "M",
-        "french_html": "<span class='hl'>Merci beaucoup</span> ! <span class='hl'>Excusez-moi</span>, je peux avoir un peu de pain ?",
-        "english": "Thank you very much! Excuse me, could I have a little bread?",
-        "ipa": "/mɛʁ.si bo.ku ɛk.sky.ze.mwa ʒə pø a.vwaʁ œ̃ pø də pɛ̃/",
-        "sound_cue": "mehr-SEE boh-KOO! ek-skü-zay-MWAH, zhuh puh ah-VWAHR uhn puh duh PAN ↗",
-        "grammar_note": "Slide 19 ('Autres formules utiles')! 'Je peux avoir… ?' is a great polite twin of 'Je voudrais…'!",
-        "speaking_cue": "Pair 'Excusez-moi' to get a waiter's attention politely (never snap fingers!)."
-    },
-    {
         "id": "c04_121", "cat_key": "08_Verb_Boire_Politeness", "register": "Formal (vous)", "voice": "F",
         "french_html": "<span class='hl'>Pardon</span>, où sont les toilettes, <span class='hl'>s'il vous plaît</span> ?",
         "english": "Excuse me, where are the restrooms, please?",
@@ -1149,36 +897,9 @@ CARDS = [
         "grammar_note": "Slide 19 ('pardon' + 's'il vous plaît') + essential restaurant survival! In French, 'les toilettes' is ALWAYS feminine plural ('Où sont… ?')!",
         "speaking_cue": "Lock in 'Où sont les toilettes, s'il vous plaît ?' — plural 'sont'!"
     },
-    {
-        "id": "c04_122", "cat_key": "08_Verb_Boire_Politeness", "register": "Formal (vous)", "voice": "M",
-        "french_html": "Merci. <span class='hl'>Je voudrais une salade et du poulet.</span>",
-        "english": "Thank you. I would like a salad and some chicken.",
-        "ipa": "/mɛʁ.si ʒə vu.dʁɛ yn sa.lad e dy pu.lɛ/",
-        "sound_cue": "mehr-SEE. zhuh voo-DREH ün sah-LAHD ay dü poo-LEH",
-        "grammar_note": "Exact Slide 24 Part IV Ex. 3 (line 2 of the dialogue)! Pairs polite 'je voudrais' with countable 'une salade' and partitive 'du poulet'.",
-        "speaking_cue": "Deliver this line smoothly in Slide 24's dialogue drill!"
-    },
-    {
-        "id": "c04_123", "cat_key": "08_Verb_Boire_Politeness", "register": "Spoken", "voice": "F",
-        "french_html": "Qu'est-ce qu'on <span class='hl'>boit</span> ce soir ? On <span class='hl'>boit</span> du vin rouge de Bourgogne !",
-        "english": "What are we drinking tonight? We're drinking Burgundy red wine!",
-        "ipa": "/kɛs.kɔ̃ bwa sə swaʁ ɔ̃ bwa dy vɛ̃ ʁuʒ də buʁ.ɡɔɲ/",
-        "sound_cue": "kes-kohn BWAH suh swahr ↗ ohn BWAH dü van ROOZH duh boor-GONY!",
-        "grammar_note": "Spoken 'on' + 'boit' (3rd-person singular) — links Slide 15 (Bourgogne) and Slide 18 (boire)!",
-        "speaking_cue": "Notice how snappy 'Qu'est-ce qu'on boit ?' sounds in real French!"
-    },
-    {
-        "id": "c04_124", "cat_key": "08_Verb_Boire_Politeness", "register": "Neutral", "voice": "M",
-        "french_html": "Pour bien manger, nous <span class='hl'>buvons</span> beaucoup d'eau et nous <span class='hl'>prenons</span> notre temps.",
-        "english": "To eat well, we drink plenty of water and we take our time.",
-        "ipa": "/puʁ bjɛ̃ mɑ̃.ʒe nu by.vɔ̃ bo.ku do e nu pʁə.nɔ̃ nɔtʁ tɑ̃/",
-        "sound_cue": "poor byan mahn-ZHAY, noo bü-VOHN boh-KOO DOH ay noo pruh-NOHN notr TAHN",
-        "grammar_note": "Pairs BOTH Slide 17 & 18 'nous' forms ('nous buvons' + 'nous prenons') plus 'beaucoup d'eau'!",
-        "speaking_cue": "Keep 'buvons' (/by.vɔ̃/) and 'prenons' (/pʁə.nɔ̃/) sharp and effortless!"
-    },
 
     # =========================================================================
-    # 09_Il_Y_A_Existence_Fridge (13) — Slide 20 & Slide 22 (Il y a / Il n'y a pas de)
+    # 09_Il_Y_A_Existence_Fridge (9) — Slide 20 & Slide 22 (Il y a / Il n'y a pas de)
     # =========================================================================
     {
         "id": "c04_125", "cat_key": "09_Il_Y_A_Existence_Fridge", "register": "Neutral", "voice": "F",
@@ -1217,15 +938,6 @@ CARDS = [
         "speaking_cue": "Drill aloud: « Il y a de l'eau → Il n'y a pas d'eau »!"
     },
     {
-        "id": "c04_129", "cat_key": "09_Il_Y_A_Existence_Fridge", "register": "Neutral", "voice": "F",
-        "french_html": "<span class='hl'>Il n'y a pas de fromage</span> dans le frigo ; nous allons au marché.",
-        "english": "There is no cheese in the fridge; we're going to the market.",
-        "ipa": "/il nja pa də fʁɔ.maʒ dɑ̃ lə fʁi.ɡo nu.z‿a.lɔ̃ o maʁ.ʃe/",
-        "sound_cue": "eel nyah pah duh froh-MAHZH dahn luh free-GOH; noo-zah-LOHN oh mar-SHAY",
-        "grammar_note": "Exact Slide 22 Part IV Ex. 1 #5 trap! Because of 'pas', 'du fromage' flips to plain 'de fromage'!",
-        "speaking_cue": "Never slip back to 'pas du fromage' — always 'pas DE fromage'!"
-    },
-    {
         "id": "c04_130", "cat_key": "09_Il_Y_A_Existence_Fridge", "register": "Spoken", "voice": "M",
         "french_html": "<span class='hl'>Est-ce qu'il y a</span> une bonne boulangerie près d'ici ?",
         "english": "Is there a good bakery near here?",
@@ -1244,15 +956,6 @@ CARDS = [
         "speaking_cue": "Open your own fridge tonight and make 3 sentences like this aloud!"
     },
     {
-        "id": "c04_132", "cat_key": "09_Il_Y_A_Existence_Fridge", "register": "Formal (vous)", "voice": "M",
-        "french_html": "Excusez-moi, <span class='hl'>il y a un plat végétarien</span> à la carte ?",
-        "english": "Excuse me, is there a vegetarian dish on the menu?",
-        "ipa": "/ɛk.sky.ze.mwa i.l‿j‿a œ̃ pla ve.ʒe.ta.ʁjɛ̃ a la kaʁt/",
-        "sound_cue": "ek-skü-zay-MWAH, eel yah uhn plah vay-zhay-tah-RYAN ah lah KART ↗",
-        "grammar_note": "Practical restaurant micro-gap using 'Il y a… ?' + 'à la carte'!",
-        "speaking_cue": "Swap 'végétarien' with 'du poisson' or 'de la viande' to ask about ingredients!"
-    },
-    {
         "id": "c04_133", "cat_key": "09_Il_Y_A_Existence_Fridge", "register": "Neutral", "voice": "F",
         "french_html": "<span class='hl'>Il n'y a plus</span> de poulet aujourd'hui, mais <span class='hl'>il y a</span> du bœuf bourguignon.",
         "english": "There is no more chicken today, but there is beef bourguignon.",
@@ -1262,15 +965,6 @@ CARDS = [
         "speaking_cue": "Hear 'il n'y a plus de…' clearly so you aren't surprised when a dish sells out!"
     },
     {
-        "id": "c04_134", "cat_key": "09_Il_Y_A_Existence_Fridge", "register": "Neutral", "voice": "M",
-        "french_html": "Dans notre ville, <span class='hl'>il y a un grand marché</span> tous les dimanches matin.",
-        "english": "In our town, there is a big market every Sunday morning.",
-        "ipa": "/dɑ̃ nɔtʁ vil i.l‿j‿a œ̃ ɡʁɑ̃ maʁ.ʃe tu le di.mɑ̃ʃ ma.tɛ̃/",
-        "sound_cue": "dahn notr VEEL, eel yah uhn grahn mar-SHAY too lay dee-MAHNSH mah-TAN",
-        "grammar_note": "Bridges Slide 20 ('Il y a') with Slide 21 (local weekend market) and Class 3 ('tous les dimanches')!",
-        "speaking_cue": "Remember silent '-s' in 'tous' before 'les': too lay dee-MAHNSH!"
-    },
-    {
         "id": "c04_135", "cat_key": "09_Il_Y_A_Existence_Fridge", "register": "Neutral", "voice": "F",
         "french_html": "Qu'est-ce qu'<span class='hl'>il y a</span> dans cette soupe ? <span class='hl'>Il y a</span> des légumes et un peu de sel.",
         "english": "What is in this soup? There are vegetables and a little salt.",
@@ -1278,15 +972,6 @@ CARDS = [
         "sound_cue": "kes-keel YAH dahn set SOOP ↗ eel yah day lay-GÜM ay uhn puh duh SEL",
         "grammar_note": "Golden question chunk for any dish: 'Qu'est-ce qu'il y a dans… ?' (What is in… ?).",
         "speaking_cue": "Use 'Qu'est-ce qu'il y a dans ce plat ?' whenever you're curious about an ingredient!"
-    },
-    {
-        "id": "c04_136", "cat_key": "09_Il_Y_A_Existence_Fridge", "register": "Neutral", "voice": "M",
-        "french_html": "<span class='hl'>Il n'y a pas d'huile</span> et <span class='hl'>il n'y a pas d'oranges</span> ; j'ajoute ça sur la liste.",
-        "english": "There is no oil and there are no oranges; I'm adding that to the list.",
-        "ipa": "/il nja pa dɥil e il nja pa dɔ.ʁɑ̃ʒ ʒa.ʒut sa syʁ la list/",
-        "sound_cue": "eel nyah pah DWEEL ay eel nyah pah doh-RAHNZH; zhah-ZHOOT sah sür lah LEEST",
-        "grammar_note": "Slide 20! Both singular vowel ('de l'huile') and plural vowel ('des oranges') flip to 'pas d'' after 'Il n'y a pas'!",
-        "speaking_cue": "Practice both elisions cleanly: pas d'eau, pas d'huile, pas d'œufs, pas d'oranges!"
     },
     {
         "id": "c04_137", "cat_key": "09_Il_Y_A_Existence_Fridge", "register": "Spoken", "voice": "F",
@@ -1299,7 +984,7 @@ CARDS = [
     },
 
     # =========================================================================
-    # 10_French_Food_Culture (13) — Slide 21 (Culture française)
+    # 10_French_Food_Culture (10) — Slide 21 (Culture française)
     # =========================================================================
     {
         "id": "c04_138", "cat_key": "10_French_Food_Culture", "register": "Neutral", "voice": "F",
@@ -1356,15 +1041,6 @@ CARDS = [
         "speaking_cue": "Link 'produits frais' smoothly: proh-DWEE FREH!"
     },
     {
-        "id": "c04_144", "cat_key": "10_French_Food_Culture", "register": "Neutral", "voice": "F",
-        "french_html": "En France, les repas sont très importants : <span class='hl'>c'est culturel</span> !",
-        "english": "In France, meals are very important: it's cultural!",
-        "ipa": "/ɑ̃ fʁɑ̃s le ʁə.pa sɔ̃ tʁɛ.z‿ɛ̃.pɔʁ.tɑ̃ sɛ kyl.ty.ʁɛl/",
-        "sound_cue": "ahn FRAHNS, lay ruh-PAH sohn treh-zan-por-TAHN: seh kül-tü-REL!",
-        "grammar_note": "Exact Slide 21 bullet #6! Eating together at a real table (not rushing at a desk) is a pillar of French daily life.",
-        "speaking_cue": "Hit the crisp [z] liaison in 'très‿importants': treh-zan-por-TAHN!"
-    },
-    {
         "id": "c04_145", "cat_key": "10_French_Food_Culture", "register": "Neutral", "voice": "M",
         "french_html": "Lors des fêtes, les repas peuvent durer <span class='hl'>plusieurs heures</span>, de <span class='hl'>midi à seize heures</span> à Noël !",
         "english": "During holidays, meals can last several hours, from noon to 4 p.m. at Christmas!",
@@ -1400,27 +1076,9 @@ CARDS = [
         "grammar_note": "Real-life French café culture! Default 'un café' = a short espresso; ask for 'un café allongé' (long espresso) or 'un café crème' (with steamed milk) if you want more!",
         "speaking_cue": "Next time in France, try ordering 'un café allongé' or 'un café crème'!"
     },
-    {
-        "id": "c04_149", "cat_key": "10_French_Food_Culture", "register": "Neutral", "voice": "M",
-        "french_html": "En France, on mange <span class='hl'>le fromage avec du pain</span>, puis on prend <span class='hl'>un dessert</span> et un café.",
-        "english": "In France, people eat cheese with bread, then have a dessert and a coffee.",
-        "ipa": "/ɑ̃ fʁɑ̃s ɔ̃ mɑ̃ʒ lə fʁɔ.maʒ a.vɛk dy pɛ̃ pɥi ɔ̃ pʁɑ̃ œ̃ de.sɛʁ e œ̃ ka.fe/",
-        "sound_cue": "ahn FRAHNS, ohn mahnzh luh froh-MAHZH ah-VEK dü PAN, pwee ohn prahn uhn day-SEHR ay uhn kah-FAY",
-        "grammar_note": "Reinforces Slide 21 meal order + partitive 'du pain' + 'on prend'!",
-        "speaking_cue": "Notice 'puis' (/pɥi/, 'then') smoothly chains meal steps!"
-    },
-    {
-        "id": "c04_150", "cat_key": "10_French_Food_Culture", "register": "Formal (vous)", "voice": "F",
-        "french_html": "Tout était délicieux, merci beaucoup ! <span class='hl'>Nous voudrions l'addition, s'il vous plaît !</span>",
-        "english": "Everything was delicious, thank you very much! We would like the bill, please!",
-        "ipa": "/tu.t‿e.tɛ de.li.sjø mɛʁ.si bo.ku nu vu.dʁi.jɔ̃ la.di.sjɔ̃ sil vu plɛ/",
-        "sound_cue": "too-tay-teh day-lee-SYUH, mehr-SEE boh-KOO! noo voo-dree-YOHN lah-dee-SYOHN, seel voo PLEH!",
-        "grammar_note": "Class 4 capstone! Combines complimenting the meal, politeness ('merci beaucoup', 'nous voudrions', 's'il vous plaît'), and asking for 'l'addition'!",
-        "speaking_cue": "Deliver this closing line with warm French restaurant confidence — Bravo !"
-    },
 ]
 
-assert len(CARDS) == 150, f"Expected 150 cards, got {len(CARDS)}"
+assert len(CARDS) > 0, "CARDS cannot be empty"
 
 # =========================================================================
 # Audio Studios: Emma Passage (Slide 6) & Restaurant Role-Play (Slide 14)

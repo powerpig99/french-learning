@@ -80,6 +80,9 @@
 
   const cardsById = Object.fromEntries(DATA.cards.map((c) => [c.id, c]));
   const cardsByCat = (key) => DATA.cards.filter((c) => c.cat_key === key);
+  const catCount = (...keys) => keys.reduce((n, k) => n + cardsByCat(k).length, 0);
+  const TOTAL_CARDS = DATA.cards.length;
+  const DAILY_NEW = Math.ceil(TOTAL_CARDS / 5);
 
   function esc(str) {
     return String(str ?? "")
@@ -777,7 +780,7 @@
       chapter: "ch1",
       chapterLabel: "Open Chapter 1: Class 3 Recall → then Chapter 2",
       drill: "Complete Recall Ex. 1–4 + Emma True/False + Slide 7 oral prompts, then hit the Ch. 2 Pronunciation Trap Soundboard.",
-      anki: "Keep Classes 1–3 reviews green + unlock Class04::01_Class3_Recall_Warmup + 02_Food_Drinks_Vocab (31 new cards).",
+      anki: `Keep Classes 1–3 reviews green + unlock Class04::01_Class3_Recall_Warmup + 02_Food_Drinks_Vocab (${catCount("01_Class3_Recall_Warmup", "02_Food_Drinks_Vocab")} new cards).`,
       duolingo: "Before every meal today, name each food & drink aloud with its gender ('le pain, la salade, les œufs')!",
     },
     {
@@ -787,7 +790,7 @@
       chapter: "ch2",
       chapterLabel: "Open Chapter 2: Food, Drinks & Tastes",
       drill: "Shadow all 30 food/drink/meal sentences and craft your real answer to Slide 10's Activité in the Meal & Taste Builder.",
-      anki: "Review due cards + unlock 03_Meals_Tastes_Hunger + 04_Shopping_Quantities_Prices (30 new cards).",
+      anki: `Review due cards + unlock 03_Meals_Tastes_Hunger + 04_Shopping_Quantities_Prices (${catCount("03_Meals_Tastes_Hunger", "04_Shopping_Quantities_Prices")} new cards).`,
       duolingo: "Say 'J'ai faim / J'ai soif' aloud whenever you grab a snack or glass of water today!",
     },
     {
@@ -797,7 +800,7 @@
       chapter: "ch3",
       chapterLabel: "Open Chapter 3: Shopping & Quantities",
       drill: "Hit 90%+ on the Interactive Quantity & Price Ear Trainer and clear all 3 Shopping reflexes under 3.5s.",
-      anki: "Review due cards + unlock 05_Ordering_Restaurant_Roleplay + first 12 of 06_Partitive_Articles_Negation (30 new cards).",
+      anki: `Review due cards + unlock 05_Ordering_Restaurant_Roleplay + 06_Partitive_Articles_Negation (${catCount("05_Ordering_Restaurant_Roleplay", "06_Partitive_Articles_Negation")} new cards).`,
       duolingo: "Practice converting items on your real grocery list into French quantities ('un kilo de…, une bouteille d'…')!",
     },
     {
@@ -807,7 +810,7 @@
       chapter: "ch4",
       chapterLabel: "Open Chapter 4: Restaurant & Role-Play",
       drill: "Shadow all 7 lines of Slide 14's Restaurant Studio and build 2 complete bistro orders in the Order Builder.",
-      anki: "Review due cards + unlock remaining 06_Partitive + 07_Verb_Prendre_Family + first 12 of 08_Verb_Boire_Politeness (30 new cards).",
+      anki: `Review due cards + unlock 07_Verb_Prendre_Family + 08_Verb_Boire_Politeness (${catCount("07_Verb_Prendre_Family", "08_Verb_Boire_Politeness")} new cards).`,
       duolingo: "Record a 60s voice memo ordering drinks, a main course, and l'addition at a French bistro!",
     },
     {
@@ -817,7 +820,7 @@
       chapter: "ch5",
       chapterLabel: "Open Chapter 5: Partitives & Il y a → then Ch. 6",
       drill: "Ace all 3 Part IV tutor exercises (Slides 22–24) + build a 10+ streak on the 24-item Rapid-Fire Grammar Drill!",
-      anki: "Unlock final tags: remaining 08_Verb_Boire + 09_Il_Y_A_Existence_Fridge + 10_French_Food_Culture (all 150 active!).",
+      anki: `Unlock final tags: 09_Il_Y_A_Existence_Fridge + 10_French_Food_Culture (${catCount("09_Il_Y_A_Existence_Fridge", "10_French_Food_Culture")} new cards — all ${TOTAL_CARDS} active!).`,
       duolingo: "Open your real fridge and describe 5 things inside ('Il y a du…') and 3 things missing ('Il n'y a pas de…') aloud!",
     },
     {
@@ -916,9 +919,9 @@
       </details>
 
       <details class="clean-details">
-        <summary>🗂️ Anki Setup Reminder (150 Sentences · 300 Embedded Audio Clips)</summary>
+        <summary>🗂️ Anki Setup Reminder (${TOTAL_CARDS} Sentences · ${TOTAL_CARDS * 2} Embedded Audio Clips)</summary>
         <p style="margin:0; font-size:14px; color:var(--ink-muted);">
-          Synced automatically via AnkiConnect (or import <a href="../anki/class-04-french-mastery.apkg" download style="color:var(--accent); font-weight:600;"><code>class-04-french-mastery.apkg</code></a>) under <code>French Tutoring::Class 04</code> alongside Classes 1–3! Set <strong>30 new cards/day</strong> with <strong>FSRS</strong> (0.90 retention).
+          Synced automatically via AnkiConnect (or import <a href="../anki/class-04-french-mastery.apkg" download style="color:var(--accent); font-weight:600;"><code>class-04-french-mastery.apkg</code></a>) under <code>French Tutoring::Class 04</code> alongside Classes 1–3! Set <strong>${DAILY_NEW} new cards/day</strong> with <strong>FSRS</strong> (0.90 retention).
         </p>
       </details>
     `;
@@ -1002,12 +1005,12 @@
         </div>
         <div id="ch1Situations"></div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: All 15 Class 3 Recall Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: All ${catCount("01_Class3_Recall_Warmup")} Class 3 Recall Sentences</summary>
           <div id="ch1Phrases"></div>
         </details>
       </div>
 
-      ${chapterFooterHtml("ch1", "Class04::01_Class3_Recall_Warmup (15 cards)", "ch2", "2. Food, Drinks & Tastes")}
+      ${chapterFooterHtml("ch1", `Class04::01_Class3_Recall_Warmup (${catCount("01_Class3_Recall_Warmup")} cards)`, "ch2", "2. Food, Drinks & Tastes")}
     `;
 
     mountExercise(document.getElementById("ch1Ex1"), "recall_ex1");
@@ -1021,7 +1024,7 @@
       DATA.situations.filter((s) => s.category === "Recall")
     );
     mountPhraseList(document.getElementById("ch1Phrases"), cardsByCat("01_Class3_Recall_Warmup"), {
-      title: "Class 3 Recall & Emma Sentences (15)",
+      title: `Class 3 Recall & Emma Sentences (${catCount("01_Class3_Recall_Warmup")})`,
     });
     bindChapterFooter(root);
   }
@@ -1139,14 +1142,14 @@
 
       <div class="step-section">
         <div class="step-header">
-          <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">30 Food, Drink, Meal &amp; Flavor Sentences</h3></div>
+          <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">${catCount("02_Food_Drinks_Vocab", "03_Meals_Tastes_Hunger")} Food, Drink, Meal &amp; Flavor Sentences</h3></div>
         </div>
         <details class="clean-details" open>
-          <summary>🎧 Les aliments &amp; les boissons (16 sentences)</summary>
+          <summary>🎧 Les aliments &amp; les boissons (${catCount("02_Food_Drinks_Vocab")} sentences)</summary>
           <div id="ch2FoodPhrases"></div>
         </details>
         <details class="clean-details">
-          <summary>🎧 Les 4 repas, avoir faim/soif &amp; exprimer ses goûts (14 sentences)</summary>
+          <summary>🎧 Les 4 repas, avoir faim/soif &amp; exprimer ses goûts (${catCount("03_Meals_Tastes_Hunger")} sentences)</summary>
           <div id="ch2MealPhrases"></div>
         </details>
       </div>
@@ -1163,15 +1166,15 @@
         <div id="ch2Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch2", "Class04::02_Food_Drinks_Vocab + 03_Meals_Tastes_Hunger (30 cards)", "ch3", "3. Shopping & Quantities")}
+      ${chapterFooterHtml("ch2", `Class04::02_Food_Drinks_Vocab + 03_Meals_Tastes_Hunger (${catCount("02_Food_Drinks_Vocab", "03_Meals_Tastes_Hunger")} cards)`, "ch3", "3. Shopping & Quantities")}
     `;
 
     mountPronTraps(document.getElementById("ch2Traps"));
     mountPhraseList(document.getElementById("ch2FoodPhrases"), cardsByCat("02_Food_Drinks_Vocab"), {
-      title: "Les aliments & les boissons (16)",
+      title: `Les aliments & les boissons (${catCount("02_Food_Drinks_Vocab")})`,
     });
     mountPhraseList(document.getElementById("ch2MealPhrases"), cardsByCat("03_Meals_Tastes_Hunger"), {
-      title: "Repas, faim/soif & goûts (14)",
+      title: `Repas, faim/soif & goûts (${catCount("03_Meals_Tastes_Hunger")})`,
     });
     mountMealBuilder(document.getElementById("ch2MealBuilder"));
     mountSituationDrill(
@@ -1310,19 +1313,19 @@
 
       <div class="step-section">
         <div class="step-header">
-          <div><div class="step-kicker">Step 3 · Listen, Shadow &amp; React</div><h3 class="step-title">16 Shopping Sentences &amp; 3.5s Market Reflexes</h3></div>
+          <div><div class="step-kicker">Step 3 · Listen, Shadow &amp; React</div><h3 class="step-title">${catCount("04_Shopping_Quantities_Prices")} Shopping Sentences &amp; 3.5s Market Reflexes</h3></div>
         </div>
         <div id="ch3Phrases"></div>
         <div id="ch3Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch3", "Class04::04_Shopping_Quantities_Prices (16 cards)", "ch4", "4. Restaurant & Role-Play")}
+      ${chapterFooterHtml("ch3", `Class04::04_Shopping_Quantities_Prices (${catCount("04_Shopping_Quantities_Prices")} cards)`, "ch4", "4. Restaurant & Role-Play")}
     `;
 
     mountShopEarTrainer(document.getElementById("ch3ShopEar"));
     mountShopTable(document.getElementById("ch3ShopTable"));
     mountPhraseList(document.getElementById("ch3Phrases"), cardsByCat("04_Shopping_Quantities_Prices"), {
-      title: "Faire les courses : commerces, quantités & prix (16)",
+      title: `Faire les courses : commerces, quantités & prix (${catCount("04_Shopping_Quantities_Prices")})`,
     });
     mountSituationDrill(
       document.getElementById("ch3Situations"),
@@ -1526,16 +1529,16 @@
 
       <div class="step-section">
         <div class="step-header">
-          <div><div class="step-kicker">Step 3 · Listen, Shadow &amp; React</div><h3 class="step-title">18 Restaurant Sentences &amp; 3.5s Ordering Reflexes</h3></div>
+          <div><div class="step-kicker">Step 3 · Listen, Shadow &amp; React</div><h3 class="step-title">${catCount("05_Ordering_Restaurant_Roleplay")} Restaurant Sentences &amp; 3.5s Ordering Reflexes</h3></div>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: All 18 Restaurant &amp; Bœuf Bourguignon Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: All ${catCount("05_Ordering_Restaurant_Roleplay")} Restaurant &amp; Bœuf Bourguignon Sentences</summary>
           <div id="ch4Phrases"></div>
         </details>
         <div id="ch4Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch4", "Class04::05_Ordering_Restaurant_Roleplay (18 cards)", "ch5", "5. Partitives & Il y a")}
+      ${chapterFooterHtml("ch4", `Class04::05_Ordering_Restaurant_Roleplay (${catCount("05_Ordering_Restaurant_Roleplay")} cards)`, "ch5", "5. Partitives & Il y a")}
     `;
 
     mountRestoStudio(document.getElementById("ch4RestoStudio"));
@@ -1544,7 +1547,7 @@
     });
     mountOrderBuilder(document.getElementById("ch4OrderBuilder"));
     mountPhraseList(document.getElementById("ch4Phrases"), cardsByCat("05_Ordering_Restaurant_Roleplay"), {
-      title: "Commander au restaurant & bœuf bourguignon (18)",
+      title: `Commander au restaurant & bœuf bourguignon (${catCount("05_Ordering_Restaurant_Roleplay")})`,
     });
     mountSituationDrill(
       document.getElementById("ch4Situations"),
@@ -1680,7 +1683,7 @@
           </div>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 16 Partitive &amp; Negation Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("06_Partitive_Articles_Negation")} Partitive &amp; Negation Sentences</summary>
           <div id="ch5PartPhrases"></div>
         </details>
       </div>
@@ -1699,7 +1702,7 @@
           </table>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 13 <code>Il y a / Il n'y a pas de</code> Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("09_Il_Y_A_Existence_Fridge")} <code>Il y a / Il n'y a pas de</code> Sentences</summary>
           <div id="ch5IlyaPhrases"></div>
         </details>
       </div>
@@ -1712,14 +1715,14 @@
         <div id="ch5ExTraps"></div>
       </div>
 
-      ${chapterFooterHtml("ch5", "Class04::06_Partitive_Articles_Negation + 09_Il_Y_A_Existence_Fridge (29 cards)", "ch6", "6. Prendre, Boire & Politeness")}
+      ${chapterFooterHtml("ch5", `Class04::06_Partitive_Articles_Negation + 09_Il_Y_A_Existence_Fridge (${catCount("06_Partitive_Articles_Negation", "09_Il_Y_A_Existence_Fridge")} cards)`, "ch6", "6. Prendre, Boire & Politeness")}
     `;
 
     mountPhraseList(document.getElementById("ch5PartPhrases"), cardsByCat("06_Partitive_Articles_Negation"), {
-      title: "Articles partitifs & négation (16)",
+      title: `Articles partitifs & négation (${catCount("06_Partitive_Articles_Negation")})`,
     });
     mountPhraseList(document.getElementById("ch5IlyaPhrases"), cardsByCat("09_Il_Y_A_Existence_Fridge"), {
-      title: "Il y a / Il n'y a pas de (13)",
+      title: `Il y a / Il n'y a pas de (${catCount("09_Il_Y_A_Existence_Fridge")})`,
     });
     mountExercise(document.getElementById("ch5ExPart"), "p4_ex1_partitifs");
     mountExercise(document.getElementById("ch5ExTraps"), "c4_partitive_traps");
@@ -1774,11 +1777,11 @@
           </div>
         </div>
         <details class="clean-details" style="margin-top:14px;">
-          <summary>🎧 Listen &amp; Shadow: 14 <code>Prendre</code> (+ Family) Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("07_Verb_Prendre_Family")} <code>Prendre</code> (+ Family) Sentences</summary>
           <div id="ch6PrendrePhrases"></div>
         </details>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 15 <code>Boire</code> &amp; Politeness Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("08_Verb_Boire_Politeness")} <code>Boire</code> &amp; Politeness Sentences</summary>
           <div id="ch6BoirePhrases"></div>
         </details>
       </div>
@@ -1793,14 +1796,14 @@
         <div id="ch6Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch6", "Class04::07_Verb_Prendre_Family + 08_Verb_Boire_Politeness (29 cards)", "ch7", "7. Culture & Dress Rehearsal")}
+      ${chapterFooterHtml("ch6", `Class04::07_Verb_Prendre_Family + 08_Verb_Boire_Politeness (${catCount("07_Verb_Prendre_Family", "08_Verb_Boire_Politeness")} cards)`, "ch7", "7. Culture & Dress Rehearsal")}
     `;
 
     mountPhraseList(document.getElementById("ch6PrendrePhrases"), cardsByCat("07_Verb_Prendre_Family"), {
-      title: "Le verbe prendre (+ apprendre / comprendre) (14)",
+      title: `Le verbe prendre (+ apprendre / comprendre) (${catCount("07_Verb_Prendre_Family")})`,
     });
     mountPhraseList(document.getElementById("ch6BoirePhrases"), cardsByCat("08_Verb_Boire_Politeness"), {
-      title: "Le verbe boire & la politesse (15)",
+      title: `Le verbe boire & la politesse (${catCount("08_Verb_Boire_Politeness")})`,
     });
     mountExercise(document.getElementById("ch6ExVerbs"), "p4_ex2_verbs");
     mountExercise(document.getElementById("ch6ExDial"), "p4_ex3_dialogue");
@@ -1944,7 +1947,7 @@
           </div>
         </div>
         <details class="clean-details" style="margin-top:14px;">
-          <summary>🎧 Listen &amp; Shadow: 13 French Food Culture Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("10_French_Food_Culture")} French Food Culture Sentences</summary>
           <div id="ch7Phrases"></div>
         </details>
       </div>
@@ -1970,11 +1973,11 @@
         <div id="ch7Mock" class="panel"></div>
       </div>
 
-      ${chapterFooterHtml("ch7", "All 150 Class 4 cards reviewed (0 new cards on Days 6–7!)", "plan", "Back to Today's Plan")}
+      ${chapterFooterHtml("ch7", `All ${TOTAL_CARDS} Class 4 cards reviewed (0 new cards on Days 6–7!)`, "plan", "Back to Today's Plan")}
     `;
 
     mountPhraseList(document.getElementById("ch7Phrases"), cardsByCat("10_French_Food_Culture"), {
-      title: "Culture française : table & marché (13)",
+      title: `Culture française : table & marché (${catCount("10_French_Food_Culture")})`,
     });
     mountRoleplay(document.getElementById("ch7Roleplays"), ["rp4_restaurant", "rp4_market", "rp4_dinner", "rp4_tutor"]);
     mountMockTest(document.getElementById("ch7Mock"));
@@ -2093,7 +2096,7 @@
   }
 
   // =========================================================================
-  // REFERENCE VIEW: ALL 150 SEARCHABLE PHRASES
+  // REFERENCE VIEW: ALL SEARCHABLE PHRASES
   // =========================================================================
   function renderIndex(root) {
     let q = "";
@@ -2101,13 +2104,13 @@
 
     root.innerHTML = `
       <div class="chapter-eyebrow">Quick Reference · Companion to Class 4 Anki Deck</div>
-      <h2 class="chapter-title">All 150 Class 4 Phrases</h2>
+      <h2 class="chapter-title">All ${TOTAL_CARDS} Class 4 Phrases</h2>
       <p class="chapter-lead">Search or filter across every sentence in Class 4 without leaving your linear study flow.</p>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 14px;">
         <input id="idxSearch" name="idxSearch" class="text-input" type="search" placeholder="Search French, English, IPA, or note..." style="flex:1 1 240px;" />
         <select id="idxCat" name="idxCat" class="select-input">
-          <option value="ALL">All 10 Modules (150)</option>
+          <option value="ALL">All ${DATA.categories.length} Modules (${TOTAL_CARDS})</option>
           ${DATA.categories.map((c) => `<option value="${c.key}">${esc(c.title)}</option>`).join("")}
         </select>
       </div>
@@ -2227,6 +2230,8 @@
   });
 
   // Boot!
+  const sbAll = document.getElementById("sbAllPhrasesLabel");
+  if (sbAll) sbAll.textContent = `All ${TOTAL_CARDS} Phrases`;
   syncUtilButtons();
   navigate(state.activeView || "plan");
 })();

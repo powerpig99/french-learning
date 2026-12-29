@@ -81,6 +81,9 @@
 
   const cardsById = Object.fromEntries(DATA.cards.map((c) => [c.id, c]));
   const cardsByCat = (key) => DATA.cards.filter((c) => c.cat_key === key);
+  const catCount = (...keys) => keys.reduce((n, k) => n + cardsByCat(k).length, 0);
+  const TOTAL_CARDS = DATA.cards.length;
+  const DAILY_NEW = Math.ceil(TOTAL_CARDS / 5);
 
   function esc(str) {
     return String(str ?? "")
@@ -840,7 +843,7 @@
       chapter: "ch1",
       chapterLabel: "Open Chapter 1: Class 1 Recall Warm-Up",
       drill: "Complete Recall Ex. 1–6 (including Lucas True/False) + deliver your 5-sentence personal introduction aloud.",
-      anki: "Keep Class 1 due reviews green + unlock Class02::01_Class1_Recall_Warmup + first 15 of 02_Family_Members_Status (30 new cards).",
+      anki: `Keep Class 1 due reviews green + unlock Class02::01_Class1_Recall_Warmup + 02_Family_Members_Status (${catCount("01_Class1_Recall_Warmup", "02_Family_Members_Status")} new cards).`,
       duolingo: "Read every Duolingo prompt aloud — check silent final -s, -t, -ent!",
     },
     {
@@ -850,7 +853,7 @@
       chapter: "ch2",
       chapterLabel: "Open Chapter 2: Family & Status",
       drill: "Shadow the 30 family & Q&A sentences, then nail all 4 Family Reflex prompts under the 3.5s timer.",
-      anki: "Review due cards + unlock remaining 02_Family + 03_Family_Questions_QA + first 15 of 04_Describing_People (30 new cards).",
+      anki: `Review due cards + unlock 03_Family_Questions_QA + 04_Describing_People_Adjectives (${catCount("03_Family_Questions_QA", "04_Describing_People_Adjectives")} new cards).`,
       duolingo: "Whenever you see a family member on Duolingo, say it aloud WITH 'mon / ma / mes'!",
     },
     {
@@ -860,7 +863,7 @@
       chapter: "ch3",
       chapterLabel: "Open Chapter 3: Describing People",
       drill: "Shadow Catherine's model passage ×5, craft your 2-person description in the Family Builder, and recite it aloud without peeking.",
-      anki: "Review due cards + unlock remaining 04_Describing_People + 05_Likes_Dislikes_Intensity (30 new cards).",
+      anki: `Review due cards + unlock 05_Likes_Dislikes_Intensity + 06_Articles_Indefinite_Definite (${catCount("05_Likes_Dislikes_Intensity", "06_Articles_Indefinite_Definite")} new cards).`,
       duolingo: "Notice adjective agreement in every Duolingo sentence — say masculine & feminine pairs aloud.",
     },
     {
@@ -870,7 +873,7 @@
       chapter: "ch4",
       chapterLabel: "Open Chapter 4: Tastes & Intensity",
       drill: "Build your '3 likes + 1 dislike' spoken answer inside Chapter 4 and complete all Tastes Reflex prompts.",
-      anki: "Review due cards + unlock Class02::06_Articles_Indefinite_Definite + 07_Plurals_Agreement (29 new cards).",
+      anki: `Review due cards + unlock 07_Plurals_Agreement + 08_Possessive_Adjectives (${catCount("07_Plurals_Agreement", "08_Possessive_Adjectives")} new cards).`,
       duolingo: "Whenever Duolingo uses 'aimer', check that a definite article (le/la/les) follows for general nouns!",
     },
     {
@@ -880,7 +883,7 @@
       chapter: "ch5",
       chapterLabel: "Open Chapter 5: Articles & Plurals → then Chapter 6",
       drill: "Score 90%+ on the Singular-vs-Plural Ear Trainer (Ch. 5), then complete Part III Ex. 1, 2, 3 + the 10-item Trap Drill (Ch. 6).",
-      anki: "Unlock final tags: 08_Possessive_Adjectives + 09_Negation_Pas_De_vs_Le + 10_Conversations (all 150 active!).",
+      anki: `Unlock final tags: 09_Negation_Pas_De_vs_Le + 10_Conversations_Real_Life (${catCount("09_Negation_Pas_De_vs_Le", "10_Conversations_Real_Life")} new cards — all ${TOTAL_CARDS} active!).`,
       duolingo: "Try negating positive 'J'ai un/une/des...' sentences aloud into 'Je n'ai pas de/d'...'",
     },
     {
@@ -979,9 +982,9 @@
       </details>
 
       <details class="clean-details">
-        <summary>🗂️ Anki Setup Reminder (150 Sentences · 300 Embedded Audio Clips)</summary>
+        <summary>🗂️ Anki Setup Reminder (${TOTAL_CARDS} Sentences · ${TOTAL_CARDS * 2} Embedded Audio Clips)</summary>
         <p style="margin:0; font-size:14px; color:var(--ink-muted);">
-          Import <a href="../anki/class-02-french-mastery.apkg" download style="color:var(--accent); font-weight:600;"><code>class-02-french-mastery.apkg</code></a> — it nests neatly under <code>French Tutoring::Class 02</code> right alongside Class 1! Set <strong>30 new cards/day</strong> with <strong>FSRS</strong> (0.90 retention).
+          Import <a href="../anki/class-02-french-mastery.apkg" download style="color:var(--accent); font-weight:600;"><code>class-02-french-mastery.apkg</code></a> — it nests neatly under <code>French Tutoring::Class 02</code> right alongside Class 1! Set <strong>${DAILY_NEW} new cards/day</strong> with <strong>FSRS</strong> (0.90 retention).
         </p>
       </details>
     `;
@@ -1055,7 +1058,7 @@
         <div id="ch1LucasStudio"></div>
         <div id="ch1LucasTF" class="panel"></div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: All 15 Class 1 Recall Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: All ${catCount("01_Class1_Recall_Warmup")} Class 1 Recall Sentences</summary>
           <div id="ch1Phrases"></div>
         </details>
       </div>
@@ -1076,7 +1079,7 @@
         </div>
       </div>
 
-      ${chapterFooterHtml("ch1", "Class02::01_Class1_Recall_Warmup (15 cards)", "ch2", "2. Family & Status")}
+      ${chapterFooterHtml("ch1", `Class02::01_Class1_Recall_Warmup (${catCount("01_Class1_Recall_Warmup")} cards)`, "ch2", "2. Family & Status")}
     `;
 
     mountExercise(document.getElementById("ch1Ex1"), "recall_ex1");
@@ -1087,7 +1090,7 @@
     mountPassageStudio(document.getElementById("ch1LucasStudio"), DATA.lucas);
     mountLucasTF(document.getElementById("ch1LucasTF"));
     mountPhraseList(document.getElementById("ch1Phrases"), cardsByCat("01_Class1_Recall_Warmup"), {
-      title: "Class 1 Recall & Lucas Sentences (15)",
+      title: `Class 1 Recall & Lucas Sentences (${catCount("01_Class1_Recall_Warmup")})`,
     });
     bindChapterFooter(root);
   }
@@ -1195,7 +1198,7 @@
 
       <div class="step-section">
         <div class="step-header">
-          <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">Family Vocabulary &amp; Questions (30 Sentences)</h3></div>
+          <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">Family Vocabulary &amp; Questions (${catCount("02_Family_Members_Status", "03_Family_Questions_QA")} Sentences)</h3></div>
         </div>
         <div id="ch2Family"></div>
         <div id="ch2QA"></div>
@@ -1212,15 +1215,15 @@
         <div id="ch2Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch2", "Class02::02_Family_Members_Status + 03_Family_Questions_QA (30 cards)", "ch3", "3. Describing People")}
+      ${chapterFooterHtml("ch2", `Class02::02_Family_Members_Status + 03_Family_Questions_QA (${catCount("02_Family_Members_Status", "03_Family_Questions_QA")} cards)`, "ch3", "3. Describing People")}
     `;
 
     mountPronTraps(document.getElementById("ch2Traps"));
     mountPhraseList(document.getElementById("ch2Family"), cardsByCat("02_Family_Members_Status"), {
-      title: "Les membres de la famille & la situation (18)",
+      title: `Les membres de la famille & la situation (${catCount("02_Family_Members_Status")})`,
     });
     mountPhraseList(document.getElementById("ch2QA"), cardsByCat("03_Family_Questions_QA"), {
-      title: "Questions sur la famille (12)",
+      title: `Questions sur la famille (${catCount("03_Family_Questions_QA")})`,
     });
     mountSituationDrill(
       document.getElementById("ch2Situations"),
@@ -1311,12 +1314,12 @@
         <div id="ch3Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch3", "Class02::04_Describing_People_Adjectives (16 cards)", "ch4", "4. Tastes & Intensity")}
+      ${chapterFooterHtml("ch3", `Class02::04_Describing_People_Adjectives (${catCount("04_Describing_People_Adjectives")} cards)`, "ch4", "4. Tastes & Intensity")}
     `;
 
     mountPassageStudio(document.getElementById("ch3Catherine"), DATA.catherine);
     mountPhraseList(document.getElementById("ch3Phrases"), cardsByCat("04_Describing_People_Adjectives"), {
-      title: "Describing People & Agreement (16)",
+      title: `Describing People & Agreement (${catCount("04_Describing_People_Adjectives")})`,
     });
     mountFamilyBuilder(document.getElementById("ch3FamilyBuilder"));
     mountSituationDrill(
@@ -1502,7 +1505,7 @@
 
       <div class="step-section">
         <div class="step-header">
-          <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">18 Taste &amp; Intensity Sentences</h3></div>
+          <div><div class="step-kicker">Step 2 · Listen &amp; Shadow</div><h3 class="step-title">${catCount("05_Likes_Dislikes_Intensity")} Taste &amp; Intensity Sentences</h3></div>
         </div>
         <div id="ch4Phrases"></div>
       </div>
@@ -1518,11 +1521,11 @@
         <div id="ch4Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch4", "Class02::05_Likes_Dislikes_Intensity (18 cards)", "ch5", "5. Articles & Plurals")}
+      ${chapterFooterHtml("ch4", `Class02::05_Likes_Dislikes_Intensity (${catCount("05_Likes_Dislikes_Intensity")} cards)`, "ch5", "5. Articles & Plurals")}
     `;
 
     mountPhraseList(document.getElementById("ch4Phrases"), cardsByCat("05_Likes_Dislikes_Intensity"), {
-      title: "Les goûts & l'intensité (18)",
+      title: `Les goûts & l'intensité (${catCount("05_Likes_Dislikes_Intensity")})`,
     });
     mountTastesBuilder(document.getElementById("ch4TastesBuilder"));
     mountSituationDrill(
@@ -1661,26 +1664,26 @@
           <div><div class="step-kicker">Step 3 · Listen &amp; Practice</div><h3 class="step-title">Audio Sentences &amp; Part III Exercice 1</h3></div>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 15 Indefinite vs. Definite Article Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("06_Articles_Indefinite_Definite")} Indefinite vs. Definite Article Sentences</summary>
           <div id="ch5ArtPhrases"></div>
         </details>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 14 Plurals &amp; Adjective Agreement Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("07_Plurals_Agreement")} Plurals &amp; Adjective Agreement Sentences</summary>
           <div id="ch5PlurPhrases"></div>
         </details>
         <div id="ch5Ex1"></div>
       </div>
 
-      ${chapterFooterHtml("ch5", "Class02::06_Articles_Indefinite_Definite + 07_Plurals_Agreement (29 cards)", "ch6", "6. Possessives & pas de")}
+      ${chapterFooterHtml("ch5", `Class02::06_Articles_Indefinite_Definite + 07_Plurals_Agreement (${catCount("06_Articles_Indefinite_Definite", "07_Plurals_Agreement")} cards)`, "ch6", "6. Possessives & pas de")}
     `;
 
     mountEarTrainer(document.getElementById("ch5EarTrainer"));
     mountPairTable(document.getElementById("ch5PairTable"));
     mountPhraseList(document.getElementById("ch5ArtPhrases"), cardsByCat("06_Articles_Indefinite_Definite"), {
-      title: "Articles indéfinis & définis (15)",
+      title: `Articles indéfinis & définis (${catCount("06_Articles_Indefinite_Definite")})`,
     });
     mountPhraseList(document.getElementById("ch5PlurPhrases"), cardsByCat("07_Plurals_Agreement"), {
-      title: "Le pluriel & l'accord des adjectifs (14)",
+      title: `Le pluriel & l'accord des adjectifs (${catCount("07_Plurals_Agreement")})`,
     });
     mountExercise(document.getElementById("ch5Ex1"), "part3_ex1");
     bindChapterFooter(root);
@@ -1812,7 +1815,7 @@
           </div>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 16 Possessive Adjective Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("08_Possessive_Adjectives")} Possessive Adjective Sentences</summary>
           <div id="ch6PossPhrases"></div>
         </details>
         <div id="ch6Ex2"></div>
@@ -1836,7 +1839,7 @@
           </div>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 14 <code>pas de</code> vs. <code>pas le</code> Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("09_Negation_Pas_De_vs_Le")} <code>pas de</code> vs. <code>pas le</code> Sentences</summary>
           <div id="ch6NegPhrases"></div>
         </details>
         <div id="ch6Ex3"></div>
@@ -1845,16 +1848,16 @@
         <div id="ch6Situations"></div>
       </div>
 
-      ${chapterFooterHtml("ch6", "Class02::08_Possessive_Adjectives + 09_Negation_Pas_De_vs_Le (30 cards)", "ch7", "7. Class 3 Dress Rehearsal")}
+      ${chapterFooterHtml("ch6", `Class02::08_Possessive_Adjectives + 09_Negation_Pas_De_vs_Le (${catCount("08_Possessive_Adjectives", "09_Negation_Pas_De_vs_Le")} cards)`, "ch7", "7. Class 3 Dress Rehearsal")}
     `;
 
     mountPhraseList(document.getElementById("ch6PossPhrases"), cardsByCat("08_Possessive_Adjectives"), {
-      title: "Les adjectifs possessifs (16)",
+      title: `Les adjectifs possessifs (${catCount("08_Possessive_Adjectives")})`,
     });
     mountExercise(document.getElementById("ch6Ex2"), "part3_ex2");
 
     mountPhraseList(document.getElementById("ch6NegPhrases"), cardsByCat("09_Negation_Pas_De_vs_Le"), {
-      title: "La négation : pas de vs. pas le (14)",
+      title: `La négation : pas de vs. pas le (${catCount("09_Negation_Pas_De_vs_Le")})`,
     });
     mountExercise(document.getElementById("ch6Ex3"), "part3_ex3");
     mountExercise(document.getElementById("ch6ExExpanded"), "expanded_c2");
@@ -1976,10 +1979,10 @@
 
       <div class="step-section">
         <div class="step-header">
-          <div><div class="step-kicker">Step 1 · Real-Life Synthesis</div><h3 class="step-title">12 Flowing Conversational Sentences</h3></div>
+          <div><div class="step-kicker">Step 1 · Real-Life Synthesis</div><h3 class="step-title">${catCount("10_Conversations_Real_Life")} Flowing Conversational Sentences</h3></div>
         </div>
         <details class="clean-details">
-          <summary>🎧 Listen &amp; Shadow: 12 Class 2+1 Real-Life Sentences</summary>
+          <summary>🎧 Listen &amp; Shadow: ${catCount("10_Conversations_Real_Life")} Class 2+1 Real-Life Sentences</summary>
           <div id="ch7Phrases"></div>
         </details>
       </div>
@@ -2005,11 +2008,11 @@
         <div id="ch7Mock" class="panel"></div>
       </div>
 
-      ${chapterFooterHtml("ch7", "All 150 Class 2 cards reviewed (0 new cards on Days 6–7!)", "plan", "Back to Today's Plan")}
+      ${chapterFooterHtml("ch7", `All ${TOTAL_CARDS} Class 2 cards reviewed (0 new cards on Days 6–7!)`, "plan", "Back to Today's Plan")}
     `;
 
     mountPhraseList(document.getElementById("ch7Phrases"), cardsByCat("10_Conversations_Real_Life"), {
-      title: "Real-Life Conversations (12)",
+      title: `Real-Life Conversations (${catCount("10_Conversations_Real_Life")})`,
     });
     mountRoleplay(document.getElementById("ch7Roleplays"), ["rp2_tutor", "rp2_coffee", "rp2_tastes", "rp2_dinner"]);
     mountMockTest(document.getElementById("ch7Mock"));
@@ -2128,7 +2131,7 @@
   }
 
   // =========================================================================
-  // REFERENCE VIEW: ALL 150 SEARCHABLE PHRASES
+  // REFERENCE VIEW: ALL SEARCHABLE PHRASES
   // =========================================================================
   function renderIndex(root) {
     let q = "";
@@ -2136,13 +2139,13 @@
 
     root.innerHTML = `
       <div class="chapter-eyebrow">Quick Reference · Companion to Class 2 Anki Deck</div>
-      <h2 class="chapter-title">All 150 Class 2 Phrases</h2>
+      <h2 class="chapter-title">All ${TOTAL_CARDS} Class 2 Phrases</h2>
       <p class="chapter-lead">Search or filter across every sentence in Class 2 without leaving your linear study flow.</p>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 14px;">
         <input id="idxSearch" name="idxSearch" class="text-input" type="search" placeholder="Search French, English, IPA, or note..." style="flex:1 1 240px;" />
         <select id="idxCat" name="idxCat" class="select-input">
-          <option value="ALL">All 10 Modules (150)</option>
+          <option value="ALL">All ${DATA.categories.length} Modules (${TOTAL_CARDS})</option>
           ${DATA.categories.map((c) => `<option value="${c.key}">${esc(c.title)}</option>`).join("")}
         </select>
       </div>
@@ -2263,6 +2266,8 @@
   });
 
   // Boot!
+  const sbAll = document.getElementById("sbAllPhrasesLabel");
+  if (sbAll) sbAll.textContent = `All ${TOTAL_CARDS} Phrases`;
   syncUtilButtons();
   navigate(state.activeView || "plan");
 })();
