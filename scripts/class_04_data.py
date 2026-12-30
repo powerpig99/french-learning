@@ -164,14 +164,14 @@ CARDS = [
     {
         "id": "c04_024", "cat_key": "02_Food_Drinks_Vocab", "register": "Neutral", "voice": "M",
         "french_html": "À la boulangerie, j'achète <span class='hl'>un croissant</span>, <span class='hl'>un pain au chocolat</span> et <span class='hl'>un gâteau</span>.",
-        "english": "At the bakery, I buy a croissant, a pain au chocolat, and a cake.",
+        "english": "At the bakery, I buy a croissant, a chocolate croissant, and a cake.",
         "ipa": "/a la bu.lɑ̃ʒ.ʁi ʒa.ʃɛt œ̃ kʁwa.sɑ̃ œ̃ pɛ̃ o ʃɔ.kɔ.la e œ̃ ɡa.to/",
         "sound_cue": "ah lah boo-lahnzh-REE, zhah-SHET uhn krwah-SAHN, uhn pan oh shoh-koh-LAH ay uhn gah-TOH",
         "grammar_note": "Slide 8! All three pastries are masculine ('le croissant', 'le pain au chocolat', 'le gâteau' — silent -t in croissant/chocolat!). Cultural note: in southwest France (Toulouse/Bordeaux), people call it 'une chocolatine'!",
         "speaking_cue": "Order your real favorite bakery treat aloud in French!"
     },
     {
-        "id": "c04_025", "cat_key": "02_Food_Drinks_Vocab", "register": "Neutral", "voice": "F",
+        "id": "c04_025", "cat_key": "02_Food_Drinks_Vocab", "register": "Formal (vous)", "voice": "F",
         "french_html": "Vous préférez <span class='hl'>de l'eau plate</span> ou <span class='hl'>de l'eau gazeuse</span> ?",
         "english": "Do you prefer still water or sparkling water?",
         "ipa": "/vu pʁe.fe.ʁe də lo plat u də lo ɡa.zøz/",
@@ -189,7 +189,7 @@ CARDS = [
         "speaking_cue": "Pronounce 'thé' with a crisp [t]: TAY!"
     },
     {
-        "id": "c04_027", "cat_key": "02_Food_Drinks_Vocab", "register": "Neutral", "voice": "F",
+        "id": "c04_027", "cat_key": "02_Food_Drinks_Vocab", "register": "Casual (tu)", "voice": "F",
         "french_html": "Tu prends <span class='hl'>du lait</span> dans ton café ou tu bois <span class='hl'>du jus d'orange</span> ?",
         "english": "Do you take milk in your coffee or do you drink orange juice?",
         "ipa": "/ty pʁɑ̃ dy lɛ dɑ̃ tɔ̃ ka.fe u ty bwa dy ʒy dɔ.ʁɑ̃ʒ/",
@@ -207,7 +207,7 @@ CARDS = [
         "speaking_cue": "Keep nasal 'vin' (/vɛ̃/) and nasal 'blanc' (/blɑ̃/) clean and distinct!"
     },
     {
-        "id": "c04_029", "cat_key": "02_Food_Drinks_Vocab", "register": "Neutral", "voice": "F",
+        "id": "c04_029", "cat_key": "02_Food_Drinks_Vocab", "register": "Formal (vous)", "voice": "F",
         "french_html": "En terrasse, je voudrais <span class='hl'>une bière</span> bien fraîche, s'il vous plaît.",
         "english": "On the patio, I'd like a nice cold beer, please.",
         "ipa": "/ɑ̃ tɛ.ʁas ʒə vu.dʁɛ yn bjɛʁ bjɛ̃ fʁɛʃ sil vu plɛ/",
@@ -386,7 +386,7 @@ CARDS = [
         "speaking_cue": "Pronounce '-eille' in 'bouteille' as a soft 'ey' glide (/bu.tɛj/)."
     },
     {
-        "id": "c04_051", "cat_key": "04_Shopping_Quantities_Prices", "register": "Neutral", "voice": "M",
+        "id": "c04_051", "cat_key": "04_Shopping_Quantities_Prices", "register": "Casual (tu)", "voice": "M",
         "french_html": "Prends <span class='hl'>une boîte d'œufs</span> et <span class='hl'>une boîte de tomates</span> au supermarché.",
         "english": "Grab a carton of eggs and a can of tomatoes at the supermarket.",
         "ipa": "/pʁɑ̃ yn bwat dø e yn bwat də tɔ.mat o sy.pɛʁ.maʁ.ʃe/",
@@ -458,7 +458,7 @@ CARDS = [
         "speaking_cue": "Know all 3 registers: C'est combien ? / Ça coûte combien ? / Combien est-ce que cela coûte ?"
     },
     {
-        "id": "c04_061", "cat_key": "04_Shopping_Quantities_Prices", "register": "Neutral", "voice": "M",
+        "id": "c04_061", "cat_key": "04_Shopping_Quantities_Prices", "register": "Formal (vous)", "voice": "M",
         "french_html": "Ça fait <span class='hl'>douze euros vingt</span>. Vous payez par carte ou en espèces ?",
         "english": "That comes to twelve euros twenty. Are you paying by card or in cash?",
         "ipa": "/sa fɛ du.z‿ø.ʁo vɛ̃ vu pɛ.je paʁ kaʁt u ɑ̃.n‿ɛs.pɛs/",
@@ -518,7 +518,7 @@ CARDS = [
     {
         "id": "c04_068", "cat_key": "05_Ordering_Restaurant_Roleplay", "register": "Formal (vous)", "voice": "M",
         "french_html": "Excusez-moi, <span class='hl'>une carafe d'eau</span> et <span class='hl'>l'addition, s'il vous plaît !</span>",
-        "english": "Excuse me, a carafe of tap water and the bill, please!",
+        "english": "Excuse me, a pitcher of tap water and the bill, please!",
         "ipa": "/ɛk.sky.ze.mwa yn ka.ʁaf do e la.di.sjɔ̃ sil vu plɛ/",
         "sound_cue": "ek-skü-zay-MWAH, ün kah-RAHF DOH ay lah-dee-SYOHN, seel voo PLEH",
         "grammar_note": "Slide 12 (Le client)! In France, waiters won't rush you with the check — you politely catch their eye and ask for 'l'addition, s'il vous plaît !'",
@@ -563,7 +563,7 @@ CARDS = [
     {
         "id": "c04_073", "cat_key": "05_Ordering_Restaurant_Roleplay", "register": "Formal (vous)", "voice": "F",
         "french_html": "<span class='hl'>Je voudrais une carafe d'eau et un jus d'orange</span>, s'il vous plaît.",
-        "english": "I would like a carafe of water and an orange juice, please.",
+        "english": "I would like a pitcher of water and an orange juice, please.",
         "ipa": "/ʒə vu.dʁɛ yn ka.ʁaf do e œ̃ ʒy dɔ.ʁɑ̃ʒ sil vu plɛ/",
         "sound_cue": "zhuh voo-DREH ün kah-RAHF DOH ay uhn ZHÜ doh-RAHNZH, seel voo PLEH",
         "grammar_note": "Slide 14 Jeu de rôle (Line 4 — Client). Pairs polite 'Je voudrais' with 'une carafe d'eau' (free tap water!) and 'un jus d'orange' (silent -s in jus!).",
@@ -609,7 +609,7 @@ CARDS = [
         "id": "c04_078", "cat_key": "05_Ordering_Restaurant_Roleplay", "register": "Neutral", "voice": "M",
         "french_html": "Au singulier, on dit <span class='hl'>du bœuf</span>, mais au pluriel, <span class='hl'>des bœufs</span> perd le son « f ».",
         "tts_text": "Au singulier, on dit du bœuf, mais au pluriel, des beux perd le son « f ».",
-        "english": "In the singular, we say 'du bœuf' (audible f), but in the plural, 'des bœufs' drops the 'f' sound.",
+        "english": "In the singular, we say \"some beef\", but in the plural, \"some oxen\" drops the \"f\" sound.",
         "ipa": "/o sɛ̃.ɡy.lje ɔ̃ di dy bœf mɛ o ply.ʁjɛl de bø pɛʁ lə sɔ̃ ɛf/",
         "sound_cue": "dü BUHF (audible f!) vs. day BUH (silent f!) — exact twin of un œuf / des œufs!",
         "grammar_note": "Pronunciation micro-gap from Slide 15! Singular 'le/du bœuf' = /bœf/, plural 'les/des bœufs' = /bø/ — identical sound shift to 'un œuf / des œufs'!",
@@ -703,7 +703,7 @@ CARDS = [
     {
         "id": "c04_092", "cat_key": "06_Partitive_Articles_Negation", "register": "Neutral", "voice": "M",
         "french_html": "Attention : avec « être », on garde l'article — <span class='hl'>ce n'est pas du beurre</span>, c'est du fromage !",
-        "english": "Watch out: with 'être', you keep the article — that's not butter, it's cheese!",
+        "english": "Watch out: with \"to be\", you keep the article — that's not butter, it's cheese!",
         "ipa": "/a.tɑ̃.sjɔ̃ a.vɛk ɛtʁ ɔ̃ ɡaʁd laʁ.tikl sə nɛ pa dy bœʁ sɛ dy fʁɔ.maʒ/",
         "sound_cue": "suh neh pah dü BUHR, seh dü froh-MAHZH · 'être' NEVER flips du → de!",
         "grammar_note": "High-value exception micro-gap! After negated 'être' ('Ce n'est pas…'), partitives & indefinite articles do NOT change to 'de' ('Ce n'est pas du beurre', 'Ce n'est pas de l'eau')!",
@@ -835,7 +835,7 @@ CARDS = [
         "speaking_cue": "Contrast silent-ending 'il boit' (/bwa/) with plural 'ils boivent' (/bwav/)!"
     },
     {
-        "id": "c04_113", "cat_key": "08_Verb_Boire_Politeness", "register": "Neutral", "voice": "F",
+        "id": "c04_113", "cat_key": "08_Verb_Boire_Politeness", "register": "Formal (vous)", "voice": "F",
         "french_html": "<span class='hl'>Nous buvons</span> de l'eau et <span class='hl'>vous buvez</span> du vin blanc.",
         "english": "We drink water and you drink white wine.",
         "ipa": "/nu by.vɔ̃ də lo e vu by.ve dy vɛ̃ blɑ̃/",
@@ -998,7 +998,7 @@ CARDS = [
     {
         "id": "c04_139", "cat_key": "10_French_Food_Culture", "register": "Neutral", "voice": "M",
         "french_html": "Au restaurant, on demande souvent <span class='hl'>une carafe d'eau</span> : en France, elle est <span class='hl'>gratuite et obligatoire</span> !",
-        "english": "At a restaurant, people often ask for a carafe of tap water: in France, it's free and required by law!",
+        "english": "At a restaurant, people often ask for a pitcher of tap water: in France, it's free and required by law!",
         "ipa": "/o ʁɛs.to.ʁɑ̃ ɔ̃ də.mɑ̃d su.vɑ̃ yn ka.ʁaf do ɑ̃ fʁɑ̃s ɛ.l‿ɛ ɡʁa.tɥit e ɔ.bli.ɡa.twaʁ/",
         "sound_cue": "oh res-toh-RAHN, ohn duh-mahnd soo-VAHN ün kah-RAHF DOH: ... grah-TWEET ay oh-blee-gah-TWAHR!",
         "grammar_note": "Exact Slide 21 bullet #2! Ask for 'une carafe d'eau' (free tap water) if you don't want a paid bottle ('une bouteille d'eau plate / gazeuse').",
@@ -1052,7 +1052,7 @@ CARDS = [
     {
         "id": "c04_146", "cat_key": "10_French_Food_Culture", "register": "Neutral", "voice": "F",
         "french_html": "Au restaurant, <span class='hl'>la carte</span> présente tous les plats, mais <span class='hl'>le menu</span> est une formule à prix fixe.",
-        "english": "At a restaurant, 'la carte' shows all dishes, while 'le menu' is a fixed-price set meal.",
+        "english": "At a restaurant, the full menu presents all the dishes, while the set menu is a fixed-price meal.",
         "ipa": "/o ʁɛs.to.ʁɑ̃ la kaʁt pʁe.zɑ̃t tu le pla mɛ lə mə.ny ɛ.t‿yn fɔʁ.myl a pʁi fiks/",
         "sound_cue": "lah KART ... luh muh-NÜ eh-tün for-MÜL ah pree FEEKS",
         "grammar_note": "Crucial French restaurant false friend! Asking for 'la carte' gets you the full menu; ordering 'le menu du jour' gets you a great-value set combo!",
@@ -1061,7 +1061,7 @@ CARDS = [
     {
         "id": "c04_147", "cat_key": "10_French_Food_Culture", "register": "Neutral", "voice": "M",
         "french_html": "Attention aux faux amis : en France, <span class='hl'>l'entrée</span> est le premier plat avant <span class='hl'>le plat principal</span> !",
-        "english": "Watch out for false friends: in France, 'l'entrée' is the first course before the main dish!",
+        "english": "Watch out for false friends: in France, the starter is the first dish before the main course!",
         "ipa": "/a.tɑ̃.sjɔ̃ o fo.z‿a.mi ɑ̃ fʁɑ̃s lɑ̃.tʁe ɛ lə pʁə.mje pla a.vɑ̃ lə pla pʁɛ̃.si.pal/",
         "sound_cue": "oh foh-zah-MEE: lahn-TRAY eh luh pruh-MYAY plah ah-VAHN luh plah pran-see-PAHL",
         "grammar_note": "False friend alert for English speakers! 'Faux amis' = false friends (words that look alike but mean different things).",
@@ -1070,7 +1070,7 @@ CARDS = [
     {
         "id": "c04_148", "cat_key": "10_French_Food_Culture", "register": "Neutral", "voice": "F",
         "french_html": "Au café, on commande souvent <span class='hl'>un café</span> pour un espresso, pas un grand café américain.",
-        "english": "At a café, people order 'un café' for an espresso, not a big American coffee.",
+        "english": "At a coffee shop, people often order \"a coffee\" for an espresso, not a big American coffee.",
         "ipa": "/o ka.fe ɔ̃ kɔ.mɑ̃d su.vɑ̃ œ̃ ka.fe puʁ œ̃.n‿ɛs.pʁɛ.so pa œ̃ ɡʁɑ̃ ka.fe a.me.ʁi.kɛ̃/",
         "sound_cue": "oh kah-FAY, ohn koh-mahnd soo-VAHN uhn kah-FAY poor uhn-nes-preh-SOH...",
         "grammar_note": "Real-life French café culture! Default 'un café' = a short espresso; ask for 'un café allongé' (long espresso) or 'un café crème' (with steamed milk) if you want more!",
