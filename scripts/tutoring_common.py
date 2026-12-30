@@ -42,6 +42,35 @@ def prepare_tts_text(text: str, extra_patches: list[tuple[str, str]] | None = No
     return out
 
 
+# Single source of truth for the clickable French accent & symbol bar in typing cards.
+# validate_cards() checks that every non-ASCII character in every card's French text is covered here.
+TYPING_BAR_LETTERS: list[tuple[str, str]] = [
+    ("é", "É"),
+    ("è", "È"),
+    ("ê", "Ê"),
+    ("ë", "Ë"),
+    ("à", "À"),
+    ("â", "Â"),
+    ("ç", "Ç"),
+    ("î", "Î"),
+    ("ï", "Ï"),
+    ("ô", "Ô"),
+    ("ù", "Ù"),
+    ("û", "Û"),
+    ("œ", "Œ"),
+    ("'", "'"),
+]
+TYPING_BAR_SYMBOLS: list[tuple[str, str]] = [
+    ("«", "French opening quote «"),
+    ("»", "French closing quote »"),
+    ("—", "Em dash —"),
+    ("→", "Arrow →"),
+]
+TYPING_BAR_CHARS: set[str] = {ch for pair in TYPING_BAR_LETTERS for ch in pair} | {
+    sym for sym, _ in TYPING_BAR_SYMBOLS
+}
+
+
 def strip_html_tags(html_text: str) -> str:
     return html.unescape(HTML_TAG_RE.sub("", html_text)).strip()
 
@@ -52,7 +81,7 @@ def validate_cards(
     expected_count: int | None = None,
 ) -> None:
     """
-    Enforce structural and displayed-vs-spoken invariants across all session cards.
+    Enforce structural, typing-bar, and displayed-vs-spoken invariants across all session cards.
     Supports dynamic session sizing (as many cards as genuinely needed; pass expected_count
     only when asserting a specific count) and single-source authoring (`french` auto-derived
     from `french_html` when omitted, strict parity enforced when both are present).
@@ -81,6 +110,14 @@ def validate_cards(
                 f"Displayed FrenchHTML != spoken French on {c['id']}: "
                 f"french_html={plain_html!r} vs french={raw_fr!r}"
             )
+        assert (c.get("english") or "").strip(), (
+            f"Missing English prompt on {c['id']} (required by Production EN → Type FR card)"
+        )
+        uncovered = sorted({ch for ch in c["french"] if ord(ch) > 127 and ch not in TYPING_BAR_CHARS})
+        assert not uncovered, (
+            f"Uncovered non-ASCII char(s) {uncovered!r} on {c['id']} ({c['french']!r}): "
+            "normalize to ASCII (e.g. curly apostrophe → ') or add to TYPING_BAR_LETTERS/TYPING_BAR_SYMBOLS in tutoring_common.py"
+        )
 
 
 def audio_spec_hash(tts_input: str, voice: str, rate: str) -> str:
@@ -649,31 +686,21 @@ ANKI_BACK = """
 </script>
 """
 
-_ACCENT_BAR_HTML = """
-  <div class="accent-bar" id="frAccentBar">
-    <span class="accent-label">Accents:</span>
-    <button type="button" class="accent-key accent-shift" data-shift="1" title="Toggle uppercase (or Shift+click any letter)">⇧</button>
-    <button type="button" class="accent-key" data-lower="é" data-upper="É">é</button>
-    <button type="button" class="accent-key" data-lower="è" data-upper="È">è</button>
-    <button type="button" class="accent-key" data-lower="ê" data-upper="Ê">ê</button>
-    <button type="button" class="accent-key" data-lower="ë" data-upper="Ë">ë</button>
-    <button type="button" class="accent-key" data-lower="à" data-upper="À">à</button>
-    <button type="button" class="accent-key" data-lower="â" data-upper="Â">â</button>
-    <button type="button" class="accent-key" data-lower="ç" data-upper="Ç">ç</button>
-    <button type="button" class="accent-key" data-lower="î" data-upper="Î">î</button>
-    <button type="button" class="accent-key" data-lower="ï" data-upper="Ï">ï</button>
-    <button type="button" class="accent-key" data-lower="ô" data-upper="Ô">ô</button>
-    <button type="button" class="accent-key" data-lower="ù" data-upper="Ù">ù</button>
-    <button type="button" class="accent-key" data-lower="û" data-upper="Û">û</button>
-    <button type="button" class="accent-key" data-lower="œ" data-upper="Œ">œ</button>
-    <button type="button" class="accent-key" data-lower="'" data-upper="'">'</button>
-    <span class="accent-sep" aria-hidden="true"></span>
-    <button type="button" class="accent-key" data-lower="«" data-upper="«" title="French opening quote «">«</button>
-    <button type="button" class="accent-key" data-lower="»" data-upper="»" title="French closing quote »">»</button>
-    <button type="button" class="accent-key" data-lower="—" data-upper="—" title="Em dash —">—</button>
-    <button type="button" class="accent-key" data-lower="→" data-upper="→" title="Arrow →">→</button>
-  </div>
-"""
+_ACCENT_BAR_HTML = (
+    '\n  <div class="accent-bar" id="frAccentBar">\n'
+    '    <span class="accent-label">Accents:</span>\n'
+    '    <button type="button" class="accent-key accent-shift" data-shift="1" title="Toggle uppercase (or Shift+click any letter)">⇧</button>\n'
+    + "".join(
+        f'    <button type="button" class="accent-key" data-lower="{lo}" data-upper="{up}">{lo}</button>\n'
+        for lo, up in TYPING_BAR_LETTERS
+    )
+    + '    <span class="accent-sep" aria-hidden="true"></span>\n'
+    + "".join(
+        f'    <button type="button" class="accent-key" data-lower="{sym}" data-upper="{sym}" title="{title}">{sym}</button>\n'
+        for sym, title in TYPING_BAR_SYMBOLS
+    )
+    + "  </div>\n"
+)
 
 _TYPING_FRONT_SCRIPT = """
 <script>

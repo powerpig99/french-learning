@@ -84,7 +84,7 @@ french-learning/
 
 ## Adding Future Sessions
 
-When finishing Class 5, add the new session under `sessions/class-05/` using the same layout (`00-original-notes-transcription.md`, `01-study-guide.md`, `02-7-day-prep-plan.md`, `workbook/`, `anki/`), add a card to root `index.html`, and push to `main` — GitHub Actions publishes automatically.
+When finishing Class 5, add the new session under `sessions/class-05/` using the same layout (`00-original-notes-transcription.md`, `01-study-guide.md`, `02-7-day-prep-plan.md`, `workbook/`, `anki/`), replicate `scripts/build_class_04.py` + `sessions/class-04/anki/README-anki.md` (`scripts/tutoring_common.py` automatically builds and syncs all **3 Anki card types per note** — Recognition, Dictation, and Production — and validates non-empty `english` prompts plus 100% French typing-bar coverage via `TYPING_BAR_CHARS`), add a card to root `index.html`, and push to `main` — GitHub Actions publishes automatically.
 
 ---
 
