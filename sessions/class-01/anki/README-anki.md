@@ -13,11 +13,14 @@
    `French Tutoring::Class 01 — Real Sentence Mastery`
    with all 212 audio clips embedded (works 100% offline!).
 
-## Card Design (Optimized for Speaking & Listening Reflexes)
+## Card Design (3 Card Types per Note: Recognition + Dictation + Production)
 
-- **Front:** Category badge, Register (`Formal · vous`, `Casual · tu`, `Neutral`, `Spoken`), Real French sentence with key grammar/vocab highlighted, **auto-playing Natural speed audio**, plus a one-click **`👁 Blur / Reveal Text`** button whenever you want pure audio-first listening drills!
-- **Back:** Both **Natural** and **Slow (0.75×)** audio players, natural English translation, **IPA + intuitive sound/liaison cues**, concise **Grammar & Usage Note**, and a **Live Speaking Reflex** cue.
-- Works cleanly in both **Light Mode** and **Dark Mode** across Desktop, AnkiMobile, and AnkiDroid.
+Every note generates **3 cards** (`106` notes → `318` cards total):
+
+1. **Card 1 — `Recognition & Listening (FR → EN)`:** Category badge, Register (`Formal · vous`, `Casual · tu`, `Neutral`, `Spoken`), real French sentence with key grammar/vocab highlighted, **auto-playing Natural speed audio**, plus a one-click **`👁 Blur / Reveal Text`** button for blind listening drills. Back adds **Slow (0.75×)** audio, English, IPA/liaison cues, Grammar Note, and Speaking Reflex.
+2. **Card 2 — `Dictation (Audio → Type FR)`:** Auto-plays **Natural** speed audio with a native **`{{type:French}}`** typing box, a clickable **French accent & symbol bar** (`é è ê ë à â ç î ï ô ù û œ ' « » — →` + `⇧` uppercase toggle; auto-hides on iOS where the native keyboard handles accents), and an optional **`💡 English Hint`** toggle for homophones. Back shows the color-coded character diff, **Slow (0.75×)** audio, highlighted French, English, IPA/liaison, Grammar, and Speaking Reflex.
+3. **Card 3 — `Production (EN → Type FR)`:** Shows the **English** sentence plus Category & Register badges (`vous` vs. `tu`) with **`{{type:French}}`** and the French accent bar (no French audio on the front). Back shows the color-coded character diff, highlighted French, both **Natural** & **Slow (0.75×)** audio, IPA/liaison, Grammar, and Speaking Reflex.
+- Works cleanly in both **Light Mode** and **Dark Mode** across Desktop, AnkiWeb, AnkiMobile, and AnkiDroid.
 
 ## Recommended Settings for Your 7-Day Sprint (~2 hrs/day)
 

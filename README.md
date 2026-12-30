@@ -69,13 +69,14 @@ french-learning/
    - **Media Immersion Notes (`media-notes/lupin-s01e01/`–`lupin-s04e08/`):** 25 copyright-safe public full-episode study guides spanning the complete *Lupin* Seasons 1–4 arc (`S01E01`–`S04E08`) — 1,500 unique everyday expressions, 175 spoken-French grammar & reduction pillars, 360 cultural/slang breakdowns, ear checks, speaking reflexes, full English translations, and 5,670 exact-text France French neural MP3s.
    - Drill scores and mastery progress save automatically in browser `localStorage`.
 
-2. **Sync or Import the Anki Decks:**
-   - **Automatic AnkiConnect + AnkiWeb sync (default when building):** Run `uv run --with edge-tts --with genanki python3 scripts/build_class_0X.py` (or `--anki-only` for instant push without rebuilding audio) — powered by `scripts/tutoring_common.py` (auto-launches Anki Desktop quietly on macOS, pushes deck/media/notes idempotently without touching scheduling, and triggers AnkiWeb sync; pass `--no-anki-sync` to skip).
+2. **Sync or Import the Anki Decks (3 Card Types per Note):**
+   - Each tutoring note generates **3 cards**: (1) **`Recognition & Listening (FR → EN)`** with Natural/Slow audio & Blur/Reveal, (2) **`Dictation (Audio → Type FR)`** with native `{{type:French}}`, clickable French accent & symbol bar (`é è ê ë à â ç î ï ô ù û œ ' « » — →` + `⇧` uppercase toggle; auto-hides on iOS), and optional English hint, and (3) **`Production (EN → Type FR)`** with English + Register prompt, `{{type:French}}`, and French accent bar.
+   - **Automatic AnkiConnect + AnkiWeb sync (default when building):** Run `uv run --with edge-tts --with genanki python3 scripts/build_class_0X.py` (or `--anki-only` for instant push without rebuilding audio) — powered by `scripts/tutoring_common.py` (auto-launches Anki Desktop quietly on macOS, pushes deck/templates/media/notes idempotently without touching existing Card 1 scheduling, and triggers AnkiWeb sync; pass `--no-anki-sync` to skip).
    - **Offline `.apkg` Downloads:**
-     - Class 1: [`sessions/class-01/anki/class-01-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-01/anki/class-01-french-mastery.apkg) (106 notes + 212 audio clips)
-     - Class 2: [`sessions/class-02/anki/class-02-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-02/anki/class-02-french-mastery.apkg) (95 notes + 190 audio clips; nests cleanly under `French Tutoring::Class 02`)
-     - Class 3: [`sessions/class-03/anki/class-03-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-03/anki/class-03-french-mastery.apkg) (110 notes + 220 audio clips; nests cleanly under `French Tutoring::Class 03`)
-     - Class 4: [`sessions/class-04/anki/class-04-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-04/anki/class-04-french-mastery.apkg) (112 notes + 224 audio clips; nests cleanly under `French Tutoring::Class 04`)
+     - Class 1: [`sessions/class-01/anki/class-01-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-01/anki/class-01-french-mastery.apkg) (106 notes / 318 cards + 212 audio clips)
+     - Class 2: [`sessions/class-02/anki/class-02-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-02/anki/class-02-french-mastery.apkg) (95 notes / 285 cards + 190 audio clips; nests cleanly under `French Tutoring::Class 02`)
+     - Class 3: [`sessions/class-03/anki/class-03-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-03/anki/class-03-french-mastery.apkg) (110 notes / 330 cards + 220 audio clips; nests cleanly under `French Tutoring::Class 03`)
+     - Class 4: [`sessions/class-04/anki/class-04-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-04/anki/class-04-french-mastery.apkg) (112 notes / 336 cards + 224 audio clips; nests cleanly under `French Tutoring::Class 04`)
    - See `README-anki.md` inside each session's `anki/` folder for recommended FSRS (0.90) and session-sized daily new-card settings.
 
 3. **Follow the 7-Day Prep Plans:**

@@ -147,6 +147,8 @@ VOICES = {
 SLOW_RATE = "-25%"
 ANKICONNECT_URL = "http://127.0.0.1:8765"
 CARD_TEMPLATE_NAME = "Recognition & Listening (FR → EN)"
+DICTATION_TEMPLATE_NAME = "Dictation (Audio → Type FR)"
+PRODUCTION_TEMPLATE_NAME = "Production (EN → Type FR)"
 
 NOTE_FIELD_NAMES = [
     "NoteID",
@@ -369,6 +371,229 @@ ANKI_CSS = """
   display: block;
   margin-bottom: 2px;
 }
+.mode-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.mode-dict {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.nightMode .mode-dict {
+  background: #16324a;
+  color: #7dd3fc;
+}
+.mode-prod {
+  background: #d1fae5;
+  color: #047857;
+}
+.nightMode .mode-prod {
+  background: #13382c;
+  color: #6ee7b7;
+}
+.prompt-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  margin: 2px 0 10px 0;
+}
+.nightMode .prompt-label {
+  color: #94a3b8;
+}
+.en-prompt {
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.38;
+  color: #0f766e;
+  margin: 6px 0 16px 0;
+  letter-spacing: -0.01em;
+}
+.nightMode .en-prompt {
+  color: #5eead4;
+}
+.hint-box {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f766e;
+  background: #f0fdfa;
+  border-left: 3px solid #14b8a6;
+  border-radius: 8px;
+  padding: 9px 13px;
+  margin: 0 0 14px 0;
+}
+.nightMode .hint-box {
+  background: #132d2b;
+  color: #5eead4;
+  border-left-color: #2dd4bf;
+}
+.type-area {
+  margin: 12px 0 8px 0;
+}
+input#typeans {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 12px 14px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid #cbd5e1 !important;
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+input#typeans:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  background: #ffffff !important;
+}
+.nightMode input#typeans {
+  background: #131926 !important;
+  color: #f8fafc !important;
+  border-color: #3b4a66 !important;
+}
+.nightMode input#typeans:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+  background: #182032 !important;
+}
+.accent-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #64748b;
+}
+.nightMode .accent-bar {
+  background: #232c3d;
+  border-color: #354158;
+  color: #94a3b8;
+}
+.accent-label {
+  font-weight: 600;
+  margin-right: 2px;
+}
+.accent-sep {
+  width: 1px;
+  height: 18px;
+  background: #cbd5e1;
+  margin: 0 2px;
+}
+.nightMode .accent-sep {
+  background: #475569;
+}
+.accent-key {
+  min-width: 31px;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+}
+.accent-key:hover {
+  border-color: #2563eb;
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+.nightMode .accent-key {
+  background: #1c2331;
+  border-color: #475569;
+  color: #f8fafc;
+}
+.nightMode .accent-key:hover {
+  border-color: #60a5fa;
+  color: #93c5fd;
+  background: #26334d;
+}
+.accent-shift.active,
+.accent-shift.active:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+.nightMode .accent-shift.active,
+.nightMode .accent-shift.active:hover {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+.type-diff-box {
+  margin-bottom: 14px;
+}
+#typeans:not(input) {
+  display: block;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 17px;
+  line-height: 1.6;
+  padding: 12px 14px;
+  margin-top: 4px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+}
+.nightMode #typeans:not(input) {
+  background: #131926;
+  border-color: #2d374c;
+  color: #e2e8f0;
+}
+#typeans:not(input) .typeGood {
+  background: #dcfce7;
+  color: #14532d;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+#typeans:not(input) .typeBad {
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+#typeans:not(input) .typeMissed {
+  background: #e2e8f0;
+  color: #334155;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+.nightMode #typeans:not(input) .typeGood {
+  background: #14532d;
+  color: #bbf7d0;
+}
+.nightMode #typeans:not(input) .typeBad {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+.nightMode #typeans:not(input) .typeMissed {
+  background: #334155;
+  color: #cbd5e1;
+}
+#typearrow {
+  color: #94a3b8;
+  font-weight: 700;
+}
 """
 
 ANKI_FRONT = """
@@ -423,6 +648,260 @@ ANKI_BACK = """
   })();
 </script>
 """
+
+_ACCENT_BAR_HTML = """
+  <div class="accent-bar" id="frAccentBar">
+    <span class="accent-label">Accents:</span>
+    <button type="button" class="accent-key accent-shift" data-shift="1" title="Toggle uppercase (or Shift+click any letter)">⇧</button>
+    <button type="button" class="accent-key" data-lower="é" data-upper="É">é</button>
+    <button type="button" class="accent-key" data-lower="è" data-upper="È">è</button>
+    <button type="button" class="accent-key" data-lower="ê" data-upper="Ê">ê</button>
+    <button type="button" class="accent-key" data-lower="ë" data-upper="Ë">ë</button>
+    <button type="button" class="accent-key" data-lower="à" data-upper="À">à</button>
+    <button type="button" class="accent-key" data-lower="â" data-upper="Â">â</button>
+    <button type="button" class="accent-key" data-lower="ç" data-upper="Ç">ç</button>
+    <button type="button" class="accent-key" data-lower="î" data-upper="Î">î</button>
+    <button type="button" class="accent-key" data-lower="ï" data-upper="Ï">ï</button>
+    <button type="button" class="accent-key" data-lower="ô" data-upper="Ô">ô</button>
+    <button type="button" class="accent-key" data-lower="ù" data-upper="Ù">ù</button>
+    <button type="button" class="accent-key" data-lower="û" data-upper="Û">û</button>
+    <button type="button" class="accent-key" data-lower="œ" data-upper="Œ">œ</button>
+    <button type="button" class="accent-key" data-lower="'" data-upper="'">'</button>
+    <span class="accent-sep" aria-hidden="true"></span>
+    <button type="button" class="accent-key" data-lower="«" data-upper="«" title="French opening quote «">«</button>
+    <button type="button" class="accent-key" data-lower="»" data-upper="»" title="French closing quote »">»</button>
+    <button type="button" class="accent-key" data-lower="—" data-upper="—" title="Em dash —">—</button>
+    <button type="button" class="accent-key" data-lower="→" data-upper="→" title="Arrow →">→</button>
+  </div>
+"""
+
+_TYPING_FRONT_SCRIPT = """
+<script>
+  (function() {
+    var bar = document.getElementById('frAccentBar');
+    var inp = document.querySelector('input#typeans');
+    if (bar && !inp) {
+      bar.style.display = 'none';
+    }
+    var hintBtn = document.getElementById('hintToggleBtn');
+    var hintBox = document.getElementById('dictHint');
+    if (hintBtn && hintBox) {
+      hintBtn.addEventListener('mousedown', function(e) { e.preventDefault(); });
+      hintBtn.addEventListener('click', function() {
+        var open = hintBox.style.display !== 'none';
+        hintBox.style.display = open ? 'none' : 'block';
+        hintBtn.textContent = open ? '💡 English Hint' : '🙈 Hide Hint';
+        if (inp) inp.focus();
+      });
+    }
+    if (!bar || !inp) return;
+    inp.setAttribute('autocomplete', 'off');
+    inp.setAttribute('autocorrect', 'off');
+    inp.setAttribute('autocapitalize', 'off');
+    inp.setAttribute('spellcheck', 'false');
+    if (!inp.getAttribute('placeholder')) {
+      inp.setAttribute('placeholder', 'Type the French sentence…');
+    }
+    var shifted = false;
+    var shiftBtn = bar.querySelector('[data-shift="1"]');
+    var charBtns = bar.querySelectorAll('.accent-key[data-lower]');
+    function syncCase() {
+      if (shiftBtn) shiftBtn.classList.toggle('active', shifted);
+      for (var i = 0; i < charBtns.length; i++) {
+        var b = charBtns[i];
+        b.textContent = shifted ? b.getAttribute('data-upper') : b.getAttribute('data-lower');
+      }
+    }
+    if (shiftBtn) {
+      shiftBtn.addEventListener('mousedown', function(e) { e.preventDefault(); });
+      shiftBtn.addEventListener('click', function() {
+        shifted = !shifted;
+        syncCase();
+        inp.focus();
+      });
+    }
+    for (var i = 0; i < charBtns.length; i++) {
+      (function(btn) {
+        btn.addEventListener('mousedown', function(e) { e.preventDefault(); });
+        btn.addEventListener('click', function(e) {
+          var useUpper = shifted || e.shiftKey;
+          var ch = useUpper ? btn.getAttribute('data-upper') : btn.getAttribute('data-lower');
+          var s = (typeof inp.selectionStart === 'number') ? inp.selectionStart : inp.value.length;
+          var end = (typeof inp.selectionEnd === 'number') ? inp.selectionEnd : inp.value.length;
+          inp.value = inp.value.slice(0, s) + ch + inp.value.slice(end);
+          inp.focus();
+          var pos = s + ch.length;
+          if (typeof inp.setSelectionRange === 'function') {
+            inp.setSelectionRange(pos, pos);
+          }
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          if (shifted) {
+            shifted = false;
+            syncCase();
+          }
+        });
+      })(charBtns[i]);
+    }
+  })();
+</script>
+"""
+
+_TYPING_BACK_CLEANUP_SCRIPT = """
+<script>
+  (function() {
+    var selectors = ['.prompt-label', '#frAccentBar', '#hintToggleBtn', '#dictHint'];
+    for (var i = 0; i < selectors.length; i++) {
+      var el = document.querySelector(selectors[i]);
+      if (el) el.style.display = 'none';
+    }
+    var ta = document.getElementById('typeans');
+    var dl = document.getElementById('typeDiffLabel');
+    if (dl && ta && ta.tagName !== 'INPUT' && ta.textContent.trim()) {
+      dl.style.display = 'block';
+    }
+  })();
+</script>
+"""
+
+ANKI_DICTATION_FRONT = (
+    """
+<div class="wrap">
+  <div class="meta">
+    <span class="pill">{{Category}}</span>
+    <span class="reg">{{Register}}</span>
+    <span class="mode-pill mode-dict">🎧 Dictation · Type FR</span>
+    <span class="voice">{{VoiceLabel}}</span>
+  </div>
+
+  <div class="prompt-label">Listen and type the French sentence:</div>
+
+  <div class="audio-row" style="margin-top: 4px; margin-bottom: 12px;">
+    <div class="audio-chip">🔊 Natural {{AudioNormal}}</div>
+    <button type="button" class="toggle-btn" id="hintToggleBtn">💡 English Hint</button>
+  </div>
+
+  <div id="dictHint" class="hint-box" style="display: none;">{{English}}</div>
+
+  <div class="type-area">
+    <span id="typeDiffLabel" class="label" style="display: none;">Your Typed Check</span>
+    {{type:French}}
+  </div>
+"""
+    + _ACCENT_BAR_HTML
+    + """</div>
+"""
+    + _TYPING_FRONT_SCRIPT
+)
+
+ANKI_DICTATION_BACK = (
+    """
+{{FrontSide}}
+<hr id="answer" style="display: none;">
+
+<div class="wrap back-card" style="margin-top: 12px;">
+  <div class="audio-row" style="margin-top: 0; margin-bottom: 14px;">
+    <div class="audio-chip">🐢 Slow (0.75×) {{AudioSlow}}</div>
+  </div>
+
+  <div class="fr-sentence" style="margin-top: 4px;">{{FrenchHTML}}</div>
+
+  <div class="english">{{English}}</div>
+
+  <div class="pron-box">
+    <span class="label">Pronunciation &amp; Liaison</span>
+    <div class="ipa">{{IPA}}</div>
+    <div class="sound-cue">{{SoundCue}}</div>
+  </div>
+
+  <div class="note-box">
+    <span class="label">Grammar &amp; Usage Note</span>
+    {{GrammarNote}}
+  </div>
+
+  <div class="speak-box">
+    <span class="label">Live Speaking Reflex</span>
+    {{SpeakingCue}}
+  </div>
+</div>
+"""
+    + _TYPING_BACK_CLEANUP_SCRIPT
+)
+
+ANKI_PRODUCTION_FRONT = (
+    """
+<div class="wrap">
+  <div class="meta">
+    <span class="pill">{{Category}}</span>
+    <span class="reg">{{Register}}</span>
+    <span class="mode-pill mode-prod">✍️ Production · EN → FR</span>
+    <span class="voice">{{VoiceLabel}}</span>
+  </div>
+
+  <div class="prompt-label">Translate and type in French:</div>
+
+  <div class="en-prompt">{{English}}</div>
+
+  <div class="type-area">
+    <span id="typeDiffLabel" class="label" style="display: none;">Your Typed Check</span>
+    {{type:French}}
+  </div>
+"""
+    + _ACCENT_BAR_HTML
+    + """</div>
+"""
+    + _TYPING_FRONT_SCRIPT
+)
+
+ANKI_PRODUCTION_BACK = (
+    """
+{{FrontSide}}
+<hr id="answer" style="display: none;">
+
+<div class="wrap back-card" style="margin-top: 12px;">
+  <div class="fr-sentence" style="margin-top: 4px;">{{FrenchHTML}}</div>
+
+  <div class="audio-row" style="margin-top: 0; margin-bottom: 14px;">
+    <div class="audio-chip">🔊 Natural {{AudioNormal}}</div>
+    <div class="audio-chip">🐢 Slow (0.75×) {{AudioSlow}}</div>
+  </div>
+
+  <div class="pron-box">
+    <span class="label">Pronunciation &amp; Liaison</span>
+    <div class="ipa">{{IPA}}</div>
+    <div class="sound-cue">{{SoundCue}}</div>
+  </div>
+
+  <div class="note-box">
+    <span class="label">Grammar &amp; Usage Note</span>
+    {{GrammarNote}}
+  </div>
+
+  <div class="speak-box">
+    <span class="label">Live Speaking Reflex</span>
+    {{SpeakingCue}}
+  </div>
+</div>
+"""
+    + _TYPING_BACK_CLEANUP_SCRIPT
+)
+
+ANKI_TEMPLATES = [
+    {
+        "Name": CARD_TEMPLATE_NAME,
+        "Front": ANKI_FRONT,
+        "Back": ANKI_BACK,
+    },
+    {
+        "Name": DICTATION_TEMPLATE_NAME,
+        "Front": ANKI_DICTATION_FRONT,
+        "Back": ANKI_DICTATION_BACK,
+    },
+    {
+        "Name": PRODUCTION_TEMPLATE_NAME,
+        "Front": ANKI_PRODUCTION_FRONT,
+        "Back": ANKI_PRODUCTION_BACK,
+    },
+]
 
 
 def parse_build_args(session_label: str) -> argparse.Namespace:
@@ -618,10 +1097,11 @@ def build_anki_package(
         fields=[{"name": n} for n in NOTE_FIELD_NAMES],
         templates=[
             {
-                "name": CARD_TEMPLATE_NAME,
-                "qfmt": ANKI_FRONT,
-                "afmt": ANKI_BACK,
+                "name": tpl["Name"],
+                "qfmt": tpl["Front"],
+                "afmt": tpl["Back"],
             }
+            for tpl in ANKI_TEMPLATES
         ],
         css=ANKI_CSS,
     )
@@ -724,31 +1204,52 @@ def sync_to_ankiconnect(
 
     ankiconnect_invoke("createDeck", deck=deck_name)
     models = set(ankiconnect_invoke("modelNames") or [])
+    model_changed = False
     if model_name not in models:
         ankiconnect_invoke(
             "createModel",
             modelName=model_name,
             inOrderFields=NOTE_FIELD_NAMES,
             css=ANKI_CSS,
-            cardTemplates=[
-                {
-                    "Name": CARD_TEMPLATE_NAME,
-                    "Front": ANKI_FRONT,
-                    "Back": ANKI_BACK,
-                }
-            ],
+            cardTemplates=ANKI_TEMPLATES,
         )
+        model_changed = True
     else:
-        ankiconnect_invoke(
-            "updateModelTemplates",
-            model={
-                "name": model_name,
-                "templates": {
-                    CARD_TEMPLATE_NAME: {"Front": ANKI_FRONT, "Back": ANKI_BACK},
+        live_templates = ankiconnect_invoke("modelTemplates", modelName=model_name) or {}
+        live_css = (ankiconnect_invoke("modelStyling", modelName=model_name) or {}).get("css", "")
+        templates_to_update = {}
+        for tpl in ANKI_TEMPLATES:
+            tname = tpl["Name"]
+            if tname not in live_templates:
+                ankiconnect_invoke(
+                    "modelTemplateAdd",
+                    modelName=model_name,
+                    template={
+                        "Name": tname,
+                        "Front": tpl["Front"],
+                        "Back": tpl["Back"],
+                    },
+                )
+                model_changed = True
+            else:
+                live_t = live_templates[tname] or {}
+                if live_t.get("Front", "") != tpl["Front"] or live_t.get("Back", "") != tpl["Back"]:
+                    templates_to_update[tname] = {
+                        "Front": tpl["Front"],
+                        "Back": tpl["Back"],
+                    }
+        if templates_to_update:
+            ankiconnect_invoke(
+                "updateModelTemplates",
+                model={
+                    "name": model_name,
+                    "templates": templates_to_update,
                 },
-            },
-        )
-        ankiconnect_invoke("updateModelStyling", model={"name": model_name, "css": ANKI_CSS})
+            )
+            model_changed = True
+        if live_css != ANKI_CSS:
+            ankiconnect_invoke("updateModelStyling", model={"name": model_name, "css": ANKI_CSS})
+            model_changed = True
 
     existing_by_id: dict[str, tuple[int, dict[str, str]]] = {}
     live_ids = ankiconnect_invoke("findNotes", query=f'deck:"{deck_name}"') or []
@@ -827,9 +1328,14 @@ def sync_to_ankiconnect(
     assert len(final_ids) == len(cards), (
         f"Expected {len(cards)} notes in '{deck_name}', found {len(final_ids)}"
     )
+    final_card_ids = ankiconnect_invoke("findCards", query=f'deck:"{deck_name}"') or []
+    expected_cards = len(cards) * len(ANKI_TEMPLATES)
+    assert len(final_card_ids) == expected_cards, (
+        f"Expected {expected_cards} cards in '{deck_name}', found {len(final_card_ids)}"
+    )
 
     ankiweb_ok = False
-    if sync_ankiweb and (added > 0 or updated > 0 or deleted > 0 or uploaded > 0):
+    if sync_ankiweb and (model_changed or added > 0 or updated > 0 or deleted > 0 or uploaded > 0):
         ankiconnect_invoke("sync", timeout=180.0)
         ankiweb_ok = True
 
@@ -839,12 +1345,15 @@ def sync_to_ankiconnect(
         "deleted": deleted,
         "unchanged": skipped,
         "media_stored": uploaded,
+        "model_changed": model_changed,
         "live_total": len(final_ids),
+        "live_cards": len(final_card_ids),
         "ankiweb_synced": ankiweb_ok,
     }
     print(
         f"AnkiConnect synced '{deck_name}': added={added}, updated={updated}, deleted={deleted}, "
-        f"unchanged={skipped}, media_stored={uploaded}, live_total={len(final_ids)}, ankiweb_synced={ankiweb_ok}",
+        f"unchanged={skipped}, media_stored={uploaded}, model_changed={model_changed}, "
+        f"live_notes={len(final_ids)}, live_cards={len(final_card_ids)}, ankiweb_synced={ankiweb_ok}",
         flush=True,
     )
     return summary

@@ -21,11 +21,14 @@ uv run --with edge-tts --with genanki python3 scripts/build_class_03.py --anki-o
    `French Tutoring::Class 03 — Time, Routine, Aller & Culture`
    with all 220 audio clips embedded (100% offline!).
 
-## Card Design (Same Clean Speaking-First Architecture as Classes 1 & 2)
+## Card Design (3 Card Types per Note: Recognition + Dictation + Production)
 
-- **Front:** Category badge, Register (`Formal · vous`, `Casual · tu`, `Neutral`, `Spoken`), Real French sentence with target grammar/vocab highlighted, **auto-playing Natural speed audio**, plus a one-click **`👁 Blur / Reveal Text`** button for blind listening drills!
-- **Back:** Both **Natural** and **Slow (0.75×)** audio players, natural English translation, **IPA + intuitive sound/liaison cues** (`mars` *MARSS*, `neuf‿heures` *nuh-VUHR*, `nous‿allons` *noo-zah-LOHN*, `au printemps` *oh pran-TAHN*), concise **Grammar & Usage Note**, and a **Live Speaking Reflex** cue.
-- Full **Light Mode** & **Dark Mode** support across Anki Desktop, AnkiMobile, and AnkiDroid.
+Every note generates **3 cards** (`110` notes → `330` cards total):
+
+1. **Card 1 — `Recognition & Listening (FR → EN)`:** Category badge, Register (`Formal · vous`, `Casual · tu`, `Neutral`, `Spoken`), real French sentence with target grammar/vocab highlighted, **auto-playing Natural speed audio**, plus a one-click **`👁 Blur / Reveal Text`** button for blind listening drills. Back adds **Slow (0.75×)** audio, English, IPA/liaison cues (`mars` *MARSS*, `neuf‿heures` *nuh-VUHR*, `nous‿allons` *noo-zah-LOHN*, `au printemps` *oh pran-TAHN*), Grammar Note, and Speaking Reflex.
+2. **Card 2 — `Dictation (Audio → Type FR)`:** Auto-plays **Natural** speed audio with native **`{{type:French}}`**, a clickable **French accent & symbol bar** (`é è ê ë à â ç î ï ô ù û œ ' « » — →` + `⇧` uppercase toggle; auto-hides on iOS), and an optional **`💡 English Hint`** toggle. Back shows the color-coded character diff, **Slow (0.75×)** audio, highlighted French, English, IPA/liaison, Grammar, and Speaking Reflex.
+3. **Card 3 — `Production (EN → Type FR)`:** Shows the **English** prompt + Register (`vous` vs. `tu`) with **`{{type:French}}`** and the French accent bar. Back shows the color-coded character diff, highlighted French, **Natural** & **Slow (0.75×)** audio, IPA/liaison, Grammar, and Speaking Reflex.
+- Full **Light Mode** & **Dark Mode** support across Anki Desktop, AnkiWeb, AnkiMobile, and AnkiDroid.
 
 ## Recommended Settings for Your 7-Day Sprint (~2 hrs/day)
 
