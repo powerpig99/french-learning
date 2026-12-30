@@ -861,9 +861,9 @@
       </details>
 
       <details class="clean-details">
-        <summary>🗂️ Anki Setup Reminder (${TOTAL_CARDS} Sentences · ${TOTAL_CARDS * 2} Embedded Audio Clips)</summary>
+        <summary>🗂️ Anki Setup Reminder (${TOTAL_CARDS} Sentences · ${TOTAL_CARDS * 3} Cards · ${TOTAL_CARDS * 2} Embedded Audio Clips)</summary>
         <p style="margin:0; font-size:14px; color:var(--ink-muted);">
-          Import <a href="../anki/class-01-french-mastery.apkg" download style="color:var(--accent); font-weight:600;"><code>class-01-french-mastery.apkg</code></a> into Anki Desktop/Mobile. Set <strong>${DAILY_NEW} new cards/day</strong> and enable <strong>FSRS</strong> (0.90 retention). Every card auto-plays Natural speed on the front and 0.75× Slow on the back.
+          Synced automatically via AnkiConnect (or import <a href="../anki/class-01-french-mastery.apkg" download style="color:var(--accent); font-weight:600;"><code>class-01-french-mastery.apkg</code></a>) into Anki Desktop/Mobile. Each sentence generates <strong>3 cards</strong>: Recognition (FR → EN), Dictation (Audio → Type FR), and Production (EN → Type FR) with a clickable French accent bar. Set <strong>${DAILY_NEW} new cards/day</strong> with <strong>FSRS</strong> (0.90 retention).
         </p>
       </details>
     `;

@@ -818,7 +818,7 @@ CARDS = [
         "id": "c02_118", "cat_key": "08_Possessive_Adjectives", "register": "Neutral", "voice": "F",
         "french": "Voici mon amie française : on ne dit jamais « ma amie » !",
         "french_html": "Voici <span class='hl'>mon amie</span> française : on ne dit jamais « ma amie » !",
-        "english": "Here is my French (female) friend: you never say 'ma amie'!",
+        "english": "Here is my French (female) friend: you never say \"my (fem.) friend\"!",
         "ipa": "/vwa.si mɔ̃.n‿a.mi fʁɑ̃.sɛz ɔ̃ nə di ʒa.mɛ ma a.mi/",
         "sound_cue": "vwah-SEE mohn-nah-MEE frahn-SEZ · vowel-start feminine → MON!",
         "grammar_note": "GOLD SLIDE 17 RULE 2! Before a feminine singular noun starting with a vowel or mute 'h', ALWAYS use 'mon / ton / son' to avoid two vowels clashing!",

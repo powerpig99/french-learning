@@ -985,9 +985,9 @@
       </details>
 
       <details class="clean-details">
-        <summary>🗂️ Anki Setup Reminder (${TOTAL_CARDS} Sentences · ${TOTAL_CARDS * 2} Embedded Audio Clips)</summary>
+        <summary>🗂️ Anki Setup Reminder (${TOTAL_CARDS} Sentences · ${TOTAL_CARDS * 3} Cards · ${TOTAL_CARDS * 2} Embedded Audio Clips)</summary>
         <p style="margin:0; font-size:14px; color:var(--ink-muted);">
-          Import <a href="../anki/class-02-french-mastery.apkg" download style="color:var(--accent); font-weight:600;"><code>class-02-french-mastery.apkg</code></a> — it nests neatly under <code>French Tutoring::Class 02</code> right alongside Class 1! Set <strong>${DAILY_NEW} new cards/day</strong> with <strong>FSRS</strong> (0.90 retention).
+          Synced automatically via AnkiConnect (or import <a href="../anki/class-02-french-mastery.apkg" download style="color:var(--accent); font-weight:600;"><code>class-02-french-mastery.apkg</code></a>) under <code>French Tutoring::Class 02</code> right alongside Class 1! Each sentence generates <strong>3 cards</strong>: Recognition (FR → EN), Dictation (Audio → Type FR), and Production (EN → Type FR) with a clickable French accent bar. Set <strong>${DAILY_NEW} new cards/day</strong> with <strong>FSRS</strong> (0.90 retention).
         </p>
       </details>
     `;
