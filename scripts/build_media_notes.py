@@ -628,7 +628,7 @@ def verify_media_notes_module(
     ngram_hits = 0
     char_hits = 0
 
-    if check_copyright:
+    if check_copyright and not meta.get("own_authored"):
         excluded_names: set[str] = set()
         for extra in meta.get("excluded_names") or []:
             excluded_names.add(str(extra).strip().lower())
@@ -711,24 +711,26 @@ def rebuild_catalog() -> Path:
         meta = payload.get("meta", {})
         slug = meta.get("slug") or slug_dir.name
         acts = payload.get("acts") or []
-        entries.append(
-            {
-                "slug": slug,
-                "order": int(meta.get("order", 0)),
-                "href": f"media-notes/{slug}/index.html",
-                "storage_key": meta.get("storage_key", f"french_media_{slug.replace('-', '_')}_v1"),
-                "badge": meta.get("badge") or meta.get("eyebrow") or meta.get("short_title") or slug,
-                "short_title": meta.get("short_title") or slug,
-                "card_title": meta.get("card_title") or meta.get("title") or slug,
-                "card_summary": meta.get("card_summary") or meta.get("lead") or "",
-                "total_chapters": int(meta.get("total_chapters", 4)),
-                "acts_count": len(acts),
-                "vocab_count": len(payload.get("vocab") or []),
-                "grammar_count": len(payload.get("grammar") or []),
-                "cultural_count": len(payload.get("cultural") or []),
-                "audio_clip_count": int(meta.get("audio_clip_count", 0)),
-            }
-        )
+        entry = {
+            "slug": slug,
+            "order": int(meta.get("order", 0)),
+            "href": f"media-notes/{slug}/index.html",
+            "storage_key": meta.get("storage_key", f"french_media_{slug.replace('-', '_')}_v1"),
+            "badge": meta.get("badge") or meta.get("eyebrow") or meta.get("short_title") or slug,
+            "short_title": meta.get("short_title") or slug,
+            "card_title": meta.get("card_title") or meta.get("title") or slug,
+            "card_summary": meta.get("card_summary") or meta.get("lead") or "",
+            "total_chapters": int(meta.get("total_chapters", 4)),
+            "acts_count": len(acts),
+            "vocab_count": len(payload.get("vocab") or []),
+            "grammar_count": len(payload.get("grammar") or []),
+            "cultural_count": len(payload.get("cultural") or []),
+            "audio_clip_count": int(meta.get("audio_clip_count", 0)),
+        }
+        for opt_key in ("own_authored", "media_type", "source_url", "source_label", "group_key", "group_label"):
+            if meta.get(opt_key) is not None:
+                entry[opt_key] = meta[opt_key]
+        entries.append(entry)
     # Newest/highest order first, breaking ties reverse-alphabetically by slug
     entries.sort(key=lambda e: (-e["order"], e["slug"]), reverse=False)
     catalog_path = media_root / "catalog.js"

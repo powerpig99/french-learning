@@ -116,12 +116,15 @@ class AnkiConfig(BaseModel):
     deck_name: str = "French::MediaImmersion"
     tutoring_deck_query: str = 'deck:"French Tutoring::*"'
     note_type: str = "FrenchMedia_iPlus1"
+    note_type_3mode: str = "FrenchMedia_iPlus1_3Mode"
     mature_interval_days: int = 21
     auto_launch_anki: bool = True
     auto_launch_wait_sec: int = 15
     auto_sync_ankiweb: bool = True
     genanki_model_id: int = 1847292001
     genanki_deck_id: int = 2048918001
+    genanki_model_id_3mode: int = 1847292002
+    genanki_deck_id_3mode: int = 2048918002
 
 
 class PipelineConfig(BaseModel):

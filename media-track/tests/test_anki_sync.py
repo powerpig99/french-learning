@@ -341,3 +341,249 @@ def test_ledger_wal_and_curation_records_and_cleans_learning_lemmas(
     run_curation("lupin_wal_test", 0, cfg, from_yaml=True)
     assert ("lâcher", "VERB") not in db.get_known_set(include_learning=True)
 
+
+def test_has_video_stream_distinguishes_audio_only_and_album_art() -> None:
+    from fr_media.stage1_asr import has_video_stream
+
+    assert has_video_stream({"streams": [{"codec_type": "audio"}]}) is False
+    assert (
+        has_video_stream({"streams": [{"codec_type": "video", "disposition": {"attached_pic": 1}}]})
+        is False
+    )
+    assert (
+        has_video_stream({"streams": [{"codec_type": "video", "disposition": {"attached_pic": 0}}]})
+        is True
+    )
+
+
+def test_audio_only_m4a_stage5_skips_screenshots(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import subprocess
+
+    from fr_media.models import (
+        AlignedEpisodeDocument,
+        AlignedLine,
+        TranscriptSegment,
+        WhisperXDocument,
+    )
+    from fr_media.stage5_media import _find_source_video, build_chunk_media
+    from fr_media.stage5_reader import build_scene_reader
+
+    cfg = PipelineConfig()
+    cfg.media.slow_tts.enabled = False
+    monkeypatch.setattr(PipelineConfig, "data_dir", property(lambda self: tmp_path / "data"))
+    monkeypatch.setattr(PipelineConfig, "episodes_dir", property(lambda self: tmp_path / "episodes"))
+
+    ep_id = "podcast_audio_only_test"
+    ep_dir = cfg.episode_dir(ep_id)
+    (ep_dir / "raw").mkdir(parents=True)
+    (ep_dir / "work").mkdir(parents=True)
+    (ep_dir / "curation").mkdir(parents=True)
+
+    m4a_path = ep_dir / "raw" / "sample.m4a"
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-f", "lavfi", "-i", "sine=frequency=440:duration=6",
+            "-c:a", "aac", str(m4a_path),
+        ],
+        check=True,
+    )
+    assert _find_source_video(ep_dir) == m4a_path
+
+    wx = WhisperXDocument(
+        episode_id=ep_id,
+        backend="mlx_local",
+        model="mlx-community/whisper-large-v3-turbo",
+        duration_sec=6.0,
+        segments=[TranscriptSegment(seg_id="s1", chunk_idx=1, start=0.5, end=3.5, text="La matière nous résiste.")],
+    )
+    (ep_dir / "work" / "whisperx.json").write_text(wx.model_dump_json(), encoding="utf-8")
+    aligned = AlignedEpisodeDocument(
+        episode_id=ep_id,
+        lines=[
+            AlignedLine(
+                line_id="l1",
+                seg_id="s1",
+                chunk_idx=1,
+                start=0.5,
+                end=3.5,
+                asr_text="La matière nous résiste.",
+                adjudicated_verbatim="La matière nous résiste.",
+                standard_written="La matière nous résiste.",
+            )
+        ],
+    )
+    (ep_dir / "work" / "aligned_lines.json").write_text(aligned.model_dump_json(), encoding="utf-8")
+    approved = ApprovedCardsDocument(
+        episode_id=ep_id,
+        chunk_idx=0,
+        cards=[
+            ApprovedCard(
+                card_id="pod_001",
+                line_id="l1",
+                chunk_idx=1,
+                start=0.5,
+                end=3.5,
+                sentence_verbatim="La matière nous résiste.",
+                sentence_standard="La matière nous résiste.",
+                sentence_verbatim_html="La matière nous <b>résiste</b>.",
+                sentence_translation="Matter resists us.",
+                target_lemma="résister",
+                target_pos="VERB",
+                target_display="résister (v.)",
+                gloss="to resist",
+                source_meta="podcast · 00:00",
+                approved=True,
+            )
+        ],
+    )
+    (ep_dir / "curation" / "approved_cards_episode.json").write_text(
+        approved.model_dump_json(), encoding="utf-8"
+    )
+
+    out_doc, line_map, condensed = build_chunk_media(ep_id, 0, cfg, build_condensed=True)
+    assert out_doc.cards[0].screenshot_file == ""
+    assert (ep_dir / "output" / "media" / out_doc.cards[0].audio_file).exists()
+    assert condensed is not None and condensed.exists()
+    scene_html, _idx = build_scene_reader(ep_id, 0, cfg, line_audio_map=line_map)
+    html_body = scene_html.read_text(encoding="utf-8")
+    assert "Listen to the full podcast" in html_body
+    assert 'class="card-thumb"' not in html_body
+
+
+def test_3mode_anki_templates_validation_and_export(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import re
+    import zipfile
+
+    from fr_media.stage6_anki import (
+        ANKI_3MODE_TEMPLATES,
+        NOTE_FIELDS_3MODE,
+        export_chunk_apkg,
+        normalize_typing_text,
+        validate_3mode_cards,
+    )
+
+    # Check template invariants: exact 1/1 {{type:SentencePlain}} on typing Fronts only, no top-level let/const
+    assert len(ANKI_3MODE_TEMPLATES) == 3
+    assert "{{type:" not in ANKI_3MODE_TEMPLATES[0]["Front"]
+    assert "{{type:" not in ANKI_3MODE_TEMPLATES[0]["Back"]
+    for tpl in ANKI_3MODE_TEMPLATES[1:]:
+        assert tpl["Front"].count("{{type:SentencePlain}}") == 1
+        assert "{{type:" not in tpl["Back"]
+        assert "{{FrontSide}}" in tpl["Back"]
+        for side in (tpl["Front"], tpl["Back"]):
+            for script_body in re.findall(r"<script[^>]*>(.*?)</script>", side, flags=re.DOTALL):
+                assert "(function()" in script_body
+                assert not re.search(r"\b(?:let|const)\b", script_body)
+
+    assert normalize_typing_text("L’esprit\u202f: c’est «\u00a0un\u00a0» pas…") == "L'esprit : c'est « un » pas..."
+
+    cfg = PipelineConfig()
+    monkeypatch.setattr(PipelineConfig, "data_dir", property(lambda self: tmp_path / "data"))
+    monkeypatch.setattr(PipelineConfig, "episodes_dir", property(lambda self: tmp_path / "episodes"))
+
+    ep_id = "ep_3mode_test"
+    ep_dir = cfg.episode_dir(ep_id)
+    (ep_dir / "curation").mkdir(parents=True)
+    (ep_dir / "output" / "media").mkdir(parents=True)
+    (ep_dir / "output" / "media" / "c1.mp3").write_bytes(b"ID3fake")
+    (ep_dir / "output" / "media" / "c1_slow.mp3").write_bytes(b"ID3slow")
+
+    card = ApprovedCard(
+        card_id="ep_3mode_0001",
+        line_id="l1",
+        chunk_idx=1,
+        start=1.0,
+        end=3.0,
+        sentence_verbatim="L’esprit précède l’expérience — c’est un fait.",
+        sentence_standard="L'esprit précède l'expérience — c'est un fait.",
+        sentence_verbatim_html="L’esprit <b>précède</b> l’expérience — c’est un fait.",
+        sentence_translation="The mind precedes experience — that is a fact.",
+        target_lemma="précéder",
+        target_pos="VERB",
+        target_display="précéder (v.)",
+        gloss="to precede",
+        source_meta="not_a_toe · 00:01",
+        audio_file="c1.mp3",
+        slow_audio_file="c1_slow.mp3",
+        approved=True,
+    )
+    validate_3mode_cards([card])
+
+    doc = ApprovedCardsDocument(episode_id=ep_id, chunk_idx=0, cards=[card])
+    (ep_dir / "curation" / "approved_cards_episode.json").write_text(
+        doc.model_dump_json(indent=2), encoding="utf-8"
+    )
+
+    stored_notes: list[dict] = []
+    created_models: dict[str, dict] = {}
+    sync_calls = 0
+
+    def fake_invoke(self, action: str, **params):
+        nonlocal sync_calls
+        if action == "version":
+            return 6
+        if action == "sync":
+            sync_calls += 1
+            return None
+        if action == "createDeck":
+            return True
+        if action == "modelNames":
+            return list(created_models.keys())
+        if action == "createModel":
+            created_models[params["modelName"]] = params
+            return True
+        if action == "modelFieldNames":
+            return list(created_models[params["modelName"]]["inOrderFields"])
+        if action == "modelTemplates":
+            return {
+                t["Name"]: {"Front": t["Front"], "Back": t["Back"]}
+                for t in created_models[params["modelName"]]["cardTemplates"]
+            }
+        if action == "modelStyling":
+            return {"css": created_models[params["modelName"]]["css"]}
+        if action == "findNotes":
+            return list(range(1, len(stored_notes) + 1))
+        if action == "findCards":
+            # 3 cards per note for FrenchMedia_iPlus1_3Mode
+            return list(range(1, len(stored_notes) * 3 + 1))
+        if action == "notesInfo":
+            return [
+                {
+                    "noteId": i + 1,
+                    "fields": {k: {"value": v} for k, v in n["fields"].items()},
+                }
+                for i, n in enumerate(stored_notes)
+            ]
+        if action == "storeMediaFile":
+            return params["filename"]
+        if action == "addNotes":
+            ids = []
+            for n in params["notes"]:
+                stored_notes.append(n)
+                ids.append(len(stored_notes))
+            return ids
+        raise AssertionError(f"Unexpected AnkiConnect action: {action}")
+
+    deck_target = "French::MediaImmersion::Not a ToE"
+    with patch("fr_media.stage6_anki.AnkiConnectClient.invoke", new=fake_invoke):
+        res1 = export_chunk_ankiconnect(ep_id, 0, cfg, deck_name=deck_target, card_mode="3mode")
+        res2 = export_chunk_ankiconnect(ep_id, 0, cfg, deck_name=deck_target, card_mode="3mode")
+
+    assert res1 == {"added": 1, "updated": 0, "skipped": 0, "ankiweb_synced": 1}
+    assert res2 == {"added": 0, "updated": 0, "skipped": 1, "ankiweb_synced": 0}
+    assert sync_calls == 1
+    assert cfg.anki.note_type_3mode in created_models
+    assert created_models[cfg.anki.note_type_3mode]["inOrderFields"] == NOTE_FIELDS_3MODE
+    assert stored_notes[0]["deckName"] == deck_target
+    assert stored_notes[0]["fields"]["SentencePlain"] == "L'esprit précède l'expérience — c'est un fait."
+
+    apkg = export_chunk_apkg(ep_id, 0, cfg, deck_name=deck_target, card_mode="3mode")
+    assert apkg.exists() and apkg.stat().st_size > 1000
+    with zipfile.ZipFile(apkg) as zf:
+        assert "media" in set(zf.namelist())
+

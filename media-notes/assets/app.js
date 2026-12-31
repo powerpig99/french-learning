@@ -226,6 +226,18 @@
         '</div>';
     }
 
+    const isPodcast = m.media_type === "podcast";
+    const sourceCallout = m.source_url
+      ? '<p style="margin:10px 0 0;font-size:13.5px;"><a href="' + esc(m.source_url) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:none;">' + esc(m.source_label || "Read original bilingual essay →") + '</a></p>'
+      : "";
+    const pairCopy = isPodcast
+      ? '<strong>How this pairs with your local immersion track:</strong> Study and shadow Chapters 1–4 anywhere on phone or desktop with full English translations and neural audio — then listen to the French podcast and let your synced 3-mode <code>French::MediaImmersion::Not a ToE</code> Anki deck schedule Recognition, Dictation, and EN → FR Production reviews.'
+      : '<strong>How this pairs with your local immersion track:</strong> Study and shadow Chapters 1–4 anywhere on phone or desktop using these original sentences, full English translations, and neural audio — then watch in French and let your local <code>French::MediaImmersion</code> Anki deck schedule FSRS reviews.';
+    const step3Title = isPodcast ? "Listen to " + esc(shortTitle) : "Watch " + esc(shortTitle);
+    const step3Body = isPodcast
+      ? "Listen to the full French podcast — follow the concepts naturally without stopping to translate."
+      : "Watch in French with French subtitles — enjoy effortless comprehension from start to finish.";
+
     return (
       '<div class="chapter-eyebrow">' + esc(m.eyebrow) + ' · ' + esc(m.learner_mode) + '</div>' +
       '<h2 class="chapter-title">' + esc(m.title) + '</h2>' +
@@ -237,18 +249,19 @@
         '<span><strong>' + m.audio_clip_count + '</strong> France FR Neural Clips</span>' +
       '</div>' +
       '<div class="panel">' +
-        '<h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:19px;">Overview (Spoiler-Light)</h3>' +
+        '<h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:19px;">' + (isPodcast ? 'Overview &amp; Conceptual Anchor' : 'Overview (Spoiler-Light)') + '</h3>' +
         '<p style="margin:0;font-size:14.5px;color:var(--ink-muted);">' + esc(m.context_summary) + '</p>' +
+        sourceCallout +
         '<div class="callout info" style="margin-top:14px;">' +
-          '<strong>How this pairs with your local immersion track:</strong> Study and shadow Chapters 1–4 anywhere on phone or desktop using these original sentences, full English translations, and neural audio — then watch in French and let your local <code>French::MediaImmersion</code> Anki deck schedule FSRS reviews.' +
+          pairCopy +
         '</div>' +
       '</div>' +
       '<div class="panel">' +
         '<h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:19px;">4-Step Immersion Loop</h3>' +
         '<div class="study-steps">' +
           '<div class="study-step"><div class="study-step-num">Step 1 · Preview</div><h4>New Words (' + DATA.vocab.length + ')</h4><p>Shadow the expressions at Natural &amp; 0.75× speed (straight through or act-by-act) so your ear locks onto them.</p></div>' +
-          '<div class="study-step"><div class="study-step-num">Step 2 · Decode</div><h4>Spoken Grammar</h4><p>Review the ' + DATA.grammar.length + ' recurring spoken patterns and register shifts before watching.</p></div>' +
-          '<div class="study-step"><div class="study-step-num">Step 3 · Immerse</div><h4>Watch ' + esc(shortTitle) + '</h4><p>Watch in French with French subtitles — enjoy effortless comprehension from start to finish.</p></div>' +
+          '<div class="study-step"><div class="study-step-num">Step 2 · Decode</div><h4>Spoken Grammar</h4><p>Review the ' + DATA.grammar.length + ' recurring spoken patterns and register shifts before ' + (isPodcast ? 'listening.' : 'watching.') + '</p></div>' +
+          '<div class="study-step"><div class="study-step-num">Step 3 · Immerse</div><h4>' + step3Title + '</h4><p>' + step3Body + '</p></div>' +
           '<div class="study-step"><div class="study-step-num">Step 4 · Lock In</div><h4>Ear Trainer &amp; Anki</h4><p>Run the ' + DATA.ear_drills.length + ' Ear Checks &amp; ' + DATA.situational_drills.length + ' Speaking Reflexes here, then review your synced Anki cards.</p></div>' +
         '</div>' +
       '</div>' +

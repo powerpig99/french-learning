@@ -122,8 +122,8 @@
               </div>
               <div class="study-step">
                 <div class="study-step-num">Step 3 · Immerse</div>
-                <h4>Watch in French</h4>
-                <p>Watch {% if is_whole_episode %}the full episode{% else %}Chunk {{ "%02d"|format(chunk_idx) }}{% endif %} in French with French subtitles — enjoy the high comprehension!</p>
+                <h4>{% if is_audio_only %}Listen in French{% else %}Watch in French{% endif %}</h4>
+                <p>{% if is_audio_only %}Listen to {% if is_whole_episode %}the full podcast{% else %}Chunk {{ "%02d"|format(chunk_idx) }}{% endif %} in French — follow along or shadow aloud!{% else %}Watch {% if is_whole_episode %}the full episode{% else %}Chunk {{ "%02d"|format(chunk_idx) }}{% endif %} in French with French subtitles — enjoy the high comprehension!{% endif %}</p>
               </div>
               <div class="study-step">
                 <div class="study-step-num">Step 4 · Lock In</div>

@@ -169,7 +169,7 @@ def _ensure_raw_video_link(ep_dir: Path, video: Path) -> Path:
 def ingest(
     episode: str = typer.Option(..., "--episode", "-e", help="Episode identifier, e.g. lupin_s01e01"),
     video: Optional[Path] = typer.Option(
-        None, "--video", "-v", help="Path to source .mkv/.mp4 video (auto-detected in episodes/<ep>/raw/ if omitted)"
+        None, "--video", "-v", help="Path to source video/audio (.mkv/.mp4/.m4a/.mp3; auto-detected in episodes/<ep>/raw/ if omitted)"
     ),
     srt: Optional[Path] = typer.Option(None, "--srt", help="Optional external French .srt/.vtt file"),
     backend: Optional[Literal["mlx_local", "colab_cli"]] = typer.Option(None, "--backend"),
@@ -424,12 +424,21 @@ def cmd_build_media(
     video: Optional[Path] = typer.Option(None, "--video", "-v"),
     condensed: bool = typer.Option(True, "--condensed/--no-condensed"),
     force: bool = typer.Option(False, "--force"),
+    slow_tts_mode: Optional[Literal["spoken_reduction", "all", "off"]] = typer.Option(
+        None, "--slow-tts-mode", help="Override SlowAudio synthesis mode ('spoken_reduction', 'all', or 'off')"
+    ),
 ) -> None:
     """Stage 5: Slice boundary-clamped clips, WebP frames, SlowAudio, condensed.mp3, and HTML Episode Workbook."""
     cfg = load_config()
     scope_idx = chunk or 0
     approved_doc, line_audio_map, condensed_path = build_chunk_media(
-        episode, scope_idx, cfg, source_video=video, build_condensed=condensed, force=force
+        episode,
+        scope_idx,
+        cfg,
+        source_video=video,
+        build_condensed=condensed,
+        force=force,
+        slow_tts_mode=slow_tts_mode,
     )
     scene_html, index_html = build_scene_reader(episode, scope_idx, cfg, line_audio_map=line_audio_map)
     console.print(
@@ -450,6 +459,14 @@ def export(
         "--sync-known/--no-sync-known",
         help="Automatically harvest mature cards from Anki into SQLite before exporting",
     ),
+    deck: Optional[str] = typer.Option(
+        None, "--deck", help="Optional target Anki deck override (e.g. 'French::MediaImmersion::Not a ToE')"
+    ),
+    card_mode: Literal["1mode", "3mode"] = typer.Option(
+        "1mode",
+        "--card-mode",
+        help="Anki card template mode: '1mode' (Listening-First) or '3mode' (Recognition + Dictation + Production)",
+    ),
 ) -> None:
     """Stage 6: Auto-launch Anki (macOS), sync mature cards, and push approved cards (with .apkg fallback)."""
     cfg = load_config()
@@ -463,12 +480,14 @@ def export(
                     f"[green]Anki maturity sync:[/green] MediaImmersion +{sync_res['media_promoted']}, "
                     f"French Tutoring +{sync_res['tutoring_promoted']}"
                 )
-            res = export_chunk_ankiconnect(episode, scope_idx, cfg)
+            res = export_chunk_ankiconnect(
+                episode, scope_idx, cfg, deck_name=deck, card_mode=card_mode
+            )
             did_live = True
             web_note = " · AnkiWeb synced" if res.get("ankiweb_synced") else ""
             upd_note = f", updated={res['updated']}" if res.get("updated") else ""
             console.print(
-                f"[green]AnkiConnect export complete:[/green] added={res['added']}{upd_note}, "
+                f"[green]AnkiConnect export complete ({card_mode}):[/green] added={res['added']}{upd_note}, "
                 f"skipped_existing={res['skipped']}{web_note}"
             )
         except AnkiConnectError as exc:
@@ -476,7 +495,7 @@ def export(
             apkg = True
 
     if apkg or not did_live:
-        apkg_path = export_chunk_apkg(episode, scope_idx, cfg)
+        apkg_path = export_chunk_apkg(episode, scope_idx, cfg, deck_name=deck, card_mode=card_mode)
         console.print(f"[green]Portable Anki package written:[/green] {apkg_path}")
 
 
@@ -552,6 +571,9 @@ def run_episode_pipeline(
     condensed: bool = True,
     do_export: bool = True,
     apkg: bool = False,
+    deck: str | None = None,
+    card_mode: Literal["1mode", "3mode"] = "1mode",
+    slow_tts_mode: str | None = None,
 ) -> dict[str, Any]:
     """
     Resumable state-machine runner: deterministically executes all ready stages for an
@@ -804,7 +826,12 @@ def run_episode_pipeline(
 
     # Stage 5: Local Media Slicing, Stills, SlowAudio, Condensed Track & Episode Workbook
     approved_doc, line_audio_map, condensed_path = build_chunk_media(
-        episode, scope_idx, cfg, source_video=video, build_condensed=condensed
+        episode,
+        scope_idx,
+        cfg,
+        source_video=video,
+        build_condensed=condensed,
+        slow_tts_mode=slow_tts_mode,
     )
     scene_html, index_html = build_scene_reader(episode, scope_idx, cfg, line_audio_map=line_audio_map)
     console.print(
@@ -821,19 +848,23 @@ def run_episode_pipeline(
                 f"[green]Anki maturity sync:[/green] Media +{sres['media_promoted']}, "
                 f"Tutoring +{sres['tutoring_promoted']}"
             )
-            res = export_chunk_ankiconnect(episode, scope_idx, cfg)
+            res = export_chunk_ankiconnect(
+                episode, scope_idx, cfg, deck_name=deck, card_mode=card_mode
+            )
             did_live = True
             web_note = " · AnkiWeb synced" if res.get("ankiweb_synced") else ""
             upd_note = f", updated={res['updated']}" if res.get("updated") else ""
             console.print(
-                f"[green]AnkiConnect export complete:[/green] added={res['added']}{upd_note}, "
+                f"[green]AnkiConnect export complete ({card_mode}):[/green] added={res['added']}{upd_note}, "
                 f"skipped={res['skipped']}{web_note}"
             )
         except AnkiConnectError as exc:
             console.print(f"[yellow]{exc} — falling back to portable .apkg export.[/yellow]")
             apkg = True
         if apkg or not did_live:
-            apkg_path = export_chunk_apkg(episode, scope_idx, cfg)
+            apkg_path = export_chunk_apkg(
+                episode, scope_idx, cfg, deck_name=deck, card_mode=card_mode
+            )
             console.print(f"[green]Portable Anki package written:[/green] {apkg_path}")
 
     console.print(f"[bold green]Done![/bold green] Preview with: uv run fr-pipe serve -e {episode} --open")
@@ -843,7 +874,7 @@ def run_episode_pipeline(
 @app.command()
 def run(
     episode: str = typer.Option(..., "--episode", "-e", help="Episode or movie identifier, e.g. lupin_s01e02"),
-    video: Optional[Path] = typer.Option(None, "--video", "-v", help="Optional video path (auto-detected in episodes/<ep>/raw/ if omitted)"),
+    video: Optional[Path] = typer.Option(None, "--video", "-v", help="Optional video/audio path (.mkv/.mp4/.m4a/.mp3; auto-detected in episodes/<ep>/raw/ if omitted)"),
     srt: Optional[Path] = typer.Option(None, "--srt", help="Optional external French .srt file"),
     chunk: Optional[int] = typer.Option(None, "--chunk", "-c", help="Optional single chunk (1..N); omit for the whole episode/movie"),
     mode: Optional[Literal["bridge_a1_a2", "strict_i_plus_1"]] = typer.Option(None, "--mode"),
@@ -855,6 +886,13 @@ def run(
     condensed: bool = typer.Option(True, "--condensed/--no-condensed"),
     do_export: bool = typer.Option(True, "--export/--no-export", help="Run Stage 6 Anki export automatically"),
     apkg: bool = typer.Option(False, "--apkg", help="Also emit portable .apkg alongside AnkiConnect"),
+    deck: Optional[str] = typer.Option(None, "--deck", help="Optional Anki deck override"),
+    card_mode: Literal["1mode", "3mode"] = typer.Option(
+        "1mode", "--card-mode", help="Anki card template mode ('1mode' or '3mode')"
+    ),
+    slow_tts_mode: Optional[Literal["spoken_reduction", "all", "off"]] = typer.Option(
+        None, "--slow-tts-mode", help="Override SlowAudio synthesis mode ('spoken_reduction', 'all', or 'off')"
+    ),
 ) -> None:
     """Resumable single-command runner: advances all ready stages and pauses only at LLM or curation gates."""
     cfg = load_config()
@@ -873,6 +911,9 @@ def run(
         condensed=condensed,
         do_export=do_export,
         apkg=apkg,
+        deck=deck,
+        card_mode=card_mode,
+        slow_tts_mode=slow_tts_mode,
     )
 
 

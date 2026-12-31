@@ -658,7 +658,7 @@
       <div id="mediaNotesList"></div>
 
       <div class="upcoming-card">
-        <strong>Upcoming Series &amp; Films:</strong> <code>Lupin</code> Seasons 1–4 (<code>S01E01–S04E08</code>, 25 episodes) are complete — each new series episode or feature-film immersion guide appears automatically above when built via <code>uv run --directory media-track python ../scripts/build_media_notes.py &lt;slug&gt;</code> — one unified workbook per title with Act navigation inside.
+        <strong>Series, Films &amp; Podcasts:</strong> <code>Lupin</code> Seasons 1–4 (<code>S01E01–S04E08</code>, 25 episodes) and <code>Not a ToE</code> Post #528 Podcasts (Deep Dive &amp; Immersive) are live — each new series episode, feature film, or podcast guide appears automatically above when built via <code>uv run --directory media-track python ../scripts/build_media_notes.py &lt;slug&gt;</code>.
       </div>
     </section>
 
@@ -718,6 +718,9 @@
       const filterBar = document.getElementById("seasonFilterBar");
 
       function seasonGroupOf(item) {
+        if (item.group_key && item.group_label) {
+          return { key: String(item.group_key), label: String(item.group_label) };
+        }
         const slug = String(item.slug || "");
         const m = slug.match(/^([a-z0-9-]+?)-s(\d+)e\d+$/i);
         if (m) {
@@ -790,7 +793,10 @@
                 '<a class="btn btn-primary" href="' + esc(item.href) + '">Open ' + esc(item.short_title) + ' Immersion Notes →</a>' +
               '</div>' +
               '<div class="sub-links">' +
-                '<span style="color: var(--ink-faint);">Copyright-safe public study notes with original practice sentences &amp; neural audio · Private local Workbooks &amp; Anki decks stay local in <code>media-track/</code>.</span>' +
+                (item.own_authored && item.source_url
+                  ? '<a href="' + esc(item.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.source_label || "Read Original Bilingual Essay →") + '</a>' +
+                    '<span style="color: var(--ink-faint);">Own-authored Not a ToE podcast notes &amp; neural audio · Paired with local Episode Workbook &amp; 3-mode Anki deck.</span>'
+                  : '<span style="color: var(--ink-faint);">Copyright-safe public study notes with original practice sentences &amp; neural audio · Private local Workbooks &amp; Anki decks stay local in <code>media-track/</code>.</span>') +
               '</div>' +
             '</article>'
           );

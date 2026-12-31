@@ -57,6 +57,18 @@ def probe_media(video_path: Path) -> dict[str, Any]:
     return json.loads(proc.stdout)
 
 
+def has_video_stream(probe_meta: dict[str, Any]) -> bool:
+    """Return True if probe metadata contains a real video stream (ignoring attached album art)."""
+    for stream in probe_meta.get("streams", []):
+        if stream.get("codec_type") != "video":
+            continue
+        disp = stream.get("disposition") or {}
+        if int(disp.get("attached_pic", 0)):
+            continue
+        return True
+    return False
+
+
 def extract_audio_and_embedded_srt(
     video_path: Path,
     work_dir: Path,

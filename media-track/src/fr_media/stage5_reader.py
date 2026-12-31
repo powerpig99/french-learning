@@ -214,10 +214,12 @@ def build_scene_reader(
     )
     scene_tpl = env.get_template("scene_reader.html")
     condensed_rel = "condensed.mp3" if (output_dir / "condensed.mp3").exists() else ""
+    is_audio_only = bool(card_rows) and not any(r["screenshot"] for r in card_rows)
     html_text = scene_tpl.render(
         episode_id=episode_id,
         chunk_idx=chunk_idx,
         is_whole_episode=is_whole_episode,
+        is_audio_only=is_audio_only,
         chunk_span=chunk_span,
         learner_mode=learner_mode,
         scene_title=guide.scene_title,
