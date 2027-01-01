@@ -24,13 +24,13 @@ french-learning/
 │   ├── build_class_03.py                      # Class 3 audio + Anki + workbook data builder
 │   ├── class_04_data.py                       # Class 4 structured phrase, drill & quiz source data
 │   ├── build_class_04.py                      # Class 4 audio + Anki + workbook data builder
-│   ├── media_lupin_s01e01_data.py             # Public Media Immersion notes sources (25 Lupin S01–S04 + 4 Not a ToE #528–#529 podcasts)
+│   ├── media_lupin_s01e01_data.py             # Public Media Immersion notes sources (25 Lupin S01–S04 + 6 Not a ToE #528–#530 podcasts)
 │   └── build_media_notes.py                   # Media Immersion neural audio + manifest-backed workbook data builder
 ├── media-notes/
 │   ├── assets/                                # Shared Media Immersion Notes stylesheet & app shell
 │   ├── catalog.js                             # Auto-generated guide catalog rendered dynamically by index.html
 │   ├── lupin-s01e01/ … lupin-s04e08/          # 25 public full-episode Lupin S01–S04 study workbooks + neural MP3s
-│   └── not-a-toe-52{8,9}-{deep-dive,immersive}/ # 4 public Not a ToE Posts #528–#529 French podcast study workbooks + neural MP3s
+│   └── not-a-toe-5{28,29,30}-{deep-dive,immersive}/ # 6 public Not a ToE Posts #528–#530 French podcast study workbooks + neural MP3s
 ├── media-track/                               # Local-first TV/Movie Immersion pipeline (episodes/ gitignored & excluded from Pages)
 └── sessions/
     ├── class-01/                              # 17/12 — Class 1 (Survival, Intro, Numbers 0–99, Grammar & Culture)
@@ -67,7 +67,7 @@ french-learning/
    - **Class 2 (`sessions/class-02/workbook/`):** Class 1 recall exercises (Slides 2–8 + Lucas audio studio), family & relationship status (`femme` / `fils` trap soundboard), Catherine model & 2-person family builder, likes/dislikes & intensity builder, singular-vs-plural audio ear trainer, articles, possessives (`mon amie`), `pas de` vs. `pas le`, rapid-fire grammar reflex drill, 4 immersion role-plays, and 396 exact-text neural MP3s.
    - **Class 3 (`sessions/class-03/workbook/`):** Class 2 recall exercises (Slides 2–9 + Sophie audio studio), days/months/seasons/dates (`le premier`, `mars`, `août`, Birthday Builder), 12h & 24h Clock Ear Trainer, daily routine studio + Routine Builder + Dentist appointment dialogue, `aller` & `futur proche`, places/countries (`au / en / aux / du / des`), reflexive verbs, time prepositions (`au printemps`, `le lundi` vs `lundi`), rapid-fire grammar reflex drill, French culture (`35h`, `l'apéro`, `métro, boulot, dodo`, 11 public holidays), 4 immersion role-plays, and 460 exact-text neural MP3s.
    - **Class 4 (`sessions/class-04/workbook/`):** Class 3 recall exercises (Slides 2–7 + Emma audio studio), food/drinks/meals & tastes (`un œuf` vs `des œufs`, `du bœuf` vs `des bœufs`, Meal & Taste Builder), shopping & quantities (`toujours de / d'`, Quantity & Price Ear Trainer), restaurant Client/Serveur dialogue studio + *bœuf bourguignon* + Bistro Order Builder, partitives (`du / de la / de l' / des` → `pas de`) & invariable `Il y a`, `prendre` & `boire` + polite `je voudrais`, Part IV exercises, rapid-fire grammar reflex drill, French dining culture (`baguette`, free `carafe d'eau`, course order, `service compris`, local markets), 4 immersion role-plays, and 450 exact-text neural MP3s.
-   - **Media Immersion Notes (`media-notes/`):** 29 public study guides — 25 copyright-safe *Lupin* Seasons 1–4 (`S01E01`–`S04E08`) guides (1,500 unique expressions, 5,670 MP3s) plus 4 own-authored *Not a ToE* Posts #528–#529 French podcast guides (`not-a-toe-52{8,9}-{deep-dive,immersive}`: 160 unique expressions, 24 grammar pillars, 40 conceptual/idiom notes, 650 neural MP3s), paired locally with audio-only `media-track/` Episode Workbooks and 3-mode Anki cards (`French::MediaImmersion::Not a ToE`: Recognition, Dictation & EN → FR Production).
+   - **Media Immersion Notes (`media-notes/`):** 31 public study guides — 25 copyright-safe *Lupin* Seasons 1–4 (`S01E01`–`S04E08`) guides (1,500 unique expressions, 5,670 MP3s) plus 6 own-authored *Not a ToE* Posts #528–#530 French podcast guides (`not-a-toe-5{28,29,30}-{deep-dive,immersive}`: 240 unique expressions, 36 grammar pillars, 60 conceptual/idiom notes, 976 neural MP3s), paired locally with audio-only `media-track/` Episode Workbooks and 3-mode Anki cards (`French::MediaImmersion::Not a ToE`: Recognition, Dictation & EN → FR Production).
    - Drill scores and mastery progress save automatically in browser `localStorage`.
 
 2. **Sync or Import the Anki Decks (3 Card Types per Note):**
