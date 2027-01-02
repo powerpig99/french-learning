@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Class 3 French Guided Workbook — Calm Linear Editorial Course Aesthetic
-   (Matches Classes 1 & 2 Design System 1:1 + Clock Ear Trainer & Culture Cards)
+   Shared French Guided Workbook — Calm Linear Editorial Course Aesthetic
+   (Shared by every sessions/class-XX/workbook)
    ========================================================================== */
 
 :root {
@@ -574,7 +574,7 @@ html, body {
   margin-top: 1px;
 }
 
-/* Passage Read-Aloud Quote (Lucas & Catherine Studios) */
+/* Passage Read-Aloud Quote  */
 .passage-quote {
   font-family: var(--font-display);
   font-size: 19px;
@@ -829,6 +829,30 @@ html, body {
   border-bottom: 1px solid var(--border);
 }
 .dialogue-line:last-child { border-bottom: none; }
+
+/* Numbers Grid (0-99) */
+.number-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 6px;
+}
+
+.num-tile {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 7px 4px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--ink);
+  transition: border-color 0.12s, transform 0.12s;
+}
+.num-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+.num-tile.band-core { border-top: 2.5px solid var(--sage); }
+.num-tile.band-mid { border-top: 2.5px solid var(--accent); }
+.num-tile.band-hard { border-top: 2.5px solid var(--terracotta); }
+.num-digit { font-size: 17px; font-weight: 800; line-height: 1.1; }
+.num-word { font-size: 10.5px; color: var(--ink-muted); margin-top: 2px; word-break: break-word; }
 
 /* Chapter Footer */
 .chapter-footer {

@@ -16,14 +16,15 @@ french-learning/
 ├── scripts/
 │   ├── tutoring_common.py                     # Shared card derivation/HTML validation, Edge-TTS + compact hash manifests, genanki & default-on AnkiConnect sync
 │   ├── audio_manifests/                       # Compact sha256[:16] TTS spec manifests for automatic stale-MP3 invalidation across Classes 1–4 & Media Notes
+│   ├── class_build.py                         # Shared class build pipeline (audio plan, .apkg, data.js, sync)
 │   ├── class_01_data.py                       # Class 1 structured phrase, drill & quiz source data
-│   ├── build_class_01.py                      # Class 1 audio + Anki + workbook data builder
+│   ├── build_class_01.py                      # Class 1 build config (IDs + class-specific sections)
 │   ├── class_02_data.py                       # Class 2 structured phrase, drill & quiz source data
-│   ├── build_class_02.py                      # Class 2 audio + Anki + workbook data builder
+│   ├── build_class_02.py                      # Class 2 build config (IDs + class-specific sections)
 │   ├── class_03_data.py                       # Class 3 structured phrase, drill & quiz source data
-│   ├── build_class_03.py                      # Class 3 audio + Anki + workbook data builder
+│   ├── build_class_03.py                      # Class 3 build config (IDs + class-specific sections)
 │   ├── class_04_data.py                       # Class 4 structured phrase, drill & quiz source data
-│   ├── build_class_04.py                      # Class 4 audio + Anki + workbook data builder
+│   ├── build_class_04.py                      # Class 4 build config (IDs + class-specific sections)
 │   ├── media_lupin_s01e01_data.py             # Public Media Immersion notes sources (25 Lupin S01–S04 + 6 Not a ToE #528–#530 podcasts)
 │   └── build_media_notes.py                   # Media Immersion neural audio + manifest-backed workbook data builder
 ├── media-notes/
@@ -33,6 +34,7 @@ french-learning/
 │   └── not-a-toe-5{28,29,30}-{deep-dive,immersive}/ # 6 public Not a ToE Posts #528–#530 French podcast study workbooks + neural MP3s
 ├── media-track/                               # Local-first TV/Movie Immersion pipeline (episodes/ gitignored & excluded from Pages)
 └── sessions/
+    ├── assets/                                # Shared workbook engine (engine.js) & stylesheet (styles.css)
     ├── class-01/                              # 17/12 — Class 1 (Survival, Intro, Numbers 0–99, Grammar & Culture)
     │   ├── 00-original-notes-transcription.md # Exact transcription of all 6 handwritten pages
     │   ├── 01-study-guide.md                  # Full study guide with IPA, liaison cues & micro-gaps filled
@@ -85,7 +87,13 @@ french-learning/
 
 ## Adding Future Sessions
 
-When finishing Class 5, add the new session under `sessions/class-05/` using the same layout (`00-original-notes-transcription.md`, `01-study-guide.md`, `02-7-day-prep-plan.md`, `workbook/`, `anki/`), replicate `scripts/build_class_04.py` + `sessions/class-04/anki/README-anki.md` (`scripts/tutoring_common.py` automatically builds and syncs all **3 Anki card types per note** — Recognition, Dictation, and Production — and validates non-empty `english` prompts plus 100% French typing-bar coverage via `TYPING_BAR_CHARS`), add a card to root `index.html`, and push to `main` — GitHub Actions publishes automatically.
+When finishing Class 5, add the new session under `sessions/class-05/` using the same layout (`00-original-notes-transcription.md`, `01-study-guide.md`, `02-7-day-prep-plan.md`, `workbook/`, `anki/`):
+
+1. **Source data:** write `scripts/class_05_data.py` with `CARDS`, `CATEGORIES`, `SITUATIONAL_DRILLS`, `ROLEPLAYS`, `EXERCISES`, `GRAMMAR_REFLEX_DRILLS`, `MOCK_TEST` and any class-specific passages or ear-trainer clips.
+2. **Builder:** copy `scripts/build_class_04.py` to `scripts/build_class_05.py`, set `number`, `date`, `deck_title`, fresh `model_id`/`deck_id`, and list the class-specific `sections` (`plan.passage`, `plan.dialogue`, `plan.ear_items`, `plan.pron_traps`, …). `scripts/class_build.py` does the rest, and `scripts/tutoring_common.py` automatically builds and syncs all **3 Anki card types per note** (Recognition, Dictation, and Production) and validates non-empty `english` prompts plus 100% French typing-bar coverage via `TYPING_BAR_CHARS`. Copy and adapt `sessions/class-04/anki/README-anki.md`.
+3. **Workbook page:** copy `sessions/class-04/workbook/index.html` and update the titles and sidebar chapter labels. It loads the shared `sessions/assets/styles.css` and `sessions/assets/engine.js`.
+4. **Workbook content:** write `sessions/class-05/workbook/app.js` as a call to `window.FrenchWorkbook.start({ classNumber, storageKey, defaults, setup })`. `setup(engine)` returns `days`, `views` (`ch1`…`chN`) and `plan`, and mounts shared components such as `mountPhraseList`, `mountExercise`, `mountSituationDrill`, `mountTrueFalse`, `mountChoiceEarTrainer`, `mountDialogueStudio`, `mountGrammarReflexDrill` and `mountMockTest`. Fix shared behavior once in `sessions/assets/engine.js`.
+5. **Hub & publish:** add a card to root `index.html`, and push to `main` — GitHub Actions publishes automatically.
 
 ---
 
