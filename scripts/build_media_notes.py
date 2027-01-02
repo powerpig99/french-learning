@@ -14,6 +14,24 @@ Usage:
   uv run --directory media-track python ../scripts/build_media_notes.py lupin-s01e01
   uv run --directory media-track python ../scripts/build_media_notes.py lupin-s01e02 --verify-only
   uv run --directory media-track python ../scripts/build_media_notes.py --catalog-only
+  python3 scripts/build_media_notes.py --all --no-tts      # rebuild data.js/index.html, audio untouched
+  python3 scripts/build_media_notes.py --all --verify-only --episodes-dir /path/to/episodes
+
+Authoring guidelines for `scripts/media_<slug>_data.py`:
+- Vocab: 60 items is a ceiling, not a target. Prefer fewer, high-value expressions.
+  Verification prints non-blocking advisories for oversized guides, rare words
+  (Lexique < 2 per million) and near-duplicates of terms in earlier guides.
+- Levels: vocab and grammar items get an approximate CEFR-style `level`
+  ("A2", "B1" or "B2+"). Vocab levels come from Lexique frequency and are stored in
+  `scripts/media_levels.json` (refresh with `python3 scripts/media_notes_quality.py`).
+  Set `"level"` on a vocab item or grammar pattern to override the stored value.
+- `standard`: write it as the same sentence with spoken reductions restored
+  (ne-drop, t'as, y'a, elisions). The UI shows it only when such a reduction is
+  detected (`show_standard` in data.js); set `"show_standard"` on an item to override.
+  `has_reduction` still means spoken != standard.
+- Ear drills: options are shuffled at render time. Keep all options similar in length
+  and plausibility, put explanations in `explain`, and don't quote the audio in
+  `question`. Verification fails when correct answers are systematically the longest.
 """
 
 from __future__ import annotations
@@ -23,12 +41,16 @@ import asyncio
 import html
 import importlib
 import json
+import os
 import re
 import sys
 import time
 from pathlib import Path
 
-import edge_tts
+try:
+    import edge_tts
+except ImportError:  # only needed to synthesize audio
+    edge_tts = None
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -38,6 +60,7 @@ from tutoring_common import (
     reconcile_audio_manifest,
     write_audio_manifest,
 )
+import media_notes_quality as quality
 
 VOICES = {
     "F": "fr-FR-DeniseNeural",
@@ -221,6 +244,7 @@ def build_audio_and_payload(mod) -> tuple[list[tuple[str, str, str, str]], dict]
         exact_by_text[key] = (norm_fn, slow_fn)
         return norm_fn, slow_fn
 
+    slug = mod.META.get("slug", "")
     vocab_out = []
     index_rows = []
     for item in mod.VOCAB_ITEMS:
@@ -228,6 +252,10 @@ def build_audio_and_payload(mod) -> tuple[list[tuple[str, str, str, str]], dict]
             item["spoken"], item["voice"], item["id"], item.get("tts_spoken")
         )
         rec = dict(item)
+        rec["show_standard"] = quality.show_standard(item)
+        level = quality.resolve_vocab(slug, item).get("level")
+        if level:
+            rec["level"] = level
         rec["audio"] = f"audio/{norm_fn}"
         rec["slow_audio"] = f"audio/{slow_fn}"
         rec.pop("tts_spoken", None)
@@ -242,6 +270,8 @@ def build_audio_and_payload(mod) -> tuple[list[tuple[str, str, str, str]], dict]
                 "register": item["register"],
                 "french": item["spoken"],
                 "standard": item["standard"] if item["standard"] != item["spoken"] else "",
+                "show_standard": rec["show_standard"],
+                **({"level": level} if level else {}),
                 "english": item["english"],
                 "ipa_cue": item["ipa_cue"],
                 "audio": rec["audio"],
@@ -250,14 +280,16 @@ def build_audio_and_payload(mod) -> tuple[list[tuple[str, str, str, str]], dict]
         )
 
     grammar_out = []
-    for grp in mod.GRAMMAR_PATTERNS:
+    for g_idx, grp in enumerate(mod.GRAMMAR_PATTERNS):
         g_rec = dict(grp)
+        g_rec["level"] = quality.resolve_grammar(slug, grp, g_idx)
         ex_list = []
         for ex in grp["examples"]:
             norm_fn, slow_fn = resolve_exact_clip(
                 ex["spoken"], ex["voice"], ex["id"], ex.get("tts_spoken")
             )
             e_rec = dict(ex)
+            e_rec["show_standard"] = quality.show_standard(ex)
             e_rec["audio"] = f"audio/{norm_fn}"
             e_rec["slow_audio"] = f"audio/{slow_fn}"
             e_rec.pop("tts_spoken", None)
@@ -271,6 +303,8 @@ def build_audio_and_payload(mod) -> tuple[list[tuple[str, str, str, str]], dict]
                     "register": ex.get("note", "Spoken Pattern"),
                     "french": ex["spoken"],
                     "standard": ex["standard"] if ex["standard"] != ex["spoken"] else "",
+                    "show_standard": e_rec["show_standard"],
+                    "level": g_rec["level"],
                     "english": ex["english"],
                     "ipa_cue": ex.get("note", ""),
                     "audio": e_rec["audio"],
@@ -313,6 +347,7 @@ def build_audio_and_payload(mod) -> tuple[list[tuple[str, str, str, str]], dict]
             item["spoken"], item["voice"], item["id"], item.get("tts_spoken")
         )
         rec = dict(item)
+        rec["show_standard"] = quality.show_standard(item)
         rec["audio"] = f"audio/{norm_fn}"
         rec["slow_audio"] = f"audio/{slow_fn}"
         rec.pop("tts_spoken", None)
@@ -324,6 +359,7 @@ def build_audio_and_payload(mod) -> tuple[list[tuple[str, str, str, str]], dict]
             item["model_spoken"], item["voice"], item["id"], item.get("tts_spoken")
         )
         rec = dict(item)
+        rec["show_standard"] = quality.show_standard(item, "model_spoken", "model_standard")
         rec["audio"] = f"audio/{norm_fn}"
         rec["slow_audio"] = f"audio/{slow_fn}"
         rec.pop("tts_spoken", None)
@@ -342,11 +378,28 @@ def build_audio_and_payload(mod) -> tuple[list[tuple[str, str, str, str]], dict]
     return jobs, payload
 
 
+def stale_audio_clips(jobs: list[tuple[str, str, str, str]], audio_dir: Path, manifest_path: Path) -> list[str]:
+    """Clips that are missing or whose manifest hash no longer matches the text. Read-only."""
+    prev = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    stale = []
+    for fn, txt, vc, rt in jobs:
+        spec = audio_spec_hash(prepare_tts_text(txt), VOICES[vc], rt)
+        entry = prev.get(fn)
+        if isinstance(entry, dict):
+            entry = audio_spec_hash(entry["tts_input"], entry["voice"], entry["rate"])
+        out = audio_dir / fn
+        if entry != spec or not out.exists() or out.stat().st_size <= 1000:
+            stale.append(fn)
+    return stale + sorted(set(prev) - {fn for fn, *_ in jobs})
+
+
 async def synthesize_all(
     jobs: list[tuple[str, str, str, str]],
     audio_dir: Path,
     manifest_path: Path | None = None,
 ) -> tuple[int, int]:
+    if edge_tts is None:
+        raise SystemExit("edge_tts is not installed; run via `uv run --directory media-track` or pass --no-tts.")
     audio_dir.mkdir(parents=True, exist_ok=True)
     jobs_specs = {
         fn: audio_spec_hash(prepare_tts_text(txt), VOICES[vc], rt)
@@ -463,6 +516,8 @@ def verify_media_notes_module(
     *,
     check_copyright: bool = True,
     extra_excluded_names: set[str] | None = None,
+    episodes_dir: Path | None = None,
+    require_transcript: bool = False,
 ) -> dict[str, int]:
     """
     Validate module schema completeness, `has_reduction` consistency, and full-field
@@ -562,6 +617,8 @@ def verify_media_notes_module(
         for fld in ("term", "pos", "register", "meaning", "usage", "english", "ipa_cue"):
             if not str(it.get(fld) or "").strip():
                 errors.append(f"VOCAB_ITEMS {it.get('id')}: empty field {fld!r}")
+        if "level" in it and it["level"] not in quality.LEVELS:
+            errors.append(f"VOCAB_ITEMS {it.get('id')}: level must be one of {quality.LEVELS}")
         if "has_reduction" in it:
             actual_diff = (it.get("spoken") or "").strip() != (it.get("standard") or "").strip()
             if bool(it["has_reduction"]) != actual_diff:
@@ -570,6 +627,8 @@ def verify_media_notes_module(
                     f"mismatches spoken!=standard ({actual_diff})"
                 )
     for grp in grammar:
+        if "level" in grp and grp["level"] not in quality.LEVELS:
+            errors.append(f"GRAMMAR_PATTERNS {grp.get('id')}: level must be one of {quality.LEVELS}")
         for ex in grp.get("examples") or []:
             _check_item(ex, "GRAMMAR_PATTERNS", ("spoken", "standard"))
             _check_tts_advisories(ex.get("id", ""), ex.get("spoken", ""), ex.get("standard", ""), ex.get("tts_spoken"))
@@ -591,6 +650,9 @@ def verify_media_notes_module(
         corr = it.get("correct")
         if not isinstance(opts, list) or len(opts) < 2 or not isinstance(corr, int) or not (0 <= corr < len(opts)):
             errors.append(f"EAR_DRILLS {it.get('id')}: invalid options/correct")
+        elif len({str(o).strip().lower() for o in opts}) != len(opts):
+            errors.append(f"EAR_DRILLS {it.get('id')}: duplicate options")
+    errors.extend(quality.check_option_balance(ear))
     for it in sit:
         _check_item(it, "SITUATIONAL_DRILLS", ("model_spoken", "model_standard"))
         _check_tts_advisories(
@@ -627,6 +689,7 @@ def verify_media_notes_module(
     exact_hits = 0
     ngram_hits = 0
     char_hits = 0
+    transcript_lines = 0
 
     if check_copyright and not meta.get("own_authored"):
         excluded_names: set[str] = set()
@@ -636,17 +699,22 @@ def verify_media_notes_module(
             excluded_names |= {n.strip().lower() for n in extra_excluded_names if n.strip()}
 
         ep_id = slug.replace("-", "_")
-        aligned_path = ROOT / "media-track" / "episodes" / ep_id / "work" / "aligned_lines.json"
+        base = Path(episodes_dir or os.environ.get("MEDIA_NOTES_EPISODES_DIR") or ROOT / "media-track" / "episodes")
+        aligned_path = base / ep_id / "work" / "aligned_lines.json"
         ep_sents: set[str] = set()
         ep_4grams: set[tuple[str, ...]] = set()
         if aligned_path.exists():
             aligned = json.loads(aligned_path.read_text(encoding="utf-8"))
+            transcript_lines = len(aligned.get("lines") or [])
             for ln in aligned.get("lines") or []:
                 for fld in ("adjudicated_verbatim", "standard_written", "srt_text", "asr_text"):
                     words = _norm_words(ln.get(fld, ""))
                     if words:
                         ep_sents.add(" ".join(words))
                         ep_4grams |= _ngrams(words, 4)
+
+        if require_transcript and not ep_sents:
+            errors.append(f"COPYRIGHT check impossible: no transcript lines at {aligned_path}")
 
         for label, sent in study_sentences:
             words = _norm_words(sent)
@@ -680,7 +748,10 @@ def verify_media_notes_module(
         for adv in tts_advisories:
             print(f"    - {adv}", flush=True)
 
+    balance = quality.option_length_stats(ear)
     return {
+        "transcript_lines": transcript_lines,
+        "longest_correct": balance["longest"],
         "fields": len(all_fields),
         "sentences": len(study_sentences),
         "exact_overlap": exact_hits,
@@ -765,6 +836,25 @@ def main() -> None:
         default="",
         help="Comma-separated extra character names to forbid in public study notes.",
     )
+    parser.add_argument("--all", action="store_true", help="Process every scripts/media_*_data.py guide.")
+    parser.add_argument(
+        "--no-tts",
+        action="store_true",
+        help="Rebuild data.js and index.html without TTS; fails if any audio clip is missing or stale.",
+    )
+    parser.add_argument(
+        "--episodes-dir",
+        type=Path,
+        default=None,
+        help="Directory holding <ep>/work/aligned_lines.json (env MEDIA_NOTES_EPISODES_DIR; "
+        "default media-track/episodes). When set explicitly, a missing transcript is an error.",
+    )
+    parser.add_argument(
+        "--require-transcript",
+        action="store_true",
+        help="Fail when the transcript for the copyright check is missing.",
+    )
+    parser.add_argument("--quiet-advisories", action="store_true", help="Print only advisory counts.")
     args = parser.parse_args()
 
     if args.catalog_only:
@@ -772,21 +862,57 @@ def main() -> None:
         print(f"Rebuilt {catalog_js}", flush=True)
         return
 
-    slug = args.slug.strip().replace("_", "-")
+    if args.all:
+        slugs = [n[len("media_"):-len("_data")].replace("_", "-") for n in quality.guide_modules()]
+    else:
+        slugs = [args.slug.strip().replace("_", "-")]
+    failures = []
+    for slug in slugs:
+        try:
+            process_guide(slug, args)
+        except SystemExit as exc:
+            if not args.all:
+                raise
+            print(exc, file=sys.stderr, flush=True)
+            failures.append(slug)
+    if args.all and not args.verify_only:
+        rebuild_catalog()
+    if failures:
+        raise SystemExit(f"{len(failures)} guide(s) failed: {', '.join(failures)}")
+
+
+def process_guide(slug: str, args: argparse.Namespace) -> None:
     mod_name = f"media_{slug.replace('-', '_')}_data"
     mod = importlib.import_module(mod_name)
 
     extra_names = {n.strip().lower() for n in args.extra_names.split(",") if n.strip()}
+    explicit_dir = bool(args.episodes_dir or os.environ.get("MEDIA_NOTES_EPISODES_DIR"))
     stats = verify_media_notes_module(
         mod,
         slug,
         check_copyright=not args.skip_copyright_check,
         extra_excluded_names=extra_names,
+        episodes_dir=args.episodes_dir,
+        require_transcript=args.require_transcript or explicit_dir,
     )
+    for kind, items in quality.advisories(mod, slug).items():
+        print(f"  [advisory: {kind}] {len(items)} item(s)", flush=True)
+        if not args.quiet_advisories:
+            for adv in items:
+                print(f"    - {adv}", flush=True)
     jobs, payload = build_audio_and_payload(mod)
+    if args.skip_copyright_check:
+        copyright_note = "copyright=skipped"
+    elif mod.META.get("own_authored"):
+        copyright_note = "copyright=own-authored"
+    elif stats["transcript_lines"]:
+        copyright_note = f"copyright=checked({stats['transcript_lines']} lines)"
+    else:
+        copyright_note = "copyright=NO-TRANSCRIPT"
     print(
-        f"Verified {slug}: {stats['fields']} fields ({stats['sentences']} sentences), "
+        f"Verified {slug}: {stats['fields']} fields ({stats['sentences']} sentences), {copyright_note}, "
         f"exact={stats['exact_overlap']}, 4gram={stats['fourgram_overlap']}, chars={stats['character_names']}, "
+        f"longest_correct={stats['longest_correct']}/{stats['ear']}, "
         f"audio_jobs={len(jobs)} ({stats['vocab']} vocab, {stats['grammar']} grammar, "
         f"{stats['cultural']} cultural, {stats['ear']} ear + {stats['situational']} sit)",
         flush=True,
@@ -800,7 +926,16 @@ def main() -> None:
 
     t0 = time.time()
     manifest_path = ROOT / "scripts" / "audio_manifests" / f"media-{slug}.json"
-    generated, reused = asyncio.run(synthesize_all(jobs, audio_dir, manifest_path=manifest_path))
+    if args.no_tts:
+        stale = stale_audio_clips(jobs, audio_dir, manifest_path)
+        if stale:
+            raise SystemExit(
+                f"--no-tts: {len(stale)} audio clip(s) for {slug} are missing or changed: {stale[:10]}. "
+                "Run the full build for this guide."
+            )
+        generated, reused = 0, len(jobs)
+    else:
+        generated, reused = asyncio.run(synthesize_all(jobs, audio_dir, manifest_path=manifest_path))
 
     data_js = out_dir / "data.js"
     data_js.write_text(
@@ -810,7 +945,7 @@ def main() -> None:
     )
     shell_html = out_dir / "index.html"
     shell_html.write_text(render_shell_html(payload["meta"]), encoding="utf-8")
-    catalog_js = rebuild_catalog()
+    catalog_js = ROOT / "media-notes" / "catalog.js" if args.all else rebuild_catalog()
 
     elapsed = time.time() - t0
     print(
