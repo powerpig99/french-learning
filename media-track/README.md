@@ -69,7 +69,7 @@ uv run fr-pipe run -e not_a_toe_531_deep_dive --video "/path/to/episode.m4a"
 
 Changing `--card-mode` after an export is refused unless you pass `--allow-mode-change`. A replaced `.apkg` is kept in `work/apkg_backups/`. Live notes of the other mode are never overwritten; remove them in Anki first.
 
-In 3-mode typing cards, differences that are only punctuation or spacing (including the space before `? ! : ;`) count as correct. Accents, case, apostrophes and hyphens still matter.
+In 3-mode typing cards: typed answers count as correct when they differ only in capitalization (including accented capitals such as `É`/`é`), punctuation, dashes, arrows, guillemets or spacing (including the space before `? ! : ;`). Curly and straight apostrophes are equivalent, a hyphen and a space are interchangeable (`peut être` for `peut-être`), and `oe` is accepted for `œ`. Accents, missing apostrophes, words run together (`peutêtre`) and any missing, extra or wrong letters still count as mistakes.
 
 Two stdlib-only modules are shared with the builders in `../scripts/`: `src/fr_media/anki_typing.py` (accent bar and typing scripts) and `src/fr_media/tts_text.py` (TTS pronunciation patches). Editing a patch used by the class or media-guide builders invalidates their affected MP3s.
 

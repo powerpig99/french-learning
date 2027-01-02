@@ -110,11 +110,20 @@ function runReader(src) {
 
 function runTyping(src, typed, expected) {
   // Like Anki, mark missing characters on the typed line with '-' placeholders.
-  const nodes = [{ className: "typeGood", textContent: typed }, { className: "typeMissed", textContent: "--" },
+  let nodes = [{ className: "typeGood", textContent: typed }, { className: "typeMissed", textContent: "--" },
     { textContent: "↓" }, { textContent: expected }];
+  let arrow = nodes[2];
+  if (expected === undefined) {
+    // A single argument is real Anki compare_answer() output.
+    nodes = [...typed.matchAll(/<span (class|id)=(\w+)>(.*?)<\/span>/g)].map(([, k, v, t]) => {
+      const n = { className: k === "class" ? v : "", textContent: t.replace(/&#x27;/g, "'") };
+      if (k === "id") arrow = n;
+      return n;
+    });
+  }
   nodes.forEach((n, i) => { n.nextSibling = nodes[i + 1] || null; });
-  nodes[2].parentNode = { firstChild: nodes[0] };
-  const box = { tagName: "CODE", textContent: typed, querySelector: () => nodes[2], appendChild(c) { this.child = c; } };
+  arrow.parentNode = { firstChild: nodes[0] };
+  const box = { tagName: "CODE", textContent: typed, querySelector: () => arrow, appendChild(c) { this.child = c; } };
   vm.runInNewContext(src, {
     document: {
       querySelector: () => null,

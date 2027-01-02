@@ -30,3 +30,6 @@ media-track/.pytest_cache/
 
 # Generated at deploy time by scripts/build_search_index.py
 sessions/assets/search-index.js
+
+# Local record of audio last pushed to this machine's Anki
+scripts/audio_manifests/*.anki-synced.json

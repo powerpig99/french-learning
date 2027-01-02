@@ -133,16 +133,19 @@ TYPING_BACK_SCRIPT = r"""
       var el = document.querySelector(selectors[i]);
       if (el) el.style.display = 'none';
     }
-    // Lenient check: when the typed answer differs only in punctuation, arrows,
-    // dashes, guillemets or spacing, show it as correct. Accents, case,
-    // apostrophes and hyphens still matter and keep Anki's own diff untouched.
+    // Lenient check: ignore capitalization, punctuation, arrows, dashes,
+    // guillemets and spacing. Apostrophe styles are equivalent, a hyphen equals
+    // a space and œ equals oe. Accents, missing apostrophes and any missing,
+    // extra or wrong letters still matter and keep Anki's own diff untouched.
     function frLenient(s) {
-      s = String(s || '');
+      s = String(s || '').toLowerCase();
       if (s.normalize) s = s.normalize('NFC');
       return s
-        .replace(/[\u2018\u2019\u02bc]/g, "'")
+        .replace(/[\u2018\u2019\u02bc\u2032`\u00b4]/g, "'")
+        .replace(/\u0153/g, 'oe')
+        .replace(/\u00e6/g, 'ae')
         .replace(/->|=>/g, ' ')
-        .replace(/[.,;:!?\u2026\u00ab\u00bb"\u201c\u201d()\[\]\u2012-\u2015\u2190-\u21ff\u2794\u27a1]/g, ' ')
+        .replace(/[.,;:!?\u2026\u00ab\u00bb"\u201c\u201d\u201e()\[\]\u2010-\u2015\u2212\u2190-\u21ff\u2794\u27a1-]/g, ' ')
         .replace(/\s+/g, ' ')
         .replace(/^ | $/g, '');
     }
@@ -171,7 +174,7 @@ TYPING_BACK_SCRIPT = r"""
       var forgiven = false;
       try { forgiven = frForgivePunctuation(ta); } catch (err) { /* keep Anki's own diff */ }
       if (dl && ta.textContent.trim()) dl.style.display = 'block';
-      if (dl && forgiven) dl.textContent = 'Correct (punctuation ignored)';
+      if (dl && forgiven) dl.textContent = 'Correct (case and punctuation ignored)';
     }
   })();
 </script>

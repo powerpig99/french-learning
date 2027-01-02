@@ -116,18 +116,35 @@ def test_typing_ignores_punctuation(tmp_path):
     script = re.findall(r"<script>(.*?)</script>", ANKI_3MODE_TEMPLATES[1]["Back"], re.S)[-1]
     f = tmp_path / "t.js"
     f.write_text(script, "utf-8")
-    cases = [
+    # Real Anki output for "Au revoir, monsieur, bonne journée!"
+    real = ("<code id=typeans><span class=typeGood>Au revoir, monsieur</span><span class=typeBad>,</span>"
+            "<span class=typeGood> </span><span class=typeBad>b</span><span class=typeGood>onne journée</span>"
+            "<span class=typeMissed>-</span><span class=typeGood>!</span><br><span id=typearrow>&darr;</span><br>"
+            "<span class=typeGood>Au revoir, monsieur</span><span class=typeGood> </span>"
+            "<span class=typeMissed>! B</span><span class=typeGood>onne journée</span>"
+            "<span class=typeMissed> </span><span class=typeGood>!</span></code>")
+    good = [
+        ["Au revoir, monsieur, bonne journée!", "Au revoir, monsieur ! Bonne journée !"],
         ["Tu viens? Oui!", "Tu viens ? Oui !"],
         ["c’est ça voilà", "c'est ça : « voilà »."],
+        ["C'EST ÇA", "c’est ça"],
         ["a -> b", "a → b"],
-        ["c'est ca", "c'est ça."],
-        ["cest ça", "c'est ça."],
-        ["tu viens", "Tu viens ?"],
-        ["est ce que", "est-ce que"],
+        ["à bientôt, élève", "À bientôt, Élève"],
+        ["peut être", "Peut-être"],
+        ["ma soeur", "Ma sœur"],
     ]
-    out = subprocess.run(["node", str(HARNESS), "typing", str(f), json.dumps(cases)],
+    bad = [
+        ["Au revoir, monsieur, bonne journee!", "Au revoir, monsieur ! Bonne journée !"],
+        ["Au revoir, madame, bonne journée!", "Au revoir, monsieur ! Bonne journée !"],
+        ["Au revoir, monsieur, bonne journé!", "Au revoir, monsieur ! Bonne journée !"],
+        ["Au revoir, monsieur!", "Au revoir, monsieur ! Bonne journée !"],
+        ["ecole", "École"],
+        ["cest ça", "c'est ça."],
+        ["peutêtre", "peut-être"],
+    ]
+    out = subprocess.run(["node", str(HARNESS), "typing", str(f), json.dumps([[real]] + good + bad)],
                          check=True, capture_output=True, text=True).stdout
-    assert json.loads(out) == [c[1] for c in cases[:3]] + [None] * 4
+    assert json.loads(out) == [good[0][1]] + [c[1] for c in good] + [None] * len(bad)
 
 
 @pytest.mark.parametrize("name", ["README.md", "AGENT_WORKFLOW.md"])
