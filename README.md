@@ -40,6 +40,7 @@ french-learning/
 │   ├── lupin-s01e01/ … lupin-s04e08/          # 25 public full-episode Lupin S01–S04 study workbooks + neural MP3s
 │   └── not-a-toe-5{28,29,30}-{deep-dive,immersive}/ # 6 public Not a ToE Posts #528–#530 French podcast study workbooks + neural MP3s
 ├── media-track/                               # Local-first TV/Movie Immersion pipeline (episodes/ gitignored & excluded from Pages)
+│   └── src/fr_media/                          # tts_text.py & anki_typing.py are shared with scripts/ (TTS patches, Anki typing bar)
 └── sessions/
     ├── assets/                                # Shared workbook engine, stylesheet, hub script & generated class catalog
     ├── class-01/                              # 17/12 — Class 1 (Survival, Intro, Numbers 0–99, Grammar & Culture)
@@ -85,7 +86,7 @@ french-learning/
    - Each tutoring note generates **3 cards**: (1) **`Recognition & Listening (FR → EN)`** with Natural/Slow audio & Blur/Reveal, (2) **`Dictation (Audio → Type FR)`** with native `{{type:French}}`, clickable French accent & symbol bar (`é è ê ë à â ç î ï ô ù û œ ' « » — →` + `⇧` uppercase toggle; auto-hides on iOS), and optional English hint, and (3) **`Production (EN → Type FR)`** with English + Register prompt, `{{type:French}}`, and French accent bar.
    - **Automatic AnkiConnect + AnkiWeb sync (default when building):** Run `uv run --with edge-tts --with genanki python3 scripts/build_class_0X.py` (or `--anki-only` for instant push without rebuilding audio) — powered by `scripts/tutoring_common.py` (auto-launches Anki Desktop quietly on macOS, pushes deck/templates/media/notes idempotently without touching existing Card 1 scheduling, and triggers AnkiWeb sync; pass `--no-anki-sync` to skip).
    - Notes removed from the source data are suspended and tagged `obsolete::removed_from_source`. Pass `--delete-obsolete` to delete them permanently. Audio regenerated during a `--no-anki-sync` build is remembered in `scripts/audio_manifests/*.anki-synced.json` and uploaded on the next sync.
-   - Typed answers that differ only in punctuation, dashes, arrows, guillemets or spacing are shown as correct.
+   - Typed answers that differ only in punctuation, dashes, arrows, guillemets or spacing are shown as correct. Accents, case, apostrophes and hyphens still matter. The accent bar and this check live in `media-track/src/fr_media/anki_typing.py`, shared with `fr-pipe`.
    - **Offline `.apkg` Downloads:**
      - Class 1: [`sessions/class-01/anki/class-01-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-01/anki/class-01-french-mastery.apkg) (106 notes / 318 cards + 212 audio clips)
      - Class 2: [`sessions/class-02/anki/class-02-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-02/anki/class-02-french-mastery.apkg) (95 notes / 285 cards + 190 audio clips; nests cleanly under `French Tutoring::Class 02`)
@@ -116,7 +117,7 @@ python3 scripts/build_media_notes.py --verify-only --all --quiet-advisories
 
 Deploys are gated only on the class checks. Media checks run separately and never block a deploy; `media-track` pytest is available as a manual option of the *Media checks* workflow.
 
-The hub's search index (`sessions/assets/search-index.js`) is not committed. The deploy workflow generates it, `fr-pipe serve` builds it on request, and on any other server the hub indexes the content in the browser.
+The hub's search index (`sessions/assets/search-index.js`) is not committed. The deploy workflow generates it, `fr-pipe serve` builds it on request, and on any other server the hub indexes the content in the browser. Results open the matching view in the class workbook or media guide.
 
 ---
 

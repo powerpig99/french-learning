@@ -157,5 +157,24 @@ class SearchIndexTests(unittest.TestCase):
             self.assertEqual(idx["rows"][1][2:], ["b", "c", "d"])
 
 
+class SharedModuleTests(unittest.TestCase):
+    def test_tts_patches_stay_stable(self):
+        # Changing these outputs invalidates existing audio.
+        t = tc.tts_text
+        self.assertEqual(tc.prepare_tts_text(" Comment allez-vous → le 1er mai, t'as -> "),
+                         " Comment tallez-vous ... le premier mai, t'as -> ")
+        self.assertEqual(tc.prepare_tts_text("a", [("a", "b")]), "b")
+        text = " T'as vu ? Tu t'es levé, t’es là, t'auras aperçoit-on -> le 1er "
+        self.assertEqual(t.prepare_media_notes_text(text), "Ta vu ? Tu t'es levé, té là, toras aperçoit-on ... le 1er")
+        self.assertEqual(t.prepare_pipeline_text(text), "Ta vu ? Tu t'es levé, té là, toras aperçoit ton ... le 1er")
+
+    def test_typing_templates(self):
+        self.assertEqual(len(tc.NOTE_FIELD_NAMES), 13)
+        self.assertNotIn("frAccentBar", tc.ANKI_TEMPLATES[0]["Front"] + tc.ANKI_TEMPLATES[0]["Back"])
+        for tpl in tc.ANKI_TEMPLATES[1:]:
+            self.assertIn('id="frAccentBar"', tpl["Front"])
+            self.assertIn("frForgivePunctuation", tpl["Back"])
+
+
 if __name__ == "__main__":
     unittest.main()

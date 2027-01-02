@@ -119,12 +119,15 @@ def test_typing_ignores_punctuation(tmp_path):
     cases = [
         ["Tu viens? Oui!", "Tu viens ? Oui !"],
         ["c’est ça voilà", "c'est ça : « voilà »."],
+        ["a -> b", "a → b"],
         ["c'est ca", "c'est ça."],
         ["cest ça", "c'est ça."],
+        ["tu viens", "Tu viens ?"],
+        ["est ce que", "est-ce que"],
     ]
     out = subprocess.run(["node", str(HARNESS), "typing", str(f), json.dumps(cases)],
                          check=True, capture_output=True, text=True).stdout
-    assert json.loads(out) == [cases[0][1], cases[1][1], None, None]
+    assert json.loads(out) == [c[1] for c in cases[:3]] + [None] * 4
 
 
 @pytest.mark.parametrize("name", ["README.md", "AGENT_WORKFLOW.md"])

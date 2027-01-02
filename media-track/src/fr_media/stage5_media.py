@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
-import re
 import shutil
 import subprocess
 import tempfile
@@ -25,38 +24,9 @@ from fr_media.models import (
 )
 from fr_media.stage1_asr import find_french_audio_stream, has_video_stream, probe_media
 from fr_media.stage4_guide import scope_suffix
+from fr_media.tts_text import prepare_pipeline_text as prepare_tts_text
 
 console = Console()
-
-# Reused verified French liaison, homograph & spoken-contraction TTS overrides
-TTS_LIAISON_PATCHES: list[tuple[str, str]] = [
-    ("Comment allez-vous", "Comment tallez-vous"),
-    ("comment allez-vous", "comment tallez-vous"),
-    ("aperçoit-on", "aperçoit ton"),
-    (" → ", " ... "),
-    (" -> ", " ... "),
-]
-
-# Spoken tu-elision regex patches so fr-FR-*Neural never spells out 'T';
-# negative lookbehind preserves standard reflexive 'tu t'es' (e.g. "Tu t'es surpassé").
-TTS_CONTRACTION_PATTERNS: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(r"\bT['’]as\b"), "Ta"),
-    (re.compile(r"\bt['’]as\b"), "ta"),
-    (re.compile(r"(?<!\b[Tt]u\s)\bT['’]es\b"), "Té"),
-    (re.compile(r"(?<!\b[Tt]u\s)\bt['’]es\b"), "té"),
-    (re.compile(r"\bT['’]auras\b"), "Toras"),
-    (re.compile(r"\bt['’]auras\b"), "toras"),
-]
-
-
-def prepare_tts_text(text: str) -> str:
-    out = (text or "").strip()
-    for src, dst in TTS_LIAISON_PATCHES:
-        out = out.replace(src, dst)
-    for pat, dst in TTS_CONTRACTION_PATTERNS:
-        out = pat.sub(dst, out)
-    return out
-
 
 def _run_ffmpeg(args: list[str]) -> None:
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args]

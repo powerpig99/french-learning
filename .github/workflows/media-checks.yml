@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches: ["main"]
-    paths: ["scripts/media_*", "scripts/build_media_notes.py", "media-notes/**", ".github/workflows/media-checks.yml"]
+    paths: ["scripts/media_*", "scripts/build_media_notes.py", "scripts/tutoring_common.py", "media-track/src/fr_media/tts_text.py", "media-notes/**", ".github/workflows/media-checks.yml"]
   workflow_dispatch:
     inputs:
       media_track:

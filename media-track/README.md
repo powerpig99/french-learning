@@ -71,6 +71,8 @@ Changing `--card-mode` after an export is refused unless you pass `--allow-mode-
 
 In 3-mode typing cards, differences that are only punctuation or spacing (including the space before `? ! : ;`) count as correct. Accents, case, apostrophes and hyphens still matter.
 
+Two stdlib-only modules are shared with the builders in `../scripts/`: `src/fr_media/anki_typing.py` (accent bar and typing scripts) and `src/fr_media/tts_text.py` (TTS pronunciation patches). Editing a patch used by the class or media-guide builders invalidates their affected MP3s.
+
 ## Data Safety & Backups
 
 - Re-filtering or re-running an already curated episode keeps its approved cards unchanged and carries earlier `skip`/`known` decisions forward. To drop a card, set `decision: skip` in the review queue.

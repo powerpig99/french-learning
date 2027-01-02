@@ -109,10 +109,12 @@ function runReader(src) {
 }
 
 function runTyping(src, typed, expected) {
-  const nodes = [{ textContent: typed }, { textContent: "↓" }, { textContent: expected }];
+  // Like Anki, mark missing characters on the typed line with '-' placeholders.
+  const nodes = [{ className: "typeGood", textContent: typed }, { className: "typeMissed", textContent: "--" },
+    { textContent: "↓" }, { textContent: expected }];
   nodes.forEach((n, i) => { n.nextSibling = nodes[i + 1] || null; });
-  nodes[1].parentNode = { firstChild: nodes[0] };
-  const box = { tagName: "CODE", textContent: typed, querySelector: () => nodes[1], appendChild(c) { this.child = c; } };
+  nodes[2].parentNode = { firstChild: nodes[0] };
+  const box = { tagName: "CODE", textContent: typed, querySelector: () => nodes[2], appendChild(c) { this.child = c; } };
   vm.runInNewContext(src, {
     document: {
       querySelector: () => null,

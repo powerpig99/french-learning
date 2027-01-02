@@ -56,17 +56,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from tutoring_common import (
+    SLOW_RATE,
+    VOICES,
     audio_spec_hash,
     reconcile_audio_manifest,
+    tts_text,
     write_audio_manifest,
 )
 import media_notes_quality as quality
-
-VOICES = {
-    "F": "fr-FR-DeniseNeural",
-    "M": "fr-FR-HenriNeural",
-}
-SLOW_RATE = "-25%"
 
 WORD_RE = re.compile(r"[a-zà-öø-ÿœæ]+", flags=re.IGNORECASE)
 NEG_NE_PLUS_STD_RE = re.compile(
@@ -83,32 +80,7 @@ IMPERATIVE_ES_EN_RE = re.compile(
     flags=re.IGNORECASE,
 )
 
-TTS_LIAISON_PATCHES = [
-    ("Comment allez-vous", "Comment tallez-vous"),
-    ("comment allez-vous", "comment tallez-vous"),
-    (" → ", " ... "),
-    (" -> ", " ... "),
-]
-
-# Spoken tu-elision regex patches so fr-FR-*Neural never spells out 'T';
-# negative lookbehind preserves standard reflexive 'tu t'es' (e.g. "Tu t'es surpassé").
-TTS_CONTRACTION_PATTERNS: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(r"\bT['’]as\b"), "Ta"),
-    (re.compile(r"\bt['’]as\b"), "ta"),
-    (re.compile(r"(?<!\b[Tt]u\s)\bT['’]es\b"), "Té"),
-    (re.compile(r"(?<!\b[Tt]u\s)\bt['’]es\b"), "té"),
-    (re.compile(r"\bT['’]auras\b"), "Toras"),
-    (re.compile(r"\bt['’]auras\b"), "toras"),
-]
-
-
-def prepare_tts_text(text: str) -> str:
-    out = (text or "").strip()
-    for src, dst in TTS_LIAISON_PATCHES:
-        out = out.replace(src, dst)
-    for pat, dst in TTS_CONTRACTION_PATTERNS:
-        out = pat.sub(dst, out)
-    return out
+prepare_tts_text = tts_text.prepare_media_notes_text
 
 
 def render_shell_html(meta: dict) -> str:

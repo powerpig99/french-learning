@@ -11,6 +11,7 @@ import base64
 import csv
 import hashlib
 import html
+import importlib.util
 import json
 import re
 import subprocess
@@ -22,53 +23,25 @@ from typing import Callable
 
 HTML_TAG_RE = re.compile(r"<[^>]+>")
 
-# Shared TTS normalization applied ONLY to Edge-TTS input strings so displayed French stays standard
-# while ensuring natural liaisons, clean arrow pauses, and ordinal readings across all sessions.
-DEFAULT_TTS_LIAISON_PATCHES = [
-    ("Comment allez-vous", "Comment tallez-vous"),
-    ("comment allez-vous", "comment tallez-vous"),
-    (" → ", " ... "),
-    ("1er ", "premier "),
-]
+SHARED_DIR = Path(__file__).resolve().parent.parent / "media-track" / "src" / "fr_media"
 
 
-def prepare_tts_text(text: str, extra_patches: list[tuple[str, str]] | None = None) -> str:
-    out = text
-    for src, dst in DEFAULT_TTS_LIAISON_PATCHES:
-        out = out.replace(src, dst)
-    if extra_patches:
-        for src, dst in extra_patches:
-            out = out.replace(src, dst)
-    return out
+def _load_shared(name: str):
+    """Load a stdlib-only module shared with fr-pipe, without needing its dependencies."""
+    spec = importlib.util.spec_from_file_location(f"_fr_shared_{name}", SHARED_DIR / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
-# Single source of truth for the clickable French accent & symbol bar in typing cards.
-# validate_cards() checks that every non-ASCII character in every card's French text is covered here.
-TYPING_BAR_LETTERS: list[tuple[str, str]] = [
-    ("é", "É"),
-    ("è", "È"),
-    ("ê", "Ê"),
-    ("ë", "Ë"),
-    ("à", "À"),
-    ("â", "Â"),
-    ("ç", "Ç"),
-    ("î", "Î"),
-    ("ï", "Ï"),
-    ("ô", "Ô"),
-    ("ù", "Ù"),
-    ("û", "Û"),
-    ("œ", "Œ"),
-    ("'", "'"),
-]
-TYPING_BAR_SYMBOLS: list[tuple[str, str]] = [
-    ("«", "French opening quote «"),
-    ("»", "French closing quote »"),
-    ("—", "Em dash —"),
-    ("→", "Arrow →"),
-]
-TYPING_BAR_CHARS: set[str] = {ch for pair in TYPING_BAR_LETTERS for ch in pair} | {
-    sym for sym, _ in TYPING_BAR_SYMBOLS
-}
+tts_text = _load_shared("tts_text")
+_anki_typing = _load_shared("anki_typing")
+
+# TTS normalization applied ONLY to Edge-TTS input strings so displayed French stays standard.
+prepare_tts_text = tts_text.prepare_class_text
+
+# validate_cards() checks that every non-ASCII character in every card's French text is on the typing bar.
+TYPING_BAR_CHARS = _anki_typing.TYPING_BAR_CHARS
 
 
 def strip_html_tags(html_text: str) -> str:
@@ -116,7 +89,7 @@ def validate_cards(
         uncovered = sorted({ch for ch in c["french"] if ord(ch) > 127 and ch not in TYPING_BAR_CHARS})
         assert not uncovered, (
             f"Uncovered non-ASCII char(s) {uncovered!r} on {c['id']} ({c['french']!r}): "
-            "normalize to ASCII (e.g. curly apostrophe → ') or add to TYPING_BAR_LETTERS/TYPING_BAR_SYMBOLS in tutoring_common.py"
+            "normalize to ASCII (e.g. curly apostrophe → ') or add to TYPING_BAR_LETTERS/TYPING_BAR_SYMBOLS in media-track/src/fr_media/anki_typing.py"
         )
 
 
@@ -686,148 +659,6 @@ ANKI_BACK = """
 </script>
 """
 
-_ACCENT_BAR_HTML = (
-    '\n  <div class="accent-bar" id="frAccentBar">\n'
-    '    <span class="accent-label">Accents:</span>\n'
-    '    <button type="button" class="accent-key accent-shift" data-shift="1" title="Toggle uppercase (or Shift+click any letter)">⇧</button>\n'
-    + "".join(
-        f'    <button type="button" class="accent-key" data-lower="{lo}" data-upper="{up}">{lo}</button>\n'
-        for lo, up in TYPING_BAR_LETTERS
-    )
-    + '    <span class="accent-sep" aria-hidden="true"></span>\n'
-    + "".join(
-        f'    <button type="button" class="accent-key" data-lower="{sym}" data-upper="{sym}" title="{title}">{sym}</button>\n'
-        for sym, title in TYPING_BAR_SYMBOLS
-    )
-    + "  </div>\n"
-)
-
-_TYPING_FRONT_SCRIPT = """
-<script>
-  (function() {
-    var bar = document.getElementById('frAccentBar');
-    var inp = document.querySelector('input#typeans');
-    if (bar && !inp) {
-      bar.style.display = 'none';
-    }
-    var hintBtn = document.getElementById('hintToggleBtn');
-    var hintBox = document.getElementById('dictHint');
-    if (hintBtn && hintBox) {
-      hintBtn.addEventListener('mousedown', function(e) { e.preventDefault(); });
-      hintBtn.addEventListener('click', function() {
-        var open = hintBox.style.display !== 'none';
-        hintBox.style.display = open ? 'none' : 'block';
-        hintBtn.textContent = open ? '💡 English Hint' : '🙈 Hide Hint';
-        if (inp) inp.focus();
-      });
-    }
-    if (!bar || !inp) return;
-    inp.setAttribute('autocomplete', 'off');
-    inp.setAttribute('autocorrect', 'off');
-    inp.setAttribute('autocapitalize', 'off');
-    inp.setAttribute('spellcheck', 'false');
-    if (!inp.getAttribute('placeholder')) {
-      inp.setAttribute('placeholder', 'Type the French sentence…');
-    }
-    var shifted = false;
-    var shiftBtn = bar.querySelector('[data-shift="1"]');
-    var charBtns = bar.querySelectorAll('.accent-key[data-lower]');
-    function syncCase() {
-      if (shiftBtn) shiftBtn.classList.toggle('active', shifted);
-      for (var i = 0; i < charBtns.length; i++) {
-        var b = charBtns[i];
-        b.textContent = shifted ? b.getAttribute('data-upper') : b.getAttribute('data-lower');
-      }
-    }
-    if (shiftBtn) {
-      shiftBtn.addEventListener('mousedown', function(e) { e.preventDefault(); });
-      shiftBtn.addEventListener('click', function() {
-        shifted = !shifted;
-        syncCase();
-        inp.focus();
-      });
-    }
-    for (var i = 0; i < charBtns.length; i++) {
-      (function(btn) {
-        btn.addEventListener('mousedown', function(e) { e.preventDefault(); });
-        btn.addEventListener('click', function(e) {
-          var useUpper = shifted || e.shiftKey;
-          var ch = useUpper ? btn.getAttribute('data-upper') : btn.getAttribute('data-lower');
-          var s = (typeof inp.selectionStart === 'number') ? inp.selectionStart : inp.value.length;
-          var end = (typeof inp.selectionEnd === 'number') ? inp.selectionEnd : inp.value.length;
-          inp.value = inp.value.slice(0, s) + ch + inp.value.slice(end);
-          inp.focus();
-          var pos = s + ch.length;
-          if (typeof inp.setSelectionRange === 'function') {
-            inp.setSelectionRange(pos, pos);
-          }
-          inp.dispatchEvent(new Event('input', { bubbles: true }));
-          if (shifted) {
-            shifted = false;
-            syncCase();
-          }
-        });
-      })(charBtns[i]);
-    }
-  })();
-</script>
-"""
-
-_TYPING_BACK_CLEANUP_SCRIPT = r"""
-<script>
-  (function() {
-    var selectors = ['.prompt-label', '#frAccentBar', '#hintToggleBtn', '#dictHint'];
-    for (var i = 0; i < selectors.length; i++) {
-      var el = document.querySelector(selectors[i]);
-      if (el) el.style.display = 'none';
-    }
-    var ta = document.getElementById('typeans');
-    var dl = document.getElementById('typeDiffLabel');
-    if (dl && ta && ta.tagName !== 'INPUT' && ta.textContent.trim()) {
-      dl.style.display = 'block';
-    }
-    // Lenient check: when the typed answer differs only in punctuation, arrows,
-    // dashes, guillemets, case or spacing, show it as correct. Any other
-    // difference keeps Anki's own diff untouched.
-    try {
-      var arrow = document.getElementById('typearrow');
-      var expectedEl = document.querySelector('.back-card .fr-sentence');
-      if (!ta || !arrow || !expectedEl || ta.tagName === 'INPUT') return;
-      var lenient = function(s) {
-        s = String(s || '');
-        if (s.normalize) s = s.normalize('NFC');
-        return s.toLowerCase()
-          .replace(/[\u2018\u2019\u02bc`]/g, "'")
-          .replace(/->|=>/g, ' ')
-          .replace(/[.,;:!?\u2026\u00ab\u00bb"\u201c\u201d()\[\]\/\u2010-\u2015\u2190-\u21ff\u2794\u27a1-]/g, ' ')
-          .replace(/\s+/g, ' ')
-          .replace(/^ | $/g, '');
-      };
-      var typed = '';
-      var node = ta.firstChild;
-      while (node && node !== arrow) {
-        if (node.nodeType === 3) {
-          typed += node.nodeValue;
-        } else if (node.nodeType === 1 && !/(^|\s)typeMissed(\s|$)/.test(node.className || '')) {
-          typed += node.textContent;
-        }
-        node = node.nextSibling;
-      }
-      if (node !== arrow) return;
-      var expected = expectedEl.textContent;
-      var a = lenient(typed);
-      if (!a || a !== lenient(expected)) return;
-      while (ta.firstChild) ta.removeChild(ta.firstChild);
-      var good = document.createElement('span');
-      good.className = 'typeGood';
-      good.textContent = expected;
-      ta.appendChild(good);
-      if (dl) dl.textContent = 'Correct (punctuation ignored)';
-    } catch (err) {}
-  })();
-</script>
-"""
-
 ANKI_DICTATION_FRONT = (
     """
 <div class="wrap">
@@ -852,10 +683,10 @@ ANKI_DICTATION_FRONT = (
     {{type:French}}
   </div>
 """
-    + _ACCENT_BAR_HTML
+    + _anki_typing.ACCENT_BAR_HTML
     + """</div>
 """
-    + _TYPING_FRONT_SCRIPT
+    + _anki_typing.TYPING_FRONT_SCRIPT
 )
 
 ANKI_DICTATION_BACK = (
@@ -889,7 +720,7 @@ ANKI_DICTATION_BACK = (
   </div>
 </div>
 """
-    + _TYPING_BACK_CLEANUP_SCRIPT
+    + _anki_typing.TYPING_BACK_SCRIPT
 )
 
 ANKI_PRODUCTION_FRONT = (
@@ -911,10 +742,10 @@ ANKI_PRODUCTION_FRONT = (
     {{type:French}}
   </div>
 """
-    + _ACCENT_BAR_HTML
+    + _anki_typing.ACCENT_BAR_HTML
     + """</div>
 """
-    + _TYPING_FRONT_SCRIPT
+    + _anki_typing.TYPING_FRONT_SCRIPT
 )
 
 ANKI_PRODUCTION_BACK = (
@@ -947,7 +778,7 @@ ANKI_PRODUCTION_BACK = (
   </div>
 </div>
 """
-    + _TYPING_BACK_CLEANUP_SCRIPT
+    + _anki_typing.TYPING_BACK_SCRIPT
 )
 
 ANKI_TEMPLATES = [
