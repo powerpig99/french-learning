@@ -40,7 +40,7 @@
     });
     MEDIA.forEach((m) => {
       const p = mediaProgress(m);
-      if (p.active || p.missed) items.push({ href: m.href, title: m.short_title || m.slug, sub: `${p.ch}/${p.total} chapters`, p });
+      if (p.active || p.missed) items.push({ href: m.href, title: m.short_title || m.slug, sub: `${p.ch}/${p.total} chapters`, p, review: `${m.href}?view=drills&retry=1` });
     });
     const box = $("continueBox");
     box.hidden = !items.length;
@@ -289,9 +289,17 @@
     return s + (r.kind === "guide" ? 5 : 0);
   }
 
+  const MEDIA_VIEW = { vocab: "vocab", culture: "culture", grammar: "grammar", phrase: "drills" };
+
+  function resultHref(r) {
+    if (r.src.guide) return r.src.href;
+    const q = `q=${encodeURIComponent(r.fr)}`;
+    if (r.src.kind === "class") return `${r.src.href}?${q}`;
+    return `${r.src.href}?view=${MEDIA_VIEW[r.kind] || "index"}&${q}`;
+  }
+
   function resultHtml(r) {
-    const deep = r.src.kind === "class" && !r.src.guide;
-    const href = deep ? `${r.src.href}?q=${encodeURIComponent(r.fr)}` : r.src.href;
+    const href = resultHref(r);
     const lang = r.kind === "guide" || r.kind === "grammar" ? "" : 'lang="fr"';
     return `<li><a class="result" href="${safeHref(href)}">
       <span class="result-fr" ${lang}>${esc(r.fr)}</span>

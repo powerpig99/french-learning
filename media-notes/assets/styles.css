@@ -671,3 +671,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
+
+/* Item opened from a hub search result */
+.is-linked { outline: 2px solid var(--accent); outline-offset: 3px; scroll-margin-top: 76px; }

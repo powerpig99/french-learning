@@ -265,6 +265,8 @@
   let recallDir = "fr-en";
   let recallIdx = 0;
   let recallShown = false;
+  let linked = null; // item opened from a hub search result
+  function linkClass(item) { return item === linked ? " is-linked" : ""; }
 
   function pill(attrs, active, label) {
     return '<button class="btn btn-sm ' + (active ? "btn-primary" : "") + '" type="button" aria-pressed="' + (active ? "true" : "false") + '" ' + attrs + '>' + label + '</button>';
@@ -419,7 +421,7 @@
   function vocabCard(v) {
     const done = state.masteredCards.includes(v.id);
     return (
-      '<article class="study-card' + (done ? ' is-mastered' : '') + '">' +
+      '<article class="study-card' + (done ? ' is-mastered' : '') + linkClass(v) + '">' +
         '<div class="card-top">' +
           vocabMeta(v) +
           '<span class="card-actions">' + audioButtons(v.audio, v.slow_audio, v.term) + masterBtn(v) + '</span>' +
@@ -531,7 +533,7 @@
       }).join("");
 
       return (
-        '<article class="grammar-card">' +
+        '<article class="grammar-card' + linkClass(g) + '">' +
           '<div class="chapter-eyebrow" style="color:var(--sage);">Pattern ' + (idx + 1) + ' of ' + DATA.grammar.length + ' ' + levelBadge(g.level) + '</div>' +
           '<h3>' + esc(g.title) + '</h3>' +
           '<p class="usage-text" style="margin-bottom:10px;">' + esc(g.summary) + '</p>' +
@@ -561,7 +563,7 @@
     let cards = filtered.map(function (c) {
       const idx = DATA.cultural.indexOf(c);
       return (
-        '<article class="study-card culture-card">' +
+        '<article class="study-card culture-card' + linkClass(c) + '">' +
           '<div class="card-top">' +
             '<span class="card-meta">' +
               '<span class="badge badge-terracotta">#' + String(idx + 1).padStart(2, "0") + '</span>' +
@@ -686,7 +688,7 @@
     let sitHtml = DATA.situational_drills.map(function (s, idx) {
       const shown = !!sitRevealed[s.id];
       return (
-        '<article class="drill-card">' +
+        '<article class="drill-card' + linkClass(s) + '">' +
           '<div class="card-top">' +
             '<span class="badge badge-sage">Speak Aloud ' + (idx + 1) + ' / ' + DATA.situational_drills.length + '</span>' +
             (shown ? '<span class="card-actions" data-focus="sit-' + esc(s.id) + '" tabindex="-1">' + audioButtons(s.audio, s.slow_audio, "model reply " + (idx + 1)) + '</span>' : '') +
@@ -841,6 +843,10 @@
   function goTo(view, moveFocus) {
     stopAudio();
     currentView = view;
+    linked = null;
+    if (window.location.search) {
+      try { history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (_) {}
+    }
     render();
     if (moveFocus) {
       const h = stage.querySelector(".chapter-title");
@@ -990,5 +996,62 @@
     else if (currentView === "drills") render();
   });
 
+  // ---------- Deep links from the hub: ?view=…&q=… or ?view=drills&retry=1 ----------
+  function linkKey(s) {
+    return fold(String(s || "").replace(/<[^>]+>/g, "")).replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function findLinked(list, q, field) {
+    const key = linkKey(q);
+    if (!key) return null;
+    const keyOf = function (it) { return linkKey(field(it)); };
+    // The search index truncates very long text with an ellipsis.
+    const cut = /…$/.test(q) && q.length > 200;
+    return list.find(function (it) { return keyOf(it) === key; }) ||
+      (cut ? list.find(function (it) { return keyOf(it).indexOf(key) === 0; }) : null) || null;
+  }
+
+  function applyDeepLink() {
+    const params = new URLSearchParams(window.location.search);
+    const q = (params.get("q") || "").trim();
+    let view = params.get("view") || (q ? "index" : "");
+    if (!Object.prototype.hasOwnProperty.call(VIEWS, view)) return;
+    currentView = view;
+    if (view === "drills" && params.has("retry") && missedIds().length) retrySet = missedIds();
+    if (!q) return;
+    const term = function (it) { return it.term; };
+    const targets = {
+      vocab: [DATA.vocab, term],
+      culture: [DATA.cultural, term],
+      grammar: [DATA.grammar, function (g) { return g.title; }],
+      drills: [DATA.situational_drills, function (s) { return s.model_spoken || s.model_standard; }]
+    };
+    if (targets[view]) linked = findLinked(targets[view][0], q, targets[view][1]);
+    if (view === "vocab") vocabQuery = linked ? linked.term : q;
+    else if (linked && view === "drills") sitRevealed[linked.id] = true; // the hub already showed this reply
+    else if (!linked && view !== "brief") {
+      currentView = "index";
+      const row = findLinked(DATA.reference_index, q, term) || findLinked(DATA.reference_index, q, function (r) { return r.french; });
+      indexQuery = row ? (linkKey(row.term) === linkKey(q) ? row.term : row.french) : q;
+    }
+  }
+
+  function showLinked() {
+    const el = stage && stage.querySelector(".is-linked");
+    if (!el) return;
+    if (currentView === "vocab" && filteredVocab().length < 2) return;
+    el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+    const jump = function () { el.scrollIntoView({ block: "start" }); };
+    jump();
+    // Web fonts can shift the layout after the first jump.
+    if (document.fonts && document.fonts.ready) {
+      const y = window.scrollY;
+      document.fonts.ready.then(function () { if (window.scrollY === y && document.contains(el)) jump(); });
+    }
+  }
+
+  applyDeepLink();
   render();
+  showLinked();
 })();
