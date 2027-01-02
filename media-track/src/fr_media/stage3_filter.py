@@ -11,6 +11,7 @@ from typing import Literal
 
 from rich.console import Console
 
+from fr_media.backup import DataSafetyError
 from fr_media.config import PipelineConfig
 from fr_media.db import LedgerDB
 from fr_media.llm import (
@@ -904,8 +905,8 @@ def _load_existing_approved_refs(ep_dir: Path) -> tuple[set[str], set[str]]:
                     line_ids.add(c.line_id)
                 if c.card_id:
                     card_ids.add(c.card_id)
-        except Exception:
-            continue
+        except ValueError as exc:
+            raise DataSafetyError(f"Cannot read {p}; fix or restore it before re-filtering: {exc}") from exc
     return line_ids, card_ids
 
 
@@ -961,6 +962,9 @@ def apply_filter(
     known_strings = db.get_known_lemma_strings(include_learning=True)
     lexique = LexiqueIndex(cfg.data_dir / "lexique383.tsv")
     existing_lines, existing_cids = (set(), set()) if ignore_existing_cards else _load_existing_approved_refs(ep_dir)
+    if not ignore_existing_cards:
+        # Never hand a card_id that already lives in Anki to a different card.
+        existing_cids = existing_cids | db.get_synced_card_ids(episode_id)
 
     doc = score_and_select_candidates(
         episode_id=episode_id,

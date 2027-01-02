@@ -44,6 +44,7 @@ nlp:
   mode: "bridge_a1_a2"            # "bridge_a1_a2" | "strict_i_plus_1"
   srt_clean_match_threshold: 0.92
   srt_drift_sync_threshold_ms: 250
+  proofread_audio_only: true      # Stage 2 proofreading gate for new episodes without subtitles
   min_words: 3
   max_words: 18
   min_duration_sec: 1.2
@@ -88,3 +89,22 @@ anki:
   auto_sync_ankiweb: true         # Trigger AnkiWeb sync after adding new cards (if signed in)
   genanki_model_id: 1847292001    # Disjoint from Class 1 (1847291041) & Class 2 (1847291042)
   genanki_deck_id: 2048918001     # Disjoint from Class 1 (2048917315) & Class 2 (2048917316)
+  add_notes_batch_size: 50        # Notes per AnkiConnect addNotes call
+  add_notes_timeout_sec: 120      # Timeout per addNotes batch
+
+# Default settings for episodes whose id starts with `prefix`.
+# Explicit CLI flags and settings stored in curation/episode_settings.json win over these.
+episode_presets:
+  - prefix: "not_a_toe_"
+    deck: "French::MediaImmersion::Not a ToE"
+    card_mode: "3mode"
+    slow_tts_mode: "all"
+
+backup:
+  dir: null                       # Destination for `fr-pipe backup`; null = data/backups. FR_PIPE_BACKUP_DIR overrides.
+  keep: 10                        # Manual archives to retain
+  auto_snapshot: true             # Local snapshot (ledger + episode) after curation and export
+  auto_keep: 5                    # Automatic snapshots to retain per episode
+
+serve:
+  extra_static_dirs: []           # Additional top-level folders `fr-pipe serve` may expose

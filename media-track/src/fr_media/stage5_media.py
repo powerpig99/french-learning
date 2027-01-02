@@ -13,7 +13,9 @@ from pathlib import Path
 
 from rich.console import Console
 
+from fr_media.backup import atomic_write_text
 from fr_media.config import PipelineConfig
+from fr_media.episode_settings import infer_settings
 from fr_media.models import (
     AlignedEpisodeDocument,
     AlignedLine,
@@ -617,8 +619,10 @@ def build_chunk_media(
             for card, fut in futs:
                 card.screenshot_file = fut.result().name
 
+    if slow_tts_mode is None and cfg.media.slow_tts.enabled:
+        slow_tts_mode = infer_settings(episode_id, cfg).slow_tts_mode
     synthesize_slow_audio(approved_doc.cards, media_dir, cfg, mode_override=slow_tts_mode)
-    approved_path.write_text(approved_doc.model_dump_json(indent=2), encoding="utf-8")
+    atomic_write_text(approved_path, approved_doc.model_dump_json(indent=2))
 
     condensed_path: Path | None = None
     if build_condensed:

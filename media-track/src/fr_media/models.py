@@ -400,3 +400,76 @@ class ApprovedCardsDocument(BaseModel):
     episode_id: str
     chunk_idx: int = 0
     cards: list[ApprovedCard] = Field(default_factory=list)
+
+
+# ---------------------------------------------------------------------------
+# Stage 2 (subtitle-free audio): proofreading gate & durable corrections
+# ---------------------------------------------------------------------------
+
+
+class TranscriptCorrection(BaseModel):
+    seg_id: str
+    line_id: str = ""
+    start: float = 0.0
+    asr_text: str
+    diff_type: DiffType = "asr_error"
+    adjudicated_verbatim: str = ""
+    standard_written: str = ""
+    reduction_notes: list[str] = Field(default_factory=list)
+    drop: bool = False
+    keep: bool = False  # restore a segment removed by the ASR filters
+    origin: Literal["proofread", "hand_edit", "adjudication"] = "proofread"
+
+
+class TranscriptCorrections(BaseModel):
+    schema_version: str = "1.0"
+    episode_id: str
+    reviewed: bool = False
+    corrections: list[TranscriptCorrection] = Field(default_factory=list)
+
+
+class ProofreadLine(BaseModel):
+    line_id: str
+    chunk_idx: int
+    start: float
+    end: float
+    speaker: str | None = None
+    text: str
+    suspected_spoken_reduction: bool = False
+    avg_logprob: float | None = None
+
+
+class FilteredSegment(BaseModel):
+    line_id: str = ""
+    seg_id: str
+    start: float
+    end: float
+    text: str
+    reason: str
+
+
+class ProofreadTask(BaseModel):
+    schema_version: str = "1.0"
+    stage: Literal["stage2_proofread"] = "stage2_proofread"
+    episode_id: str
+    prompt_file: str
+    expected_response_path: str
+    source_media: str = ""
+    lines: list[ProofreadLine]
+    filtered_segments: list[FilteredSegment] = Field(default_factory=list)
+
+
+class ProofreadItem(BaseModel):
+    line_id: str
+    diff_type: DiffType = "asr_error"
+    adjudicated_verbatim: str = ""
+    standard_written: str = ""
+    reduction_notes: list[str] = Field(default_factory=list)
+    drop: bool = False  # listing a filtered line_id without drop restores it
+
+
+class ProofreadResponse(BaseModel):
+    schema_version: str = "1.0"
+    episode_id: str
+    reviewed: bool
+    items: list[ProofreadItem] = Field(default_factory=list)

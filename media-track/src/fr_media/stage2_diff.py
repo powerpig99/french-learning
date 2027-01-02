@@ -15,6 +15,8 @@ import pysubs2
 from rapidfuzz import fuzz
 from rich.console import Console
 
+from fr_media import corrections as corr_store
+from fr_media.backup import DataSafetyError, safe_write_text
 from fr_media.config import PipelineConfig
 from fr_media.db import LedgerDB
 from fr_media.llm import (
@@ -30,8 +32,13 @@ from fr_media.models import (
     DiffTaskBatch,
     DiffTaskItem,
     DiffTaskResponse,
+    FilteredSegment,
+    ProofreadLine,
+    ProofreadResponse,
+    ProofreadTask,
     ShardedTaskManifest,
     TaskShardRef,
+    TranscriptCorrections,
     TranscriptSegment,
     WhisperXDocument,
 )
@@ -325,6 +332,16 @@ def _cue_candidate_units(cue: CleanCue) -> list[str]:
     return parts or [cue.text]
 
 
+def _filter_reason(seg: TranscriptSegment, in_repeat_loop: bool) -> str | None:
+    if in_repeat_loop:
+        return "repetition_loop"
+    if WHISPER_HALLUCINATION_RE.match(seg.text or ""):
+        return "hallucination"
+    if seg.avg_logprob is not None and seg.avg_logprob < -1.0:
+        return "low_confidence"
+    return None
+
+
 def pair_segments_with_cues(
     episode_id: str,
     segments: list[TranscriptSegment],
@@ -334,6 +351,8 @@ def pair_segments_with_cues(
     min_overlap_ratio: float = 0.30,
     merge_gap_sec: float = 0.40,
     nearby_window_sec: float = 0.60,
+    filtered_out: list[FilteredSegment] | None = None,
+    keep_segments: set[tuple[str, str]] | None = None,
 ) -> tuple[list[AlignedLine], list[DiffTaskItem]]:
     """
     Pair WhisperX segments with overlapping SRT cues.
@@ -392,7 +411,7 @@ def pair_segments_with_cues(
 
     # Pass 2: flag consecutive empty-SRT Whisper repetition loops (>= 3 identical runs)
     repeat_loop_flags = [False] * len(valid_segments)
-    if cues:
+    if valid_segments:
         run_start = 0
         while run_start < len(valid_segments):
             if seg_cue_indices[run_start]:
@@ -420,12 +439,20 @@ def pair_segments_with_cues(
         ov_indices = seg_cue_indices[idx]
         norm_asr = normalize_for_match(seg.text)
 
-        if cues and not ov_indices:
-            if repeat_loop_flags[idx]:
-                continue
-            if WHISPER_HALLUCINATION_RE.match(seg.text or ""):
-                continue
-            if seg.avg_logprob is not None and seg.avg_logprob < -1.0:
+        if not ov_indices:
+            reason = _filter_reason(seg, repeat_loop_flags[idx])
+            if reason and not cues and keep_segments and (seg.seg_id, seg.text) in keep_segments:
+                reason = None
+            if reason:
+                if not cues:
+                    # Keep numbering stable so earlier audio-only line_ids (and their clips) still match.
+                    line_counter += 1
+                if filtered_out is not None:
+                    filtered_out.append(
+                        FilteredSegment(
+                            line_id="" if cues else f"{episode_id}_{line_counter:04d}",
+                            seg_id=seg.seg_id, start=seg.start, end=seg.end, text=seg.text, reason=reason)
+                    )
                 continue
 
         if not ov_indices:
@@ -545,6 +572,243 @@ def pair_segments_with_cues(
     return paired_lines, task_items
 
 
+PROOFREAD_REQUEST = "stage2_proofread_request.json"
+PROOFREAD_RESPONSE = "stage2_proofread_response.json"
+PROOFREAD_PROMPT = "transcript_proofreader.md"
+_DIFF_TASK_PATTERNS = ["stage2_diff_manifest.json", "stage2_diff_request.json", "stage2_diff_shard*_request.json"]
+
+
+def _task_file(tasks_dir: Path, recorded: str) -> Path:
+    """Resolve a manifest path, falling back to the local tasks dir for moved or copied episodes."""
+    local = tasks_dir / Path(recorded).name
+    return local if local.exists() else Path(recorded)
+
+
+def _load_adjudications(work_dir: Path, episode_id: str, *, write_merged: bool = True) -> dict[str, DiffAdjudicationItem]:
+    tasks_dir = work_dir / "tasks"
+    manifest_path = tasks_dir / "stage2_diff_manifest.json"
+    request_path = tasks_dir / "stage2_diff_request.json"
+    response_path = tasks_dir / "stage2_diff_response.json"
+
+    by_id: dict[str, DiffAdjudicationItem] = {}
+    if manifest_path.exists():
+        manifest = ShardedTaskManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
+        merged_items: list[DiffAdjudicationItem] = []
+        for shard in manifest.shards:
+            s_req = DiffTaskBatch.model_validate_json(
+                _task_file(tasks_dir, shard.request_path).read_text(encoding="utf-8")
+            )
+            s_resp = load_validated_response(_task_file(tasks_dir, shard.response_path), DiffTaskResponse)
+            shard_by_id = {item.line_id: item for item in s_resp.items}
+            expected_ids = {item.line_id for item in s_req.items}
+            missing = sorted(expected_ids - set(shard_by_id.keys()))
+            if missing:
+                raise ValueError(
+                    f"{Path(shard.response_path).name} is missing {len(missing)} line_id(s): {missing[:5]}"
+                )
+            for req_item in s_req.items:
+                adj = shard_by_id[req_item.line_id]
+                by_id[adj.line_id] = adj
+                merged_items.append(adj)
+        if write_merged:
+            response_path.write_text(
+                DiffTaskResponse(episode_id=episode_id, items=merged_items).model_dump_json(indent=2),
+                encoding="utf-8",
+            )
+    elif request_path.exists():
+        req = DiffTaskBatch.model_validate_json(request_path.read_text(encoding="utf-8"))
+        resp = load_validated_response(response_path, DiffTaskResponse)
+        by_id = {item.line_id: item for item in resp.items}
+        expected_ids = {item.line_id for item in req.items}
+        missing = sorted(expected_ids - set(by_id.keys()))
+        if missing:
+            raise ValueError(f"stage2_diff_response.json is missing {len(missing)} line_id(s): {missing[:5]}")
+    return by_id
+
+
+def _merge_adjudications(doc: AlignedEpisodeDocument, by_id: dict[str, DiffAdjudicationItem]) -> None:
+    for line in doc.lines:
+        adj = by_id.get(line.line_id)
+        if adj is not None:
+            line.diff_type = adj.diff_type
+            line.adjudicated_verbatim = adj.adjudicated_verbatim.strip()
+            line.standard_written = adj.standard_written.strip()
+            line.reduction_notes = adj.reduction_notes
+
+
+def capture_corrections(episode_id: str, cfg: PipelineConfig, *, dry_run: bool = False) -> corr_store.CaptureResult:
+    """Save hand edits found in an audio-only aligned_lines.json as durable corrections."""
+    ep_dir = cfg.episode_dir(episode_id)
+    work_dir = ep_dir / "work"
+    aligned_path = work_dir / "aligned_lines.json"
+    if not aligned_path.exists():
+        raise FileNotFoundError(f"Stage 2 output missing: {aligned_path}")
+    if not corr_store.is_audio_only(corr_store.read_doc(aligned_path)):
+        raise DataSafetyError(f"{episode_id} has subtitles; corrections are only captured for subtitle-free episodes.")
+
+    draft = legacy = None
+    draft_path = work_dir / "aligned_lines_draft.json"
+    if draft_path.exists() and not corr_store.base_path(ep_dir).exists():
+        draft = corr_store.read_doc(draft_path)
+        legacy = draft.model_copy(deep=True)
+        try:
+            _merge_adjudications(legacy, _load_adjudications(work_dir, episode_id, write_merged=False))
+        except (FileNotFoundError, ValueError):
+            pass  # An unfinished re-adjudication: every difference is captured as a hand edit.
+    return corr_store.capture_hand_edits(
+        ep_dir, episode_id, legacy_base=legacy, legacy_draft=draft, dry_run=dry_run
+    )
+
+
+def _protect_hand_edits(episode_id: str, cfg: PipelineConfig, *, force: bool) -> None:
+    ep_dir = cfg.episode_dir(episode_id)
+    aligned_path = ep_dir / "work" / "aligned_lines.json"
+    if not aligned_path.exists():
+        return
+    try:
+        if not corr_store.is_audio_only(corr_store.read_doc(aligned_path)):
+            return
+        res = capture_corrections(episode_id, cfg)
+    except (DataSafetyError, ValueError) as exc:
+        if not force:
+            raise DataSafetyError(f"{exc} Pass --force to overwrite anyway (a backup copy is kept).") from exc
+        console.print(f"[yellow]Overwriting aligned_lines.json without capturing edits: {exc}[/yellow]")
+        return
+    if res.hand_edits or res.dropped or res.adjudications:
+        console.print(
+            f"[cyan]Saved {res.hand_edits} hand edit(s), {res.dropped} removal(s) and "
+            f"{res.adjudications} adjudication(s) to {corr_store.corrections_path(ep_dir)}[/cyan]"
+        )
+
+
+def reapply_corrections(episode_id: str, cfg: PipelineConfig) -> AlignedEpisodeDocument:
+    """Rebuild aligned_lines.json from the uncorrected transcript plus the corrections file."""
+    ep_dir = cfg.episode_dir(episode_id)
+    capture_corrections(episode_id, cfg)
+    return corr_store.write_aligned(ep_dir, corr_store.read_doc(corr_store.base_path(ep_dir)))
+
+
+def _kept_segments(store: TranscriptCorrections | None) -> set[tuple[str, str]]:
+    # Any stored correction vouches for its segment, so filters never drop corrected lines.
+    return {(c.seg_id, c.asr_text) for c in store.corrections if not c.drop} if store else set()
+
+
+def _stage_proofread(
+    episode_id: str,
+    cfg: PipelineConfig,
+    wx_doc: WhisperXDocument,
+    draft: AlignedEpisodeDocument,
+    task_items: list[DiffTaskItem],
+    filtered: list[FilteredSegment],
+    llm_backend_override: str | None,
+    force: bool,
+) -> tuple[AlignedEpisodeDocument, Path | None]:
+    ep_dir = cfg.episode_dir(episode_id)
+    tasks_dir = ep_dir / "work" / "tasks"
+    cleanup_stale_task_files(tasks_dir, _DIFF_TASK_PATTERNS)
+    request_path = tasks_dir / PROOFREAD_REQUEST
+    response_path = tasks_dir / PROOFREAD_RESPONSE
+    prompt_path = cfg.prompts_dir / PROOFREAD_PROMPT
+    suspects = {t.line_id for t in task_items}
+    logprob = {s.seg_id: s.avg_logprob for s in wx_doc.segments}
+    raw_dir = ep_dir / "raw"
+    media = sorted(p for p in raw_dir.iterdir() if not p.name.startswith(".")) if raw_dir.is_dir() else []
+    current = corr_store.apply_corrections(
+        draft, corr_store.load_corrections(ep_dir, episode_id), force=True
+    )
+    task = ProofreadTask(
+        episode_id=episode_id,
+        prompt_file=str(prompt_path),
+        expected_response_path=str(response_path),
+        source_media=str(media[0]) if media else "",
+        lines=[
+            ProofreadLine(
+                line_id=ln.line_id,
+                chunk_idx=ln.chunk_idx,
+                start=ln.start,
+                end=ln.end,
+                speaker=ln.speaker,
+                text=ln.adjudicated_verbatim,
+                suspected_spoken_reduction=ln.line_id in suspects,
+                avg_logprob=logprob.get(ln.seg_id),
+            )
+            for ln in current.lines
+        ],
+        filtered_segments=filtered,
+    )
+    auto = dispatch_or_prepare_task(
+        request_payload=task,
+        request_path=request_path,
+        response_path=response_path,
+        prompt_path=prompt_path,
+        response_model=ProofreadResponse,
+        cfg=cfg,
+        backend_override=llm_backend_override,
+    )
+    if auto is not None:
+        return apply_diff(episode_id, cfg, force=force), None
+    return draft, request_path
+
+
+def _apply_proofread(episode_id: str, cfg: PipelineConfig, draft: AlignedEpisodeDocument) -> AlignedEpisodeDocument:
+    ep_dir = cfg.episode_dir(episode_id)
+    work_dir = ep_dir / "work"
+    tasks_dir = work_dir / "tasks"
+    task = ProofreadTask.model_validate_json((tasks_dir / PROOFREAD_REQUEST).read_text(encoding="utf-8"))
+    resp = load_validated_response(tasks_dir / PROOFREAD_RESPONSE, ProofreadResponse)
+    if resp.episode_id != episode_id:
+        raise ValueError(f"{PROOFREAD_RESPONSE} is for '{resp.episode_id}', expected '{episode_id}'.")
+    if not resp.reviewed:
+        raise ValueError(f"{PROOFREAD_RESPONSE}: set \"reviewed\": true once the transcript has been proofread.")
+
+    store = corr_store.load_corrections(ep_dir, episode_id) or TranscriptCorrections(episode_id=episode_id)
+    filtered = {f.line_id: f for f in task.filtered_segments}
+    known = {ln.line_id for ln in draft.lines} | set(filtered)
+    seen: set[str] = set()
+    for item in resp.items:
+        if item.line_id not in known:
+            raise ValueError(f"{PROOFREAD_RESPONSE} contains unknown line_id: {item.line_id}")
+        if item.line_id in seen:
+            raise ValueError(f"{PROOFREAD_RESPONSE} lists {item.line_id} more than once.")
+        seen.add(item.line_id)
+        if not item.drop and item.line_id not in filtered and not (
+            item.adjudicated_verbatim.strip() or item.standard_written.strip() or item.reduction_notes
+        ):
+            raise ValueError(f"{PROOFREAD_RESPONSE}: {item.line_id} has no corrected text.")
+
+    restored = {(filtered[i.line_id].seg_id, filtered[i.line_id].text) for i in resp.items if i.line_id in filtered and not i.drop}
+    base = draft.model_copy(deep=True)
+    if restored:
+        wx_doc = WhisperXDocument.model_validate_json((work_dir / "whisperx.json").read_text(encoding="utf-8"))
+        base.lines, _ = pair_segments_with_cues(
+            episode_id, wx_doc.segments, [],
+            clean_match_threshold=cfg.nlp.srt_clean_match_threshold,
+            keep_segments=_kept_segments(store) | restored,
+        )
+
+    by_id = {ln.line_id: ln for ln in base.lines}
+    for item in resp.items:
+        line = by_id.get(item.line_id)
+        if line is None:
+            continue  # dropping an already filtered segment
+        prior = next(
+            (c for c in store.corrections if c.seg_id == line.seg_id and c.asr_text == line.asr_text), None
+        )
+        corr = corr_store.correction_from_line(line, "proofread", drop=item.drop)
+        if not item.drop:
+            fallback = prior.adjudicated_verbatim if prior and not prior.drop else ""
+            verbatim = item.adjudicated_verbatim.strip() or fallback or line.adjudicated_verbatim
+            corr.diff_type = item.diff_type
+            corr.adjudicated_verbatim = verbatim
+            corr.standard_written = item.standard_written.strip() or verbatim
+            corr.reduction_notes = list(item.reduction_notes)
+            corr.keep = item.line_id in filtered or bool(prior and prior.keep)
+        corr_store.upsert_correction(store, corr)
+    store.reviewed = True
+    corr_store.save_corrections(ep_dir, store)
+    return base
+
+
 def prepare_diff(
     episode_id: str,
     cfg: PipelineConfig,
@@ -552,6 +816,8 @@ def prepare_diff(
     srt_path: Path | None = None,
     force_sync: bool = False,
     llm_backend_override: str | None = None,
+    force: bool = False,
+    reproofread: bool = False,
 ) -> tuple[AlignedEpisodeDocument, Path | None]:
     """Run Stage 2a sync + pairing and stage (or auto-run) the Stage 2b diff adjudication task."""
     ep_dir = cfg.episode_dir(episode_id)
@@ -562,6 +828,8 @@ def prepare_diff(
 
     wx_doc = WhisperXDocument.model_validate_json(whisperx_path.read_text(encoding="utf-8"))
     audio_flac = work_dir / "audio_16k.flac"
+    _protect_hand_edits(episode_id, cfg, force=force)
+    store = corr_store.load_corrections(ep_dir, episode_id)
 
     # Resolve subtitle priority: explicit --srt > raw/*.{srt,vtt} > embedded.fr.srt
     resolved_srt = srt_path
@@ -609,12 +877,25 @@ def prepare_diff(
                 )
         cues = load_clean_subtitles(resolved_srt)
 
+    filtered: list[FilteredSegment] = []
     lines, task_items = pair_segments_with_cues(
         episode_id,
         wx_doc.segments,
         cues,
         clean_match_threshold=cfg.nlp.srt_clean_match_threshold,
+        filtered_out=filtered,
+        keep_segments=_kept_segments(store),
     )
+    audio_only = not cues and not resolved_srt
+    if audio_only:
+        corr_store.apply_corrections(  # fail before touching any Stage 2 file
+            AlignedEpisodeDocument(episode_id=episode_id, lines=lines), store, force=force
+        )
+    elif store and store.corrections and not force:
+        raise DataSafetyError(
+            f"{episode_id} has stored transcript corrections but subtitles were found ({resolved_srt}). "
+            "Pass --force to switch to the subtitles."
+        )
 
     draft_doc = AlignedEpisodeDocument(
         episode_id=episode_id,
@@ -628,17 +909,21 @@ def prepare_diff(
     )
 
     tasks_dir = work_dir / "tasks"
+    if audio_only:
+        reviewed = store is not None and store.reviewed
+        if reproofread or (cfg.nlp.proofread_audio_only and not reviewed and draft_doc.lines):
+            return _stage_proofread(
+                episode_id, cfg, wx_doc, draft_doc, task_items, filtered, llm_backend_override, force
+            )
+        if reviewed:
+            task_items = []
+    cleanup_stale_task_files(tasks_dir, [PROOFREAD_REQUEST])
+
     if not task_items:
-        # 100% clean matches or ASR-only: finalize directly without needing an LLM pass
-        cleanup_stale_task_files(
-            tasks_dir,
-            ["stage2_diff_manifest.json", "stage2_diff_request.json", "stage2_diff_shard*_request.json"],
-        )
-        (work_dir / "aligned_lines.json").write_text(
-            draft_doc.model_dump_json(indent=2), encoding="utf-8"
-        )
-        LedgerDB(cfg.db_path).update_episode_status(episode_id, "diffed")
-        return draft_doc, None
+        # 100% clean matches or already-proofread ASR-only: finalize directly without an LLM pass
+        cleanup_stale_task_files(tasks_dir, _DIFF_TASK_PATTERNS)
+        final_doc = _finalize(episode_id, cfg, draft_doc, force=force)
+        return final_doc, None
 
     request_path = tasks_dir / "stage2_diff_request.json"
     response_path = tasks_dir / "stage2_diff_response.json"
@@ -699,7 +984,7 @@ def prepare_diff(
             keep=keep_files,
         )
         if all_auto:
-            final_doc = apply_diff(episode_id, cfg)
+            final_doc = apply_diff(episode_id, cfg, force=force)
             return final_doc, None
         return draft_doc, manifest_path
 
@@ -723,65 +1008,48 @@ def prepare_diff(
         backend_override=llm_backend_override,
     )
     if auto_resp is not None:
-        final_doc = apply_diff(episode_id, cfg)
+        final_doc = apply_diff(episode_id, cfg, force=force)
         return final_doc, None
     return draft_doc, request_path
 
 
-def apply_diff(episode_id: str, cfg: PipelineConfig) -> AlignedEpisodeDocument:
-    """Validate stage2_diff response (monolithic or sharded) and write work/aligned_lines.json."""
+def _finalize(
+    episode_id: str, cfg: PipelineConfig, base: AlignedEpisodeDocument, *, force: bool
+) -> AlignedEpisodeDocument:
+    ep_dir = cfg.episode_dir(episode_id)
+    if corr_store.is_audio_only(base):
+        doc = corr_store.write_aligned(ep_dir, base, force=force)
+    else:
+        doc = base
+        safe_write_text(ep_dir / "work" / "aligned_lines.json", doc.model_dump_json(indent=2))
+        corr_store.base_path(ep_dir).unlink(missing_ok=True)
+        corr_store.written_path(ep_dir).unlink(missing_ok=True)
+    LedgerDB(cfg.db_path).update_episode_status(episode_id, "diffed")
+    return doc
+
+
+def apply_diff(episode_id: str, cfg: PipelineConfig, *, force: bool = False) -> AlignedEpisodeDocument:
+    """Validate stage2_diff (monolithic or sharded) or proofreading response and write work/aligned_lines.json."""
     work_dir = cfg.episode_dir(episode_id) / "work"
     draft_path = work_dir / "aligned_lines_draft.json"
     if not draft_path.exists():
         raise FileNotFoundError(f"Run `fr-pipe prepare-diff --episode {episode_id}` first.")
 
     draft = AlignedEpisodeDocument.model_validate_json(draft_path.read_text(encoding="utf-8"))
-    tasks_dir = work_dir / "tasks"
-    manifest_path = tasks_dir / "stage2_diff_manifest.json"
-    request_path = tasks_dir / "stage2_diff_request.json"
-    response_path = tasks_dir / "stage2_diff_response.json"
-
-    by_id: dict[str, DiffAdjudicationItem] = {}
-    if manifest_path.exists():
-        manifest = ShardedTaskManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
-        merged_items: list[DiffAdjudicationItem] = []
-        for shard in manifest.shards:
-            s_req = DiffTaskBatch.model_validate_json(Path(shard.request_path).read_text(encoding="utf-8"))
-            s_resp = load_validated_response(Path(shard.response_path), DiffTaskResponse)
-            shard_by_id = {item.line_id: item for item in s_resp.items}
-            expected_ids = {item.line_id for item in s_req.items}
-            missing = sorted(expected_ids - set(shard_by_id.keys()))
-            if missing:
-                raise ValueError(
-                    f"{Path(shard.response_path).name} is missing {len(missing)} line_id(s): {missing[:5]}"
-                )
-            for req_item in s_req.items:
-                adj = shard_by_id[req_item.line_id]
-                by_id[adj.line_id] = adj
-                merged_items.append(adj)
-        response_path.write_text(
-            DiffTaskResponse(episode_id=episode_id, items=merged_items).model_dump_json(indent=2),
-            encoding="utf-8",
+    _protect_hand_edits(episode_id, cfg, force=force)
+    request = work_dir / "tasks" / PROOFREAD_REQUEST
+    if request.exists():
+        doc = _finalize(episode_id, cfg, _apply_proofread(episode_id, cfg, draft), force=force)
+        # Corrections now live in the store; close the gate so a later apply-diff cannot replay them.
+        request.replace(request.with_name("stage2_proofread_applied.json"))
+        (work_dir / "tasks" / PROOFREAD_RESPONSE).replace(
+            work_dir / "tasks" / "stage2_proofread_applied_response.json"
         )
-    elif request_path.exists():
-        req = DiffTaskBatch.model_validate_json(request_path.read_text(encoding="utf-8"))
-        resp = load_validated_response(response_path, DiffTaskResponse)
-        by_id = {item.line_id: item for item in resp.items}
-        expected_ids = {item.line_id for item in req.items}
-        missing = sorted(expected_ids - set(by_id.keys()))
-        if missing:
-            raise ValueError(f"stage2_diff_response.json is missing {len(missing)} line_id(s): {missing[:5]}")
-
-    if by_id:
-        for line in draft.lines:
-            adj = by_id.get(line.line_id)
-            if adj is not None:
-                line.diff_type = adj.diff_type
-                line.adjudicated_verbatim = adj.adjudicated_verbatim.strip()
-                line.standard_written = adj.standard_written.strip()
-                line.reduction_notes = adj.reduction_notes
-
-    out_path = work_dir / "aligned_lines.json"
-    out_path.write_text(draft.model_dump_json(indent=2), encoding="utf-8")
-    LedgerDB(cfg.db_path).update_episode_status(episode_id, "diffed")
-    return draft
+        return doc
+    ep_dir = cfg.episode_dir(episode_id)
+    has_task = any((work_dir / "tasks" / n).exists() for n in _DIFF_TASK_PATTERNS[:2])
+    if not has_task and corr_store.is_audio_only(draft) and corr_store.base_path(ep_dir).exists():
+        draft = corr_store.read_doc(corr_store.base_path(ep_dir))
+    else:
+        _merge_adjudications(draft, _load_adjudications(work_dir, episode_id))
+    return _finalize(episode_id, cfg, draft, force=force)

@@ -161,6 +161,7 @@
   }
 
   // ---------- Studied Target Checkboxes ----------
+  const cardSyncers = {};
   vocabCards.forEach(function (cardEl) {
     const cid = cardEl.getAttribute("data-card-id");
     const btn = cardEl.querySelector(".btn-study-toggle");
@@ -172,6 +173,7 @@
         btn.classList.toggle("btn-sage", isDone);
       }
     }
+    cardSyncers[cid] = syncCard;
     syncCard();
     if (btn) {
       btn.addEventListener("click", function () {
@@ -186,6 +188,21 @@
       });
     }
   });
+
+  // ---------- Mark French Text for Screen Readers ----------
+  function markFrench(root) {
+    root.querySelectorAll(".line-verbatim, .target-title, .footnote-card .line-meta > strong").forEach(function (el) {
+      el.setAttribute("lang", "fr");
+    });
+    root.querySelectorAll(".line-standard, .compare-box > div").forEach(function (el) {
+      const label = el.querySelector("strong");
+      if (label && /^(Standard FR|Spoken|Scene line)/.test(label.textContent)) {
+        el.setAttribute("lang", "fr");
+        label.setAttribute("lang", "en");
+      }
+    });
+  }
+  markFrench(document);
 
   // ---------- Shared Audio Player ----------
   const player = new Audio();
@@ -208,9 +225,14 @@
     }
   }
 
-  function playButton(btn) {
+  function playButton(btn, restart) {
     const src = btn.getAttribute("data-audio");
     if (!src) return;
+    if (restart && activeBtn === btn) {
+      player.currentTime = 0;
+      player.play().catch(function () {});
+      return;
+    }
     const isSame = activeBtn === btn && !player.paused;
     clearPlaying();
     if (isSame) {
@@ -236,6 +258,9 @@
   document.addEventListener("click", function (ev) {
     const btn = ev.target.closest(".play-btn[data-audio]");
     if (btn) playButton(btn);
+    // Release focus after mouse clicks so keyboard shortcuts keep working.
+    const clicked = ev.detail > 0 && ev.target.closest("button");
+    if (clicked) clicked.blur();
   });
 
   // ---------- Listening & Meaning Recall Trainer ----------
@@ -243,7 +268,8 @@
   const recallRoot = document.getElementById("recallTrainerRoot");
   let allRecallCards = [];
   let recallCards = [];
-  let rIdx = 0;
+  let recallTotal = 0;
+  const REQUEUE_GAP = 3;
   let revealed = false;
   let gotCount = 0;
 
@@ -256,13 +282,18 @@
   function renderRecall() {
     if (!recallRoot) return;
     if (!recallCards.length) {
-      recallRoot.innerHTML = "<p>No approved cards in this selection yet.</p>";
+      if (!recallTotal) {
+        recallRoot.innerHTML = "<p>No approved cards in this selection yet.</p>";
+        return;
+      }
+      recallRoot.innerHTML = "<p>Round complete: " + gotCount + " / " + recallTotal + " cards recalled.</p>" +
+        '<button id="btnRecallRestart" class="btn btn-primary" type="button">Start Again</button>';
+      document.getElementById("btnRecallRestart").addEventListener("click", function () { applyRecallAct(recallAct); });
       return;
     }
-    if (rIdx >= recallCards.length) rIdx = 0;
-    const c = recallCards[rIdx];
+    const c = recallCards[0];
     let html = '<div class="line-header"><span class="line-meta">' +
-      '<span class="badge badge-accent">Card ' + (rIdx + 1) + ' / ' + recallCards.length + '</span>' +
+      '<span class="badge badge-accent">Card ' + (gotCount + 1) + ' / ' + recallTotal + '</span>' +
       (c.chunk_idx ? '<span class="badge badge-soft">Act ' + esc(c.chunk_idx) + '</span>' : '') +
       '<span>' + esc(c.timestamp) + '</span>' +
       (c.is_mwe ? '<span class="badge badge-sage">MWE / Chunk</span>' : '') +
@@ -299,6 +330,7 @@
         '</div></div>';
     }
     recallRoot.innerHTML = html;
+    markFrench(recallRoot);
 
     const btnRev = document.getElementById("btnRecallReveal");
     if (btnRev) btnRev.addEventListener("click", function () { revealed = true; renderRecall(); });
@@ -306,13 +338,15 @@
     if (btnGot) btnGot.addEventListener("click", function () {
       gotCount += 1;
       if (!state.studied.includes(c.card_id)) { state.studied.push(c.card_id); saveState(); updateProgressUI(); }
-      rIdx = (rIdx + 1) % recallCards.length;
+      if (cardSyncers[c.card_id]) cardSyncers[c.card_id]();
+      recallCards.shift();
       revealed = false;
       renderRecall();
     });
     const btnAgain = document.getElementById("btnRecallAgain");
     if (btnAgain) btnAgain.addEventListener("click", function () {
-      rIdx = (rIdx + 1) % recallCards.length;
+      recallCards.shift();
+      recallCards.splice(Math.min(REQUEUE_GAP, recallCards.length), 0, c);
       revealed = false;
       renderRecall();
     });
@@ -324,15 +358,15 @@
     recallCards = recallAct === "all"
       ? allRecallCards.slice()
       : allRecallCards.filter(function (c) { return String(c.chunk_idx) === recallAct; });
-    rIdx = 0;
+    recallTotal = recallCards.length;
+    gotCount = 0;
     revealed = false;
     renderRecall();
   }
 
   if (recallDataEl && recallRoot) {
     try { allRecallCards = JSON.parse(recallDataEl.textContent || "[]"); } catch (_) {}
-    recallCards = allRecallCards.slice();
-    renderRecall();
+    applyRecallAct("all");
   }
 
   // Bind act filter bars
@@ -386,7 +420,10 @@
 
   // ---------- Keyboard Shortcuts (Active in Transcript View) ----------
   document.addEventListener("keydown", function (ev) {
-    if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName)) return;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented) return;
+    const focused = ev.target;
+    if (focused && (focused.isContentEditable ||
+        ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A", "AUDIO", "SUMMARY"].includes(focused.tagName))) return;
     const txPanel = document.querySelector('.view-panel[data-view="transcript"]');
     if (txPanel && !txPanel.classList.contains("active")) return;
     const visible = lineCards.filter(function (el) { return el.style.display !== "none"; });
@@ -411,7 +448,7 @@
       ev.preventDefault();
       const target = lineCards[activeIdx >= 0 ? activeIdx : 0];
       const btn = target && target.querySelector(".play-btn.native-play");
-      if (btn) { player.currentTime = 0; playButton(btn); }
+      if (btn) playButton(btn, true);
     } else if (ev.key === "s" || ev.key === "S") {
       if (btnToggleStd) btnToggleStd.click();
     }

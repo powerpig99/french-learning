@@ -44,9 +44,19 @@ CREATE TABLE IF NOT EXISTS cards_log (
     FOREIGN KEY (episode_id) REFERENCES episodes(episode_id)
 );
 
+CREATE TABLE IF NOT EXISTS sync_state (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_known_lemmas_status ON known_lemmas(status);
 CREATE INDEX IF NOT EXISTS idx_cards_log_ep ON cards_log(episode_id, chunk_idx);
 """
+
+
+# A card that ever reached Anki stays protected, even if an older version
+# overwrote its status with 'approved' or 'rejected'.
+PROTECTED_CARD_SQL = "(status = 'synced' OR anki_note_id IS NOT NULL)"
 
 
 class LedgerDB:
@@ -283,7 +293,13 @@ class LedgerDB:
                     (card_id, episode_id, chunk_idx, target_lemma, target_pos, anki_note_id, status)
                 VALUES (?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(card_id) DO UPDATE SET
-                    status = excluded.status,
+                    status = CASE
+                        WHEN cards_log.status = 'synced'
+                          OR cards_log.anki_note_id IS NOT NULL
+                          OR excluded.anki_note_id IS NOT NULL
+                        THEN 'synced'
+                        ELSE excluded.status
+                    END,
                     anki_note_id = COALESCE(excluded.anki_note_id, cards_log.anki_note_id)
                 """,
                 (
@@ -298,9 +314,16 @@ class LedgerDB:
             )
 
     def cleanup_rejected_curated_lemmas(
-        self, episode_id: str, approved_keys: set[tuple[str, str]]
+        self,
+        episode_id: str,
+        approved_keys: set[tuple[str, str]],
+        chunk_idx: int | None = None,
     ) -> int:
-        """Remove un-synced 'curated_approved' learning lemmas for `episode_id` dropped on re-curation."""
+        """
+        Remove un-synced 'curated_approved' learning lemmas for `episode_id` dropped on re-curation.
+        With `chunk_idx`, only lemmas logged for that chunk are eligible, and lemmas still
+        approved in another chunk or episode are kept.
+        """
         clean_approved = {(lem.strip().lower(), pos.strip().upper()) for lem, pos in approved_keys}
         removed = 0
         with self.connect() as conn:
@@ -315,13 +338,32 @@ class LedgerDB:
                       SELECT 1 FROM cards_log c
                       WHERE c.target_lemma = k.lemma
                         AND c.target_pos = k.pos
-                        AND c.status = 'synced'
+                        AND (c.status = 'synced' OR c.anki_note_id IS NOT NULL)
                   )
                 """,
                 (episode_id,),
             ).fetchall()
+            in_scope: set[tuple[str, str]] | None = None
+            if chunk_idx:
+                in_scope = {
+                    (r["target_lemma"], r["target_pos"])
+                    for r in conn.execute(
+                        "SELECT target_lemma, target_pos FROM cards_log WHERE episode_id = ? AND chunk_idx = ?",
+                        (episode_id, chunk_idx),
+                    )
+                }
+                clean_approved |= {
+                    (r["target_lemma"], r["target_pos"])
+                    for r in conn.execute(
+                        "SELECT target_lemma, target_pos FROM cards_log "
+                        "WHERE status = 'approved' AND NOT (episode_id = ? AND chunk_idx = ?)",
+                        (episode_id, chunk_idx),
+                    )
+                }
             for r in rows:
                 key = (r["lemma"], r["pos"])
+                if in_scope is not None and key not in in_scope:
+                    continue
                 if key not in clean_approved:
                     conn.execute(
                         "DELETE FROM known_lemmas WHERE lemma = ? AND pos = ?",
@@ -334,11 +376,33 @@ class LedgerDB:
         with self.connect() as conn:
             if episode_id:
                 rows = conn.execute(
-                    "SELECT card_id FROM cards_log WHERE status = 'synced' AND episode_id = ?",
+                    f"SELECT card_id FROM cards_log WHERE {PROTECTED_CARD_SQL} AND episode_id = ?",
                     (episode_id,),
                 ).fetchall()
             else:
                 rows = conn.execute(
-                    "SELECT card_id FROM cards_log WHERE status = 'synced'"
+                    f"SELECT card_id FROM cards_log WHERE {PROTECTED_CARD_SQL}"
                 ).fetchall()
         return {r["card_id"] for r in rows}
+
+    def is_ankiweb_sync_pending(self) -> bool:
+        with self.connect() as conn:
+            row = conn.execute("SELECT value FROM sync_state WHERE key = 'ankiweb_pending'").fetchone()
+        return row is not None
+
+    def set_ankiweb_sync_pending(self, pending: bool) -> None:
+        with self.connect() as conn:
+            if pending:
+                conn.execute(
+                    "INSERT OR REPLACE INTO sync_state (key, value) VALUES ('ankiweb_pending', '1')"
+                )
+            else:
+                conn.execute("DELETE FROM sync_state WHERE key = 'ankiweb_pending'")
+
+    def get_synced_note_ids(self, episode_id: str) -> dict[str, int]:
+        with self.connect() as conn:
+            rows = conn.execute(
+                "SELECT card_id, anki_note_id FROM cards_log WHERE episode_id = ? AND anki_note_id IS NOT NULL",
+                (episode_id,),
+            ).fetchall()
+        return {r["card_id"]: int(r["anki_note_id"]) for r in rows}

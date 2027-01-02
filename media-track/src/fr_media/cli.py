@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import shutil
 import sys
 from pathlib import Path
@@ -11,8 +12,11 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
+from fr_media import corrections as corr_store
+from fr_media.backup import DataSafetyError, configured_backup_dir, create_backup
 from fr_media.config import load_config
 from fr_media.db import LedgerDB
+from fr_media.episode_settings import resolve_settings
 from fr_media.models import ShardedTaskManifest, Stage4GuideManifest, TaskShardRef, WhisperXDocument
 from fr_media.pos_map import FrenchLemmatizer, LexiqueIndex, extract_tutoring_sentences
 from fr_media.stage1_asr import (
@@ -20,7 +24,15 @@ from fr_media.stage1_asr import (
     run_colab_batch,
     run_mlx_local,
 )
-from fr_media.stage2_diff import apply_diff, prepare_diff
+from fr_media.stage2_diff import (
+    PROOFREAD_PROMPT,
+    PROOFREAD_REQUEST,
+    PROOFREAD_RESPONSE,
+    apply_diff,
+    capture_corrections,
+    prepare_diff,
+    reapply_corrections,
+)
 from fr_media.stage3_filter import apply_filter, prepare_filter
 from fr_media.stage4_guide import apply_guide, prepare_guide, run_curation, scope_suffix
 from fr_media.stage5_media import _find_source_video, build_chunk_media
@@ -28,6 +40,7 @@ from fr_media.stage5_reader import build_scene_reader, serve_episode_reader
 from fr_media.stage6_anki import (
     AnkiConnectClient,
     AnkiConnectError,
+    AnkiUnreachableError,
     export_chunk_ankiconnect,
     export_chunk_apkg,
     sync_known_from_anki,
@@ -41,6 +54,34 @@ app = typer.Typer(
 console = Console()
 
 
+def _guarded(fn):
+    """Report data-safety refusals and mid-export Anki failures without a traceback."""
+
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except DataSafetyError as exc:
+            console.print("Stopped to protect existing data:", style="red", end=" ")
+            console.print(str(exc), markup=False)
+            raise typer.Exit(code=2) from exc
+        except AnkiConnectError as exc:
+            console.print("Anki export failed:", style="red", end=" ")
+            console.print(f"{exc}\nNo .apkg fallback was written. Fix the problem and re-run.", markup=False)
+            raise typer.Exit(code=1) from exc
+
+    return wrapper
+
+
+def _export_problems(res: dict[str, int]) -> str:
+    notes = ""
+    if res.get("rejected"):
+        notes += f", [red]rejected={res['rejected']}[/red]"
+    if res.get("missing_media"):
+        notes += f", [red]missing_media={res['missing_media']}[/red]"
+    return notes
+
+
 @app.command()
 def init(
     from_tutoring: bool = typer.Option(
@@ -51,7 +92,7 @@ def init(
     tutoring_status: Literal["learning", "known"] = typer.Option(
         "learning",
         "--tutoring-status",
-        help="Initial ledger status for Class 1/2 tutoring lemmas ('learning' until mature in Anki, or 'known').",
+        help="Initial ledger status for tutoring lemmas ('learning' until mature in Anki, or 'known').",
     ),
     seed_top_n: int = typer.Option(
         0,
@@ -147,6 +188,29 @@ def sync_known() -> None:
         f"MediaImmersion +{res['media_promoted']}, French Tutoring +{res['tutoring_promoted']} "
         f"(ledger totals: known={res['total_known']}, learning={res['total_learning']})"
     )
+
+
+@app.command()
+def backup(
+    dest: Optional[Path] = typer.Option(
+        None, "--dest", help="Destination folder (default: $FR_PIPE_BACKUP_DIR, backup.dir, or data/backups)"
+    ),
+    keep: Optional[int] = typer.Option(None, "--keep", min=1, help="Number of archives to retain"),
+) -> None:
+    """Archive the SQLite ledger plus every episode's curation/ and work/ JSON into a timestamped zip."""
+    cfg = load_config()
+    try:
+        archive = create_backup(cfg, dest=dest, keep=keep)
+    except (OSError, FileNotFoundError) as exc:
+        console.print(f"Backup failed: {exc}", style="red", markup=False)
+        raise typer.Exit(code=1) from exc
+    size_mb = archive.stat().st_size / 1_000_000
+    console.print(f"[green]Backup written ({size_mb:.1f} MB):[/green] {archive}")
+    if dest is None and configured_backup_dir(cfg) is None:
+        console.print(
+            "[yellow]This backup is on the same disk as your data. Set FR_PIPE_BACKUP_DIR or "
+            "backup.dir in config.yaml to keep copies elsewhere.[/yellow]"
+        )
 
 
 def _ensure_raw_video_link(ep_dir: Path, video: Path) -> Path:
@@ -272,16 +336,20 @@ def asr_batch(
 
 
 @app.command("prepare-diff")
+@_guarded
 def cmd_prepare_diff(
     episode: str = typer.Option(..., "--episode", "-e"),
     srt: Optional[Path] = typer.Option(None, "--srt"),
     sync_srt: bool = typer.Option(False, "--sync-srt", help="Force ffsubsync regardless of measured drift"),
     llm_backend: Optional[Literal["agent_handoff", "mlx_local", "colab_cli"]] = typer.Option(None, "--llm-backend"),
+    force: bool = typer.Option(False, "--force", help="Proceed past uncapturable edits or unmatched corrections"),
+    reproofread: bool = typer.Option(False, "--reproofread", help="Reopen the proofreading gate (subtitle-free only)"),
 ) -> None:
-    """Stage 2a: Sync subtitles, pair with ASR, bypass clean matches, and stage diff adjudication task."""
+    """Stage 2a: Sync subtitles, pair with ASR, bypass clean matches, and stage diff or proofreading task."""
     cfg = load_config()
     doc, req_path = prepare_diff(
-        episode, cfg, srt_path=srt, force_sync=sync_srt, llm_backend_override=llm_backend
+        episode, cfg, srt_path=srt, force_sync=sync_srt, llm_backend_override=llm_backend,
+        force=force, reproofread=reproofread,
     )
     if req_path is None:
         console.print(
@@ -295,23 +363,74 @@ def cmd_prepare_diff(
             f"Next: complete each shard response JSON and run `uv run fr-pipe apply-diff --episode {episode}`."
         )
     else:
+        prompt = PROOFREAD_PROMPT if req_path.name == PROOFREAD_REQUEST else "diff_adjudicator.md"
         console.print(
             f"[cyan]Stage 2 task staged:[/cyan] {req_path}\n"
-            f"Prompt: {cfg.prompts_dir / 'diff_adjudicator.md'}\n"
+            f"Prompt: {cfg.prompts_dir / prompt}\n"
             f"Next: complete response JSON and run `uv run fr-pipe apply-diff --episode {episode}`."
         )
 
 
 @app.command("apply-diff")
-def cmd_apply_diff(episode: str = typer.Option(..., "--episode", "-e")) -> None:
-    """Stage 2b: Validate diff response JSON and write work/aligned_lines.json."""
+@_guarded
+def cmd_apply_diff(
+    episode: str = typer.Option(..., "--episode", "-e"),
+    force: bool = typer.Option(False, "--force", help="Proceed past uncapturable edits or unmatched corrections"),
+) -> None:
+    """Stage 2b: Validate diff or proofreading response JSON and write work/aligned_lines.json."""
     cfg = load_config()
-    doc = apply_diff(episode, cfg)
+    doc = apply_diff(episode, cfg, force=force)
     reduced = sum(1 for ln in doc.lines if ln.diff_type == "spoken_reduction")
     console.print(
         f"[green]Stage 2 finalized:[/green] {len(doc.lines)} aligned lines "
         f"({reduced} spoken reduction(s))."
     )
+
+
+@app.command("capture-corrections")
+@_guarded
+def cmd_capture_corrections(
+    episode: Optional[str] = typer.Option(None, "--episode", "-e"),
+    all_episodes: bool = typer.Option(False, "--all", help="Process every subtitle-free episode"),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Report what would be captured without writing"),
+) -> None:
+    """Save hand edits in aligned_lines.json to curation/transcript_corrections.json (aligned file untouched)."""
+    cfg = load_config()
+    if bool(episode) == all_episodes:
+        raise typer.BadParameter("Pass either --episode or --all.")
+    if episode:
+        targets = [episode]
+    else:
+        targets = [
+            p.parent.parent.name
+            for p in sorted(cfg.episodes_dir.glob("*/work/aligned_lines.json"))
+            if corr_store.is_audio_only(corr_store.read_doc(p))
+        ]
+    failed = 0
+    verb = "Would capture" if dry_run else "Captured"
+    for ep in targets:
+        try:
+            r = capture_corrections(ep, cfg, dry_run=dry_run)
+        except (DataSafetyError, FileNotFoundError) as exc:
+            failed += 1
+            console.print(f"{ep}: {exc}", style="red", markup=False)
+            continue
+        console.print(
+            f"[green]{verb}[/green] {ep}: {r.hand_edits} hand edit(s), {r.dropped} removal(s), "
+            f"{r.adjudications} adjudication(s); {r.total} stored in total."
+        )
+    if not targets:
+        console.print("No subtitle-free episodes found.")
+    if failed:
+        raise typer.Exit(code=2)
+
+
+@app.command("apply-corrections")
+@_guarded
+def cmd_apply_corrections(episode: str = typer.Option(..., "--episode", "-e")) -> None:
+    """Rebuild work/aligned_lines.json from the uncorrected transcript plus transcript_corrections.json."""
+    doc = reapply_corrections(episode, load_config())
+    console.print(f"[green]Corrections applied:[/green] {len(doc.lines)} aligned lines.")
 
 
 @app.command("prepare-filter")
@@ -345,6 +464,7 @@ def cmd_prepare_filter(
 
 
 @app.command("apply-filter")
+@_guarded
 def cmd_apply_filter(
     episode: str = typer.Option(..., "--episode", "-e"),
     chunk: Optional[int] = typer.Option(None, "--chunk", "-c", help="Optional chunk filter (ep_count stays full-episode)"),
@@ -360,6 +480,7 @@ def cmd_apply_filter(
 
 
 @app.command("prepare-guide")
+@_guarded
 def cmd_prepare_guide(
     episode: str = typer.Option(..., "--episode", "-e"),
     chunk: Optional[int] = typer.Option(None, "--chunk", "-c", help="Specific chunk (1..N); omit for the whole episode."),
@@ -389,6 +510,7 @@ def cmd_prepare_guide(
 
 
 @app.command("apply-guide")
+@_guarded
 def cmd_apply_guide(
     episode: str = typer.Option(..., "--episode", "-e"),
     chunk: Optional[int] = typer.Option(None, "--chunk", "-c", help="Specific chunk (1..N); omit for the whole episode."),
@@ -406,6 +528,7 @@ def cmd_apply_guide(
 
 
 @app.command()
+@_guarded
 def curate(
     episode: str = typer.Option(..., "--episode", "-e"),
     chunk: Optional[int] = typer.Option(None, "--chunk", "-c", help="Specific chunk (1..N); omit for the whole episode."),
@@ -418,6 +541,7 @@ def curate(
 
 
 @app.command("build-media")
+@_guarded
 def cmd_build_media(
     episode: str = typer.Option(..., "--episode", "-e"),
     chunk: Optional[int] = typer.Option(None, "--chunk", "-c", help="Specific chunk (1..N); omit for the whole episode."),
@@ -431,6 +555,8 @@ def cmd_build_media(
     """Stage 5: Slice boundary-clamped clips, WebP frames, SlowAudio, condensed.mp3, and HTML Episode Workbook."""
     cfg = load_config()
     scope_idx = chunk or 0
+    if slow_tts_mode and cfg.episode_dir(episode).is_dir():
+        resolve_settings(episode, cfg, slow_tts_mode=slow_tts_mode)
     approved_doc, line_audio_map, condensed_path = build_chunk_media(
         episode,
         scope_idx,
@@ -449,6 +575,7 @@ def cmd_build_media(
 
 
 @app.command()
+@_guarded
 def export(
     episode: str = typer.Option(..., "--episode", "-e"),
     chunk: Optional[int] = typer.Option(None, "--chunk", "-c", help="Specific chunk (1..N); omit for the whole episode."),
@@ -460,17 +587,25 @@ def export(
         help="Automatically harvest mature cards from Anki into SQLite before exporting",
     ),
     deck: Optional[str] = typer.Option(
-        None, "--deck", help="Optional target Anki deck override (e.g. 'French::MediaImmersion::Not a ToE')"
+        None, "--deck", help="Target Anki deck, remembered per episode (e.g. 'French::MediaImmersion::Not a ToE')"
     ),
-    card_mode: Literal["1mode", "3mode"] = typer.Option(
-        "1mode",
+    card_mode: Optional[Literal["1mode", "3mode"]] = typer.Option(
+        None,
         "--card-mode",
-        help="Anki card template mode: '1mode' (Listening-First) or '3mode' (Recognition + Dictation + Production)",
+        help="'1mode' (Listening-First) or '3mode' (Recognition + Dictation + Production); remembered per episode",
+    ),
+    allow_mode_change: bool = typer.Option(
+        False, "--allow-mode-change", help="Allow switching card mode after an earlier export"
     ),
 ) -> None:
     """Stage 6: Auto-launch Anki (macOS), sync mature cards, and push approved cards (with .apkg fallback)."""
     cfg = load_config()
     scope_idx = chunk or 0
+    settings = resolve_settings(
+        episode, cfg, deck=deck, card_mode=card_mode, allow_mode_change=allow_mode_change,
+        persist=cfg.episode_dir(episode).is_dir(),
+    )
+    deck, card_mode = settings.deck, settings.card_mode
     did_live = False
     if ankiconnect:
         try:
@@ -481,22 +616,24 @@ def export(
                     f"French Tutoring +{sync_res['tutoring_promoted']}"
                 )
             res = export_chunk_ankiconnect(
-                episode, scope_idx, cfg, deck_name=deck, card_mode=card_mode
+                episode, scope_idx, cfg, deck_name=deck, card_mode=card_mode, allow_mode_change=allow_mode_change
             )
             did_live = True
             web_note = " · AnkiWeb synced" if res.get("ankiweb_synced") else ""
             upd_note = f", updated={res['updated']}" if res.get("updated") else ""
             console.print(
-                f"[green]AnkiConnect export complete ({card_mode}):[/green] added={res['added']}{upd_note}, "
-                f"skipped_existing={res['skipped']}{web_note}"
+                f"[green]AnkiConnect export complete ({card_mode} → {deck}):[/green] added={res['added']}{upd_note}, "
+                f"skipped_existing={res['skipped']}{_export_problems(res)}{web_note}"
             )
-        except AnkiConnectError as exc:
+        except AnkiUnreachableError as exc:
             console.print(f"[yellow]{exc} — falling back to portable .apkg export.[/yellow]")
             apkg = True
 
     if apkg or not did_live:
-        apkg_path = export_chunk_apkg(episode, scope_idx, cfg, deck_name=deck, card_mode=card_mode)
-        console.print(f"[green]Portable Anki package written:[/green] {apkg_path}")
+        apkg_path = export_chunk_apkg(
+            episode, scope_idx, cfg, deck_name=deck, card_mode=card_mode, allow_mode_change=allow_mode_change
+        )
+        console.print(f"[green]Portable Anki package written ({card_mode} → {deck}):[/green] {apkg_path}")
 
 
 def _is_fresh(target: Path, dependency: Path | None = None) -> bool:
@@ -572,8 +709,9 @@ def run_episode_pipeline(
     do_export: bool = True,
     apkg: bool = False,
     deck: str | None = None,
-    card_mode: Literal["1mode", "3mode"] = "1mode",
+    card_mode: Literal["1mode", "3mode"] | None = None,
     slow_tts_mode: str | None = None,
+    allow_mode_change: bool = False,
 ) -> dict[str, Any]:
     """
     Resumable state-machine runner: deterministically executes all ready stages for an
@@ -588,6 +726,17 @@ def run_episode_pipeline(
     scope_idx = chunk or 0
     suf = scope_suffix(scope_idx)
     scope_flag = f" --chunk {scope_idx}" if scope_idx > 0 else ""
+
+    # Remember explicit settings so the bare resume command keeps them.
+    settings = resolve_settings(
+        episode, cfg, deck=deck, card_mode=card_mode, slow_tts_mode=slow_tts_mode,
+        allow_mode_change=allow_mode_change,
+    )
+    deck, card_mode = settings.deck, settings.card_mode
+    if slow_tts_mode is None and cfg.media.slow_tts.enabled:
+        slow_tts_mode = settings.slow_tts_mode
+    if allow_mode_change:
+        scope_flag += f" --card-mode {card_mode} --allow-mode-change"
 
     # Stage 1: Ingest (ASR) if work/whisperx.json is absent
     if video is not None and video.expanduser().exists():
@@ -638,7 +787,26 @@ def run_episode_pipeline(
 
     # Stage 2: Subtitle Diff Adjudication (monolithic or conditional-mitosis sharded)
     aligned_path = work_dir / "aligned_lines.json"
-    if not _is_fresh(aligned_path, wx_path):
+    proof_req = tasks_dir / PROOFREAD_REQUEST
+    proof_resp = tasks_dir / PROOFREAD_RESPONSE
+
+    def _proofread_gate() -> dict[str, Any]:
+        console.print(
+            f"[cyan]GATE — Stage 2 Transcript Proofreading (no subtitles):[/cyan]\n"
+            f"  Request : {proof_req}\n"
+            f"  Prompt  : {cfg.prompts_dir / PROOFREAD_PROMPT}\n"
+            f"  Output  : {proof_resp}\n"
+            f"  Resume  : uv run fr-pipe run -e {episode}{scope_flag}"
+        )
+        return {"status": "paused", "gate": "stage2_proofread", "request": str(proof_req)}
+
+    # An open proofreading gate is honored even when reopened on an already aligned episode.
+    if _is_fresh(proof_req, wx_path) and (work_dir / "aligned_lines_draft.json").exists():
+        if not _is_fresh(proof_resp, proof_req):
+            return _proofread_gate()
+        aligned_doc = apply_diff(episode, cfg)
+        console.print(f"[green]Stage 2 proofreading applied:[/green] {len(aligned_doc.lines)} aligned lines.")
+    elif not _is_fresh(aligned_path, wx_path):
         diff_manifest = tasks_dir / "stage2_diff_manifest.json"
         diff_req = tasks_dir / "stage2_diff_request.json"
         diff_resp = tasks_dir / "stage2_diff_response.json"
@@ -665,6 +833,8 @@ def run_episode_pipeline(
                 episode, cfg, srt_path=srt, llm_backend_override=llm_backend
             )
             if req_path is not None:
+                if req_path.name == PROOFREAD_REQUEST:
+                    return _proofread_gate()
                 if req_path.name.endswith("_manifest.json"):
                     _, done_refs, pending_refs = _inspect_sharded_gate(req_path, wx_path)
                     _print_sharded_gate(
@@ -849,29 +1019,30 @@ def run_episode_pipeline(
                 f"Tutoring +{sres['tutoring_promoted']}"
             )
             res = export_chunk_ankiconnect(
-                episode, scope_idx, cfg, deck_name=deck, card_mode=card_mode
+                episode, scope_idx, cfg, deck_name=deck, card_mode=card_mode, allow_mode_change=allow_mode_change
             )
             did_live = True
             web_note = " · AnkiWeb synced" if res.get("ankiweb_synced") else ""
             upd_note = f", updated={res['updated']}" if res.get("updated") else ""
             console.print(
-                f"[green]AnkiConnect export complete ({card_mode}):[/green] added={res['added']}{upd_note}, "
-                f"skipped={res['skipped']}{web_note}"
+                f"[green]AnkiConnect export complete ({card_mode} → {deck}):[/green] added={res['added']}{upd_note}, "
+                f"skipped={res['skipped']}{_export_problems(res)}{web_note}"
             )
-        except AnkiConnectError as exc:
+        except AnkiUnreachableError as exc:
             console.print(f"[yellow]{exc} — falling back to portable .apkg export.[/yellow]")
             apkg = True
         if apkg or not did_live:
             apkg_path = export_chunk_apkg(
-                episode, scope_idx, cfg, deck_name=deck, card_mode=card_mode
+                episode, scope_idx, cfg, deck_name=deck, card_mode=card_mode, allow_mode_change=allow_mode_change
             )
-            console.print(f"[green]Portable Anki package written:[/green] {apkg_path}")
+            console.print(f"[green]Portable Anki package written ({card_mode} → {deck}):[/green] {apkg_path}")
 
     console.print(f"[bold green]Done![/bold green] Preview with: uv run fr-pipe serve -e {episode} --open")
     return {"status": "complete", "workbook": str(index_html)}
 
 
 @app.command()
+@_guarded
 def run(
     episode: str = typer.Option(..., "--episode", "-e", help="Episode or movie identifier, e.g. lupin_s01e02"),
     video: Optional[Path] = typer.Option(None, "--video", "-v", help="Optional video/audio path (.mkv/.mp4/.m4a/.mp3; auto-detected in episodes/<ep>/raw/ if omitted)"),
@@ -886,12 +1057,15 @@ def run(
     condensed: bool = typer.Option(True, "--condensed/--no-condensed"),
     do_export: bool = typer.Option(True, "--export/--no-export", help="Run Stage 6 Anki export automatically"),
     apkg: bool = typer.Option(False, "--apkg", help="Also emit portable .apkg alongside AnkiConnect"),
-    deck: Optional[str] = typer.Option(None, "--deck", help="Optional Anki deck override"),
-    card_mode: Literal["1mode", "3mode"] = typer.Option(
-        "1mode", "--card-mode", help="Anki card template mode ('1mode' or '3mode')"
+    deck: Optional[str] = typer.Option(None, "--deck", help="Anki deck override (remembered per episode)"),
+    card_mode: Optional[Literal["1mode", "3mode"]] = typer.Option(
+        None, "--card-mode", help="Anki card template mode ('1mode' or '3mode'; remembered per episode)"
     ),
     slow_tts_mode: Optional[Literal["spoken_reduction", "all", "off"]] = typer.Option(
-        None, "--slow-tts-mode", help="Override SlowAudio synthesis mode ('spoken_reduction', 'all', or 'off')"
+        None, "--slow-tts-mode", help="SlowAudio mode ('spoken_reduction', 'all', or 'off'; remembered per episode)"
+    ),
+    allow_mode_change: bool = typer.Option(
+        False, "--allow-mode-change", help="Allow switching card mode after an earlier export"
     ),
 ) -> None:
     """Resumable single-command runner: advances all ready stages and pauses only at LLM or curation gates."""
@@ -914,6 +1088,7 @@ def run(
         deck=deck,
         card_mode=card_mode,
         slow_tts_mode=slow_tts_mode,
+        allow_mode_change=allow_mode_change,
     )
 
 
@@ -923,7 +1098,7 @@ def serve(
     port: int = typer.Option(8766, "--port", "-p"),
     open_browser: bool = typer.Option(False, "--open/--no-open", help="Open the preview URL automatically in your browser"),
 ) -> None:
-    """Serve the full workspace root on 127.0.0.1 (Hub, Sessions, Public Notes & Local Episode Workbooks)."""
+    """Serve the workspace pages on 127.0.0.1 (Hub, Sessions, Public Notes & Local Episode Workbooks)."""
     cfg = load_config()
     serve_episode_reader(episode, cfg, port=port, open_browser=open_browser)
 

@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import base64
 import html
+import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any, Literal
@@ -15,8 +18,10 @@ import genanki
 import httpx
 from rich.console import Console
 
+from fr_media.backup import DataSafetyError, auto_snapshot
 from fr_media.config import PipelineConfig
 from fr_media.db import LedgerDB
+from fr_media.episode_settings import inspect_apkg, mode_change_error, record_export, resolve_settings
 from fr_media.models import ApprovedCard, ApprovedCardsDocument
 from fr_media.pos_map import FrenchLemmatizer, LexiqueIndex
 from fr_media.stage4_guide import scope_suffix
@@ -217,7 +222,7 @@ _TYPING_FRONT_SCRIPT = """
 </script>
 """
 
-_TYPING_BACK_CLEANUP_SCRIPT = """
+_TYPING_BACK_CLEANUP_SCRIPT = r"""
 <script>
   (function() {
     var selectors = ['.prompt-label', '#frAccentBar', '#hintToggleBtn', '#dictHint'];
@@ -225,8 +230,33 @@ _TYPING_BACK_CLEANUP_SCRIPT = """
       var el = document.querySelector(selectors[i]);
       if (el) el.style.display = 'none';
     }
+    // Forgive differences that are only punctuation or spacing (e.g. the space before ? ! : ;).
+    function frLenient(s) {
+      return s.normalize('NFC').replace(/[\u2018\u2019]/g, "'")
+        .replace(/[.,?!:;\u2026"\u201C\u201D\u00AB\u00BB()\[\]\u2013\u2014\u2192]/g, ' ')
+        .replace(/\s+/g, ' ').trim();
+    }
+    function frForgivePunctuation(box) {
+      var arrow = box.querySelector('#typearrow');
+      if (!arrow) return;
+      var typed = '', expected = '', after = false;
+      for (var n = arrow.parentNode.firstChild; n; n = n.nextSibling) {
+        if (n === arrow) { after = true; continue; }
+        if (after) expected += n.textContent; else typed += n.textContent;
+      }
+      var want = frLenient(expected);
+      if (!want || frLenient(typed) !== want) return;
+      var good = document.createElement('span');
+      good.className = 'typeGood';
+      good.textContent = expected;
+      box.innerHTML = '';
+      box.appendChild(good);
+    }
     var ta = document.getElementById('typeans');
     var dl = document.getElementById('typeDiffLabel');
+    if (ta && ta.tagName !== 'INPUT') {
+      try { frForgivePunctuation(ta); } catch (err) { /* keep Anki's own diff */ }
+    }
     if (dl && ta && ta.tagName !== 'INPUT' && ta.textContent.trim()) {
       dl.style.display = 'block';
     }
@@ -768,6 +798,14 @@ class AnkiConnectError(RuntimeError):
     pass
 
 
+class AnkiUnreachableError(AnkiConnectError):
+    """AnkiConnect did not answer before any export work started; safe to fall back to .apkg."""
+
+
+class AnkiTransportError(AnkiConnectError):
+    """The request may or may not have been processed (timeout, dropped connection)."""
+
+
 class AnkiConnectClient:
     def __init__(self, url: str = "http://127.0.0.1:8765", timeout: float = 15.0):
         self.url = url
@@ -780,9 +818,11 @@ class AnkiConnectClient:
             resp.raise_for_status()
             body = resp.json()
         except Exception as exc:
-            raise AnkiConnectError(
-                f"Cannot reach AnkiConnect at {self.url} (is Anki Desktop open?): {exc}"
+            raise AnkiTransportError(
+                f"AnkiConnect '{action}' failed at {self.url} (is Anki Desktop open?): {exc}"
             ) from exc
+        if not isinstance(body, dict):
+            raise AnkiTransportError(f"AnkiConnect '{action}' returned an unexpected response.")
         if body.get("error"):
             raise AnkiConnectError(f"AnkiConnect '{action}' error: {body['error']}")
         return body.get("result")
@@ -996,7 +1036,7 @@ def sync_known_from_anki(cfg: PipelineConfig) -> dict[str, int]:
     """
     client = AnkiConnectClient(cfg.anki.ankiconnect_url)
     if not ensure_anki_reachable(client, cfg):
-        raise AnkiConnectError(
+        raise AnkiUnreachableError(
             f"AnkiConnect is not reachable at {cfg.anki.ankiconnect_url}. Open Anki Desktop first."
         )
 
@@ -1069,13 +1109,80 @@ def sync_known_from_anki(cfg: PipelineConfig) -> dict[str, int]:
     }
 
 
+def _card_media(card: ApprovedCard) -> list[str]:
+    return [f for f in (card.audio_file, card.slow_audio_file, card.screenshot_file) if f]
+
+
+def _find_missing_media(cards: list[ApprovedCard], media_dir: Path) -> dict[str, list[str]]:
+    missing: dict[str, list[str]] = {}
+    for card in cards:
+        absent = [f for f in _card_media(card) if not (media_dir / f).is_file()]
+        if absent:
+            missing[card.card_id] = absent
+    if missing:
+        sample = ", ".join(f for files in list(missing.values())[:5] for f in files)
+        console.print(
+            f"[yellow]Missing media for {len(missing)} card(s) in {media_dir}: {sample}. "
+            "Run `fr-pipe build-media` to regenerate.[/yellow]"
+        )
+    return missing
+
+
+def _note_tags(episode_id: str, card: ApprovedCard, card_mode: str) -> list[str]:
+    tags = ["FrenchMedia", f"Episode::{episode_id}", f"Chunk::{card.chunk_idx:02d}"]
+    if card.has_spoken_reduction:
+        tags.append("SpokenReduction")
+    if card.is_mwe:
+        tags.append("MWE")
+    if card_mode == "3mode":
+        tags.append("CardMode::3Mode")
+    return tags
+
+
+def _fetch_live_notes(client: AnkiConnectClient, note_ids: list[int]) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    if not note_ids:
+        return out
+    for ni in _batched_anki_info(client, "notesInfo", "notes", note_ids):
+        fields = {k: (v.get("value") or "") for k, v in (ni.get("fields") or {}).items()}
+        cid = fields.get("CardID", "").strip()
+        if cid:
+            out[cid] = {"id": int(ni["noteId"]), "fields": fields, "model": ni.get("modelName")}
+    return out
+
+
+def _live_card_mode(note: dict[str, Any], cfg: PipelineConfig) -> str | None:
+    model = note.get("model")
+    if model == cfg.anki.note_type_3mode:
+        return "3mode"
+    if model == cfg.anki.note_type:
+        return "1mode"
+    if model:
+        return None
+    return "3mode" if "SentencePlain" in note["fields"] else "1mode"
+
+
+def _guard_live_mode(
+    episode_id: str, cards: list[ApprovedCard], live: dict[str, dict[str, Any]], card_mode: str, cfg: PipelineConfig
+) -> None:
+    for card in cards:
+        note = live.get(card.card_id)
+        mode = _live_card_mode(note, cfg) if note else None
+        if mode and mode != card_mode:
+            raise DataSafetyError(
+                f"{episode_id} already has '{mode}' notes in Anki (e.g. {card.card_id}); refusing to export "
+                f"as '{card_mode}'. Use --card-mode {mode}, or remove those notes from Anki first."
+            )
+
+
 def export_chunk_ankiconnect(
     episode_id: str,
     chunk_idx: int,
     cfg: PipelineConfig,
     *,
     deck_name: str | None = None,
-    card_mode: Literal["1mode", "3mode"] = "1mode",
+    card_mode: Literal["1mode", "3mode"] | None = None,
+    allow_mode_change: bool = False,
 ) -> dict[str, int]:
     """
     Idempotently upload media, push approved cards (chunk_idx=0 for whole episode) to AnkiConnect,
@@ -1087,52 +1194,71 @@ def export_chunk_ankiconnect(
     approved_path = ep_dir / "curation" / f"approved_cards_{suf}.json"
     approved_doc = ApprovedCardsDocument.model_validate_json(approved_path.read_text(encoding="utf-8"))
 
+    settings = resolve_settings(
+        episode_id, cfg, deck=deck_name, card_mode=card_mode, allow_mode_change=allow_mode_change, persist=False
+    )
+    card_mode = settings.card_mode
+    target_deck = settings.deck
+
     if card_mode == "3mode":
         validate_3mode_cards(approved_doc.cards)
 
-    target_deck = deck_name or cfg.anki.deck_name
     model_name = cfg.anki.note_type_3mode if card_mode == "3mode" else cfg.anki.note_type
 
     client = AnkiConnectClient(cfg.anki.ankiconnect_url)
     if not ensure_anki_reachable(client, cfg):
-        raise AnkiConnectError(
+        raise AnkiUnreachableError(
             f"AnkiConnect is not reachable at {cfg.anki.ankiconnect_url} (is Anki Desktop open?)."
         )
-    model_changed = ensure_anki_model_and_deck(client, cfg, card_mode=card_mode, deck_name=target_deck)
     db = LedgerDB(cfg.db_path)
 
     # Check both local SQLite and live Anki deck for already-present CardIDs
-    existing_ids = db.get_synced_card_ids(episode_id)
-    live_notes_by_cid: dict[str, tuple[int, dict[str, str]]] = {}
-    search_deck = target_deck if target_deck != cfg.anki.deck_name else cfg.anki.deck_name
-    live_note_ids = client.invoke("findNotes", query=f'deck:"{search_deck}"') or []
-    if live_note_ids:
-        for ni in _batched_anki_info(client, "notesInfo", "notes", live_note_ids):
-            fields = ni.get("fields") or {}
-            cid = (fields.get("CardID", {}).get("value") or "").strip()
-            if cid:
-                existing_ids.add(cid)
-                live_notes_by_cid[cid] = (
-                    int(ni["noteId"]),
-                    {k: (v.get("value") or "") for k, v in fields.items()},
-                )
+    synced_ids = db.get_synced_card_ids(episode_id)
+    live_notes = _fetch_live_notes(client, client.invoke("findNotes", query=f'deck:"{target_deck}"') or [])
+    existing_ids = synced_ids | set(live_notes)
+
+    _guard_live_mode(episode_id, approved_doc.cards, live_notes, card_mode, cfg)
+    elsewhere = [nid for cid, nid in db.get_synced_note_ids(episode_id).items() if cid not in live_notes]
+    if elsewhere:
+        _guard_live_mode(episode_id, approved_doc.cards, _fetch_live_notes(client, elsewhere[:20]), card_mode, cfg)
+
+    def _mark_pending() -> None:
+        if cfg.anki.auto_sync_ankiweb:
+            db.set_ankiweb_sync_pending(True)
+
+    def _record(card: ApprovedCard, nid: int) -> None:
+        db.log_card(card.card_id, episode_id, card.chunk_idx, card.target_lemma, card.target_pos, "synced", int(nid))
+        db.upsert_lemma(
+            card.target_lemma, card.target_pos, status="learning", source="media_anki", first_seen_ep=episode_id
+        )
+
+    model_changed = ensure_anki_model_and_deck(client, cfg, card_mode=card_mode, deck_name=target_deck)
+    if card_mode == "3mode" and model_changed:
+        _mark_pending()
 
     # Backfill full English SentenceTranslation (1mode) or any changed fields (3mode) without touching scheduling
     updated = 0
     for card in approved_doc.cards:
-        if card.card_id not in live_notes_by_cid:
+        note = live_notes.get(card.card_id)
+        if note is None:
             continue
-        nid, live_fields = live_notes_by_cid[card.card_id]
+        nid, live_fields = note["id"], note["fields"]
+        if card.card_id not in synced_ids:
+            # Added by an interrupted earlier run.
+            _record(card, nid)
+            _mark_pending()
         if card_mode == "3mode":
             desired = _build_note_fields(card, card_mode="3mode")
             changed = {k: v for k, v in desired.items() if live_fields.get(k, "") != v}
             if changed:
+                _mark_pending()
                 client.invoke("updateNoteFields", note={"id": nid, "fields": changed})
                 updated += 1
         elif card.sentence_translation.strip():
             live_tr = live_fields.get("SentenceTranslation", "").strip()
             desired_tr = html.escape(card.sentence_translation.strip())
             if not live_tr or live_tr != desired_tr:
+                _mark_pending()
                 client.invoke(
                     "updateNoteFields",
                     note={"id": nid, "fields": {"SentenceTranslation": desired_tr}},
@@ -1142,59 +1268,67 @@ def export_chunk_ankiconnect(
     to_add: list[ApprovedCard] = [c for c in approved_doc.cards if c.card_id not in existing_ids]
     skipped = len(approved_doc.cards) - len(to_add)
 
+    missing_media = _find_missing_media(to_add, media_dir)
+    if missing_media:
+        to_add = [c for c in to_add if c.card_id not in missing_media]
+        console.print(f"[yellow]Held back {len(missing_media)} new card(s) until their media exists.[/yellow]")
+
     added = 0
-    if to_add:
-        uploaded_media: set[str] = set()
-        for card in to_add:
-            for fname in (card.audio_file, card.slow_audio_file, card.screenshot_file):
-                if not fname or fname in uploaded_media:
+    rejected: dict[str, str] = {}
+    uploaded_media: set[str] = set()
+    batch_size = cfg.anki.add_notes_batch_size
+    timeout = cfg.anki.add_notes_timeout_sec
+
+    for i in range(0, len(to_add), batch_size):
+        batch = to_add[i : i + batch_size]
+        for card in batch:
+            for fname in _card_media(card):
+                if fname in uploaded_media:
                     continue
-                fpath = media_dir / fname
-                if fpath.exists():
-                    b64 = base64.b64encode(fpath.read_bytes()).decode("ascii")
-                    client.invoke("storeMediaFile", filename=fname, data=b64)
-                    uploaded_media.add(fname)
+                b64 = base64.b64encode((media_dir / fname).read_bytes()).decode("ascii")
+                client.invoke("storeMediaFile", filename=fname, data=b64)
+                uploaded_media.add(fname)
 
-        notes_payload = []
-        for card in to_add:
-            tags = [
-                "FrenchMedia",
-                f"Episode::{episode_id}",
-                f"Chunk::{card.chunk_idx:02d}",
-            ]
-            if card.has_spoken_reduction:
-                tags.append("SpokenReduction")
-            if card.is_mwe:
-                tags.append("MWE")
-            if card_mode == "3mode":
-                tags.append("CardMode::3Mode")
-            notes_payload.append(
-                {
-                    "deckName": target_deck,
-                    "modelName": model_name,
-                    "fields": _build_note_fields(card, card_mode=card_mode),
-                    "options": {"allowDuplicate": False},
-                    "tags": tags,
-                }
-            )
+        payload = [
+            {
+                "deckName": target_deck,
+                "modelName": model_name,
+                "fields": _build_note_fields(card, card_mode=card_mode),
+                "options": {"allowDuplicate": False},
+                "tags": _note_tags(episode_id, card, card_mode),
+            }
+            for card in batch
+        ]
+        _mark_pending()
+        try:
+            note_ids = list(client.invoke("addNotes", _timeout=timeout, notes=payload) or [])
+            reasons: dict[str, str] = {}
+        except AnkiTransportError as exc:
+            raise AnkiTransportError(
+                f"{exc}. {added} note(s) were recorded before this failure; re-run the export to reconcile."
+            ) from exc
+        except AnkiConnectError as exc:
+            # Some AnkiConnect versions fail the whole batch after adding part of it.
+            note_ids, reasons = _recover_batch(client, target_deck, episode_id, batch, payload, str(exc))
 
-        note_ids = client.invoke("addNotes", notes=notes_payload) or []
-        for card, nid in zip(to_add, note_ids):
-            if nid is not None:
-                added += 1
-                db.log_card(
-                    card.card_id, episode_id, card.chunk_idx, card.target_lemma, card.target_pos, "synced", int(nid)
-                )
-                db.upsert_lemma(
-                    card.target_lemma,
-                    card.target_pos,
-                    status="learning",
-                    source="media_anki",
-                    first_seen_ep=episode_id,
-                )
+        note_ids += [None] * (len(batch) - len(note_ids))
+        for card, nid in zip(batch, note_ids):
+            if nid is None:
+                rejected[card.card_id] = reasons.get(card.card_id, "rejected by AnkiConnect (possibly a duplicate)")
+                continue
+            added += 1
+            _record(card, int(nid))
+
+    if rejected:
+        console.print(f"[red]Anki rejected {len(rejected)} note(s):[/red]")
+        for cid, why in list(rejected.items())[:20]:
+            console.print(f"  • {cid}: {why}", markup=False)
 
     if added > 0 or updated > 0:
         db.update_episode_status(episode_id, "exported")
+    if added > 0 or any(c.card_id in existing_ids for c in approved_doc.cards):
+        record_export(episode_id, cfg, target_deck, card_mode)
+    auto_snapshot(cfg, episode_id)
 
     if card_mode == "3mode":
         ep_notes = client.invoke("findNotes", query=f'deck:"{target_deck}" tag:"Episode::{episode_id}"') or []
@@ -1207,19 +1341,56 @@ def export_chunk_ankiconnect(
             )
 
     synced_ankiweb = False
-    should_sync = (added > 0 or updated > 0 or (card_mode == "3mode" and model_changed))
+    should_sync = added > 0 or updated > 0 or (card_mode == "3mode" and model_changed) or db.is_ankiweb_sync_pending()
     if should_sync and cfg.anki.auto_sync_ankiweb:
         try:
             client.invoke("sync", _timeout=180.0)
             synced_ankiweb = True
+            db.set_ankiweb_sync_pending(False)
         except AnkiConnectError as exc:
-            console.print(f"[yellow]Cards synced locally, but AnkiWeb sync skipped ({exc}).[/yellow]")
-    return {
+            console.print(
+                f"[yellow]Cards synced locally, but AnkiWeb sync failed ({exc}). "
+                "It will be retried on the next export.[/yellow]"
+            )
+    result = {
         "added": added,
         "updated": updated,
         "skipped": skipped,
         "ankiweb_synced": int(synced_ankiweb),
     }
+    if rejected:
+        result["rejected"] = len(rejected)
+    if missing_media:
+        result["missing_media"] = len(missing_media)
+    return result
+
+
+def _recover_batch(
+    client: AnkiConnectClient,
+    deck: str,
+    episode_id: str,
+    batch: list[ApprovedCard],
+    payload: list[dict[str, Any]],
+    batch_error: str,
+) -> tuple[list[int | None], dict[str, str]]:
+    """After a failed addNotes, adopt notes that landed and retry the rest one by one."""
+    landed = _fetch_live_notes(
+        client, client.invoke("findNotes", query=f'deck:"{deck}" tag:"Episode::{episode_id}"') or []
+    )
+    ids: list[int | None] = []
+    reasons: dict[str, str] = {}
+    for card, note in zip(batch, payload):
+        if card.card_id in landed:
+            ids.append(landed[card.card_id]["id"])
+            continue
+        try:
+            ids.append(client.invoke("addNote", note=note))
+        except AnkiTransportError:
+            raise
+        except AnkiConnectError as exc:
+            ids.append(None)
+            reasons[card.card_id] = str(exc) or batch_error
+    return ids, reasons
 
 
 def export_chunk_apkg(
@@ -1228,7 +1399,8 @@ def export_chunk_apkg(
     cfg: PipelineConfig,
     *,
     deck_name: str | None = None,
-    card_mode: Literal["1mode", "3mode"] = "1mode",
+    card_mode: Literal["1mode", "3mode"] | None = None,
+    allow_mode_change: bool = False,
 ) -> Path:
     """Export approved cards + embedded audio/WebP media to a portable .apkg via genanki."""
     ep_dir = cfg.episode_dir(episode_id)
@@ -1238,7 +1410,15 @@ def export_chunk_apkg(
     approved_path = ep_dir / "curation" / f"approved_cards_{suf}.json"
     approved_doc = ApprovedCardsDocument.model_validate_json(approved_path.read_text(encoding="utf-8"))
 
-    target_deck = deck_name or cfg.anki.deck_name
+    apkg_path = output_dir / f"{episode_id}_{suf}.apkg"
+    settings = resolve_settings(
+        episode_id, cfg, deck=deck_name, card_mode=card_mode, allow_mode_change=allow_mode_change, persist=False
+    )
+    card_mode = settings.card_mode
+    target_deck = settings.deck
+    previous = inspect_apkg(apkg_path, cfg)
+    if previous and previous[0] != card_mode and not allow_mode_change:
+        raise mode_change_error(episode_id, previous[0], card_mode, apkg_path.name)
     if card_mode == "3mode":
         validate_3mode_cards(approved_doc.cards)
         field_names = NOTE_FIELDS_3MODE
@@ -1275,17 +1455,12 @@ def export_chunk_apkg(
         )
         deck = genanki.Deck(cfg.anki.genanki_deck_id, target_deck)
 
+    _find_missing_media(approved_doc.cards, media_dir)
     media_files: list[str] = []
     seen_media: set[str] = set()
     for card in approved_doc.cards:
         fields_dict = _build_note_fields(card, card_mode=card_mode)
-        tags = ["FrenchMedia", f"Episode::{episode_id}", f"Chunk::{card.chunk_idx:02d}"]
-        if card.has_spoken_reduction:
-            tags.append("SpokenReduction")
-        if card.is_mwe:
-            tags.append("MWE")
-        if card_mode == "3mode":
-            tags.append("CardMode::3Mode")
+        tags = _note_tags(episode_id, card, card_mode)
 
         note = genanki.Note(
             model=model,
@@ -1303,8 +1478,22 @@ def export_chunk_apkg(
                 media_files.append(str(fpath))
                 seen_media.add(fname)
 
-    apkg_path = output_dir / f"{episode_id}_{suf}.apkg"
     pkg = genanki.Package(deck)
     pkg.media_files = media_files
-    pkg.write_to_file(str(apkg_path))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=output_dir, prefix=".apkg-", suffix=".tmp")
+    os.close(fd)
+    try:
+        pkg.write_to_file(tmp_name)
+        os.chmod(tmp_name, 0o644)
+        if previous and previous[0] != card_mode:
+            keep_dir = ep_dir / "work" / "apkg_backups"
+            keep_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(apkg_path, keep_dir / f"{apkg_path.stem}.{previous[0]}.{int(time.time())}.apkg")
+        os.replace(tmp_name, apkg_path)
+    finally:
+        Path(tmp_name).unlink(missing_ok=True)
+    if approved_doc.cards:
+        record_export(episode_id, cfg, target_deck, card_mode)
+    auto_snapshot(cfg, episode_id)
     return apkg_path
