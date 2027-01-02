@@ -33,6 +33,18 @@ BUILD = ClassBuild(
         "timeEarItems": plan.ear_items(data.TIME_EAR_ITEMS),
         "pronTraps": plan.pron_traps(data.PRON_TRAPS),
     },
+    # Hub card on index.html (`code` and *emphasis* markup).
+    hub_badge='Cours 3',
+    hub_title='Dates, 12h/24h Time, Daily Routine, `Aller` & `Futur Proche`, Reflexives & Culture',
+    hub_summary=(
+        'Follows all 25 slides of *Cours de français 3* in order: Class 2 recall warm-up (Ex. 1–8 + '
+        'Sophie audio studio), days/months/seasons/dates (`le premier`, `mars`, `août` + Birthday '
+        'Builder), 12h & 24h Clock Ear Trainer, daily routine studio + Routine Builder + Dentist phone '
+        'dialogue, `aller` & `futur proche`, places/countries (`au / en / aux / du / des`), reflexive '
+        'verbs, time prepositions (`au printemps`, `le lundi` vs `lundi`), French culture, 4 immersion '
+        'role-plays, and a 16-question Class 4 mock test.'
+    ),
+    hub_notes_label='Original Slides Transcription',
 )
 
 if __name__ == "__main__":

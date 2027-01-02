@@ -1705,8 +1705,8 @@ window.CLASS_03_DATA = {
       "french": "Le premier janvier, le premier mai, le quatorze juillet et le vingt-cinq décembre sont des jours fériés.",
       "french_html": "<span class='hl'>Le premier janvier, le premier mai, le quatorze juillet et le vingt-cinq décembre</span> sont des jours fériés.",
       "english": "January 1st, May 1st, July 14th, and December 25th are public holidays.",
-      "ipa": "/lə pʁə.mje ʒɑ̃.vje lə pʁə.mje mɛ lə ka.tɔʁz ʒɥi.jɛ e lə vɛ̃t.sɛ̃k de.sɑ̃bʁ/",
-      "sound_cue": "luh pruh-MYAY zhahn-VYAY, luh pruh-MYAY meh, luh kah-torz zhwee-YEH ay luh vant-sank day-SAHNBR",
+      "ipa": "/lə pʁə.mje ʒɑ̃.vje lə pʁə.mje mɛ lə ka.tɔʁz ʒɥi.jɛ e lə vɛ̃t.sɛ̃k de.sɑ̃bʁ sɔ̃ de ʒuʁ fe.ʁje/",
+      "sound_cue": "luh pruh-MYAY zhahn-VYAY, luh pruh-MYAY meh, luh kah-torz zhwee-YEH ay luh vant-sank day-SAHNBR sohn day zhoor fay-RYAY",
       "grammar_note": "Slide 24 exact four dates! Reinforces 'le premier' for BOTH January 1st and May 1st, plus 'juillet' (/ʒɥi.jɛ/)!",
       "speaking_cue": "Shadow all four iconic French dates in one smooth flow!",
       "audioNormal": "audio/c03_149.mp3",
@@ -3182,7 +3182,7 @@ window.CLASS_03_DATA = {
           "audioSlow": "audio/ex_c3_places_countries_04_slow.mp3"
         },
         {
-          "prompt": "J'habite ____ France et je voyage ____ Espagne. (type 1st blank)",
+          "prompt": "J'habite ____ France.",
           "answer": [
             "en"
           ],
@@ -3339,8 +3339,10 @@ window.CLASS_03_DATA = {
           "audioSlow": "audio/ex_c3_time_traps_03_slow.mp3"
         },
         {
-          "prompt": "Never (NO 'pas'!): Je ____ regarde ____ la télé. (type: ne regarde jamais)",
+          "prompt": "Never (NO 'pas'!): Je ____ regarde ____ la télé. (2 blanks, separated by a comma)",
           "answer": [
+            "ne, jamais",
+            "ne jamais",
             "ne regarde jamais"
           ],
           "full": "Je ne regarde jamais la télé.",
@@ -3350,8 +3352,10 @@ window.CLASS_03_DATA = {
           "audioSlow": "audio/c03_055_slow.mp3"
         },
         {
-          "prompt": "Work range (9 to 17): Je travaille ____ neuf heures ____ dix-sept heures. (type full: de neuf heures à)",
+          "prompt": "Work range (9 to 17): Je travaille ____ neuf heures ____ dix-sept heures. (2 blanks, separated by a comma)",
           "answer": [
+            "de, à",
+            "de à",
             "de neuf heures à"
           ],
           "full": "Je travaille de neuf heures à dix-sept heures.",
@@ -3729,9 +3733,9 @@ window.CLASS_03_DATA = {
       "q": "How do you say January 1st and March 12th in French (with proper capitalization)?",
       "options": [
         "le un Janvier · le douze Mars",
-        "le premier janvier · le douze mars (audible -s in mars!)",
+        "le premier janvier · le douze mars",
         "le premier Janvier · le douzième mars",
-        "en un janvier · le douze mars (silent -s)"
+        "en un janvier · le douze mars"
       ],
       "correct": 1,
       "explain": "Slide 10–11: No capitals for months, ALWAYS 'le premier' for the 1st, and final '-s' IS pronounced in 'mars' (/maʁs/)!"
@@ -3740,7 +3744,7 @@ window.CLASS_03_DATA = {
       "q": "How are « août » and « l'automne » pronounced?",
       "options": [
         "/a.ut/ and /lo.tɔm/",
-        "/ut/ ('OOT') and /lo.tɔn/ (silent 'm'!)",
+        "/ut/ and /lo.tɔn/",
         "/o/ and /lo.tɔm/",
         "/a.u/ and /lo.ton.mə/"
       ],
@@ -3751,7 +3755,7 @@ window.CLASS_03_DATA = {
       "q": "How do you say 12:00 (noon) and 0:00 (midnight) in everyday spoken French?",
       "options": [
         "Il est douze heures · Il est zéro heure",
-        "Il est midi · Il est minuit (no 'heures'!)",
+        "Il est midi · Il est minuit",
         "Il est midi heures · Il est minuit heures",
         "Il est douze heures du matin · Il est douze heures du soir"
       ],
@@ -3849,10 +3853,10 @@ window.CLASS_03_DATA = {
     {
       "q": "Which season breaks the 'en + season' pattern?",
       "options": [
-        "en été",
-        "en hiver",
-        "en automne",
-        "au printemps (NEVER 'en printemps'!)"
+        "l'été",
+        "l'hiver",
+        "l'automne",
+        "le printemps"
       ],
       "correct": 3,
       "explain": "Slide 22: Because 'printemps' starts with a consonant, French ALWAYS says 'au printemps'!"

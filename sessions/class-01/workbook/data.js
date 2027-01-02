@@ -3197,7 +3197,7 @@ window.CLASS_01_DATA = {
     },
     "expanded_gaps": {
       "title": "Expanded Mastery Drill: Gender, Countries & Spelling Quirks",
-      "instructions": "Test the essential Class 1 micro-gaps (feminine endings, de/du/d'/des, nous voyageons, elision).",
+      "instructions": "Test the essential Class 1 micro-gaps (feminine endings, de/du/d'/des, -ger verbs, elision).",
       "items": [
         {
           "prompt": "Il est tunisien → Elle est ____.",

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import http.server
+import importlib.util
 import mimetypes
 import os
 import re
@@ -11,6 +12,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
 PUBLIC_DIRS = ("sessions", "media-notes", "assets", "static", "shared", "public")
+SEARCH_INDEX_URL = "/sessions/assets/search-index.js"
 PRIVATE_DIRS = {"media-track", "scripts", "memory", "work", "_site", "node_modules"}
 ALLOWED_HOSTS = {"127.0.0.1", "localhost", "[::1]"}
 _RANGE_RE = re.compile(r"^bytes=(\d*)-(\d*)$")
@@ -101,6 +103,21 @@ class PreviewHandler(http.server.BaseHTTPRequestHandler):
             self._error(403)
             return
         raw = unquote(urlsplit(self.path).path)
+        if raw == SEARCH_INDEX_URL:
+            body = self.server.search_index()
+            if body is not None:
+                self.send_response(200)
+                self.send_header("Content-Type", "text/javascript; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-cache")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.end_headers()
+                if not head:
+                    try:
+                        self.wfile.write(body)
+                    except (BrokenPipeError, ConnectionResetError):
+                        self.close_connection = True
+                return
         target = self.server.resolve(raw)
         if target is None:
             self._error(404)
@@ -176,6 +193,19 @@ class PreviewServer(http.server.ThreadingHTTPServer):
 
     def handle_error(self, request, client_address) -> None:
         pass  # browsers routinely drop media connections
+
+    def search_index(self) -> bytes | None:
+        """Build the hub search index in memory; it is generated at deploy time, not committed."""
+        script = self.root / "scripts" / "build_search_index.py"
+        if not script.is_file():
+            return None
+        try:
+            spec = importlib.util.spec_from_file_location("_fr_search_index", script)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod.render(self.root).encode("utf-8")
+        except Exception:  # noqa: BLE001 - the hub falls back to indexing in the browser
+            return None
 
     def resolve(self, url_path: str) -> Path | None:
         if "\x00" in url_path or "\\" in url_path:

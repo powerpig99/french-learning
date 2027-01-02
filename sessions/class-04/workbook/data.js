@@ -2678,10 +2678,10 @@ window.CLASS_04_DATA = {
     },
     "recall_ex3": {
       "title": "Rappel — Exercice 3 : prépositions de lieu et pays (Slide 4)",
-      "instructions": "Fill in the exact preposition(s): à, au, aux, or en. (For 2 blanks, separate with a comma, e.g. 'en, à'.)",
+      "instructions": "Fill in the exact preposition(s): à, au, aux, or en. (For 2 blanks, separate your answers with a comma.)",
       "items": [
         {
-          "prompt": "J'habite ____ France, ____ Lyon. (2 blanks: e.g. en, à)",
+          "prompt": "J'habite ____ France, ____ Lyon. (2 blanks, separated by a comma)",
           "answer": [
             "en, à",
             "en à"
@@ -2704,7 +2704,7 @@ window.CLASS_04_DATA = {
           "audioSlow": "audio/ex_recall_ex3_02_slow.mp3"
         },
         {
-          "prompt": "Nous allons ____ la banque, puis ____ cinéma. (2 blanks: e.g. à, au)",
+          "prompt": "Nous allons ____ la banque, puis ____ cinéma. (2 blanks, separated by a comma)",
           "answer": [
             "à, au",
             "à au"
@@ -2861,10 +2861,10 @@ window.CLASS_04_DATA = {
     },
     "p4_ex1_partitifs": {
       "title": "Partie IV — Exercice 1 : du, de la, de, de l', des (Slide 22)",
-      "instructions": "Fill in du, de la, de, de l', or des. (For 2 blanks, separate with a comma, e.g. 'du, du'.)",
+      "instructions": "Fill in du, de la, de, de l', or des. (For 2 blanks, separate your answers with a comma.)",
       "items": [
         {
-          "prompt": "Je mange ____ pain avec ____ beurre. (2 blanks)",
+          "prompt": "Je mange ____ pain avec ____ beurre. (2 blanks, separated by a comma)",
           "answer": [
             "du, du",
             "du du"
@@ -2876,7 +2876,7 @@ window.CLASS_04_DATA = {
           "audioSlow": "audio/ex_p4_ex1_partitifs_01_slow.mp3"
         },
         {
-          "prompt": "Elle boit ____ eau et ____ café. (2 blanks)",
+          "prompt": "Elle boit ____ eau et ____ café. (2 blanks, separated by a comma)",
           "answer": [
             "de l', du",
             "de l' du",
@@ -2889,7 +2889,7 @@ window.CLASS_04_DATA = {
           "audioSlow": "audio/ex_p4_ex1_partitifs_02_slow.mp3"
         },
         {
-          "prompt": "Nous achetons ____ légumes et ____ fruits. (2 blanks)",
+          "prompt": "Nous achetons ____ légumes et ____ fruits. (2 blanks, separated by a comma)",
           "answer": [
             "des, des",
             "des des"
@@ -3423,7 +3423,7 @@ window.CLASS_04_DATA = {
     {
       "id": "grd4_22",
       "group": "Politesse & Il y a",
-      "prompt": "No milk: Il ____ de lait dans le frigo. (type: n'y a pas)",
+      "prompt": "No milk: Il ____ de lait dans le frigo. (3 words)",
       "answer": [
         "n'y a pas",
         "n’y a pas"
@@ -3466,7 +3466,7 @@ window.CLASS_04_DATA = {
       "audio_id": "pt4_01b",
       "options": [
         "un œuf (singular — audible f)",
-        "des œufs (plural — silent f + [z] liaison!)",
+        "des œufs (plural — silent f)",
         "du bœuf (singular — audible f)",
         "deux euros"
       ],
@@ -3477,9 +3477,9 @@ window.CLASS_04_DATA = {
       "q": "Listen to this verb clip. Which subject + verb did you hear?",
       "audio_id": "pt4_03b",
       "options": [
-        "il prend (singular nasal /pʁɑ̃/)",
+        "il prend",
         "nous prenons",
-        "ils prennent (plural oral è + crisp [n] /pʁɛn/)",
+        "ils prennent",
         "ils boivent"
       ],
       "correct": 2,
@@ -3501,7 +3501,7 @@ window.CLASS_04_DATA = {
       "q": "How do you say 'I'm hungry and I'm thirsty' in natural French?",
       "options": [
         "Je suis faim et je suis soif.",
-        "J'ai faim et j'ai soif. (audible -f in soif!)",
+        "J'ai faim et j'ai soif.",
         "J'ai de la faim et de la soif.",
         "Je prends faim et je bois soif."
       ],

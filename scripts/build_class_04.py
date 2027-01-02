@@ -33,6 +33,18 @@ BUILD = ClassBuild(
         "shopEarItems": plan.ear_items(data.SHOP_EAR_ITEMS),
         "pronTraps": plan.pron_traps(data.PRON_TRAPS),
     },
+    # Hub card on index.html (`code` and *emphasis* markup).
+    hub_badge='Cours 4',
+    hub_title='Food & Drinks, Market Quantities, Restaurant Ordering, Partitives, `Prendre`, `Boire` & `Il y a`',
+    hub_summary=(
+        'Follows all 25 slides of *Cours de français 4* in order: Class 3 recall warm-up (Ex. 1–6 + Emma '
+        'audio studio), food/drinks/meals & tastes (`un œuf` vs. `des œufs` & Meal Builder), Quantity & '
+        "Price Ear Trainer (`toujours de / d'`), restaurant Client/Serveur dialogue studio + *bœuf "
+        "bourguignon* + Bistro Order Builder, partitives (`du / de la / de l' / des` → `pas de`) & "
+        'invariable `Il y a`, `prendre` & `boire` + polite `je voudrais`, Part IV exercises, French '
+        'dining culture, 4 immersion role-plays, and a 16-question Class 4 mastery mock test.'
+    ),
+    hub_notes_label='Original Slides Transcription',
 )
 
 if __name__ == "__main__":

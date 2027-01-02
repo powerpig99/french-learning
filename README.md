@@ -12,11 +12,16 @@ french-learning/
 ├── README.md
 ├── .github/
 │   └── workflows/
+│       ├── checks.yml                         # Class data, generated files & audio checks (gates deploy)
+│       ├── media-checks.yml                   # Non-blocking media guide checks; optional media-track pytest
 │       └── deploy.yml                         # GitHub Pages static deployment workflow
 ├── scripts/
 │   ├── tutoring_common.py                     # Shared card derivation/HTML validation, Edge-TTS + compact hash manifests, genanki & default-on AnkiConnect sync
 │   ├── audio_manifests/                       # Compact sha256[:16] TTS spec manifests for automatic stale-MP3 invalidation across Classes 1–4 & Media Notes
 │   ├── class_build.py                         # Shared class build pipeline (audio plan, .apkg, data.js, sync)
+│   ├── class_checks.py                        # Quiz validation, including leaked-answer detection
+│   ├── check_site.py                          # Read-only site validation used by CI
+│   ├── build_search_index.py                  # Cross-site search index generator (run at deploy time)
 │   ├── class_01_data.py                       # Class 1 structured phrase, drill & quiz source data
 │   ├── build_class_01.py                      # Class 1 build config (IDs + class-specific sections)
 │   ├── class_02_data.py                       # Class 2 structured phrase, drill & quiz source data
@@ -26,6 +31,8 @@ french-learning/
 │   ├── class_04_data.py                       # Class 4 structured phrase, drill & quiz source data
 │   ├── build_class_04.py                      # Class 4 build config (IDs + class-specific sections)
 │   ├── media_lupin_s01e01_data.py             # Public Media Immersion notes sources (25 Lupin S01–S04 + 6 Not a ToE #528–#530 podcasts)
+│   ├── media_notes_quality.py                 # Quiz balance check, level tags, reduction detection & advisories
+│   ├── media_levels.json                      # Stored approximate CEFR levels for media vocab & grammar
 │   └── build_media_notes.py                   # Media Immersion neural audio + manifest-backed workbook data builder
 ├── media-notes/
 │   ├── assets/                                # Shared Media Immersion Notes stylesheet & app shell
@@ -34,7 +41,7 @@ french-learning/
 │   └── not-a-toe-5{28,29,30}-{deep-dive,immersive}/ # 6 public Not a ToE Posts #528–#530 French podcast study workbooks + neural MP3s
 ├── media-track/                               # Local-first TV/Movie Immersion pipeline (episodes/ gitignored & excluded from Pages)
 └── sessions/
-    ├── assets/                                # Shared workbook engine (engine.js) & stylesheet (styles.css)
+    ├── assets/                                # Shared workbook engine, stylesheet, hub script & generated class catalog
     ├── class-01/                              # 17/12 — Class 1 (Survival, Intro, Numbers 0–99, Grammar & Culture)
     │   ├── 00-original-notes-transcription.md # Exact transcription of all 6 handwritten pages
     │   ├── 01-study-guide.md                  # Full study guide with IPA, liaison cues & micro-gaps filled
@@ -70,11 +77,15 @@ french-learning/
    - **Class 3 (`sessions/class-03/workbook/`):** Class 2 recall exercises (Slides 2–9 + Sophie audio studio), days/months/seasons/dates (`le premier`, `mars`, `août`, Birthday Builder), 12h & 24h Clock Ear Trainer, daily routine studio + Routine Builder + Dentist appointment dialogue, `aller` & `futur proche`, places/countries (`au / en / aux / du / des`), reflexive verbs, time prepositions (`au printemps`, `le lundi` vs `lundi`), rapid-fire grammar reflex drill, French culture (`35h`, `l'apéro`, `métro, boulot, dodo`, 11 public holidays), 4 immersion role-plays, and 460 exact-text neural MP3s.
    - **Class 4 (`sessions/class-04/workbook/`):** Class 3 recall exercises (Slides 2–7 + Emma audio studio), food/drinks/meals & tastes (`un œuf` vs `des œufs`, `du bœuf` vs `des bœufs`, Meal & Taste Builder), shopping & quantities (`toujours de / d'`, Quantity & Price Ear Trainer), restaurant Client/Serveur dialogue studio + *bœuf bourguignon* + Bistro Order Builder, partitives (`du / de la / de l' / des` → `pas de`) & invariable `Il y a`, `prendre` & `boire` + polite `je voudrais`, Part IV exercises, rapid-fire grammar reflex drill, French dining culture (`baguette`, free `carafe d'eau`, course order, `service compris`, local markets), 4 immersion role-plays, and 450 exact-text neural MP3s.
    - **Media Immersion Notes (`media-notes/`):** 31 public study guides — 25 copyright-safe *Lupin* Seasons 1–4 (`S01E01`–`S04E08`) guides (1,500 unique expressions, 5,670 MP3s) plus 6 own-authored *Not a ToE* Posts #528–#530 French podcast guides (`not-a-toe-5{28,29,30}-{deep-dive,immersive}`: 240 unique expressions, 36 grammar pillars, 60 conceptual/idiom notes, 976 neural MP3s), paired locally with audio-only `media-track/` Episode Workbooks and 3-mode Anki cards (`French::MediaImmersion::Not a ToE`: Recognition, Dictation & EN → FR Production).
-   - Drill scores and mastery progress save automatically in browser `localStorage`.
+   - Drill scores and mastery progress save automatically in browser `localStorage` and stay in sync across tabs. Use **Export / Import progress** on the hub to back it up or move it.
+   - **Review Missed:** answers missed in exercises, drills and mock tests collect in a review queue in each workbook. Only the first attempt at an exercise or true/false item is scored, and mock-test options are shuffled on every attempt.
+   - **Shortcuts:** `P` play, `R` reveal, `N` next, `1`–`4` choose, `/` search.
 
 2. **Sync or Import the Anki Decks (3 Card Types per Note):**
    - Each tutoring note generates **3 cards**: (1) **`Recognition & Listening (FR → EN)`** with Natural/Slow audio & Blur/Reveal, (2) **`Dictation (Audio → Type FR)`** with native `{{type:French}}`, clickable French accent & symbol bar (`é è ê ë à â ç î ï ô ù û œ ' « » — →` + `⇧` uppercase toggle; auto-hides on iOS), and optional English hint, and (3) **`Production (EN → Type FR)`** with English + Register prompt, `{{type:French}}`, and French accent bar.
    - **Automatic AnkiConnect + AnkiWeb sync (default when building):** Run `uv run --with edge-tts --with genanki python3 scripts/build_class_0X.py` (or `--anki-only` for instant push without rebuilding audio) — powered by `scripts/tutoring_common.py` (auto-launches Anki Desktop quietly on macOS, pushes deck/templates/media/notes idempotently without touching existing Card 1 scheduling, and triggers AnkiWeb sync; pass `--no-anki-sync` to skip).
+   - Notes removed from the source data are suspended and tagged `obsolete::removed_from_source`. Pass `--delete-obsolete` to delete them permanently. Audio regenerated during a `--no-anki-sync` build is remembered in `scripts/audio_manifests/*.anki-synced.json` and uploaded on the next sync.
+   - Typed answers that differ only in punctuation, dashes, arrows, guillemets or spacing are shown as correct.
    - **Offline `.apkg` Downloads:**
      - Class 1: [`sessions/class-01/anki/class-01-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-01/anki/class-01-french-mastery.apkg) (106 notes / 318 cards + 212 audio clips)
      - Class 2: [`sessions/class-02/anki/class-02-french-mastery.apkg`](https://powerpig99.github.io/french-learning/sessions/class-02/anki/class-02-french-mastery.apkg) (95 notes / 285 cards + 190 audio clips; nests cleanly under `French Tutoring::Class 02`)
@@ -89,11 +100,23 @@ french-learning/
 
 When finishing Class 5, add the new session under `sessions/class-05/` using the same layout (`00-original-notes-transcription.md`, `01-study-guide.md`, `02-7-day-prep-plan.md`, `workbook/`, `anki/`):
 
-1. **Source data:** write `scripts/class_05_data.py` with `CARDS`, `CATEGORIES`, `SITUATIONAL_DRILLS`, `ROLEPLAYS`, `EXERCISES`, `GRAMMAR_REFLEX_DRILLS`, `MOCK_TEST` and any class-specific passages or ear-trainer clips.
-2. **Builder:** copy `scripts/build_class_04.py` to `scripts/build_class_05.py`, set `number`, `date`, `deck_title`, fresh `model_id`/`deck_id`, and list the class-specific `sections` (`plan.passage`, `plan.dialogue`, `plan.ear_items`, `plan.pron_traps`, …). `scripts/class_build.py` does the rest, and `scripts/tutoring_common.py` automatically builds and syncs all **3 Anki card types per note** (Recognition, Dictation, and Production) and validates non-empty `english` prompts plus 100% French typing-bar coverage via `TYPING_BAR_CHARS`. Copy and adapt `sessions/class-04/anki/README-anki.md`.
-3. **Workbook page:** copy `sessions/class-04/workbook/index.html` and update the titles and sidebar chapter labels. It loads the shared `sessions/assets/styles.css` and `sessions/assets/engine.js`.
-4. **Workbook content:** write `sessions/class-05/workbook/app.js` as a call to `window.FrenchWorkbook.start({ classNumber, storageKey, defaults, setup })`. `setup(engine)` returns `days`, `views` (`ch1`…`chN`) and `plan`, and mounts shared components such as `mountPhraseList`, `mountExercise`, `mountSituationDrill`, `mountTrueFalse`, `mountChoiceEarTrainer`, `mountDialogueStudio`, `mountGrammarReflexDrill` and `mountMockTest`. Fix shared behavior once in `sessions/assets/engine.js`.
-5. **Hub & publish:** add a card to root `index.html`, and push to `main` — GitHub Actions publishes automatically.
+1. **Source data:** write `scripts/class_05_data.py` with `CARDS`, `CATEGORIES`, `SITUATIONAL_DRILLS`, `ROLEPLAYS`, `EXERCISES`, `GRAMMAR_REFLEX_DRILLS`, `MOCK_TEST` and any class-specific passages or ear-trainer clips. Keep answers out of prompts; use neutral hints such as `(2 blanks, separated by a comma)`. `scripts/class_checks.py` fails the build on leaked answers.
+2. **Builder:** copy `scripts/build_class_04.py` to `scripts/build_class_05.py`, set `number`, `date`, `deck_title`, fresh `model_id`/`deck_id`, the hub card text (`hub_badge`, `hub_title`, `hub_summary`), and list the class-specific `sections` (`plan.passage`, `plan.dialogue`, `plan.ear_items`, `plan.pron_traps`, …). `scripts/class_build.py` does the rest, and `scripts/tutoring_common.py` automatically builds and syncs all **3 Anki card types per note** (Recognition, Dictation, and Production) and validates non-empty `english` prompts plus 100% French typing-bar coverage via `TYPING_BAR_CHARS`. Copy and adapt `sessions/class-04/anki/README-anki.md`.
+3. **Workbook page:** copy `sessions/class-04/workbook/index.html` and update the titles and sidebar chapter labels. It loads the shared `sessions/assets/styles.css`, `common.js` and `engine.js`.
+4. **Workbook content:** write `sessions/class-05/workbook/app.js` as a call to `window.FrenchWorkbook.start({ classNumber, storageKey, defaults, setup })`. `setup(engine)` returns `days`, `views` (`ch1`…`chN`) and `plan`, and mounts shared components such as `mountPhraseList`, `mountExercise`, `mountSituationDrill`, `mountTrueFalse`, `mountChoiceEarTrainer`, `mountDialogueStudio`, `mountGrammarReflexDrill` and `mountMockTest`. Fix shared behavior once in `sessions/assets/engine.js`. Create these files before the first build so the hub catalog picks up the storage key and chapter count.
+5. **Build & publish:** run the builder. It writes `data.js` and regenerates `sessions/assets/classes.js`, which drives the hub cards, so root `index.html` needs no edit. Run `python3 scripts/check_site.py`, then push to `main` — GitHub Actions checks and publishes automatically. For text-only edits that don't affect audio or Anki, `python3 scripts/build_class_05.py --data-only` is enough.
+
+## Checks & Search Index
+
+```bash
+python3 scripts/check_site.py
+python3 -m unittest discover -s scripts -p 'class_*_test.py'
+python3 scripts/build_media_notes.py --verify-only --all --quiet-advisories
+```
+
+Deploys are gated only on the class checks. Media checks run separately and never block a deploy; `media-track` pytest is available as a manual option of the *Media checks* workflow.
+
+The hub's search index (`sessions/assets/search-index.js`) is not committed. The deploy workflow generates it, `fr-pipe serve` builds it on request, and on any other server the hub indexes the content in the browser.
 
 ---
 

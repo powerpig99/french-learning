@@ -27,3 +27,6 @@ media-track/data/*.sqlite-*
 media-track/data/*.tsv
 media-track/data/cache/
 media-track/.pytest_cache/
+
+# Generated at deploy time by scripts/build_search_index.py
+sessions/assets/search-index.js

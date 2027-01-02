@@ -68,6 +68,19 @@ def test_server_allowlist(server):
     assert _get(server, "/media-track/episodes/ep/output/reader.js")[2] == "new"
 
 
+def test_server_generates_search_index(server):
+    url = "/sessions/assets/search-index.js"
+    assert _get(server, url)[0] == 404
+    shutil.copy(Path(__file__).resolve().parents[2] / "scripts" / "build_search_index.py", server.root / "scripts")
+    wb = server.root / "sessions" / "class-01" / "workbook"
+    wb.mkdir(parents=True)
+    (wb / "data.js").write_text('window.D = {"cards": [{"french": "Salut", "english": "Hi"}]};')
+    status, headers, body = _get(server, url)
+    assert status == 200 and "Salut" in body and headers["Content-Type"].startswith("text/javascript")
+    assert _get(server, url, method="HEAD")[2] == ""
+    assert _get(server, url, Host="evil.example:1")[0] == 403
+
+
 def test_server_ranges(server):
     url = "/media-track/episodes/ep/output/a.mp3"
     status, headers, body = _get(server, url)

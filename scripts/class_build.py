@@ -6,21 +6,32 @@ class-specific audio sections. This module then:
 1. validates the source data,
 2. plans exact-text TTS jobs (natural + slow) and synthesizes them,
 3. writes the offline .apkg/.tsv,
-4. writes sessions/class-XX/workbook/data.js,
+4. writes sessions/class-XX/workbook/data.js and the hub catalog sessions/assets/classes.js,
 5. pushes to AnkiConnect + AnkiWeb unless --no-anki-sync is given.
 """
 
 from __future__ import annotations
 
 import asyncio
+import importlib
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from types import ModuleType
 from typing import Callable
 
+from class_checks import check_quizzes
 from tutoring_common import (
+    ANKI_TEMPLATES,
     SLOW_RATE,
+    VOICES,
+    audio_spec_hash,
+    card_audio_specs,
+    read_audio_manifest,
+    remember_unsynced_audio,
+    stale_anki_audio,
+    write_audio_manifest,
     build_anki_package,
     generate_all_audio,
     parse_build_args,
@@ -30,6 +41,7 @@ from tutoring_common import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
+CATALOG_PATH = ROOT / "sessions" / "assets" / "classes.js"
 
 
 def strip_keys(item: dict, *keys: str) -> dict:
@@ -191,6 +203,11 @@ class ClassBuild:
     sections: Callable[[AudioPlan], dict] = lambda plan: {}
     # Static payload placed after "exercises" (e.g. Class 1 verbDrills).
     extra: dict = field(default_factory=dict)
+    # Hub card text; supports `code` and *emphasis*.
+    hub_title: str = ""
+    hub_summary: str = ""
+    hub_badge: str = ""
+    hub_notes_label: str = "Original Notes Transcription"
 
     @property
     def num(self) -> str:
@@ -215,6 +232,43 @@ class ClassBuild:
     @property
     def manifest_path(self) -> Path:
         return ROOT / "scripts" / "audio_manifests" / f"{self.file_stem}.json"
+
+    @property
+    def synced_audio_path(self) -> Path:
+        return self.manifest_path.with_name(f"{self.file_stem}.anki-synced.json")
+
+    def audio_specs(self, plan: AudioPlan) -> dict[str, str]:
+        return {fn: audio_spec_hash(prepare_tts_text(t), VOICES[v], rate) for fn, t, v, rate in plan.jobs}
+
+    def catalog_entry(self, payload: dict) -> dict:
+        app = self.workbook_dir / "app.js"
+        page = self.workbook_dir / "index.html"
+        key = re.search(r'storageKey:\s*"([^"]+)"', app.read_text(encoding="utf-8")) if app.exists() else None
+        chapters = len(re.findall(r'data-view="ch\d+"', page.read_text(encoding="utf-8"))) if page.exists() else 0
+        base = f"sessions/class-{self.num}"
+        docs = [
+            ("01-study-guide.md", "Study Guide (MD)"),
+            ("02-7-day-prep-plan.md", "7-Day Prep Plan (MD)"),
+            ("00-original-notes-transcription.md", self.hub_notes_label),
+            ("anki/README-anki.md", "Anki Import & FSRS Guide"),
+        ]
+        cards = len(payload["cards"])
+        return {
+            "number": self.number,
+            "label": self.label,
+            "badge": f"Session {self.num} · {self.hub_badge or self.date}",
+            "title": f"{self.label} — {self.hub_title or self.deck_title}",
+            "summary": self.hub_summary,
+            "href": f"{base}/workbook/index.html",
+            "storageKey": key.group(1) if key else f"french_class{self.num}_guided_v1",
+            "chapters": chapters or 7,
+            "cards": cards,
+            "ankiCards": cards * len(ANKI_TEMPLATES),
+            "audio": payload["meta"]["totalAudio"],
+            "apkg": f"{base}/anki/{self.file_stem}.apkg",
+            "tsv": f"{base}/anki/{self.file_stem}.tsv",
+            "docs": [{"path": f"{base}/{d}", "label": l} for d, l in docs if (ROOT / base / d).exists()],
+        }
 
     def anki_kwargs(self) -> dict:
         return dict(
@@ -269,6 +323,8 @@ class ClassBuild:
             ],
             **body,
         }
+        errors = check_quizzes(payload)
+        assert not errors, f"{self.label} quiz checks failed:\n  " + "\n  ".join(errors)
         return plan, payload
 
     def render_data_js(self, payload: dict) -> str:
@@ -280,16 +336,38 @@ class ClassBuild:
         path.write_text(self.render_data_js(payload), encoding="utf-8")
         print(f"Built workbook data: {path} ({path.stat().st_size / 1024:.1f} KB)")
 
+    def sync(self, args, **kw) -> None:
+        result = sync_to_ankiconnect(
+            **self.anki_kwargs(),
+            sync_ankiweb=not args.no_ankiweb_sync,
+            delete_obsolete=args.delete_obsolete,
+            **kw,
+        )
+        if result is not None:
+            specs = card_audio_specs(self.data.CARDS, read_audio_manifest(self.manifest_path))
+            if specs:
+                write_audio_manifest(specs, self.synced_audio_path)
+
     def main(self) -> None:
         args = parse_build_args(self.label)
         plan, payload = self.plan()
         if args.anki_only:
-            sync_to_ankiconnect(**self.anki_kwargs(), sync_ankiweb=not args.no_ankiweb_sync, strict=True)
+            self.sync(args, strict=True)
             print(f"{self.label.upper()} ANKICONNECT SYNC SUCCEEDED!")
             return
 
+        specs = self.audio_specs(plan)
+        if args.data_only:
+            recorded = read_audio_manifest(self.manifest_path)
+            stale = [fn for fn, h in specs.items() if recorded.get(fn) != h or not (self.audio_dir / fn).exists()]
+            assert not stale, f"{len(stale)} audio clip(s) need a full build, e.g. {stale[:3]}"
+            self.write_data_js(payload)
+            write_catalog()
+            return
+
+        remember_unsynced_audio(self.data.CARDS, specs, self.manifest_path, self.synced_audio_path, self.audio_dir)
         _, generated = asyncio.run(
-            generate_all_audio(plan.jobs, self.audio_dir, prepare_tts_text, manifest_path=self.manifest_path)
+            generate_all_audio(plan.jobs, self.audio_dir, prepare_tts_fn=prepare_tts_text, manifest_path=self.manifest_path)
         )
         build_anki_package(
             **self.anki_kwargs(),
@@ -300,12 +378,28 @@ class ClassBuild:
             file_stem=self.file_stem,
         )
         self.write_data_js(payload)
+        write_catalog()
         if not args.no_anki_sync:
-            sync_to_ankiconnect(
-                **self.anki_kwargs(),
-                sync_ankiweb=not args.no_ankiweb_sync,
-                strict=False,
-                force_media_upload=False,
-                changed_media=set(generated),
-            )
+            changed = set(generated) | stale_anki_audio(self.data.CARDS, self.manifest_path, self.synced_audio_path)
+            self.sync(args, strict=False, force_media_upload=False, changed_media=changed)
         print(f"ALL {self.label.upper()} BUILD STEPS SUCCEEDED!")
+
+
+def all_builds() -> list[ClassBuild]:
+    """Every scripts/build_class_XX.py, oldest first."""
+    mods = sorted(Path(__file__).resolve().parent.glob("build_class_[0-9]*.py"))
+    return sorted((importlib.import_module(m.stem).BUILD for m in mods), key=lambda b: b.number)
+
+
+def render_catalog() -> str:
+    entries = [b.catalog_entry(b.plan()[1]) for b in reversed(all_builds())]
+    return (
+        "// Auto-generated by scripts/class_build.py — edit hub_* in scripts/build_class_XX.py\n"
+        "window.FRENCH_CLASSES = " + json.dumps(entries, ensure_ascii=False, indent=2) + ";\n"
+    )
+
+
+def write_catalog() -> None:
+    CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CATALOG_PATH.write_text(render_catalog(), encoding="utf-8")
+    print(f"Built hub catalog: {CATALOG_PATH}")

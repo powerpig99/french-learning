@@ -3047,7 +3047,7 @@ window.CLASS_02_DATA = {
     {
       "id": "grd_06",
       "group": "Articles",
-      "prompt": "Il a ____ fille et ____ fils. (a daughter — type 1st blank only)",
+      "prompt": "Il a ____ fille. (a daughter)",
       "answer": [
         "une"
       ],

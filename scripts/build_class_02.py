@@ -32,6 +32,16 @@ BUILD = ClassBuild(
         "earPairs": plan.ear_pairs(data.EAR_PAIRS),
         "pronTraps": plan.pron_traps(data.PRON_TRAPS),
     },
+    # Hub card on index.html (`code` and *emphasis* markup).
+    hub_badge='Cours 2',
+    hub_title='Family, Descriptions, Tastes, Articles, Plurals, Possessives & `pas de`',
+    hub_summary=(
+        'Follows all 22 slides of *Cours de français 2* in order: Class 1 recall warm-up (Ex. 1–7 + Lucas'
+        ' audio studio), family & status (`femme` / `fils` warnings), Catherine model & 2-person family '
+        'builder, tastes & intensity builder, singular-vs-plural audio ear trainer, Part III exercises + '
+        'trap drill, 4 immersion role-plays, and a 16-question Class 3 mock test.'
+    ),
+    hub_notes_label='Original Slides Transcription',
 )
 
 if __name__ == "__main__":

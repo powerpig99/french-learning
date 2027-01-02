@@ -21,11 +21,13 @@
       --border-strong: #d0cabd;
       --ink: #1a2333;
       --ink-muted: #576377;
-      --ink-faint: #8490a3;
+      --ink-faint: #667184;
+      --on-accent: #ffffff;
       --accent: #2349b8;
       --accent-hover: #1a3891;
       --accent-soft: rgba(35, 73, 184, 0.09);
       --terracotta: #bf4630;
+      --terracotta-soft: rgba(191, 70, 48, 0.1);
       --sage: #177845;
       --sage-soft: rgba(23, 120, 69, 0.1);
       --shadow-sm: 0 1px 4px rgba(24, 34, 53, 0.05);
@@ -45,11 +47,13 @@
       --border-strong: #3b4b69;
       --ink: #edf1f8;
       --ink-muted: #a2b1c9;
-      --ink-faint: #74849f;
+      --ink-faint: #8d9cb5;
+      --on-accent: #0b1220;
       --accent: #739fff;
       --accent-hover: #93b5ff;
       --accent-soft: rgba(115, 159, 255, 0.15);
       --terracotta: #f08874;
+      --terracotta-soft: rgba(240, 136, 116, 0.15);
       --sage: #4ade80;
       --sage-soft: rgba(74, 222, 128, 0.14);
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
@@ -92,7 +96,7 @@
       gap: 12px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 34px;
+      margin-bottom: 26px;
     }
 
     .brand {
@@ -185,7 +189,7 @@
     .ground-quote a:hover { text-decoration: underline; }
 
     .section-heading {
-      margin: 40px 0 14px;
+      margin: 34px 0 12px;
       font-family: var(--font-display);
       font-size: 21px;
       font-weight: 700;
@@ -198,15 +202,15 @@
     .season-filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin: 0 0 18px;
+      gap: 6px;
+      margin: 0 0 12px;
     }
 
     .filter-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 13px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
@@ -226,161 +230,91 @@
     .filter-pill.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: var(--on-accent);
     }
 
-    .session-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 26px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 16px;
-    }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .muted { color: var(--ink-muted); font-size: 14px; margin: 8px 0; }
 
-    .session-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+    .search-box { margin-top: 22px; }
+    .search-input {
+      width: 100%; padding: 12px 16px; font: inherit; font-size: 16px; color: var(--ink);
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-sm);
     }
+    .search-input.small { padding: 7px 12px; font-size: 14px; border-radius: var(--radius-sm); margin-bottom: 10px; box-shadow: none; }
+    .search-input::placeholder { color: var(--ink-faint); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    #searchResults { margin-top: 12px; }
+    .filter-gap { align-self: center; margin-left: 8px; font-size: 12px; font-weight: 700; color: var(--ink-faint); }
+    .result-list, .media-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .result-list li + li, .media-list li + li { border-top: 1px solid var(--border); }
+    .result { display: block; padding: 10px 16px; color: var(--ink); text-decoration: none; line-height: 1.45; }
+    .result:hover, .media-row:hover { background: var(--surface-tint); }
+    .result:focus-visible, .row-main:focus-visible { outline-offset: -2px; }
+    .result-fr { display: block; font-weight: 650; font-size: 15px; }
+    .result-en { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; color: var(--ink-muted); }
+    .result-ex { display: block; font-size: 13px; color: var(--ink-muted); font-style: italic; margin-top: 2px; }
+    .result-meta { display: block; margin-top: 5px; font-size: 12px; color: var(--ink-faint); }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
+    .cont-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+    .cont-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; font-size: 13px; line-height: 1.5; }
+    .cont-main { display: block; color: var(--ink); text-decoration: none; }
+    .cont-main strong { display: block; font-size: 14px; }
+    .cont-main span { display: block; color: var(--ink-muted); margin-bottom: 6px; }
+    .cont-main:hover strong { color: var(--accent); }
+    .cont-review { display: inline-block; margin-top: 6px; color: var(--terracotta); font-weight: 600; text-decoration: none; }
 
+    .session-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow-sm); margin-bottom: 12px; }
+    .session-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .badge { display: inline-flex; align-items: center; padding: 1px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; font-family: var(--font-sans); white-space: nowrap; }
     .badge-accent { background: var(--accent-soft); color: var(--accent); }
     .badge-soft { background: var(--surface-soft); color: var(--ink-muted); }
+    [data-theme="dark"] .badge-soft { background: var(--border); }
     .badge-sage { background: var(--sage-soft); color: var(--sage); }
-
-    .session-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 23px;
-      font-weight: 700;
-      line-height: 1.28;
-    }
-
-    .session-desc {
-      margin: 9px 0 0;
-      font-size: 14.5px;
-      color: var(--ink-muted);
-    }
-
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-      margin: 16px 0 18px;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
+    .badge-warn { background: var(--terracotta-soft); color: var(--terracotta); }
+    .session-title { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.35; }
+    .session-title a { color: inherit; text-decoration: none; }
+    .session-title a:hover { color: var(--accent); }
+    .session-title code { font-size: 0.85em; }
+    .session-desc { margin: 12px 0 0; font-size: 14px; color: var(--ink-muted); }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 6px 0 8px; font-size: 13px; color: var(--ink-muted); }
     .stats-row strong { color: var(--ink); }
-
-    .progress-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 14px;
-      margin-bottom: 18px;
-    }
-
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .progress-track {
-      height: 6px;
-      border-radius: 99px;
-      background: var(--border);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: var(--sage);
-      transition: width 0.25s ease;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 650;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
+    .progress-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 12px; }
+    .progress-line .progress-track { flex: 1 1 160px; }
+    .progress-text { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+    .progress-track { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; background: var(--sage); transition: width 0.25s ease; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 13px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 650; text-decoration: none; cursor: pointer; transition: all 0.14s ease; }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+    .btn-quiet { border-color: transparent; background: none; color: var(--ink-muted); margin-left: auto; }
+    .show-all { display: flex; margin: 10px auto 0; }
+    .sub-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; }
+    .sub-links a { color: var(--ink-muted); text-decoration: none; font-weight: 500; }
+    .sub-links a:hover { color: var(--accent); text-decoration: underline; }
 
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: #fff;
-    }
-
-    .sub-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    .sub-links a {
-      color: var(--ink-muted);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .sub-links a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
+    .media-row { display: flex; align-items: center; gap: 10px; padding-right: 14px; }
+    .row-main { flex: 1; min-width: 0; display: block; padding: 9px 0 9px 16px; color: var(--ink); text-decoration: none; line-height: 1.45; }
+    .row-title { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-sub { color: var(--ink-muted); margin-left: 6px; }
+    .row-meta { display: block; font-size: 12px; color: var(--ink-faint); }
+    .row-ext { font-size: 12px; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap; }
+    .row-progress { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+    .row-bar { width: 60px; }
+    .row-go { color: var(--ink-faint); font-size: 15px; }
+    .media-row:hover .row-go { color: var(--accent); }
+    .note { font-size: 12.5px; color: var(--ink-faint); margin: 10px 2px 0; }
+    #backupStatus { font-size: 13.5px; color: var(--sage); margin: 8px 0 0; min-height: 1em; }
+    #backupStatus.error { color: var(--terracotta); }
 
     .upcoming-card {
       background: var(--surface-soft);
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius);
-      padding: 18px 22px;
+      padding: 12px 18px;
       font-size: 14px;
       color: var(--ink-muted);
     }
@@ -439,8 +373,16 @@
     @media (max-width: 640px) {
       .wrap { padding: 20px 16px 56px; }
       .hero-title { font-size: 28px; }
-      .session-card { padding: 20px 18px; }
-      .session-title { font-size: 20px; }
+      .hero-lead { font-size: 15px; }
+      .session-card { padding: 14px 15px; }
+      .session-title { font-size: 17px; }
+      .btn-quiet { margin-left: 0; }
+      .row-title { white-space: normal; }
+      .row-sub { display: block; margin-left: 0; font-size: 13px; }
+      .row-bar { display: none; }
+      .media-row { gap: 6px; padding-right: 10px; }
+      .row-main { padding-left: 13px; }
+      .filter-gap { margin-left: 0; }
     }
   </style>
 </head>
@@ -450,7 +392,7 @@
   <div class="wrap">
     <nav class="topbar" aria-label="Site Navigation">
       <a class="brand" href="index.html">
-        <span>🇫🇷</span>
+        <span aria-hidden="true">🇫🇷</span>
         <span>French Learning Companion</span>
       </a>
       <div class="topbar-links">
@@ -473,179 +415,27 @@
       </div>
     </header>
 
+    <main>
+    <section class="search-box" role="search" aria-label="Search all classes and guides">
+      <label class="sr-only" for="siteSearch">Search all classes and media guides</label>
+      <input id="siteSearch" class="search-input" type="search" autocomplete="off" placeholder="Search every class and guide, in French or English…" />
+      <div id="searchStatus" class="sr-only" role="status"></div>
+      <div id="searchResults" hidden></div>
+    </section>
+
+
+    <section id="continueBox" aria-labelledby="contHead" hidden>
+      <h2 class="section-heading" id="contHead">Continue Learning</h2>
+      <ul class="cont-list" id="continueList"></ul>
+    </section>
+
     <section aria-label="Course Sessions">
       <h2 class="section-heading">
         <span>Tutoring Sessions</span>
-        <span class="badge badge-soft">4 Sessions Live</span>
+        <span class="badge badge-soft" id="classCount"></span>
       </h2>
-
-      <article class="session-card">
-        <div class="session-meta">
-          <span class="badge badge-accent">Session 04 · Cours 4</span>
-          <span class="badge badge-sage" id="c4StatusBadge">Ready to Start</span>
-        </div>
-        <h3 class="session-title">Class 4 — Food &amp; Drinks, Market Quantities, Restaurant Ordering, Partitives, <code>Prendre</code>, <code>Boire</code> &amp; <code>Il y a</code></h3>
-        <p class="session-desc">
-          Follows all 25 slides of <em>Cours de français 4</em> in order: Class 3 recall warm-up (Ex. 1–6 + Emma audio studio), food/drinks/meals &amp; tastes (<code>un œuf</code> vs. <code>des œufs</code> &amp; Meal Builder), Quantity &amp; Price Ear Trainer (<code>toujours de / d'</code>), restaurant Client/Serveur dialogue studio + <em>bœuf bourguignon</em> + Bistro Order Builder, partitives (<code>du / de la / de l' / des</code> → <code>pas de</code>) &amp; invariable <code>Il y a</code>, <code>prendre</code> &amp; <code>boire</code> + polite <code>je voudrais</code>, Part IV exercises, French dining culture, 4 immersion role-plays, and a 16-question Class 4 mastery mock test.
-        </p>
-
-        <div class="stats-row">
-          <span><strong>7</strong> Guided Chapters</span>
-          <span><strong>112</strong> Sentences · <strong>336</strong> Anki Cards</span>
-          <span><strong>450</strong> Native FR Audio Clips (Denise &amp; Henri)</span>
-          <span><strong>7-Day</strong> Prep Plan</span>
-        </div>
-
-        <div class="progress-box">
-          <div class="progress-top">
-            <span>Your Local Browser Progress</span>
-            <span id="c4ProgressText">0 / 7 chapters · 0 / 112 phrases mastered</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="c4ProgressBar" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="sessions/class-04/workbook/index.html">Open Class 4 Workbook →</a>
-          <a class="btn" href="sessions/class-04/anki/class-04-french-mastery.apkg" download>⬇ Download Anki Deck (.apkg)</a>
-        </div>
-
-        <div class="sub-links">
-          <a href="sessions/class-04/anki/class-04-french-mastery.tsv" download>Anki TSV Backup</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-04/01-study-guide.md" target="_blank" rel="noopener noreferrer">Study Guide (MD)</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-04/02-7-day-prep-plan.md" target="_blank" rel="noopener noreferrer">7-Day Prep Plan (MD)</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-04/00-original-notes-transcription.md" target="_blank" rel="noopener noreferrer">Original Slides Transcription</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-04/anki/README-anki.md" target="_blank" rel="noopener noreferrer">Anki Import &amp; FSRS Guide</a>
-        </div>
-      </article>
-
-      <article class="session-card">
-        <div class="session-meta">
-          <span class="badge badge-accent">Session 03 · Cours 3</span>
-          <span class="badge badge-sage" id="c3StatusBadge">Ready to Start</span>
-        </div>
-        <h3 class="session-title">Class 3 — Dates, 12h/24h Time, Daily Routine, <code>Aller</code> &amp; <code>Futur Proche</code>, Reflexives &amp; Culture</h3>
-        <p class="session-desc">
-          Follows all 25 slides of <em>Cours de français 3</em> in order: Class 2 recall warm-up (Ex. 1–8 + Sophie audio studio), days/months/seasons/dates (<code>le premier</code>, <code>mars</code>, <code>août</code> + Birthday Builder), 12h &amp; 24h Clock Ear Trainer, daily routine studio + Routine Builder + Dentist phone dialogue, <code>aller</code> &amp; <code>futur proche</code>, places/countries (<code>au / en / aux / du / des</code>), reflexive verbs, time prepositions (<code>au printemps</code>, <code>le lundi</code> vs <code>lundi</code>), French culture, 4 immersion role-plays, and a 16-question Class 4 mock test.
-        </p>
-
-        <div class="stats-row">
-          <span><strong>7</strong> Guided Chapters</span>
-          <span><strong>110</strong> Sentences · <strong>330</strong> Anki Cards</span>
-          <span><strong>460</strong> Native FR Audio Clips (Denise &amp; Henri)</span>
-          <span><strong>7-Day</strong> Prep Plan</span>
-        </div>
-
-        <div class="progress-box">
-          <div class="progress-top">
-            <span>Your Local Browser Progress</span>
-            <span id="c3ProgressText">0 / 7 chapters · 0 / 110 phrases mastered</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="c3ProgressBar" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="sessions/class-03/workbook/index.html">Open Class 3 Workbook →</a>
-          <a class="btn" href="sessions/class-03/anki/class-03-french-mastery.apkg" download>⬇ Download Anki Deck (.apkg)</a>
-        </div>
-
-        <div class="sub-links">
-          <a href="sessions/class-03/anki/class-03-french-mastery.tsv" download>Anki TSV Backup</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-03/01-study-guide.md" target="_blank" rel="noopener noreferrer">Study Guide (MD)</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-03/02-7-day-prep-plan.md" target="_blank" rel="noopener noreferrer">7-Day Prep Plan (MD)</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-03/00-original-notes-transcription.md" target="_blank" rel="noopener noreferrer">Original Slides Transcription</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-03/anki/README-anki.md" target="_blank" rel="noopener noreferrer">Anki Import &amp; FSRS Guide</a>
-        </div>
-      </article>
-
-      <article class="session-card">
-        <div class="session-meta">
-          <span class="badge badge-accent">Session 02 · Cours 2</span>
-          <span class="badge badge-sage" id="c2StatusBadge">Ready to Start</span>
-        </div>
-        <h3 class="session-title">Class 2 — Family, Descriptions, Tastes, Articles, Plurals, Possessives &amp; <code>pas de</code></h3>
-        <p class="session-desc">
-          Follows all 22 slides of <em>Cours de français 2</em> in order: Class 1 recall warm-up (Ex. 1–7 + Lucas audio studio), family &amp; status (<code>femme</code> / <code>fils</code> warnings), Catherine model &amp; 2-person family builder, tastes &amp; intensity builder, singular-vs-plural audio ear trainer, Part III exercises + trap drill, 4 immersion role-plays, and a 16-question Class 3 mock test.
-        </p>
-
-        <div class="stats-row">
-          <span><strong>7</strong> Guided Chapters</span>
-          <span><strong>95</strong> Sentences · <strong>285</strong> Anki Cards</span>
-          <span><strong>396</strong> Native FR Audio Clips (Denise &amp; Henri)</span>
-          <span><strong>7-Day</strong> Prep Plan</span>
-        </div>
-
-        <div class="progress-box">
-          <div class="progress-top">
-            <span>Your Local Browser Progress</span>
-            <span id="c2ProgressText">0 / 7 chapters · 0 / 95 phrases mastered</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="c2ProgressBar" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="sessions/class-02/workbook/index.html">Open Class 2 Workbook →</a>
-          <a class="btn" href="sessions/class-02/anki/class-02-french-mastery.apkg" download>⬇ Download Anki Deck (.apkg)</a>
-        </div>
-
-        <div class="sub-links">
-          <a href="sessions/class-02/anki/class-02-french-mastery.tsv" download>Anki TSV Backup</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-02/01-study-guide.md" target="_blank" rel="noopener noreferrer">Study Guide (MD)</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-02/02-7-day-prep-plan.md" target="_blank" rel="noopener noreferrer">7-Day Prep Plan (MD)</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-02/00-original-notes-transcription.md" target="_blank" rel="noopener noreferrer">Original Slides Transcription</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-02/anki/README-anki.md" target="_blank" rel="noopener noreferrer">Anki Import &amp; FSRS Guide</a>
-        </div>
-      </article>
-
-      <article class="session-card">
-        <div class="session-meta">
-          <span class="badge badge-accent">Session 01 · 17/12</span>
-          <span class="badge badge-sage" id="c1StatusBadge">Ready to Start</span>
-        </div>
-        <h3 class="session-title">Class 1 — Survival Phrases, Introductions, Numbers (0–99), Core Grammar &amp; Culture</h3>
-        <p class="session-desc">
-          A calm, single-column linear workbook following the exact lesson flow from Class 1: <em>Today's Plan (Day 1–7)</em> launcher, 7 guided chapters (<em>Learn → Listen &amp; Shadow → Practice Now</em>), situational tutor simulator, number ear trainer, Part IV self-grading exercises, personal bio builder, and a quiet searchable audio reference index.
-        </p>
-
-        <div class="stats-row">
-          <span><strong>7</strong> Guided Chapters</span>
-          <span><strong>106</strong> Sentences · <strong>318</strong> Anki Cards</span>
-          <span><strong>420</strong> Native FR Audio Clips (Denise &amp; Henri)</span>
-          <span><strong>7-Day</strong> Prep Plan</span>
-        </div>
-
-        <div class="progress-box">
-          <div class="progress-top">
-            <span>Your Local Browser Progress</span>
-            <span id="c1ProgressText">0 / 7 chapters · 0 / 106 phrases mastered</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="c1ProgressBar" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="sessions/class-01/workbook/index.html">Open Class 1 Workbook →</a>
-          <a class="btn" href="sessions/class-01/anki/class-01-french-mastery.apkg" download>⬇ Download Anki Deck (.apkg)</a>
-        </div>
-
-        <div class="sub-links">
-          <a href="sessions/class-01/anki/class-01-french-mastery.tsv" download>Anki TSV Backup</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-01/01-study-guide.md" target="_blank" rel="noopener noreferrer">Study Guide (MD)</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-01/02-7-day-prep-plan.md" target="_blank" rel="noopener noreferrer">7-Day Prep Plan (MD)</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-01/00-original-notes-transcription.md" target="_blank" rel="noopener noreferrer">Original Notes Transcription</a>
-          <a href="https://github.com/powerpig99/french-learning/blob/main/sessions/class-01/anki/README-anki.md" target="_blank" rel="noopener noreferrer">Anki Import &amp; FSRS Guide</a>
-        </div>
-      </article>
-
-      <div class="upcoming-card">
-        <strong>Session 05 &amp; Ongoing Classes:</strong> Each new tutoring session is added chronologically under <code>sessions/class-05/</code>, <code>sessions/class-06/</code>, and beyond — reusing the same reproducible neural-audio, workbook, and Anki pipeline.
-      </div>
+      <div id="classList"><noscript><p><a href="sessions/class-01/workbook/index.html">Open Class 1</a> (JavaScript is required).</p></noscript></div>
+      <p class="note">Each new tutoring session is added under <code id="nextClass">sessions/</code>, reusing the same neural-audio, workbook, and Anki pipeline.</p>
     </section>
 
     <section aria-label="Media Immersion Notes">
@@ -653,14 +443,25 @@
         <span>Media Immersion Notes</span>
         <span class="badge badge-soft" id="mediaNotesCountBadge">Loading…</span>
       </h2>
-
-      <div id="seasonFilterBar" class="season-filter-bar" role="tablist" aria-label="Filter guides by season"></div>
+      <input id="mediaFilter" class="search-input small" type="search" aria-label="Filter media guides" placeholder="Filter guides by title or topic…" autocomplete="off" />
+      <div id="seasonFilterBar" class="season-filter-bar" role="group" aria-label="Filter guides by series"></div>
       <div id="mediaNotesList"></div>
+      <p class="note">Newest first. Series guides are copyright-safe study notes with original practice sentences; podcast guides are own-authored. Private workbooks and Anki decks for media stay local in <code>media-track/</code>.</p>
+    </section>
 
-      <div class="upcoming-card">
-        <strong>Series, Films &amp; Podcasts:</strong> <code>Lupin</code> Seasons 1–4 (<code>S01E01–S04E08</code>, 25 episodes) and <code>Not a ToE</code> Posts #528–#530 Podcasts (Deep Dive &amp; Immersive) are live — each new series episode, feature film, or podcast guide appears automatically above when built via <code>uv run --directory media-track python ../scripts/build_media_notes.py &lt;slug&gt;</code>.
+    <section aria-labelledby="backupHead">
+      <h2 class="section-heading" id="backupHead">Your Progress</h2>
+      <div class="session-card">
+        <p class="muted" style="margin:0 0 10px;">Progress is saved only in this browser. Export a backup to keep it safe or move it to another device.</p>
+        <div class="cta-row">
+          <button id="btnExport" class="btn" type="button">⬇ Export progress</button>
+          <button id="btnImport" class="btn" type="button">⬆ Import progress</button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden />
+        </div>
+        <p id="backupStatus" role="status"></p>
       </div>
     </section>
+    </main>
 
     <footer class="site-footer">
       <h3 class="footer-title">Extended Memory &amp; Field Practice Ecosystem</h3>
@@ -682,209 +483,9 @@
     </footer>
   </div>
 
+  <script src="sessions/assets/common.js"></script>
+  <script src="sessions/assets/classes.js"></script>
   <script src="media-notes/catalog.js"></script>
-  <script>
-    (function () {
-      const C1_KEY = "french_class01_guided_v2";
-      const C2_KEY = "french_class02_guided_v1";
-      const C3_KEY = "french_class03_guided_v1";
-      const C4_KEY = "french_class04_guided_v1";
-      const THEME_KEY = "french_companion_theme";
-      const CATALOG = Array.isArray(window.MEDIA_NOTES_CATALOG) ? window.MEDIA_NOTES_CATALOG : [];
-
-      function esc(s) {
-        return String(s || "").replace(/[&<>"']/g, function (c) {
-          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-        });
-      }
-
-      function readJSON(key) {
-        try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : null;
-        } catch (_) {
-          return null;
-        }
-      }
-
-      const saved1 = readJSON(C1_KEY);
-      const saved2 = readJSON(C2_KEY);
-      const saved3 = readJSON(C3_KEY);
-      const saved4 = readJSON(C4_KEY);
-
-      // Render Media Immersion Notes dynamically from media-notes/catalog.js with automatic Season/Series filter pills
-      const mediaBadge = document.getElementById("mediaNotesCountBadge");
-      const mediaList = document.getElementById("mediaNotesList");
-      const filterBar = document.getElementById("seasonFilterBar");
-
-      function seasonGroupOf(item) {
-        if (item.group_key && item.group_label) {
-          return { key: String(item.group_key), label: String(item.group_label) };
-        }
-        const slug = String(item.slug || "");
-        const m = slug.match(/^([a-z0-9-]+?)-s(\d+)e\d+$/i);
-        if (m) {
-          const title = m[1].replace(/(^|-)([a-z])/g, function (_, d, c) { return (d ? " " : "") + c.toUpperCase(); });
-          return { key: m[1].toLowerCase() + "-s" + m[2], label: title + " · S" + m[2] };
-        }
-        return { key: "other", label: "Films & Specials" };
-      }
-
-      const seasonGroups = [];
-      const groupCounts = {};
-      CATALOG.forEach(function (item) {
-        const g = seasonGroupOf(item);
-        if (!groupCounts[g.key]) {
-          groupCounts[g.key] = 0;
-          seasonGroups.push(g);
-        }
-        groupCounts[g.key] += 1;
-      });
-
-      let activeGroup = "all";
-
-      function renderMediaCards() {
-        const items = activeGroup === "all"
-          ? CATALOG
-          : CATALOG.filter(function (item) { return seasonGroupOf(item).key === activeGroup; });
-
-        if (mediaBadge) {
-          mediaBadge.textContent = items.length + (items.length === 1 ? " Guide Live" : " Guides Live");
-        }
-        if (!mediaList) return;
-        if (!items.length) {
-          mediaList.innerHTML = '<div class="upcoming-card">No public guides built yet — run <code>uv run --directory media-track python ../scripts/build_media_notes.py lupin-s01e01</code>.</div>';
-          return;
-        }
-        mediaList.innerHTML = items.map(function (item) {
-          const saved = readJSON(item.storage_key);
-          const ch = saved && Array.isArray(saved.completedChapters) ? saved.completedChapters.length : 0;
-          const mastered = saved && Array.isArray(saved.masteredCards) ? saved.masteredCards.length : 0;
-          const totalCh = item.total_chapters || 4;
-          const pct = Math.min(100, Math.round((ch / totalCh) * 100));
-          let statusLabel = "Ready to Start";
-          if (ch >= totalCh) statusLabel = "✓ Completed";
-          else if (ch > 0 || mastered > 0) statusLabel = "In Progress (" + pct + "%)";
-          const actsText = item.acts_count ? " (Acts 1–" + item.acts_count + ")" : "";
-          return (
-            '<article class="session-card">' +
-              '<div class="session-meta">' +
-                '<span class="badge badge-accent">' + esc(item.badge) + '</span>' +
-                '<span class="badge badge-sage">' + esc(statusLabel) + '</span>' +
-              '</div>' +
-              '<h3 class="session-title">' + esc(item.card_title) + '</h3>' +
-              '<p class="session-desc">' + esc(item.card_summary) + '</p>' +
-              '<div class="stats-row">' +
-                '<span><strong>' + totalCh + '</strong> Guided Chapters' + esc(actsText) + '</span>' +
-                '<span><strong>' + item.vocab_count + '</strong> Core Expressions</span>' +
-                '<span><strong>' + item.cultural_count + '</strong> Slang &amp; Cultural Notes</span>' +
-                '<span><strong>' + item.audio_clip_count + '</strong> Native FR Audio Clips (Denise &amp; Henri)</span>' +
-              '</div>' +
-              '<div class="progress-box">' +
-                '<div class="progress-top">' +
-                  '<span>Your Local Browser Progress</span>' +
-                  '<span>' + ch + ' / ' + totalCh + ' chapters · ' + mastered + ' / ' + item.vocab_count + ' expressions mastered</span>' +
-                '</div>' +
-                '<div class="progress-track">' +
-                  '<div class="progress-fill" style="width: ' + pct + '%;"></div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="cta-row">' +
-                '<a class="btn btn-primary" href="' + esc(item.href) + '">Open ' + esc(item.short_title) + ' Immersion Notes →</a>' +
-              '</div>' +
-              '<div class="sub-links">' +
-                (item.own_authored && item.source_url
-                  ? '<a href="' + esc(item.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.source_label || "Read Original Bilingual Essay →") + '</a>' +
-                    '<span style="color: var(--ink-faint);">Own-authored Not a ToE podcast notes &amp; neural audio · Paired with local Episode Workbook &amp; 3-mode Anki deck.</span>'
-                  : '<span style="color: var(--ink-faint);">Copyright-safe public study notes with original practice sentences &amp; neural audio · Private local Workbooks &amp; Anki decks stay local in <code>media-track/</code>.</span>') +
-              '</div>' +
-            '</article>'
-          );
-        }).join("");
-      }
-
-      function renderFilterBar() {
-        if (!filterBar) return;
-        if (seasonGroups.length <= 1) {
-          filterBar.style.display = "none";
-          return;
-        }
-        filterBar.style.display = "flex";
-        const pills = [{ key: "all", label: "All (" + CATALOG.length + ")" }].concat(
-          seasonGroups.map(function (g) {
-            return { key: g.key, label: g.label + " (" + groupCounts[g.key] + ")" };
-          })
-        );
-        filterBar.innerHTML = pills.map(function (p) {
-          return '<button type="button" class="filter-pill' + (activeGroup === p.key ? ' active' : '') + '" data-group="' + esc(p.key) + '">' + esc(p.label) + '</button>';
-        }).join("");
-        filterBar.querySelectorAll(".filter-pill").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            activeGroup = btn.getAttribute("data-group") || "all";
-            renderFilterBar();
-            renderMediaCards();
-          });
-        });
-      }
-
-      renderFilterBar();
-      renderMediaCards();
-
-      const btnTheme = document.getElementById("btnTheme");
-      function applyTheme(theme) {
-        const mode = theme === "dark" ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", mode);
-        btnTheme.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
-      }
-
-      let currentTheme =
-        (function () {
-          try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
-        })() ||
-        (saved4 && saved4.theme) ||
-        (saved3 && saved3.theme) ||
-        (saved2 && saved2.theme) ||
-        (saved1 && saved1.theme) ||
-        "light";
-      applyTheme(currentTheme);
-
-      btnTheme.addEventListener("click", function () {
-        currentTheme = currentTheme === "dark" ? "light" : "dark";
-        applyTheme(currentTheme);
-        try {
-          localStorage.setItem(THEME_KEY, currentTheme);
-          if (saved1) localStorage.setItem(C1_KEY, JSON.stringify(Object.assign({}, saved1, { theme: currentTheme })));
-          if (saved2) localStorage.setItem(C2_KEY, JSON.stringify(Object.assign({}, saved2, { theme: currentTheme })));
-          if (saved3) localStorage.setItem(C3_KEY, JSON.stringify(Object.assign({}, saved3, { theme: currentTheme })));
-          if (saved4) localStorage.setItem(C4_KEY, JSON.stringify(Object.assign({}, saved4, { theme: currentTheme })));
-          CATALOG.forEach(function (item) {
-            const s = readJSON(item.storage_key);
-            if (s) localStorage.setItem(item.storage_key, JSON.stringify(Object.assign({}, s, { theme: currentTheme })));
-          });
-        } catch (_) {}
-      });
-
-      function renderProgress(saved, prefix, totalChapters, totalCards, itemWord) {
-        if (!saved) return;
-        const ch = Array.isArray(saved.completedChapters) ? saved.completedChapters.length : 0;
-        const rawMastered = Array.isArray(saved.masteredCards) ? saved.masteredCards.length : 0;
-        const mastered = Math.min(rawMastered, totalCards);
-        const pct = Math.min(100, Math.round((ch / totalChapters) * 100));
-        document.getElementById(prefix + "ProgressText").textContent =
-          ch + " / " + totalChapters + " chapters · " + mastered + " / " + totalCards + " " + (itemWord || "phrases") + " mastered";
-        document.getElementById(prefix + "ProgressBar").style.width = pct + "%";
-        if (ch >= totalChapters) {
-          document.getElementById(prefix + "StatusBadge").textContent = "✓ Completed";
-        } else if (ch > 0 || mastered > 0) {
-          document.getElementById(prefix + "StatusBadge").textContent = "In Progress (" + pct + "%)";
-        }
-      }
-
-      renderProgress(saved1, "c1", 7, 106, "phrases");
-      renderProgress(saved2, "c2", 7, 95, "phrases");
-      renderProgress(saved3, "c3", 7, 110, "phrases");
-      renderProgress(saved4, "c4", 7, 112, "phrases");
-    })();
-  </script>
+  <script src="sessions/assets/hub.js"></script>
 </body>
 </html>

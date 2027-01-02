@@ -38,6 +38,7 @@ window.FrenchWorkbook.start({
     DAILY_NEW, esc, normFr, playAudio, startReflexTimer, accentBarHtml,
     bindAccentBars, mountPhraseList, mountSituationDrill, mountExercise, mountPassageStudio, mountRoleplay,
     chapterFooterHtml, bindChapterFooter, mountMockTest,
+    stopAudio, recordResult, shuffle, redrawKeepingTimer, stopReflexTimer, keyHint,
   } = engine;
 
   const DAYS = [
@@ -321,7 +322,7 @@ window.FrenchWorkbook.start({
         </div>
         <div class="field"><label for="bioLangs">Languages Spoken</label><input id="bioLangs" class="text-input" type="text" /></div>
       </div>
-      <div class="script-output" id="bioPreview"></div>
+      <div class="script-output" lang="fr" id="bioPreview"></div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center;">
         <button class="btn btn-sm btn-primary" id="btnCopyBio" type="button">📋 Copy Bio</button>
         <span id="bioAgeAudio"></span>
@@ -446,7 +447,7 @@ window.FrenchWorkbook.start({
     grid.innerHTML = DATA.numbers
       .map((x) => {
         const cls = x.n <= 20 ? "band-core" : x.n <= 60 ? "band-mid" : "band-hard";
-        return `<button type="button" class="num-tile ${cls}" data-n="${x.n}"><div class="num-digit">${x.n}</div><div class="num-word">${esc(x.word)}</div></button>`;
+        return `<button type="button" class="num-tile ${cls}" data-n="${x.n}"><div class="num-digit">${x.n}</div><div class="num-word" lang="fr">${esc(x.word)}</div></button>`;
       })
       .join("");
     grid.querySelectorAll(".num-tile").forEach((t) => {
@@ -476,6 +477,8 @@ window.FrenchWorkbook.start({
     let answered = false;
     let fb = "";
     let choices = [];
+    let interacted = false;
+    box.addEventListener("click", () => (interacted = true), true);
 
     function pool() {
       if (band === "0-20") return DATA.numbers.filter((x) => x.n <= 20);
@@ -492,14 +495,13 @@ window.FrenchWorkbook.start({
       answered = false;
       fb = "";
       const set = new Set([n.n]);
-      [n.n + 10, n.n - 10, n.n + 20, n.n - 20, n.n + 1, n.n - 1]
-        .filter((v) => v >= 0 && v <= 99)
-        .sort(() => Math.random() - 0.5)
+      shuffle([n.n + 10, n.n - 10, n.n + 20, n.n - 20, n.n + 1, n.n - 1]
+        .filter((v) => v >= 0 && v <= 99))
         .forEach((t) => {
           if (set.size < 4) set.add(t);
         });
       while (set.size < 4) set.add(p[Math.floor(Math.random() * p.length)].n);
-      choices = [...set].sort(() => Math.random() - 0.5);
+      choices = shuffle([...set]);
       draw();
       if (autoPlay) playAudio(curr.audio, box.querySelector(".nd-play"));
     }
@@ -510,6 +512,7 @@ window.FrenchWorkbook.start({
       if (Number.isNaN(parsed)) return;
       answered = true;
       total += 1;
+      recordResult(`num:${curr.n}`, parsed === curr.n);
       if (parsed === curr.n) {
         ok += 1;
         streak += 1;
@@ -528,7 +531,7 @@ window.FrenchWorkbook.start({
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
             ${["0-20", "21-60", "60-99", "0-99"]
-              .map((b) => `<button type="button" class="day-pill nd-band ${band === b ? "active" : ""}" data-band="${b}">${b === "60-99" ? "60–99 Hard" : b}</button>`)
+              .map((b) => `<button type="button" class="day-pill nd-band ${band === b ? "active" : ""}" data-band="${b}" aria-pressed="${band === b}">${b === "60-99" ? "60–99 Hard" : b}</button>`)
               .join("")}
           </div>
           <div style="display:flex; gap:6px;">
@@ -538,15 +541,16 @@ window.FrenchWorkbook.start({
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <button class="btn btn-primary nd-play" type="button">🔊 Play Number</button>
+          <button class="btn btn-primary nd-play" type="button" data-key="play">🔊 Play Number</button>
           <button class="btn btn-soft nd-mode" type="button">${mode === "type" ? "Switch to 4-Choice" : "Switch to Type Digits"}</button>
-          <button class="btn nd-next" type="button">Next →</button>
+          <button class="btn nd-next" type="button" data-key="next">Next →</button>
         </div>
+        ${keyHint([["P", "play"], ...(mode === "type" ? [] : [["1–4", "choose"]]), ["N", "next"]])}
 
         ${
           mode === "type"
             ? `<form class="nd-form" style="display:flex; gap:8px; flex-wrap:wrap;">
-                 <input class="text-input nd-inp" id="ndInput" name="ndInput" type="number" min="0" max="99" placeholder="Type digits (0–99)..." style="width:210px; font-weight:700; font-size:17px;" ${answered ? "disabled" : ""} />
+                 <input class="text-input nd-inp" id="ndInput" name="ndInput" type="number" aria-label="Number you heard" min="0" max="99" placeholder="Type digits (0–99)..." style="width:210px; font-weight:700; font-size:17px;" ${answered ? "disabled" : ""} />
                  <button class="btn btn-sage" type="submit" ${answered ? "disabled" : ""}>Check</button>
                </form>`
             : `<div class="mc-options">
@@ -572,7 +576,7 @@ window.FrenchWorkbook.start({
       box.querySelector(".nd-next").addEventListener("click", () => nextNum(true));
       if (mode === "type") {
         const inp = box.querySelector(".nd-inp");
-        if (!answered && inp) inp.focus();
+        if (!answered && inp && interacted) inp.focus({ preventScroll: true });
         box.querySelector(".nd-form").addEventListener("submit", (e) => {
           e.preventDefault();
           check(inp.value);
@@ -652,21 +656,22 @@ window.FrenchWorkbook.start({
             <span class="badge badge-soft">${esc(c.register)}</span>
           </div>
           <div style="display:flex; gap:6px;">
-            <button class="btn btn-sm btn-soft qa-prev" type="button">←</button>
-            <button class="btn btn-sm btn-soft qa-next" type="button">→</button>
+            <button class="btn btn-sm btn-soft qa-prev" type="button" aria-label="Previous question">←</button>
+            <button class="btn btn-sm btn-soft qa-next" type="button" aria-label="Next question" data-key="next">→</button>
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="btn btn-primary qa-play" type="button">▶ Hear Question &amp; Start 3.5s Timer</button>
+          <button class="btn btn-primary qa-play" type="button" data-key="play">▶ Hear Question &amp; Start 3.5s Timer</button>
           <button class="btn qa-slow" type="button">🐢 Slow</button>
-          <button class="btn btn-soft qa-rev" type="button">${rev ? "Hide" : "👁 Reveal Question"}</button>
+          <button class="btn btn-soft qa-rev" type="button" data-key="reveal" aria-expanded="${rev}">${rev ? "Hide" : "👁 Reveal Question"}</button>
         </div>
         <div class="timer-bar-wrap"><div class="timer-bar qa-bar"></div></div>
         <div class="qa-lbl" style="font-size:13px; color:var(--ink-muted); font-weight:600;">Press Play and respond aloud in French!</div>
+        ${keyHint([["P", "play"], ["R", "reveal"], ["N", "next"]])}
         ${
           rev
             ? `<div class="reveal-box">
-                 <div style="font-size:20px; font-weight:700;">${c.french_html}</div>
+                 <div lang="fr" style="font-size:20px; font-weight:700;">${c.french_html}</div>
                  <div style="color:var(--sage); font-weight:600; margin:3px 0 6px;">${esc(c.english)}</div>
                  <div><span class="p-ipa">${esc(c.ipa)}</span><span class="p-cue">— ${esc(c.sound_cue)}</span></div>
                  <div class="p-speak" style="margin-top:8px;">🎙️ ${esc(c.speaking_cue)}</div>
@@ -682,14 +687,17 @@ window.FrenchWorkbook.start({
       qaBox.querySelector(".qa-slow").addEventListener("click", (e) => playAudio(c.audioSlow, e.currentTarget));
       qaBox.querySelector(".qa-rev").addEventListener("click", () => {
         rev = !rev;
-        drawQa();
+        if (rev) stopReflexTimer();
+        redrawKeepingTimer(qaBox, drawQa);
       });
       qaBox.querySelector(".qa-prev").addEventListener("click", () => {
+        stopAudio();
         qi = (qi - 1 + qaCards.length) % qaCards.length;
         rev = false;
         drawQa();
       });
       qaBox.querySelector(".qa-next").addEventListener("click", () => {
+        stopAudio();
         qi = (qi + 1) % qaCards.length;
         rev = false;
         drawQa();
@@ -838,6 +846,7 @@ window.FrenchWorkbook.start({
     let curr = null;
     let streak = 0;
     let solved = false;
+    let tried = false;
     let fb = "";
 
     function nextC(focus = true) {
@@ -847,6 +856,7 @@ window.FrenchWorkbook.start({
       const subject = subs[Math.floor(Math.random() * subs.length)];
       curr = { verb, subject, expected: DATA.verbDrills[verb].forms[subject], meaning: DATA.verbDrills[verb].meaning };
       solved = false;
+      tried = false;
       fb = "";
       draw();
       if (focus) container.querySelector(".cj-inp")?.focus();
@@ -861,15 +871,15 @@ window.FrenchWorkbook.start({
             <span class="badge badge-sage">🔥 Streak: ${streak}</span>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px;">
-            ${verbs.map((v) => `<button type="button" class="day-pill cj-v ${picked.has(v) ? "active" : ""}" data-v="${v}">${v}</button>`).join("")}
+            ${verbs.map((v) => `<button type="button" class="day-pill cj-v ${picked.has(v) ? "active" : ""}" data-v="${v}" lang="fr" aria-pressed="${picked.has(v)}">${v}</button>`).join("")}
           </div>
           ${accentBarHtml()}
           <div style="font-size:21px; font-weight:800; margin-bottom:10px;">
-            <span style="color:var(--accent);">${esc(curr.subject)}</span> + <span style="color:var(--terracotta);">${esc(curr.verb)}</span>
+            <span lang="fr" style="color:var(--accent);">${esc(curr.subject)}</span> + <span lang="fr" style="color:var(--terracotta);">${esc(curr.verb)}</span>
             <span style="font-size:13px; font-weight:500; color:var(--ink-muted);"> (${esc(curr.meaning)})</span>
           </div>
           <form class="cj-form" style="display:flex; flex-wrap:wrap; gap:8px;">
-            <input class="text-input cj-inp" id="conjSpeedInput" name="conjSpeedInput" type="text" placeholder="Type verb form only..." autocomplete="off" style="width:230px; font-weight:600;" />
+            <input class="text-input cj-inp" id="conjSpeedInput" name="conjSpeedInput" type="text" lang="fr" aria-label="Verb form for ${esc(curr.subject)} + ${esc(curr.verb)}" placeholder="Type verb form only..." autocomplete="off" autocapitalize="off" spellcheck="false" style="width:230px; max-width:100%; font-weight:600;" />
             <button class="btn btn-sm btn-primary" type="submit">${solved ? "Next →" : "Check"}</button>
             <button class="btn btn-sm btn-soft cj-skip" type="button">Reveal</button>
           </form>
@@ -892,6 +902,9 @@ window.FrenchWorkbook.start({
         if (solved) return nextC();
         const u = normFr(inp.value);
         const ex = normFr(curr.expected);
+        if (!u) return;
+        if (!tried) recordResult(`conj:${curr.verb}|${curr.subject}`, u === ex);
+        tried = true;
         const strip = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         if (u === ex) {
           streak += 1;
@@ -908,10 +921,13 @@ window.FrenchWorkbook.start({
         container.querySelector(".cj-inp")?.focus();
       });
       container.querySelector(".cj-skip").addEventListener("click", () => {
+        if (!tried) recordResult(`conj:${curr.verb}|${curr.subject}`, false);
+        tried = true;
         streak = 0;
         solved = true;
         fb = `<div class="callout info" style="margin-top:10px;">Answer: ${esc(curr.subject)} <strong>${esc(curr.expected)}</strong></div>`;
         draw();
+        container.querySelector(".cj-inp")?.focus();
       });
     }
 

@@ -15,7 +15,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    uses: ./.github/workflows/checks.yml
+
   deploy:
+    needs: check
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -33,6 +37,10 @@ jobs:
           cp index.html _site/
           cp -r sessions _site/
           cp -r media-notes _site/
+
+      - name: Generate cross-site search index
+        continue-on-error: true
+        run: python3 scripts/build_search_index.py --root _site
 
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3

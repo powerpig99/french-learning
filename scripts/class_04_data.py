@@ -1530,11 +1530,11 @@ EXERCISES = {
     },
     "recall_ex3": {
         "title": "Rappel — Exercice 3 : prépositions de lieu et pays (Slide 4)",
-        "instructions": "Fill in the exact preposition(s): à, au, aux, or en. (For 2 blanks, separate with a comma, e.g. 'en, à'.)",
+        "instructions": "Fill in the exact preposition(s): à, au, aux, or en. (For 2 blanks, separate your answers with a comma.)",
         "items": [
-            {"prompt": "J'habite ____ France, ____ Lyon. (2 blanks: e.g. en, à)", "answer": ["en, à", "en à"], "full": "J'habite en France, à Lyon.", "explain": "Feminine country → en France; city → à Lyon.", "audio_ref": "c04_011"},
+            {"prompt": "J'habite ____ France, ____ Lyon. (2 blanks, separated by a comma)", "answer": ["en, à", "en à"], "full": "J'habite en France, à Lyon.", "explain": "Feminine country → en France; city → à Lyon.", "audio_ref": "c04_011"},
             {"prompt": "Il va ____ Canada demain.", "answer": ["au"], "full": "Il va au Canada demain.", "explain": "Masculine consonant country → au Canada.", "audio_ref": "c04_011"},
-            {"prompt": "Nous allons ____ la banque, puis ____ cinéma. (2 blanks: e.g. à, au)", "answer": ["à, au", "à au"], "full": "Nous allons à la banque, puis au cinéma.", "explain": "'la' is already printed before 'banque' → 'à'; à + le cinéma → 'au'!", "audio_ref": "c04_012"},
+            {"prompt": "Nous allons ____ la banque, puis ____ cinéma. (2 blanks, separated by a comma)", "answer": ["à, au", "à au"], "full": "Nous allons à la banque, puis au cinéma.", "explain": "'la' is already printed before 'banque' → 'à'; à + le cinéma → 'au'!", "audio_ref": "c04_012"},
             {"prompt": "Elles habitent ____ États-Unis.", "answer": ["aux"], "full": "Elles habitent aux États-Unis.", "explain": "Plural country → aux États-Unis (liaison [z]!).", "audio_ref": "c04_012"},
             {"prompt": "Tu vas ____ l'université mardi ?", "answer": ["à"], "full": "Tu vas à l'université mardi ?", "explain": "'l'' is already printed before 'université' → 'à'!", "audio_ref": "c04_012"},
             {"prompt": "Mon ami va ____ Japon cet hiver.", "answer": ["au"], "full": "Mon ami va au Japon cet hiver.", "explain": "Masculine consonant country → au Japon.", "audio_ref": "c04_011"},
@@ -1555,11 +1555,11 @@ EXERCISES = {
     },
     "p4_ex1_partitifs": {
         "title": "Partie IV — Exercice 1 : du, de la, de, de l', des (Slide 22)",
-        "instructions": "Fill in du, de la, de, de l', or des. (For 2 blanks, separate with a comma, e.g. 'du, du'.)",
+        "instructions": "Fill in du, de la, de, de l', or des. (For 2 blanks, separate your answers with a comma.)",
         "items": [
-            {"prompt": "Je mange ____ pain avec ____ beurre. (2 blanks)", "answer": ["du, du", "du du"], "full": "Je mange du pain avec du beurre.", "explain": "Both 'pain' and 'beurre' are masculine uncountable → du, du.", "audio_ref": "c04_080"},
-            {"prompt": "Elle boit ____ eau et ____ café. (2 blanks)", "answer": ["de l', du", "de l' du", "de l’, du"], "full": "Elle boit de l'eau et du café.", "explain": "Vowel 'eau' → de l'; masc. 'café' → du.", "audio_ref": "c04_082"},
-            {"prompt": "Nous achetons ____ légumes et ____ fruits. (2 blanks)", "answer": ["des, des", "des des"], "full": "Nous achetons des légumes et des fruits.", "explain": "Both plural → des, des.", "audio_ref": "c04_084"},
+            {"prompt": "Je mange ____ pain avec ____ beurre. (2 blanks, separated by a comma)", "answer": ["du, du", "du du"], "full": "Je mange du pain avec du beurre.", "explain": "Both 'pain' and 'beurre' are masculine uncountable → du, du.", "audio_ref": "c04_080"},
+            {"prompt": "Elle boit ____ eau et ____ café. (2 blanks, separated by a comma)", "answer": ["de l', du", "de l' du", "de l’, du"], "full": "Elle boit de l'eau et du café.", "explain": "Vowel 'eau' → de l'; masc. 'café' → du.", "audio_ref": "c04_082"},
+            {"prompt": "Nous achetons ____ légumes et ____ fruits. (2 blanks, separated by a comma)", "answer": ["des, des", "des des"], "full": "Nous achetons des légumes et des fruits.", "explain": "Both plural → des, des.", "audio_ref": "c04_084"},
             {"prompt": "Tu veux ____ salade avec ton poulet ?", "answer": ["de la"], "full": "Tu veux de la salade avec ton poulet ?", "explain": "Feminine singular ('la salade') → de la.", "audio_ref": "c04_091"},
             {"prompt": "Il n'y a pas ____ fromage dans le frigo.", "answer": ["de"], "full": "Il n'y a pas de fromage dans le frigo.", "explain": "Negation trap! After 'pas', 'du' collapses to plain 'de'!", "audio_ref": "c04_129"},
             {"prompt": "Ils mangent ____ pâtes ce soir.", "answer": ["des"], "full": "Ils mangent des pâtes ce soir.", "explain": "Plural ('les pâtes') → des.", "audio_ref": "c04_084"},
@@ -1637,7 +1637,7 @@ GRAMMAR_REFLEX_DRILLS = [
     {"id": "grd4_19", "group": "Politesse & Il y a", "prompt": "Polite order: Je ____ un croissant, s'il vous plaît.", "answer": ["voudrais"], "full": "Je voudrais un croissant, s'il vous plaît.", "voice": "M", "explain": "Always use polite 'Je voudrais', never blunt 'Je veux'!"},
     {"id": "grd4_20", "group": "Politesse & Il y a", "prompt": "Polite (we): Nous ____ une table pour deux.", "answer": ["voudrions"], "full": "Nous voudrions une table pour deux.", "voice": "F", "explain": "nous + vouloir conditional → 'Nous voudrions'."},
     {"id": "grd4_21", "group": "Politesse & Il y a", "prompt": "There are (invariable!): ____ des pommes sur la table.", "answer": ["il y a"], "full": "Il y a des pommes sur la table.", "voice": "M", "explain": "'Il y a' NEVER changes in the plural!"},
-    {"id": "grd4_22", "group": "Politesse & Il y a", "prompt": "No milk: Il ____ de lait dans le frigo. (type: n'y a pas)", "answer": ["n'y a pas", "n’y a pas"], "full": "Il n'y a pas de lait dans le frigo.", "voice": "F", "explain": "Negative: 'Il n'y a pas de…'"},
+    {"id": "grd4_22", "group": "Politesse & Il y a", "prompt": "No milk: Il ____ de lait dans le frigo. (3 words)", "answer": ["n'y a pas", "n’y a pas"], "full": "Il n'y a pas de lait dans le frigo.", "voice": "F", "explain": "Negative: 'Il n'y a pas de…'"},
     {"id": "grd4_23", "group": "Politesse & Il y a", "prompt": "No water (vowel!): Il n'y a pas ____.", "answer": ["d'eau", "d’eau"], "full": "Il n'y a pas d'eau.", "voice": "M", "explain": "Vowel elision → 'pas d'eau'!"},
     {"id": "grd4_24", "group": "Politesse & Il y a", "prompt": "I'm hungry (AVOIR!): ____ faim !", "answer": ["j'ai", "j’ai"], "full": "J'ai faim !", "voice": "F", "explain": "Always 'J'ai faim / J'ai soif' (NEVER 'je suis')!"},
 ]
@@ -1647,10 +1647,10 @@ GRAMMAR_REFLEX_DRILLS = [
 # =========================================================================
 
 MOCK_TEST = [
-    {"q": "Listen to this pronunciation trap clip. Which phrase did you hear?", "audio_id": "pt4_01b", "options": ["un œuf (singular — audible f)", "des œufs (plural — silent f + [z] liaison!)", "du bœuf (singular — audible f)", "deux euros"], "correct": 1, "explain": "« des œufs » = /de.z‿ø/ ('day-ZUH') — plural drops BOTH 'f' and 's' and links with [z]!"},
-    {"q": "Listen to this verb clip. Which subject + verb did you hear?", "audio_id": "pt4_03b", "options": ["il prend (singular nasal /pʁɑ̃/)", "nous prenons", "ils prennent (plural oral è + crisp [n] /pʁɛn/)", "ils boivent"], "correct": 2, "explain": "« ils prennent » (/il pʁɛn/) switches from nasal /ɑ̃/ to oral /ɛ/ with a crisp audible [n]!"},
+    {"q": "Listen to this pronunciation trap clip. Which phrase did you hear?", "audio_id": "pt4_01b", "options": ["un œuf (singular — audible f)", "des œufs (plural — silent f)", "du bœuf (singular — audible f)", "deux euros"], "correct": 1, "explain": "« des œufs » = /de.z‿ø/ ('day-ZUH') — plural drops BOTH 'f' and 's' and links with [z]!"},
+    {"q": "Listen to this verb clip. Which subject + verb did you hear?", "audio_id": "pt4_03b", "options": ["il prend", "nous prenons", "ils prennent", "ils boivent"], "correct": 2, "explain": "« ils prennent » (/il pʁɛn/) switches from nasal /ɑ̃/ to oral /ɛ/ with a crisp audible [n]!"},
     {"q": "Listen to this French market clip. What price did you hear?", "audio_id": "shop_09", "options": ["3,50 €", "6,80 €", "12,20 €", "16,80 €"], "correct": 1, "explain": "« Le fromage, ça fait six euros quatre-vingts » = 6,80 € (with [z] liaison in six‿euros)!"},
-    {"q": "How do you say 'I'm hungry and I'm thirsty' in natural French?", "options": ["Je suis faim et je suis soif.", "J'ai faim et j'ai soif. (audible -f in soif!)", "J'ai de la faim et de la soif.", "Je prends faim et je bois soif."], "correct": 1, "explain": "Slide 10: French ALWAYS uses AVOIR (with NO article!) for hunger & thirst: 'J'ai faim' (/ʒe fɛ̃/) and 'J'ai soif' (/ʒe swaf/)!"},
+    {"q": "How do you say 'I'm hungry and I'm thirsty' in natural French?", "options": ["Je suis faim et je suis soif.", "J'ai faim et j'ai soif.", "J'ai de la faim et de la soif.", "Je prends faim et je bois soif."], "correct": 1, "explain": "Slide 10: French ALWAYS uses AVOIR (with NO article!) for hunger & thirst: 'J'ai faim' (/ʒe fɛ̃/) and 'J'ai soif' (/ʒe swaf/)!"},
     {"q": "In a French restaurant, what are « l'entrée », « la carte », and « l'addition »?", "options": ["main course · credit card · tip", "starter/appetizer · full menu list · the bill", "entrance door · fixed menu · extra dish", "starter · bill · free water"], "correct": 1, "explain": "Slides 10 & 12: 'l'entrée' = starter (NOT main course!), 'la carte' = full menu list (vs 'le menu' = set meal), 'l'addition' = the bill!"},
     {"q": "Pick the ONLY grammatically correct market quantity sentence:", "options": ["Je voudrais un kilo des tomates et beaucoup du café.", "Je voudrais un kilo de tomates et beaucoup de café.", "Je voudrais un kilo des tomates et beaucoup de café.", "Je voudrais un kilo du tomates et beaucoup du café."], "correct": 1, "explain": "Slide 11 Attention!! After ANY quantity ('un kilo', 'une bouteille', 'beaucoup', 'un peu', 'pas'), French ALWAYS uses plain 'de / d''!"},
     {"q": "Choose the right partitives: « Je mange ____ pain, ____ salade, ____ eau et ____ pâtes. »", "options": ["le / la / l' / les", "du / de la / de l' / des", "de / de / d' / de", "un / une / de l' / des"], "correct": 1, "explain": "Slide 16: du (masc.), de la (fem.), de l' (vowel/mute h), des (plural)!"},

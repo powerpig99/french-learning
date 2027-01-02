@@ -309,7 +309,7 @@ window.FrenchWorkbook.start({
         <div class="field"><label for="mbAvoid">Something you skip (pas de…)</label><select id="mbAvoid" class="select-input">${opts(["de sucre", "de viande", "de lait", "de sel", "de café le soir"])}</select></div>
         <div class="field"><label for="mbTaste">Favorite flavor</label><select id="mbTaste" class="select-input">${opts(["salé", "sucré", "épicé"])}</select></div>
       </div>
-      <div class="script-output" id="mbOut"></div>
+      <div class="script-output" lang="fr" id="mbOut"></div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center;">
         <button class="btn btn-sm btn-primary" id="btnCopyMeal" type="button">📋 Copy Breakfast &amp; Lunch Script</button>
         <button class="btn btn-sm btn-soft" id="btnHearMealModel" type="button">▶ Hear Tutor Model (c04_044)</button>
@@ -535,7 +535,7 @@ window.FrenchWorkbook.start({
         <div class="field"><label for="obDrink">Drinks (boisson)</label><select id="obDrink" class="select-input">${opts(["une carafe d'eau et un verre de vin rouge", "une carafe d'eau et un jus d'orange", "de l'eau gazeuse et une bière", "un verre de vin blanc"])}</select></div>
         <div class="field"><label for="obDessert">Dessert / Coffee</label><select id="obDessert" class="select-input">${opts(["un gâteau au chocolat", "un café", "des fruits", "pas de dessert, seulement un café"])}</select></div>
       </div>
-      <div class="script-output" id="obOut"></div>
+      <div class="script-output" lang="fr" id="obOut"></div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center;">
         <button class="btn btn-sm btn-primary" id="btnCopyOrder" type="button">📋 Copy Bistro Script</button>
         <button class="btn btn-sm btn-soft" id="btnHearOrderModel" type="button">▶ Hear Slide 14 Main Order (c04_075)</button>

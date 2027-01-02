@@ -1527,7 +1527,7 @@ EXERCISES = {
     },
     "expanded_gaps": {
         "title": "Expanded Mastery Drill: Gender, Countries & Spelling Quirks",
-        "instructions": "Test the essential Class 1 micro-gaps (feminine endings, de/du/d'/des, nous voyageons, elision).",
+        "instructions": "Test the essential Class 1 micro-gaps (feminine endings, de/du/d'/des, -ger verbs, elision).",
         "items": [
             {"prompt": "Il est tunisien → Elle est ____.", "answer": ["tunisienne"], "full": "Elle est tunisienne.", "explain": "-ien → -ienne (doubles n, audible ending).", "audio_ref": "c01_053"},
             {"prompt": "Il est banquier → Elle est ____.", "answer": ["banquière"], "full": "Elle est banquière.", "explain": "-ier → -ière (accent grave on è).", "audio_ref": "c01_065"},

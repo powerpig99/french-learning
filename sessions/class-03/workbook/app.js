@@ -326,7 +326,7 @@ window.FrenchWorkbook.start({
         <div class="field"><label for="dbF2D">Member 2 Day</label><select id="dbF2D" class="select-input">${numOpts}</select></div>
         <div class="field"><label for="dbF2M">Member 2 Month</label><select id="dbF2M" class="select-input">${monthOpts}</select></div>
       </div>
-      <div class="script-output" id="dbOut"></div>
+      <div class="script-output" lang="fr" id="dbOut"></div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center;">
         <button class="btn btn-sm btn-primary" id="btnCopyDates" type="button">📋 Copy Birthday Script</button>
         <button class="btn btn-sm btn-soft" id="btnHearDateModel" type="button">▶ Hear Tutor Date Model (c03_022)</button>
@@ -585,7 +585,7 @@ window.FrenchWorkbook.start({
           </select>
         </div>
       </div>
-      <div class="script-output" id="rbOut"></div>
+      <div class="script-output" lang="fr" id="rbOut"></div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center;">
         <button class="btn btn-sm btn-primary" id="btnCopyRoutine" type="button">📋 Copy Routine Script</button>
         <button class="btn btn-sm btn-soft" id="btnHearRoutineModel" type="button">▶ Hear Slide 15 Model Rhythm</button>

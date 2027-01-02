@@ -29,6 +29,16 @@ BUILD = ClassBuild(
         "numbers": plan.numbers(data.NUMBERS_0_99),
     },
     extra={"verbDrills": data.VERB_DRILLS},
+    # Hub card on index.html (`code` and *emphasis* markup).
+    hub_badge='17/12',
+    hub_title='Survival Phrases, Introductions, Numbers (0–99), Core Grammar & Culture',
+    hub_summary=(
+        "A calm, single-column linear workbook following the exact lesson flow from Class 1: *Today's "
+        'Plan (Day 1–7)* launcher, 7 guided chapters (*Learn → Listen & Shadow → Practice Now*), '
+        'situational tutor simulator, number ear trainer, Part IV self-grading exercises, personal bio '
+        'builder, and a quiet searchable audio reference index.'
+    ),
+    hub_notes_label='Original Notes Transcription',
 )
 
 if __name__ == "__main__":

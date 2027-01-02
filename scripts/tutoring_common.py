@@ -773,7 +773,7 @@ _TYPING_FRONT_SCRIPT = """
 </script>
 """
 
-_TYPING_BACK_CLEANUP_SCRIPT = """
+_TYPING_BACK_CLEANUP_SCRIPT = r"""
 <script>
   (function() {
     var selectors = ['.prompt-label', '#frAccentBar', '#hintToggleBtn', '#dictHint'];
@@ -786,6 +786,44 @@ _TYPING_BACK_CLEANUP_SCRIPT = """
     if (dl && ta && ta.tagName !== 'INPUT' && ta.textContent.trim()) {
       dl.style.display = 'block';
     }
+    // Lenient check: when the typed answer differs only in punctuation, arrows,
+    // dashes, guillemets, case or spacing, show it as correct. Any other
+    // difference keeps Anki's own diff untouched.
+    try {
+      var arrow = document.getElementById('typearrow');
+      var expectedEl = document.querySelector('.back-card .fr-sentence');
+      if (!ta || !arrow || !expectedEl || ta.tagName === 'INPUT') return;
+      var lenient = function(s) {
+        s = String(s || '');
+        if (s.normalize) s = s.normalize('NFC');
+        return s.toLowerCase()
+          .replace(/[\u2018\u2019\u02bc`]/g, "'")
+          .replace(/->|=>/g, ' ')
+          .replace(/[.,;:!?\u2026\u00ab\u00bb"\u201c\u201d()\[\]\/\u2010-\u2015\u2190-\u21ff\u2794\u27a1-]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .replace(/^ | $/g, '');
+      };
+      var typed = '';
+      var node = ta.firstChild;
+      while (node && node !== arrow) {
+        if (node.nodeType === 3) {
+          typed += node.nodeValue;
+        } else if (node.nodeType === 1 && !/(^|\s)typeMissed(\s|$)/.test(node.className || '')) {
+          typed += node.textContent;
+        }
+        node = node.nextSibling;
+      }
+      if (node !== arrow) return;
+      var expected = expectedEl.textContent;
+      var a = lenient(typed);
+      if (!a || a !== lenient(expected)) return;
+      while (ta.firstChild) ta.removeChild(ta.firstChild);
+      var good = document.createElement('span');
+      good.className = 'typeGood';
+      good.textContent = expected;
+      ta.appendChild(good);
+      if (dl) dl.textContent = 'Correct (punctuation ignored)';
+    } catch (err) {}
   })();
 </script>
 """
@@ -952,6 +990,16 @@ def parse_build_args(session_label: str) -> argparse.Namespace:
         "--no-ankiweb-sync",
         action="store_true",
         help="Push to local Anki Desktop via AnkiConnect without triggering AnkiWeb cloud sync.",
+    )
+    parser.add_argument(
+        "--delete-obsolete",
+        action="store_true",
+        help="Permanently delete Anki notes removed from the source data (default: suspend and tag them).",
+    )
+    parser.add_argument(
+        "--data-only",
+        action="store_true",
+        help="Only rewrite workbook data.js from existing audio (no TTS, no .apkg, no Anki).",
     )
     return parser.parse_args()
 
@@ -1204,6 +1252,54 @@ def ensure_ankiconnect_reachable(wait_sec: float = 15.0) -> bool:
     return False
 
 
+OBSOLETE_TAG = "obsolete::removed_from_source"
+
+
+def read_audio_manifest(path: Path | None) -> dict[str, str]:
+    if not path or not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return {fn: _normalize_manifest_entry(v) for fn, v in raw.items()}
+
+
+def card_audio_specs(cards: list[dict], specs: dict[str, str]) -> dict[str, str]:
+    names = [f"{c['id']}{suffix}.mp3" for c in cards for suffix in ("", "_slow")]
+    return {fn: specs[fn] for fn in names if fn in specs}
+
+
+def remember_unsynced_audio(
+    cards: list[dict],
+    planned: dict[str, str],
+    manifest_path: Path,
+    synced_path: Path,
+    audio_dir: Path,
+) -> None:
+    """
+    Before audio is regenerated, record which clips Anki is assumed to hold.
+    The record survives --no-anki-sync and failed builds, so the next sync
+    still uploads every clip that changed in the meantime.
+    """
+    if synced_path.exists():
+        return
+    previous = card_audio_specs(cards, read_audio_manifest(manifest_path))
+    if not previous:
+        return
+    baseline = {}
+    for fn, spec in previous.items():
+        mp3 = audio_dir / fn
+        baseline[fn] = spec if mp3.exists() and mp3.stat().st_size > 1000 else ""
+    upcoming = card_audio_specs(cards, planned)
+    if any(fn in baseline and baseline[fn] != spec for fn, spec in upcoming.items()):
+        write_audio_manifest(baseline, synced_path)
+
+
+def stale_anki_audio(cards: list[dict], manifest_path: Path, synced_path: Path) -> set[str]:
+    """Clips whose current spec differs from what was last pushed to Anki."""
+    synced = read_audio_manifest(synced_path)
+    current = card_audio_specs(cards, read_audio_manifest(manifest_path))
+    return {fn for fn, spec in current.items() if fn in synced and synced[fn] != spec}
+
+
 def sync_to_ankiconnect(
     *,
     cards: list[dict],
@@ -1216,11 +1312,13 @@ def sync_to_ankiconnect(
     strict: bool = False,
     force_media_upload: bool = True,
     changed_media: set[str] | None = None,
+    delete_obsolete: bool = False,
 ) -> dict | None:
     """
     Idempotently push deck, note type, MP3 media, and notes to Anki Desktop via AnkiConnect,
     then trigger AnkiWeb cloud sync (180s timeout).
     When strict=False (default full-build mode), warns gracefully if AnkiConnect is offline.
+    Notes no longer in the source data are suspended and tagged unless delete_obsolete=True.
     """
     if not ensure_ankiconnect_reachable():
         msg = f"Cannot reach AnkiConnect at {ANKICONNECT_URL} (is Anki Desktop installed with add-on 2055492159?)."
@@ -1279,12 +1377,17 @@ def sync_to_ankiconnect(
             model_changed = True
 
     existing_by_id: dict[str, tuple[int, dict[str, str]]] = {}
+    cards_by_nid: dict[int, list[int]] = {}
+    tagged_obsolete: set[int] = set()
     live_ids = ankiconnect_invoke("findNotes", query=f'deck:"{deck_name}"') or []
     if live_ids:
         for ni in ankiconnect_invoke("notesInfo", timeout=60.0, notes=live_ids) or []:
             nid = int(ni["noteId"])
             cid = (ni.get("fields", {}).get("NoteID", {}).get("value") or "").strip()
             if cid:
+                cards_by_nid[nid] = [int(c) for c in ni.get("cards") or []]
+                if OBSOLETE_TAG in (ni.get("tags") or []):
+                    tagged_obsolete.add(nid)
                 existing_by_id[cid] = (
                     nid,
                     {k: v.get("value", "") for k, v in ni.get("fields", {}).items()},
@@ -1345,24 +1448,51 @@ def sync_to_ankiconnect(
         assert added == len(to_add), f"Expected to add {len(to_add)} notes, got {added}: {results}"
 
     active_ids = {rec["id"] for rec in records}
-    obsolete_nids = [nid for cid, (nid, _) in existing_by_id.items() if cid not in active_ids]
+    obsolete = {cid: nid for cid, (nid, _) in existing_by_id.items() if cid not in active_ids}
+    obsolete_nids = list(obsolete.values())
     deleted = 0
-    if obsolete_nids:
+    suspended = 0
+    kept_notes = 0
+    kept_cards = 0
+
+    # A note that returns to the source data is released again.
+    restored = [nid for cid, (nid, _) in existing_by_id.items() if cid in active_ids and nid in tagged_obsolete]
+    if restored:
+        ankiconnect_invoke("unsuspend", cards=[c for nid in restored for c in cards_by_nid[nid]])
+        ankiconnect_invoke("removeTags", notes=restored, tags=OBSOLETE_TAG)
+        updated += len(restored)
+
+    if obsolete_nids and delete_obsolete:
         ankiconnect_invoke("deleteNotes", timeout=60.0, notes=obsolete_nids)
         deleted = len(obsolete_nids)
+    elif obsolete_nids:
+        kept_notes = len(obsolete_nids)
+        kept_cards = sum(len(cards_by_nid[nid]) for nid in obsolete_nids)
+        fresh = [nid for nid in obsolete_nids if nid not in tagged_obsolete]
+        if fresh:
+            ankiconnect_invoke("suspend", cards=[c for nid in fresh for c in cards_by_nid[nid]])
+            ankiconnect_invoke("addTags", notes=fresh, tags=OBSOLETE_TAG)
+            suspended = len(fresh)
+        print(
+            f"[WARN] {kept_notes} Anki note(s) are no longer in the source data and were suspended "
+            f"(tag:{OBSOLETE_TAG}): {', '.join(sorted(obsolete)[:10])}{' ...' if kept_notes > 10 else ''}. "
+            "Re-run with --delete-obsolete to delete them permanently.",
+            flush=True,
+        )
 
     final_ids = ankiconnect_invoke("findNotes", query=f'deck:"{deck_name}"') or []
-    assert len(final_ids) == len(cards), (
-        f"Expected {len(cards)} notes in '{deck_name}', found {len(final_ids)}"
+    expected_notes = len(cards) + kept_notes
+    assert len(final_ids) == expected_notes, (
+        f"Expected {expected_notes} notes in '{deck_name}', found {len(final_ids)}"
     )
     final_card_ids = ankiconnect_invoke("findCards", query=f'deck:"{deck_name}"') or []
-    expected_cards = len(cards) * len(ANKI_TEMPLATES)
+    expected_cards = len(cards) * len(ANKI_TEMPLATES) + kept_cards
     assert len(final_card_ids) == expected_cards, (
         f"Expected {expected_cards} cards in '{deck_name}', found {len(final_card_ids)}"
     )
 
     ankiweb_ok = False
-    if sync_ankiweb and (model_changed or added > 0 or updated > 0 or deleted > 0 or uploaded > 0):
+    if sync_ankiweb and (model_changed or added > 0 or updated > 0 or deleted > 0 or suspended > 0 or uploaded > 0):
         ankiconnect_invoke("sync", timeout=180.0)
         ankiweb_ok = True
 
@@ -1370,6 +1500,8 @@ def sync_to_ankiconnect(
         "added": added,
         "updated": updated,
         "deleted": deleted,
+        "suspended": suspended,
+        "obsolete_kept": kept_notes,
         "unchanged": skipped,
         "media_stored": uploaded,
         "model_changed": model_changed,
@@ -1378,7 +1510,7 @@ def sync_to_ankiconnect(
         "ankiweb_synced": ankiweb_ok,
     }
     print(
-        f"AnkiConnect synced '{deck_name}': added={added}, updated={updated}, deleted={deleted}, "
+        f"AnkiConnect synced '{deck_name}': added={added}, updated={updated}, deleted={deleted}, suspended={suspended}, "
         f"unchanged={skipped}, media_stored={uploaded}, model_changed={model_changed}, "
         f"live_notes={len(final_ids)}, live_cards={len(final_card_ids)}, ankiweb_synced={ankiweb_ok}",
         flush=True,

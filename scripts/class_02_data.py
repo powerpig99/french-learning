@@ -1572,7 +1572,7 @@ GRAMMAR_REFLEX_DRILLS = [
     {"id": "grd_03", "group": "Articles", "prompt": "J'adore ____ musique. (general taste)", "answer": ["la"], "full": "J'adore la musique.", "voice": "F", "explain": "Feminine singular general taste → la musique."},
     {"id": "grd_04", "group": "Articles", "prompt": "____ hôtel est grand. (the hotel)", "answer": ["l'", "l’"], "full": "L'hôtel est grand.", "voice": "M", "explain": "Mute 'h' → elide le/la to l'!"},
     {"id": "grd_05", "group": "Articles", "prompt": "____ oncle de Paul habite ici. (the uncle)", "answer": ["l'", "l’"], "full": "L'oncle de Paul habite ici.", "voice": "F", "explain": "Vowel start → l'oncle."},
-    {"id": "grd_06", "group": "Articles", "prompt": "Il a ____ fille et ____ fils. (a daughter — type 1st blank only)", "answer": ["une"], "full": "Il a une fille.", "voice": "M", "explain": "'Fille' is feminine singular → une."},
+    {"id": "grd_06", "group": "Articles", "prompt": "Il a ____ fille. (a daughter)", "answer": ["une"], "full": "Il a une fille.", "voice": "M", "explain": "'Fille' is feminine singular → une."},
 
     # Possessives (mon/ma/mes, Rule 1 owned noun, Rule 2 vowel-feminine!)
     {"id": "grd_07", "group": "Possessives", "prompt": "Voici ____ amie française. (my female friend)", "answer": ["mon"], "full": "Voici mon amie française.", "voice": "F", "explain": "Slide 17 Rule 2: fem. + vowel → ALWAYS mon/ton/son (never 'ma amie')!"},

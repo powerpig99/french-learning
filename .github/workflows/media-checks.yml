@@ -1,0 +1,43 @@
+name: Media checks (does not block deploy)
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+    paths: ["scripts/media_*", "scripts/build_media_notes.py", "media-notes/**", ".github/workflows/media-checks.yml"]
+  workflow_dispatch:
+    inputs:
+      media_track:
+        description: "Also run media-track pytest (installs torch and a spaCy model)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  media-notes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify media guides (no transcripts required)
+        run: python3 scripts/build_media_notes.py --verify-only --all --quiet-advisories
+      - name: Media quality unit tests
+        run: python3 -m unittest discover -s scripts -p 'media_*_test.py'
+
+  media-track:
+    if: github.event_name == 'workflow_dispatch' && inputs.media_track
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: media-track
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --extra dev --python 3.12
+      - run: uv run pytest -q

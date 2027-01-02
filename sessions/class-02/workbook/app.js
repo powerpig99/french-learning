@@ -46,7 +46,7 @@ window.FrenchWorkbook.start({
     DATA, state, saveState, cardsById, cardsByCat, catCount,
     TOTAL_CARDS, DAILY_NEW, esc, playAudio, mountPhraseList, mountSituationDrill,
     mountExercise, mountPassageStudio, mountRoleplay, chapterFooterHtml, bindChapterFooter, mountTrueFalse,
-    mountPronTraps, mountGrammarReflexDrill, mountMockTest,
+    mountPronTraps, mountGrammarReflexDrill, mountMockTest, recordResult, keyHint,
   } = engine;
 
   function frenchAgeWord(n) {
@@ -432,7 +432,7 @@ window.FrenchWorkbook.start({
         </div>
       </div>
 
-      <div class="script-output" id="fbOut"></div>
+      <div class="script-output" lang="fr" id="fbOut"></div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center;">
         <button class="btn btn-sm btn-primary" id="btnCopyFam" type="button">📋 Copy 2-Person Script</button>
         <button class="btn btn-sm btn-soft" id="btnHearCath" type="button">▶ Hear Catherine's Rhythm Model</button>
@@ -602,7 +602,7 @@ window.FrenchWorkbook.start({
           </select>
         </div>
       </div>
-      <div class="script-output" id="tbOut"></div>
+      <div class="script-output" lang="fr" id="tbOut"></div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center;">
         <button class="btn btn-sm btn-primary" id="btnCopyTastes" type="button">📋 Copy Spoken Answer</button>
         <button class="btn btn-sm btn-soft" id="btnHearModelTaste" type="button">▶ Hear Tutor Model (c02_074)</button>
@@ -756,6 +756,7 @@ window.FrenchWorkbook.start({
       if (answered) return;
       answered = true;
       total += 1;
+      recordResult(`pair:${curr.item.id}`, pickPlural === curr.isPlural);
       if (pickPlural === curr.isPlural) {
         ok += 1;
         streak += 1;
@@ -779,9 +780,10 @@ window.FrenchWorkbook.start({
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-          <button class="btn btn-primary et-play" type="button">🔊 Play Mystery Clip</button>
-          <button class="btn btn-soft et-next" type="button">Next Pair →</button>
+          <button class="btn btn-primary et-play" type="button" data-key="play">🔊 Play Mystery Clip</button>
+          <button class="btn btn-soft et-next" type="button" data-key="next">Next Pair →</button>
         </div>
+        ${keyHint([["P", "play"], ["1–2", "choose"], ["N", "next"]])}
         <div class="mc-options">
           <button type="button" class="mc-btn et-pick ${answered && !curr.isPlural ? "correct" : ""}" data-p="false" ${answered ? "disabled" : ""} style="text-align:center;">
             1️⃣ Singular<br/><span style="font-size:12.5px; font-weight:500; color:var(--ink-muted);">${esc(curr.pair.sing.text)}</span>
@@ -812,8 +814,8 @@ window.FrenchWorkbook.start({
             .map(
               (ep) => `
             <tr>
-              <td><button type="button" class="btn btn-sm btn-soft ep-btn" data-src="${ep.sing.audio}">▶ ${esc(ep.sing.text)}</button><br/><span class="p-ipa">${esc(ep.sing.ipa)}</span></td>
-              <td><button type="button" class="btn btn-sm btn-soft ep-btn" data-src="${ep.plur.audio}">▶ ${esc(ep.plur.text)}</button><br/><span class="p-ipa">${esc(ep.plur.ipa)}</span></td>
+              <td><button type="button" class="btn btn-sm btn-soft ep-btn" lang="fr" data-src="${ep.sing.audio}">▶ ${esc(ep.sing.text)}</button><br/><span class="p-ipa">${esc(ep.sing.ipa)}</span></td>
+              <td><button type="button" class="btn btn-sm btn-soft ep-btn" lang="fr" data-src="${ep.plur.audio}">▶ ${esc(ep.plur.text)}</button><br/><span class="p-ipa">${esc(ep.plur.ipa)}</span></td>
               <td style="font-size:13px; color:var(--ink-muted);">${esc(ep.cue)}</td>
             </tr>
           `
